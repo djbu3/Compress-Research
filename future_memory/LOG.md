@@ -1,0 +1,5 @@
+# Private notebook · Study 9
+
+15:05–15:08 UTC, 14 December in Seoul. Continued from e695346. Reviewed retrieval-only separation of preservation and delivery, expensive unproductive candidates and verification, the pair-window and co-admission transfer failures, evidence complementarity, writer-loss prediction, false gains from broad retrieval, closed-vocabulary and punctuation failures, and the recent chain shortcut and one-bit correction result. The goal is to identify conditions on a stream of operations. A receiver must identify which record an incoming message affects. Avoid a simulated channel with a supplied address. The prior study's cost of remembering the selector also rules out an uncharged reference index.
+
+Checked private Spark, exact cached model image and CPU assets. Selected a fresh source of dialog. Initial search found prior paired-update audits by Zhang and deterministic sufficient handover by Kato and Kato. A conditional test of joint versions and address-free edits seems worth measuring. No algorithmic priority claim.
