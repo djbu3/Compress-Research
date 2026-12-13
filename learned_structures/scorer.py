@@ -82,6 +82,10 @@ def measure(key,world,writer,reader):
     read=[int(policy.execute(graph,p)==g) for p,g in zip(y,paths)]
     withplan=[policy.execute(db,p) for p in targets]
     m=z['scores']
+    conflicting={k for k,n in Counter((a,r,t,s) for a,r,b,t,s in pred).items() if n>1}
+    m.update(clean=mean(set(g)<=pool and all((a,r,t,s) not in conflicting for a,r,b,t,s in g) for g in paths),
+        joined=mean(u[:2]==g[:2] for u,g in zip(withplan,paths) if len(g)>=2),
+        collisions=len(conflicting))
     m.update(write_ms=write,load_ms=load,search_ms=search,tokens=cost(state),bytes=len(policy.payload(state)),rows=len(pool),
           prec=len(truth&pool)/len(pool),recall=len(truth&pool)/len(truth),extract=mean(a==b for a,b in zip(out,alltrue)),
           bind=mean(endpoint(a)==endpoint(b) for a,b in zip(out,alltrue)),

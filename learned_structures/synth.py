@@ -81,7 +81,7 @@ def surface(f,style,vocab,reverse,implicit,other,noise,kin):
     return intro+status+' — '+body+'.'+(' A: What about @'+other+'?' if implicit==3 else '')
 def wording(seed,c,i,f,other):
     u=rand(seed,'write',i)
-    style=u.choice(((0,1,2),(3,),(4,5))[c.form])
+    style=rand(seed,"style",i).choice(((0,1,2),(3,),(4,5))[c.form])
     return style,c.vocab,u.randrange(2),(1+rand(seed,'pronoun',i).randrange(3)) if u.random()<c.implicit else 0,other,u.randrange(2) if c.form!=2 else 2,u.randrange(9)
 def question(a,rels,t,s,forward,vocab,form):
     labels=[LEX[vocab][r] for r in rels]

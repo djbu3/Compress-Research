@@ -29,6 +29,11 @@ def gate():
             for alt in [(a,r,b,1-t,s),(a,r,b,t,(1+s)%3),(b,r,a,t,s)]:
                 assert alt!=f and f not in {alt}
             assert f not in (known-{f})
+        p0=[q[5] for q in qs];lim=cap(qs,[(f,cost(policy.render(f))) for f in known])
+        for fn in [lambda a,r,b,t,s:(b,r,a,t,s),lambda a,r,b,t,s:(a,r,b,1-t,s),lambda a,r,b,t,s:(a,r,b,t,(s+1)%3),None]:
+            bad=[((fn(*g[0]),) if fn else ())+g[1:] for g in p0]
+            m=score("fake",set(),bad,[[1]*len(b) for b in bad],qs,lim,True)["scores"]
+            assert m['exact']==m['tight']==m['pair']==m['b80']==0
         rawdocs,y,cc,ll=raw(w)
         rr=[]
         for j in range(0,20,2):
