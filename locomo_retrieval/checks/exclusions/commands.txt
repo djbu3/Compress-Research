@@ -1,0 +1,64 @@
+date -u
+mkdir -p checks/exclusions
+ls -ld audit/benchmark audit/source
+ls audit/benchmark audit/source
+for i in 42 43 44 47 48 49 50; do echo conv-$i; grep -E '^[0-9]+ X ' refs/conv-$i.txt; done
+head -c 1400 audit/benchmark/conv-42.json
+head -c 1400 audit/source/conv-42.json
+python3 checks/exclusions/read.py 42 2
+python3 checks/exclusions/read.py 42 '!screen|screenplay|script|publish|rejection|produc|festival|second|third one|romantic|sunshine|thorn|dragon|mary|gamecube|station|purple|strawberr|bookcase|dvd|raspberr|game party|gaming party|four months'
+python3 checks/exclusions/read.py 42 @12,27
+python3 checks/exclusions/read.py 42 '!bath|walk.*turtle|turtle.*walk|gaming setup|controller|dairy.free margarine|margarine'
+python3 checks/exclusions/read.py 43 2
+python3 checks/exclusions/read.py 43 '!won\b|win\b|buzzer|ankle|injur|violin|piano|moxie|seattle|chicago|professional|wheel of time|wolves|slow cook|favorite .*book|favorite series'
+python3 checks/exclusions/read.py 43 @13,16
+python3 checks/exclusions/read.py 43 '!basketball game|final|c[a-z]*ship|game last|friday.*game|tournament|victor|comeback|passion.*harry|potter.*favorite'
+python3 checks/exclusions/read.py 44 1
+python3 checks/exclusions/read.py 44 '!muffin|indoor|camping|childhood|sublet|house|apartment|room for|found a place|move|dog.friendl.*(rent|home)|girlfriend|flower|jewelry|Minnesota|voyageur|sunflower|basket|stuffed'
+python3 checks/exclusions/read.py 44 0
+python3 checks/exclusions/read.py 44 '!dog-friendly place|dog-friendly spot|still working on|managed to make it work|consider.*dog|another dog|trail.*hike|family.s dog'
+python3 checks/exclusions/read.py 47 2
+python3 checks/exclusions/read.py 47 '!departure|T[oO]ronto|Vancouver|return|baseball|lager|McGee|moved in|move in|josh|mark and|six months|starting my game|sister|alone|solitude|apex legends'
+python3 checks/exclusions/read.py 47 @4
+python3 checks/exclusions/read.py 47 '!game and released|game was.*inspir|witcher|trip|souvenir|been here|road trip|sam[a-z]+|hanging out with|playing for.*team|league|pizza|stout|beer'
+python3 checks/exclusions/read.py 48 1
+python3 checks/exclusions/read.py 48 '!anna|water purifier|engineer.*project|phuket|Thailand|next year|driv|diving|german|cycling|bike|chocolate|Wii|console|Nintendo|yellow|pond|walking dead|battlefield|meetup|card game'
+python3 checks/exclusions/read.py 48 @28,30
+python3 checks/exclusions/read.py 48 '!start.*project|partner.*trip|travel.*partner|dive|neighbor|few weeks|chocolate chip|September|19th'
+python3 checks/exclusions/read.py 49 2
+python3 checks/exclusions/read.py 49 '!took up|hobby|I.*paint|gym|salmon|beef|sandwich|avocado|salad|vegetable|poutine|heart|gastritis|portrait|abstract|bird|bonsai|smart.?watch|ocean|sunset|desert|kayak'
+python3 checks/exclusions/read.py 49 @5,21
+python3 checks/exclusions/read.py 49 '!fitbit|watch|activity tracker|plant|tree|growing|drunken|taking up|fitness tracker|painting started|summer trip|recently started'
+python3 checks/exclusions/read.py 50 2
+python3 checks/exclusions/read.py 50 2
+python3 checks/exclusions/read.py 50 '!Boston|Ferrari|488|museum|shop|mountain|insurance|car show|mustang|gold|silver|octopus|yellow|Tokyo|aerosmith|skiing|walks|orange|sell|sold|nightclub|motivation|photography'
+python3 checks/exclusions/read.py 50 @1,2,28
+python3 checks/exclusions/read.py 50 '!meet|met |catch up|work.*team|engineers|employ|crew|staff|colleag|worker|partner'
+python3 checks/exclusions/read.py 44 4 56 36
+python3 checks/exclusions/read.py 44 '!landlord|housing|allow|move|moving|new (place|home)|apartment|backyard|dog.friendly|space'
+python3 checks/exclusions/read.py 44 @18,27
+python3 checks/exclusions/read.py 50 '!return|hiking|hiked|peaks|weight|first.*car|photoshoot'
+python3 checks/exclusions/read.py build
+python3 checks/exclusions/read.py 48 4 71 76 77 115 172
+python3 checks/exclusions/read.py 47 3 29 46 48 53 121
+python3 checks/exclusions/read.py 42 3 24 52 54
+python3 checks/exclusions/read.py 43 2 10 16 17 26 113 128
+python3 checks/exclusions/read.py 48 2 0 21 43 44 46 87 187
+python3 checks/exclusions/read.py 42 3 2 43 167
+python3 checks/exclusions/read.py 43 '!won\b|win\b|comeback|buzzer|season|victor'
+python3 checks/exclusions/read.py 48 3 78
+python3 checks/exclusions/read.py 49 3 130 153
+python3 checks/exclusions/read.py 42 2 22 23
+python3 checks/exclusions/read.py 42 '!contest|festival|screenplay|script'
+python3 checks/exclusions/read.py 44 4 24
+python3 checks/exclusions/read.py 48 @28,30
+python3 checks/exclusions/read.py 49 2 23 24 36 44 54 87 102 103
+python3 checks/exclusions/read.py 44 1 5 37 43 44 55 57 81
+python3 checks/exclusions/read.py 47 3 37 62 65 75
+python3 checks/exclusions/read.py 47 @16,17
+python3 checks/exclusions/read.py 43 2 48 49 50 55 56 58
+python3 checks/exclusions/read.py 42 2 34 41 58
+python3 checks/exclusions/read.py build
+python3 checks/exclusions/read.py 42 '!lord of|rings|xenoblade|butter|margarine|middle earth|trilogy|party at|coming over|over at|spider-man'
+python3 checks/exclusions/read.py 43 '!Spanish|French|German|Italy|Italian|harry potter|skype'
+python3 checks/exclusions/read.py build

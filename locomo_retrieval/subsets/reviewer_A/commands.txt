@@ -1,0 +1,114 @@
+cd /home/seokjoo/locomo_retrieval
+date -Iseconds; mkdir -p subsets/reviewer_A; wc -l subsets/conv-{44,47,48}/packet.txt
+cat subsets/conv-44/packet.txt
+cat > subsets/conv-44/labels.txt <<'EOF'
+1 M Fetch appears without the ball or frisbee detail.
+2 M The passage mentioning Toby does not establish all three dogs.
+3 M Audrey adopted Pixie, but no nearby breeder is mentioned.
+4 M The July hike agreements lack the October date and Saturday plan.
+5 M No June 26 recollection links friends to a mountain lake.
+6 E Both identify the autumn colors as a scenic highlight worth photographing.
+7 E Andrew misses hiking with dogs and recalls the family dog's trail outings fondly.
+8 M The passages do not name Audrey's four dogs.
+9 M A dog-friendly rental search lacks the specific park or woods preference for exercise.
+10 M General discussion of dog-park play leaves running and Audrey's own dogs' activities unspecified.
+11 E Andrew explicitly misses hiking with dogs and feels disconnected from nature in the city.
+12 E Andrew confirms a Sunday picnic date with his girlfriend.
+13 M Sharing grooming tips and photos does not establish learning to groom her own dogs.
+14 E The April 2 report names Pixie as Audrey's adopted puppy.
+15 E The August 4 report states that Audrey started dog agility classes.
+16 E Andrew prepared Scout's space with all three items.
+17 M Fetch and frisbee appear, but neither running nor meeting other dogs is established for Audrey's dogs.
+18 E Audrey made treats to thank her neighbors for welcoming dogs.
+19 M Scout is called a second dog. Sharing a household and outing with Toby and Buddy leaves ownership of all three unclear.
+20 E Audrey says she saw the workshop flyer at her local pet store.
+21 E Audrey explicitly favors positive reinforcement and rejects punishment.
+22 M A family dog and a later adoption search do not settle pet ownership on March 27.
+23 M Nothing connects a knee injury to inability to walk the dogs.
+24 E The April 2 report identifies Audrey as adopting Pixie.
+EOF
+cat subsets/conv-47/packet.txt
+cat > subsets/conv-47/labels.txt <<'EOF'
+1 M The November 5 win lacks a named winner and the July starting statement is absent.
+2 M Organizing a May tournament does not establish playing at a March convention.
+3 E The November 7 report specifies John's collaboration with a developer on an online board game.
+4 E John taught his siblings coding.
+5 E John says he plays drums on March 27. The later account describes a different time.
+6 M Both charity events are described. The May 8 report leaves the first event's occurrence month implicit.
+7 E John's wish to own a pet someday and interest in help finding one indicate he has yet to get one.
+8 M Cold winter nights are mentioned without any reference to reading under covers.
+9 E John's online board game collaboration is already reported on November 7.
+10 M The unnamed April RPG does not establish an August Witcher 3 preference.
+11 M James praises the hospital event, but the prior night and John's report of money raised are absent.
+12 M The May 8 report gives no event-day offset to establish May 7.
+13 M Neither football prediction nor the bet appears.
+14 E Voice chat for team coordination and real-time gaming strategy is explicit.
+15 M Inventory digitization is supported. Resource and donation tracking are missing.
+16 E John's siblings are explicitly creating both basic games and stories.
+17 E James's first indie game is described as inspired by Witcher 3.
+18 E The March 27 report says John had played drums for a month.
+19 M Game strategy and teamwork remarks do not identify either club or the wager.
+20 E James owns Daisy and identifies her as a Labrador.
+21 E The September 1 passage explicitly identifies both games and stories by John's siblings.
+22 M A family road trip and other milestones omit the visit by James's mother and her army friend.
+23 E James says last year from April 2022, placing his Italian trip in 2021.
+24 M Chess tips and a photo establish neither a recent start nor the specified tournament win.
+EOF
+cat subsets/conv-48/packet.txt
+cat > subsets/conv-48/labels.txt <<'EOF'
+1 M Neither title nor the one-sitting detail appears.
+2 E Deborah advises breaking tasks into smaller goals and using planners or schedulers.
+3 E Deborah's parents' wedding photo is dated 1993.
+4 M Several games appear without a Zelda recommendation or Switch reference.
+5 M Playing Detroit independently does not establish how Jolene learned.
+6 M The questions shown provide neither June activity.
+7 E Jolene shares two named snakes, Susie and Seraphim.
+8 M The retreat summaries omit the three required session themes.
+9 M Deborah names Savana but no passage supplies Sleep.
+10 E Deborah endorses gentle flow focused on breathing and grounding and offers a tutorial.
+11 E The report explicitly names both as Jolene's snakes.
+12 E Jolene's pet snakes are described as a source of joy and relaxation.
+13 M Susie and Seraphim are named without a June aquarium purchase.
+14 E Two days before January 27 is January 25.
+15 M Retreat confidence and engineering plans leave the three session themes unspecified.
+16 M No reply about console games with a partner appears.
+17 E The February report explicitly gives three years together.
+18 M Gaming and partner references omit the console purchase, gift and date.
+19 M The project reports identify no February 1 robotics activity.
+20 M The game has turns and attacks, but turns alone do not establish one card per draw.
+21 E The August 21 report says Jolene has done yoga for three years.
+22 E Jolene shares both named snakes, Susie and Seraphim, and describes valuing her time with snakes.
+23 E Deborah took in Max after her mother's death and Max is eight.
+24 E The June 26 statements identify Seraphim and date her acquisition to the previous year, 2022.
+EOF
+./env.sh subsets.py check conv-44 conv-47 conv-48
+date -Iseconds
+sed -i 's/and describes valuing her time with snakes/and describes valuing snakes/' subsets/conv-48/labels.txt
+./env.sh subsets.py check conv-44 conv-47 conv-48
+sha256sum subsets/conv-{44,47,48}/labels.txt
+date -Iseconds
+cat > subsets/reviewer_A/NOTES.md <<'EOF'
+# Retrieved passage review
+
+Reviewer A, a Codex assistant, assessed 24 items each for conv-44, conv-47 and conv-48. I used only the starred passages grouped under each numbered claim. Each item was judged independently, including repeated claims. I consulted no rankings beyond the order already shown, comparison labels, scoring output, keys, source histories, or other material. No separate model was invoked. The review and format check took approximately 62 seconds on the local clock, from 13:05:45 to 13:06:47 KST on December 13, 2026.
+
+I used E when all parts of at least one route had uncontested support, C for an explicit incompatible assertion on a required fact when there was no complete route, and M otherwise. I found no unambiguous explicit conflicts in these packets. I allowed ordinary paraphrases, local pronoun links, summary wording and calendar arithmetic. I treated report dates as report dates. If a report merely says an event occurred earlier, I required additional evidence to recover its timing.
+
+Judgment calls include whether sharing the names of snakes conveys possession, whether wanting a pet someday means someone lacks one now, and whether a list of animals in the same house establishes ownership despite an ambiguous ordinal. I treated a turn-taking rule as insufficient to establish the number of cards drawn. A date on an unnamed winner does not by itself contradict the date of a named person's win. Each labels.txt contains a short reason per item.
+
+Prior exposure includes earlier reference writing for conversation 44 and blinded memory review for 47 and 48. Familiarity could influence interpretation even with case-local evidence. This review is a second procedural reading with no access to comparison decisions. Human replication remains untested.
+
+The shell transcript is in commands.txt. The following format check passed with 24 complete entries per conversation.
+
+```sh
+cd /home/seokjoo/locomo_retrieval
+./env.sh subsets.py check conv-44 conv-47 conv-48
+sha256sum subsets/conv-{44,47,48}/labels.txt
+```
+
+```text
+e0036e2f4838f8b1f313f03d2122aa7ac8274274f0229787730d29330c1567b7  subsets/conv-44/labels.txt
+287889edbe1155888e9a0b36b91b591ac90abd79bdfb6fea5086717e38ee5649  subsets/conv-47/labels.txt
+5a1c181b3d1bfd72e385f576f9a5c465b098b6d8e6b1cf627fb35a3bf387176c  subsets/conv-48/labels.txt
+```
+EOF

@@ -1,0 +1,257 @@
+# LoCoMo diagnostic, 13 December 2026. Bash working directory ~/locomo_retrieval.
+# Recorded experiment and validation invocations, including staging and earlier attempts.
+# Some ran concurrently. Use README.md and rebuild.sh for a clean ordered replay.
+# $SPARK replaces only the private SSH destination. No credentials are included.
+# Reviewer-specific records and handwritten inputs are in refs, checks, extended, extra, mid and subsets.
+# This log excludes editor operations and routine directory and progress checks.
+
+# 1
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'docker run --rm --network none --entrypoint python3 vllm/vllm-openai:qwen38 -c "import torch,transformers,tokenizers;print(torch.__version__,transformers.__version__,tokenizers.__version__)"; curl -fsSL https://huggingface.co/tasksource/ModernBERT-base-nli/resolve/de4ab7e77845098b7fab7f6ab9d370ddff27b19c/config.json; curl -fsSL https://huggingface.co/tasksource/ModernBERT-base-nli/resolve/de4ab7e77845098b7fab7f6ab9d370ddff27b19c/README.md |head -50; ls ~/.cache/huggingface/hub/models--nvidia--Qwen3.8-27B-NVFP4/snapshots/*|head -22'
+
+# 2
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'bash -s' < download.sh > nli_manifest.log && cat nli_manifest.log
+
+# 3
+python3 project.py > project.log && cat project.log; sha256sum ../MEMORY_RESEARCH/.local/models/all-MiniLM-L6-v2/* > embedding.sha256; cp ../MEMORY_RESEARCH/requirements-cpu.lock ./requirements-cpu.lock; head -2 embedding.sha256
+
+# 4
+./env.sh segment.py > segment.log && cat segment.log && python3 references.py conv-48
+
+# 5
+python3 references.py conv-50
+
+# 6
+tar cf - screen.py spark_screen.sh support.py tasks/conv-48.json tasks/conv-50.json | ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cd ~/retrieval_1213 && tar xf - && bash spark_screen.sh conv-48 conv-50 > screen_a.log 2>&1 && tar cf - screen/conv-48.npz screen/conv-48.json screen/conv-50.npz screen/conv-50.json screen_a.log' | tar xf -
+
+# 7
+./env.sh retrieve.py > retrieval.log 2>&1 && cat retrieval.log
+
+# 8
+python3 references.py conv-42 conv-47; wc -l refs/*txt; tail -10 retrieval.log; date -u
+
+# 9
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'bash -s' < download_judge.sh > judge.sha256
+
+# 10
+tar cf - screen.py spark_screen.sh support.py tasks/conv-42.json tasks/conv-47.json | ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cd ~/retrieval_1213 && tar xf - && bash spark_screen.sh conv-42 conv-47 > screen_b.log 2>&1 && tar cf - screen/conv-42.npz screen/conv-42.json screen/conv-47.npz screen/conv-47.json screen_b.log' | tar xf -
+
+# 11
+python3 references.py conv-26; wc -l refs/*.txt; tail -2 retrieval.log; date -u
+
+# 12
+python3 references.py conv-43 conv-30; ls refs|head -16; tail -3 retrieval.log; date -u; grep -i 'not mentioned\|no information\|unspecified' refs/*.txt|grep ' N '|head -6; ls screen
+
+# 13
+python3 references.py conv-49; wc -l refs/*.txt; du -sh rank; date -u
+
+# 14
+tar cf - screen.py spark_screen.sh support.py tasks/conv-26.json tasks/conv-30.json tasks/conv-43.json tasks/conv-49.json | ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cd ~/retrieval_1213 && tar xf - && bash spark_screen.sh conv-26 conv-30 conv-43 conv-49 > screen_c.log 2>&1 && tar cf - screen/conv-26.npz screen/conv-26.json screen/conv-30.npz screen/conv-30.json screen/conv-43.npz screen/conv-43.json screen/conv-49.npz screen/conv-49.json screen_c.log' | tar xf -
+
+# 15
+mkdir -p superseded; cp audit/sets/conv-49.json superseded/initial49.json; cp tasks/conv-49.json superseded/task49.json; python3 references.py conv-49 && python3 packets.py make conv-42 conv-43 conv-47 conv-48 conv-49 conv-50; wc -l refs/*.txt; date -u
+
+# 16
+python3 references.py conv-44 && python3 packets.py make conv-44; wc -l refs/*.txt; ls -lh screen|tail -6; head -5 checks/conv-44/facts.txt; date -u
+
+# 17
+./env.sh recommend_spans.py sim conv-42 conv-43 conv-44 conv-47 conv-48 conv-49 conv-50 conv-26 conv-30 > similarity.log
+
+# 18
+cp screen/conv-49.json screen/conv-49.npz superseded/ && python3 references.py conv-41 && python3 - <<'PY'
+from support import *
+from collections import Counter
+for p in sorted(Path('audit/sets').glob('*.json')):
+ v=read(p);print(p.stem,v['ref_sha256']==sha(Path('refs',p.stem+'.txt').read_bytes()),Counter(r['kind'] for r in v['panel']))
+PY
+wc -l similarity.log; head -3 similarity.log; date -u
+
+# 19
+tar cf - screen.py spark_screen.sh support.py tasks/conv-44.json tasks/conv-41.json tasks/conv-49.json | ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cd ~/retrieval_1213 && tar xf - && bash spark_screen.sh conv-44 conv-41 conv-49 > screen_d.log 2>&1 && tar cf - screen/conv-44.npz screen/conv-44.json screen/conv-41.npz screen/conv-41.json screen/conv-49.npz screen/conv-49.json screen_d.log' | tar xf -
+
+# 20
+./env.sh recommend_spans.py make conv-42 conv-43
+
+# 21
+./env.sh recommend_spans.py sim conv-41 > similarity_41.log
+
+# 22
+python3 extend.py make conv-42 conv-43 conv-44 conv-47 conv-48 conv-49 conv-50; date -u
+
+# 23
+./env.sh recommend_spans.py make conv-26 conv-30 conv-41 conv-44 conv-47 conv-48 conv-49 conv-50 > candidate.log && cat candidate.log
+
+# 24
+python3 - <<'PY'
+from support import *
+from collections import Counter
+main=read('assets/split_manifest.json')['eval']
+tot=Counter(); cuts=Counter()
+for p in sorted(Path('audit/sets').glob('*.json')):
+ c=p.stem; s=read('screen/'+p.name); d=read('parts/'+p.name)
+ a=read('candidates/'+p.name)
+ assert s['digest']==a['digest']==sha(Path('tasks',p.name).read_bytes())
+ assert read('audit/sets/'+p.name)['ref_sha256']==sha(Path('refs',p.stem+'.txt').read_bytes())
+ assert sha(Path('screen',c+'.npz').read_bytes())==s['scores_sha256']
+ tot.update({k:s[k] for k in ('elapsed','pairs','tokens')})
+ tot['candidates']+=sum(map(len,a['groups']));tot['states']+=len(d['rows'])
+ if c in main:cuts.update(q['kind'] for q in read(p)['panel'])
+print(tot,cuts)
+PY
+sha256sum labels.py classify.py recommend_spans.py review_protocol.md protocol.md segment.py retrieve.py screen.py references.py refs/*.txt candidates/*.json tasks/*.json > decision_lock.sha256; date -u
+
+# 25
+./env.sh test_search.py > search_tests.log 2>&1 && tail -2 search_tests.log
+
+# 26
+./env.sh deployment.py > deployment.log 2>&1 && tail -10 deployment.log
+
+# 27
+sha256sum -c --quiet decision_lock.sha256 && tar cf - labels.py classify.py support.py candidates tasks spark_classify.sh judge.sha256 | ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cd ~/retrieval_1213 && tar xf - && (cd judge && sha256sum -c --quiet ../judge.sha256) && bash spark_classify.sh conv-41 conv-26 conv-30 conv-42 conv-43 conv-44 conv-47 conv-48 conv-49 conv-50' > judge1.log 2>&1
+
+# 28
+python3 extra.py make conv-26_19 conv-30_19 conv-41_3 conv-26_3 conv-30_3
+
+# 29
+python3 - <<'PY'
+from support import *
+info={k:read('../MEMORY_RESEARCH/benchmarks/'+k+'.json')['all-MiniLM-L6-v2'] for k in ('checksums','sources')}
+assert {Path(x.split()[1]).name:x.split()[0] for x in Path('embedding.sha256').read_text().splitlines()}==info['checksums']
+emit('assets/encoder.json',info)
+PY
+tail -c 430 judge1.log; date -u
+
+# 30
+./env.sh evaluate.py review conv-42 conv-44 conv-47 conv-48 conv-49 conv-50 && ./env.sh inspect_question.py conv-47 eval/B1_F/031 1 --cut k5 > example_view.json; tail -c 410 judge1.log; date -u
+
+# 31
+./env.sh evaluate.py review conv-42 conv-43 conv-44 conv-47 conv-48 conv-49 conv-50 > review_main.log && ./env.sh metrics.py review conv-42 conv-43 conv-44 conv-47 conv-48 conv-49 conv-50 && ./env.sh compare.py review; tail -2 judge1.log|cut -c1-115; tail -1 deployment.log; date -u
+
+# 32
+./env.sh costing.py > cost_final.log && cat cost_final.log && ./env.sh compare.py review > pareto.log; date -u; tail -2 judge1.log|cut -c1-130
+
+# 33
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cd ~/retrieval_1213 && tar czf - decisions/conv-41.jsonl decisions/times.jsonl' | tar xzf - && ./env.sh evaluate.py auto conv-41 > auto_pilot.log && cat auto_pilot.log
+
+# 34
+./env.sh casepack.py && python3 -c 'from pathlib import Path; Path("/tmp/evidence-script.js").write_text(Path("EVIDENCE.html").read_text().split("<script>")[1].split("</script>")[0])' && node --check /tmp/evidence-script.js
+
+# 35
+python3 browser_check.py EVIDENCE.html evidence-layout && python3 browser_check.py EVIDENCE.html evidence-interaction --exercise
+
+# 36
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cd ~/retrieval_1213 && tar czf - decisions/conv-26.jsonl decisions/conv-30.jsonl decisions/times.jsonl' | tar xzf - && ./env.sh evaluate.py auto conv-26 conv-30 > auto_dev.log && cat auto_dev.log
+
+# 37
+./env.sh diagnosis.py > depth.log && cat depth.log; date -u; tail -2 judge1.log|cut -c1-105
+
+# 38
+./env.sh evaluate.py review conv-26 conv-30 conv-41 conv-42 conv-43 conv-44 conv-47 conv-48 conv-49 conv-50 > review_final.log && ./env.sh metrics.py review conv-26 conv-30 conv-41 conv-42 conv-43 conv-44 conv-47 conv-48 conv-49 conv-50 > summary_review.log && ./env.sh compare.py review > pareto.log && ./env.sh diagnosis.py > depth.log && ./env.sh casepack.py
+
+# 39
+python3 mid.py make conv-42 conv-43 conv-44 conv-47 conv-48 conv-49 conv-50 && sha256sum mid.py mid/keys/*.json > mid/lock.sha256
+
+# 40
+./env.sh sensitivity.py | tee sensitivity.log; head -6 tables/review/sensitivity.csv; date -u
+
+# 41
+./env.sh offline_cost.py conv-26 conv-30 conv-41; tail -2 judge1.log; date -u
+
+# 42
+./env.sh provenance.py | tee provenance.log; tail -1 judge1.log; date -u; cat tables/review/exact.csv | grep k5
+
+# 43
+./env.sh subsets.py make conv-42 conv-43 conv-44 conv-47 conv-48 conv-49 conv-50 && sha256sum subsets.py subsets/keys/* subsets/conv-*/packet.txt > subsets/lock.sha256; wc -c subsets/conv-*/packet.txt; ls mid/conv-*/manual.json; date -u
+
+# 44
+./env.sh adjacent.py review > adjacent_review.log && cat adjacent_review.log; cat tables/review/age_per_question.csv|head -1; sha256sum -c --quiet decision_lock.sha256 && sha256sum -c --quiet mid/lock.sha256; cat judge1.log | tail -2
+
+# 45
+./env.sh - <<'PY'
+from metrics import *
+from costing import csvrows
+for hood in (MAIN,SPLIT['dev']):
+ refs=[read('audit/sets/'+c+'.json') for c in hood]
+ q=[q for r in refs for q in r['panel']]
+ print('panel',len(q),collections.Counter(r['kind'] for r in q),sum(len(r['atoms']) for r in refs), 'multi', sum(len(p['paths'])>1 for p in q))
+ print('q',collections.Counter(r['benchmark']['category'] for r in q if r['kind']=='positive'))
+ print('review states',sum(1 for c in hood for r in rows(c,'review')))
+ print('searches',sum(len(rr['panel'])*len(read('states/'+c+'.json')) for c,rr in zip(hood,refs)))
+print('rank equality',collections.Counter(r['byte_identical'] for c in MAIN+SPLIT['dev'] for r in csvrows('deployment/'+c+'.csv')))
+for a,g in grouped([r for c in MAIN for r in read('charges/'+c+'.json')],[]):
+ for arm in ['B1p_B','B1_B','JG_B','B1_F','JG_F','raw']:
+  group=[r for r in g if r['key'].split('/')[1]==arm]
+  print(arm,sum(r['digest']==r['previous'] for r in group),sum(bool(r['errors']) for r in group),collections.Counter(str(r['errors'])[:38] for r in group).most_common(4))
+print('end-points per history (capped digest full and cut)',[(r['conv'],r['cut'],r['n'],r['rate'],r['mean_k']) for r in csvrows('tables/review/by_conversation.csv') if r['arm']=='B1p_B' and r['kind']=='positive' and r['category']=='all' and r['cut'] in ['full','b1000'] and r['cohort']=='comparison'])
+PY
+date -u; tail -1 judge1.log
+
+# 46
+./env.sh incremental.py > incremental.log 2>&1 && cat incremental.log
+
+# 47
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cd ~/retrieval_1213 && tar czf - decisions/conv-42.jsonl decisions/conv-43.jsonl decisions/conv-44.jsonl decisions/times.jsonl' | tar xzf - && ./env.sh evaluate.py auto conv-42 conv-43 conv-44 > auto_first.log && cat auto_first.log
+
+# 48
+./env.sh subsets.py summary && cat tables/subset_agreement.csv && ./env.sh - <<'PY'
+from costing import csvrows
+for r in csvrows("tables/subsets.csv"):
+ if ("E"==r["original"])!=("E"==r["second"]):print(r["conv"],r["id"],r["q"],r["original"],r["second"],r["note"])
+PY
+cat incremental.log; date -u
+
+# 49
+python3 browser_check.py REPORT.html report-layout
+
+# 50
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cd ~/retrieval_1213 && tar czf - decisions/conv-47.jsonl decisions/conv-48.jsonl decisions/times.jsonl' | tar xzf - && ./env.sh evaluate.py auto conv-47 conv-48 > auto_more.log && cat auto_more.log
+
+# 51
+./env.sh causal_compare.py review; cat tables/causal_changed.json|head -c 500; tail -2 judge1.log; date -u
+
+# 52
+(cd ../locomo_compaction && sha256sum -c --quiet artifact_hashes.txt) && echo 'Source manifest verified'
+python3 encoder_files.py ../MEMORY_RESEARCH/.local/models/all-MiniLM-L6-v2 && ./env.sh inspect_question.py conv-42 eval/JG_F/029 118 --cut k20 > example_frosting.json
+tail -2 judge1.log; date -u
+
+# 53
+./env.sh export_cases.py review && ./env.sh - <<'PY'
+from metrics import *
+for c in ['conv-42','conv-43','conv-44','conv-47','conv-48']:
+  results=[]
+  for r in rows(c,'auto'):
+    if not r['endpoint']: continue
+    pos=[q for q in r['results'] if q['kind']=='positive']
+    results.append([r['key'],len(pos),sum(q['status'][0]=='E' for q in pos)])
+  print(c,results)
+PY
+
+# 54
+./env.sh evaluate.py sample conv-42 conv-43 conv-44 conv-47 conv-48 conv-49 conv-50 > sample_final.log && cat sample_final.log && ./env.sh - <<'PY'
+from metrics import *
+for c in MAIN:
+  review={s['key']:s for s in rows(c,'review')}
+  for state in rows(c,'sample'):
+    pos={q['q']:q for q in review[state['key']]['results']}
+    assert len(state['results'])==24 and all(q==pos[q['q']] for q in state['results'])
+print('sample equality PASS')
+PY
+cat tables/review/main.csv|grep 'JG_B,positive,all,k1,'; tail -2 judge1.log; date -u
+
+# 55
+./env.sh test_semantics.py > scoring_tests.log 2>&1 && cat scoring_tests.log; ./env.sh offline_cost.py conv-26 conv-30 conv-41 conv-42 conv-43 conv-44 conv-47 conv-48 | head -18
+
+# 56
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cd ~/retrieval_1213 && tar czf - decisions/conv-49.jsonl decisions/conv-50.jsonl decisions/times.jsonl' | tar xzf - && ./env.sh evaluate.py auto conv-49 conv-50 > auto_last.log && cat auto_last.log
+
+# 57
+bash finish.sh
+
+# 58
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'docker ps --filter name=locomo-evidence-1213 --format "{{.Names}}"; du -sh ~/retrieval_1213/{nli,judge}; docker image inspect --format "{{.Id}}" vllm/vllm-openai:qwen38' | tee spark_release.log
+
+# 59
+./env.sh adjacent.py both > adjacent.log && grep '^full,new' tables/adjacent_agreement.csv && ./env.sh verify.py > verification.log && ./env.sh report.py && python3 render.py && sha256sum -c --quiet decision_lock.sha256 && cat verification.log
+
+# Packaging and acceptance commands (run after the manifest was assembled)
+python3 release.py
+python3 clean_replay.py > ../locomo_retrieval_clean_replay.log 2>&1

@@ -1,0 +1,69 @@
+(cd ~/locomo_retrieval &&
+date -u; cat subsets/conv-49/packet.txt
+)
+(cd ~/locomo_retrieval &&
+cat > subsets/conv-49/labels.txt <<'END'
+1 E Sam shares the quote as a reminder of progress over perfection.
+2 E The July 27 report names his friends, weight and last Friday.
+3 M Sam finds seltzer helpful. Evan's recommendations and high-cocoa chocolate are missing.
+4 M General enjoyment of winter sports leaves a July ski trip unestablished.
+5 M Evan urges small steps. Sam's commitment and the other complete pairs are missing.
+6 M Looking into dreams establishes neither their contents nor recurrence.
+7 M The drunken incident and apology to his partner are clear. The time of night is unspecified.
+8 M No dated skiing event appears among the travel and exercise descriptions.
+9 E August 18 gives two years of health prioritization. October 25 confirms the duration.
+10 E The November 9 record identifies the exact guitar and a close friend as giver.
+11 M Swimming is an option. Evan's actual use of it for this injury is missing.
+12 E Sam reports work stress on October 14.
+13 M The hiking reference leaves most of the required activities unsupported.
+14 M Sam's new routine lacks both the ridicule link and specific soda and candy details.
+15 E The June 6 report explicitly describes Sam's frustration at the broken machines.
+16 M Enjoying ginger snaps supports liking them. Love or weakness needs stronger evidence.
+17 E On June 6 Evan explicitly suggests swapping soda for flavored seltzer.
+18 M The painting references omit both exhibition and a friend's help.
+19 M General fitness advice supplies no evidence of knee rehabilitation by swimming.
+20 M Sam's use of writing is absent across all three routes.
+21 M The family hike lacks specific enjoyment. The enjoyable Canadian activities lack a named companion.
+22 E The family Rockies trip by Prius and the family road trip to Jasper are both described.
+23 E Evan directly identifies the phrase on the sign as the family motto.
+24 E Evan reports his son's soccer accident last Saturday on August 15.
+END
+)
+(cd ~/locomo_retrieval &&
+cat subsets/conv-50/packet.txt
+)
+(cd ~/locomo_retrieval &&
+cat > subsets/conv-50/labels.txt <<'END'
+1 M Small wins alone do not establish how Calvin juggled responsibilities.
+2 E October 23 credits both friends and team with helping him manage everything.
+3 M The Boston records omit any October 3 meeting with artists.
+4 M Festival enjoyment is clear but the two named acts and headlining role are missing.
+5 M The car projects and shop references leave out workshop selection on August 11.
+6 E October 23 explicitly mentions his excitement about exploring Shinjuku.
+7 M The August Tokyo performance supplies no evidence of the April 20 festival report.
+8 M A plan for May and later show memories leave the actual performance week unclear.
+9 M Neither car shows nor restoration references identify Dave's father.
+10 E The shop handles all types and full classic restorations. Dave also helps with car maintenance.
+11 E Dave says he has lately been getting into classic rock.
+12 E The November 17 passage explicitly names Calvin and the fancy Boston gala.
+13 E In the 2023 timeline Calvin performed in Tokyo in August and confirmed another visit next month on October 19.
+14 M The singing is placed in Japan. The Tokyo concert account does not establish that it was the same show.
+15 M Support and motivation appear without world events or artist documentaries.
+16 M The Miami video fragment mixes subjects without naming the shooter. Calvin's album celebration alone leaves attribution uncertain.
+17 M Growth and experimentation are stated. Calvin's judgment about refreshing the songs is missing.
+18 E Dave specifically mentions the octopus design on Calvin's guitar.
+19 E Dave connects his childhood interest in machines to fixing a car and carrying on ever since.
+20 M Music creation and performance plans omit Calvin's viewing habits.
+21 E The September 2 record gives Boston as the destination and last week as booking time.
+22 E May entries describe Dave opening and celebrating his own car maintenance shop.
+23 E The November 17 record expressly says Calvin attended the fancy gala in Boston.
+24 M Neither the August workshop report nor the September San Francisco return is present.
+END
+./env.sh subsets.py check conv-49 conv-50
+date -u
+)
+(cd ~/locomo_retrieval &&
+sed -i "s/The time of night is unspecified./Neither account places it at night./" subsets/conv-49/labels.txt
+sed -i "s/without naming the shooter/without identifying whose video it was/" subsets/conv-50/labels.txt
+./env.sh subsets.py check conv-49 conv-50
+)

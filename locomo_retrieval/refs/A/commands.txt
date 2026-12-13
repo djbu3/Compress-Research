@@ -1,0 +1,793 @@
+# These commands include the manual labels. Replay only in a fresh reference folder.
+cd /home/seokjoo/locomo_compaction
+date -Iseconds
+mkdir -p ~/locomo_retrieval/refs/A
+python3 - <<'PY'
+import json,collections
+for i in (42,43,44):
+ q=json.load(open(f'offline/conv-{i}.json'))
+ t=json.load(open(f'inputs/conv-{i}.json'))
+ print(i,type(q),len(q),str(q)[:850],type(t),str(t)[:500])
+PY
+cat > ~/locomo_retrieval/refs/A/view.py <<'PY'
+from pathlib import Path
+import json,sys,collections,re
+n=int(sys.argv[1])
+qa=json.load(open(f'offline/conv-{n}.json'))
+inp=json.load(open(f'inputs/conv-{n}.json'))
+src={t['dia_id'].strip('D'):t['speaker']+' '+t['text'].strip() for s in inp for t in s['turns']}
+if len(sys.argv)==2:
+ print(collections.Counter(q['category'] for q in qa))
+ print([(s['session'],s['date'].split(' on ')[-1],len(s['turns'])) for s in inp])
+ print(next(q for q in qa if q['category']==5))
+ print([t for s in inp for t in s['turns'] if len(t)>3][:2])
+elif len(sys.argv)==3:
+ for k,v in src.items():
+  if re.search(sys.argv[2],k+' '+v,re.I):print(k,v)
+else:
+ seen=set()
+ for i in range(int(sys.argv[2]),int(sys.argv[3])+1):
+  q=qa[i]; ev=[e.strip('D') for e in q['evidence']]
+  print(i,q['category'],q['question'],'=>',q.get('answer',q.get('adversarial_answer')),'@',','.join(ev))
+  if q['category']!=5:
+   for k in ev:
+    if k not in seen:print(k,src.get(k,'???')); seen.add(k)
+PY
+for i in 42 43 44; do python3 ~/locomo_retrieval/refs/A/view.py $i; done
+python3 ~/locomo_retrieval/refs/A/view.py 42 0 44
+python3 ~/locomo_retrieval/refs/A/view.py 42 'Eternal|sunshine|purple|^7:[2-6] |^9:1[0-8] |^10:[2-6] |^12:[1-5] |^14:(2|3|[12][0-5]) |^19:1[5678] |^21:1[1-6] |^22:[34] |^24:1[45] |friends.*tournament|teammates|teamates|new friends|Lord of|tart|lactose'
+cat > ~/locomo_retrieval/refs/A/42.txt <<'TXT'
+0 1:7 Nate had fun with his video game teammates || 14:22 Nate has old friends from tournaments || 10:6 Nate plays Street Fighter with friends || 26:12 Nate helped friends at an international tournament
+1 1:10 Joanna enjoys watching movies | 1:11 Nate enjoys watching movies | 4:9 Nate bakes desserts | 10:9 Joanna makes desserts || 1:10 Joanna enjoys watching movies | 1:11 Nate enjoys watching movies | 3:4 Nate enjoyed making coconut milk ice cream | 20:10 Joanna enjoyed making dairy-free desserts
+2 X Joanna dates her first viewing of an unnamed romantic drama at 1:16-18. No text identifies the title.
+3 1:3 Nate won his first video game tournament the week before 21 January 2022
+4 2:23 Joanna is allergic to most reptiles | 2:23 Joanna is allergic to furry animals
+5 1:10 Joanna enjoys writing | 1:10 Joanna enjoys movies | 1:10 Joanna enjoys exploring nature | 2:25 Joanna enjoys spending time with friends
+6 2:12,2:14 Nate had his two turtles for three years
+7 2:3 Joanna finished her first full screenplay on the Friday before 23 January 2022
+8 2:12,2:14 As of 23 January 2022 Nate had his two turtles for three years
+9 2:3 Joanna finished her first full screenplay in January 2022 | 2:3 Joanna printed her first full screenplay in January 2022
+10 2:7,3:1 Joanna felt relief about her screenplay | 2:7,3:1 Joanna felt excited about her screenplay | 2:7,3:1 Joanna felt anxious about her screenplay | 3:1 Joanna hoped her submitted screenplay would reach the big screen
+11 2:23 Joanna is allergic to most reptiles | 2:23 Joanna is allergic to furry animals | 5:11 Joanna is allergic to cockroaches | 4:4,8:18 Joanna cannot tolerate dairy
+12 5:11 Joanna is allergic to cockroaches | 2:23 Joanna is allergic to furry animals || 2:21,2:23 Joanna experiences facial swelling and itching around certain animals | 5:11 Joanna is allergic to cockroaches
+13 6:2 Joanna auditioned for a writing gig on 23 March 2022
+14 7:1 Nate calls Joanna Jo || 7:5 Nate addresses Joanna as Jo || 11:2 Nate calls Joanna Jo
+15 7:1 Nate dyed his hair the week before 15 April 2022
+16 X Nate describes a bright bold hair color at 7:5 but no text specifies purple.
+17 10:1 Joanna watched The Lord of the Rings trilogy on 1 May 2022
+18 11:3,11:5,11:7 In May 2022 Joanna described hiking to Whispering Falls
+19 8:4 Joanna discovered a hiking trail on 16 April 2022 | 11:3 Joanna reported finding more trails on 12 May 2022
+20 12:3,12:5 On 20 May 2022 Nate said he had just adopted Max
+21 12:3 Nate introduced Max as a new family member in May 2022
+22 X Joanna had just finished her third work on 20 May at 12:2,12:13-14. She gives no start date.
+23 X Neither 14:1 nor 24:12-14 identifies which scripts received the two rejections.
+24 X On 3 June Nate says two weekends later at 14:20, inconsistent with the immediately following weekend.
+25 14:19 Joanna planned to hike with friends the weekend following 3 June 2022
+26 10:4 Nate had won his second tournament by 2 May 2022 | 14:8 Nate won another regional tournament the week before 3 June 2022 | 17:1 Nate won his fourth tournament on 8 July 2022
+27 3:1 Joanna submitted a screenplay to a film festival | 16:1 Joanna submitted a screenplay to a film contest
+28 16:8 Nate made vegan ice cream the Friday before 24 June 2022 | 16:8 Nate shared that ice cream with his vegan diet group
+29 16:8,16:11 Joanna planned to make Nate's vegan ice cream for her family the weekend of 24 June 2022
+30 2:3 Joanna writes screenplays | 17:14 Joanna writes books | 18:5 Joanna wrote an online blog post | 18:1 Joanna keeps a journal
+31 17:1 Nate won his fourth video game tournament on 8 July 2022
+32 17:2,17:4 In July 2022 Joanna reported a road trip to Woodhaven
+33 18:5 Joanna received a moving letter written the week before 14 August 2022
+34 X Little Women is a film recommendation at 3:17. The fantasy book series discussed at 19:14-16 is unnamed.
+35 19:9 Nate planned time off with his pets the weekend following 22 August 2022
+36 19:6 Joanna shared her book with her writers group the week before 22 August 2022
+37 19:1 Nate won an international tournament on 21 August 2022
+38 21:9 Joanna made a dessert with almond milk the Friday before 14 September 2022
+39 21:4 Nate taught on his cooking show the Monday before 14 September 2022
+40 21:1 Joanna's laptop crashed the week before 14 September 2022
+41 X A tart was made on 5 October per 22:1-2, but its flavor is absent and the chocolate raspberry tart at 21:11 was discussed earlier.
+42 3:17 Joanna watched Little Women | 22:8 Nate watched Little Women | 10:1 Joanna watched The Lord of the Rings trilogy | 9:12,10:1,10:2 Nate recommended The Lord of the Rings and praised the trilogy
+43 X 17:14 says Joanna recently began a book as of July 10 and 22:9 says she finished in late September. No precise four-month duration follows.
+44 22:2 Nate earned a lot from a video game tournament he won the week before 6 October 2022
+TXT
+python3 ~/locomo_retrieval/refs/A/view.py 42 45 100
+python3 ~/locomo_retrieval/refs/A/view.py 42 '^13:[1-9] |^13:1[0-5] |^24:[3-9] |^25:[234] |^26:2[0-3] |^27:2[45] |^28:2[89] |^18:9 |^8:1[34] |strawberr|[Cc]onsole|Nintendo|Gamecube|Playstation|PC|^28:3[01] |^29:3 '
+cat >> ~/locomo_retrieval/refs/A/42.txt <<'TXT'
+45 22:9 Joanna finished writing her book the week before 6 October 2022
+46 16:2 Nate played chess | 23:7 Nate played Catan
+47 14:8 Nate met people at a gaming tournament | 23:1 Nate met people at a game convention
+48 23:1 Nate met new people at a game convention on 7 October 2022
+49 14:1 Joanna reported a screenplay rejection in June 2022 | 24:12 Joanna reported another production company rejection in October 2022
+50 24:4 Nate gave Joanna a stuffed dog called Tilly | 24:8 Tilly brings Joanna joy || 13:9,13:11 Nate gave Joanna a stuffed puppy | 13:12,13:14 Joanna cherished the stuffed toy
+51 13:9,13:11 Nate presented Joanna with a stuffed puppy on 25 May 2022 | 24:4 Joanna named the stuffed dog Nate gave her Tilly
+52 X Two explicit screenings at 15:1 and 25:2 do not settle the count. Joanna calls this the third time at 25:4.
+53 5:4,5:6 Nate mentioned walking his turtles in March 2022 | 25:15 Nate took his turtles on a walk on 25 October 2022
+54 X 25:2 dates the showing of another script but does not identify it as the second. At 25:4 Joanna calls this the third time.
+55 4:12,4:14 Joanna drew on her own journey of self-discovery | 7:6 Nate's boldness inspired Joanna | 11:11 Nature inspires Joanna | 26:3 Validation from producers inspired Joanna | 26:7 Joanna may have been inspired by stories of courage and risk | 25:10 Joanna draws ideas from people she knows | 25:10 Joanna draws ideas from things she sees | 25:10 Joanna draws ideas from her imagination
+56 5:6 Nate likes turtles | 8:14 Joanna loves Nate's turtles || 25:27 Nate has always liked turtles | 5:11 Joanna would get turtles if she could
+57 26:19,26:21 Joanna planned to visit Nate and bring recipes on 5 November 2022
+58 X No textual evidence names the dragon series or Project Hail Mary at 9:14 or 19:17. Turn 10:19 is absent.
+59 15:9,15:11 Joanna displays photos and keepsakes on a cork board | 27:34 Joanna writes down favorite memories
+60 27:23 Nate plays Xenoblade Chronicles | 27:25 Nate is a fan of Nintendo games
+61 X The gaming platforms are unnamed in 22:2,27:15,27:21. The preference at 27:25 does not establish ownership.
+62 14:1 Joanna received a rejection letter | 18:5 A reader wrote Joanna a letter after reading her blog
+63 27:1 Nate played Valorant | 1:7 Nate played Counter-Strike Global Offensive | 27:23 Nate played Xenoblade Chronicles | 10:6 Nate played Street Fighter | 23:17 Nate played Cyberpunk 2077
+64 27:1 Nate won a Valorant tournament on 5 November 2022
+65 27:1 Nate won a Valorant tournament in early November 2022
+66 5:6,5:8 Nate enjoys caring for turtles | 25:15,25:19 Nate knows what to feed turtles || 28:25 Nate enjoys keeping turtles | 5:6,5:8 Nate knows how to care for turtles
+67 13:7 Nate has a dog | 28:23,28:25 Nate acquired a third turtle
+68 7:6 Joanna described a recent hike in April 2022 | 11:3,11:7 Joanna reported a hike to Whispering Falls in May 2022 | 14:19 Joanna planned to hike with friends in June 2022 | 28:22 Joanna recalled a summer hike near Fort Wayne
+69 28:23,28:25 Nate acquired a third turtle || 2:12,2:14 Nate had two turtles in January 2022 | 28:23,28:25 Nate bought another turtle in November 2022
+70 X Nate describes his turtles eating fruit at 25:21. No text specifies strawberries.
+71 11:9 Joanna appreciates the beauty of nature | 28:23 Nate admires nature's beauty || 11:11 Nature inspires Joanna | 8:8 Nate finds nature inspiring
+72 28:28,28:31,28:32 Joanna planned to visit Nate to watch him with the turtles on 10 November 2022
+73 28:22 Joanna reported hiking near Fort Wayne last summer
+74 X The titles for the romantic drama at 1:16 and the series at 19:15-16 are absent from the text.
+75 X The cake with berries at 3:12 was made by Nate but is never called a favorite. The flavors at 3:10 are general dessert preferences.
+76 18:8,18:9 Nate taught people to make coconut milk ice cream | 21:4 Nate taught vegan ice cream recipes on his cooking show
+77 10:4 Nate won his second tournament the week before 2 May 2022
+78 1:3 Nate won a tournament in January 2022 | 6:7 Nate was competing in March 2022 | 10:4 Nate won a tournament in late April 2022 | 14:8 Nate won a regional tournament in late May 2022 | 17:1 Nate won an online tournament in July 2022 | 19:1 Nate won an international tournament in August 2022 | 20:1 Nate reported a tournament setback on 5 September 2022 | 22:2 Nate reported a big tournament win on 6 October 2022 | 27:1 Nate won a Valorant tournament in November 2022
+79 12:2,12:13,12:14 Joanna confirmed she finished her third screenplay
+80 17:1 Nate won his fourth tournament in July 2022 | 19:1 Nate won an international tournament in August 2022 | 22:2 Nate reported another big tournament win in October 2022 | 27:1 Nate won a Valorant tournament in November 2022
+81 X Neither the parfait nor the strawberry chocolate cake is named at 19:8 or 20:2. The blueberry dessert at 21:17 is never identified as cheesecake bars.
+82 3:4 Nate made coconut milk ice cream | 4:1,4:3 Nate made chocolate and vanilla swirl ice cream
+83 18:8,18:9 Nate taught people to make coconut milk ice cream | 26:12 Nate helped friends reset their high scores | 14:14,14:16 Nate offered gamers advice on improving their game
+84 20:1 On 5 September 2022 Nate reported a recent tournament setback | 21:1 Joanna lost her writing in a laptop crash the week before 14 September 2022
+85 29:1 Joanna is filming her own movie from her road-trip script || 29:1,29:3 Joanna works on set bringing her movie vision to life
+86 29:6 Nate took his turtles to the beach on 10 November 2022
+87 29:6 Nate visited a beach in Tampa
+88 X The romantic drama about memory and relationships at 1:16-20 is unnamed.
+89 X The hair color is described as bright and bold at 7:5. Purple is absent from the text.
+90 10:1,10:2 Nate called The Lord of the Rings possibly the greatest trilogy of all time
+91 X Nate describes adventures and magic at 9:14. Dragons are never mentioned.
+92 X Turn 10:2 does not specify any lighting colors in the gaming room.
+93 10:4,10:6 Nate won his second tournament playing Street Fighter
+94 12:13,12:14 Joanna's third screenplay explores loss | 12:13,12:14 Joanna's third screenplay explores identity | 12:13,12:14 Joanna's third screenplay explores connection
+95 27:22,27:23 Nate named Xenoblade Chronicles when asked his favorite game
+96 1:13 Nate loves action movies | 1:13 Nate loves science fiction movies
+97 2:3 Joanna finished her first full screenplay the Friday before 23 January 2022
+98 2:3,2:5 Joanna's first screenplay mixes drama and romance
+99 2:3,2:7 Joanna planned to submit her first screenplay to film festivals | 2:7 Joanna hoped producers and directors would review the screenplay
+100 2:12,2:14 Nate had owned his turtles for three years
+TXT
+python3 ~/locomo_retrieval/refs/A/view.py 42 '^25:2[5-9] |^8:[78] |^4:(1|12) '
+python3 ~/locomo_retrieval/refs/A/view.py 42 101 154
+python3 ~/locomo_retrieval/refs/A/view.py 42 '^8:9 |^4:16 |^15:5 |^16:[39] '
+python3 ~/locomo_retrieval/refs/A/view.py 42 155 199
+python3 ~/locomo_retrieval/refs/A/view.py 42 '^27:2[6789] |^27:30 |^23:2[3456] |^17:15 '
+python3 ~/locomo_retrieval/refs/A/view.py 42 199 259
+sed -i -e 's/8:8 Nate finds nature/8:9 Nate finds nature/' -e 's/4:12,4:14 Joanna drew on her own journey of self-discovery/4:16 Joanna drew on personal experiences | 4:16 Joanna drew on her own journey of self-discovery/' ~/locomo_retrieval/refs/A/42.txt
+cat >> ~/locomo_retrieval/refs/A/42.txt <<'TXT'
+101 3:4,3:6 Nate thought his coconut milk ice cream was very good | 3:6 Nate found his ice cream rich and creamy
+102 3:9,3:10 Nate enjoys chocolate in dairy-free desserts | 3:9,3:10 Nate enjoys mixed berry in dairy-free desserts
+103 3:17 On 7 February 2022 Joanna recommended the recently watched movie Little Women to Nate
+104 3:17 Joanna said Little Women explores sisterhood | 3:17 Joanna said Little Women explores love | 3:17 Joanna said Little Women explores pursuing dreams
+105 4:1,4:3 On 25 February 2022 Nate described making chocolate and vanilla swirl ice cream for a friend
+106 4:10,4:16 Joanna's February 2022 screenplay drew on personal experiences | 4:16 Joanna's February 2022 screenplay drew on her own self-discovery
+107 5:6 Nate likes turtles' slow pace | 5:6 Nate finds turtles calming
+108 5:6,5:8 Nate finds turtles easy to care for | 5:8 Nate says to keep turtles' space clean | 5:8 Nate says to feed turtles properly | 5:8 Nate says to provide sufficient light for turtles
+109 6:2 Joanna auditioned for a writing gig
+110 7:5 Nate picked a bright bold hair color to match his personality
+111 8:18,8:19 Nate's ice cream uses coconut milk | 8:19 Nate's ice cream uses vanilla extract | 8:19 Nate's ice cream uses sugar | 8:19 Nate's ice cream uses salt
+112 9:3 Joanna's writers group project is titled Finding Home
+113 9:10 Nate loves fantasy movies | 9:10 Nate loves science fiction movies
+114 9:13,9:14 Nate enjoys books with adventures | 9:13,9:14 Nate enjoys books with magic
+115 9:9 Joanna likes dramas | 9:9 Joanna likes emotionally driven films
+116 9:10 Fantasy and science fiction movies offer Nate an escape | 9:10 Fantasy and science fiction movies stimulate Nate's imagination
+117 10:9,10:11 Joanna described a cake with strawberry filling in May 2022
+118 10:9,10:11 Joanna described a cake with coconut cream frosting in May 2022
+119 X Joanna makes this statement at 11:13. Nate describes thinking about his life or recipes at 11:14.
+120 11:15,11:16 Nate suggested a hike might inspire him to think of a drama | 11:16 Nate suggested he might publish a screenplay
+121 11:17 Joanna invited Nate to join her on the trails
+122 13:9,13:11 Nate gave Joanna a stuffed animal on 25 May 2022
+123 13:9,13:11 Nate gave Joanna a stuffed animal to remind her of good vibes
+124 14:20 Nate was organizing a gaming party in June 2022
+125 14:20,14:21,14:22 Nate planned to invite tournament friends to his June gaming party | 14:22 Nate planned to invite old friends to his party | 14:22 Nate planned to invite teammates to his party
+126 14:20,14:24 Nate was getting custom controller decorations for everyone at his gaming party
+127 15:1 Joanna wrote parts of a screenplay shown the previous day
+128 15:3 Spider-Man is one of Joanna's favorite superheroes
+129 15:4,15:5 Nate showed an Iron Man figure to Joanna
+130 15:7 Joanna displays inspiring quotes on her cork board | 15:9 Joanna displays photographs on her cork board | 15:9 Joanna displays keepsakes on her cork board
+131 15:10,15:11 Joanna's cork board photo reminds her of family love and encouragement
+132 16:8 Nate shared homemade vegan ice cream with his vegan diet group
+133 16:2,16:6 Seven people attended Nate's gaming party in June 2022
+134 16:8,16:9,16:10 Nate offered Joanna his vegan ice cream recipe
+135 16:8,16:10,16:11 Joanna planned to use Nate's recipe to make ice cream for her family
+136 17:1 As of 10 July 2022 Nate reported winning his fourth video game tournament
+137 17:2,17:4 Joanna took a research road trip to Woodhaven
+138 17:4 Joanna found an old book collection in Woodhaven's library
+139 17:14,17:16 Joanna's book explores loss | 17:16 Joanna's book explores redemption | 17:16 Joanna's book explores forgiveness
+140 17:8 Woodhaven's history and people inspired Joanna's July 2022 script ideas
+141 17:1,17:2 Nate won a video game tournament during Joanna's road trip
+142 17:1 Nate enjoys competing in video game tournaments | 17:1 Nate earned money from video game tournaments
+143 18:5 Joanna was touched by a blog reader's letter
+144 18:7 Joanna hopes sharing her stories will make a difference
+145 18:5 A reader wrote to Joanna about her blog post on a difficult life moment
+146 18:7 The possibility of making a difference motivates Joanna to keep writing
+147 18:9 Joanna loves Nate's coconut milk ice cream
+148 18:8,18:12 Nate is happy to share dairy-free dessert recipes with Joanna
+149 19:6 Joanna shared her book with her writers group in August 2022
+150 19:6,19:8 Joanna celebrated her writers group's feedback by making a treat
+151 19:1,19:9 After his international tournament win Nate planned time off with his pets
+152 20:10 Joanna tries dairy-free desserts because she is lactose intolerant
+153 20:15 Nate recommends dairy-free margarine instead of butter || 20:15 Nate recommends coconut oil instead of butter
+154 21:4 Nate taught vegan ice cream recipes on his cooking show
+155 21:4,21:5,21:6 Nate named coconut milk ice cream as his favorite from his cooking show
+156 21:10 Nate loves dairy-free chocolate mousse
+157 21:11 Joanna described a chocolate raspberry tart with an almond flour crust, chocolate ganache and fresh raspberries
+158 21:13,21:15 Joanna likes making chocolate cake with raspberries for birthdays and special occasions
+159 21:17 Joanna's dessert with a gluten-free crust uses blueberries | 21:17 Joanna's dessert with a gluten-free crust uses coconut milk
+160 22:8 On 6 October 2022 Nate reported recently watching and enjoying Little Women
+161 22:19 Joanna made a bookmark for a woman in her writing club
+162 23:1,23:7 Nate played Catan at the convention he described on 9 October 2022
+163 23:17 Nate was amazed by a movie he thought was called Inception
+164 23:17 On 9 October 2022 Nate reported playing Cyberpunk 2077 nonstop
+165 X Nate mentions relaxing at home at 23:15. The content of the photo is unavailable.
+166 23:18 Joanna found the classic movie's story gripping | 23:18 Joanna praised the classic movie's actors
+167 X At 23:26 Joanna recommends a fluffy couch and a slightly weighted blanket. The reference transfers fluffy to the blanket.
+168 24:4,24:8 Joanna's stuffed dog Tilly helps her focus | 24:8 Tilly brings Joanna joy
+169 24:4 Joanna keeps her stuffed dog Tilly with her while writing
+170 24:4,24:6 Joanna named her stuffed dog Tilly after her former dog in Michigan
+171 24:12,24:14 Joanna intended to persevere after a production company rejection
+172 24:14,24:15 Nate respects Joanna's ability to bounce back from setbacks
+173 24:13 Nate told Joanna rejections do not define her | 24:13 Nate encouraged Joanna to persist until the right opportunity comes along
+174 24:3 Nate's turtles cheer him up || 28:25 Nate's turtles bring him joy
+175 24:4,24:6 Joanna named her stuffed dog Tilly to remember her Michigan dog
+176 25:2 Joanna contributed to a movie script first screened on 23 October 2022
+177 25:8 Joanna draws her characters to visualize them and improve her writing
+178 25:9,25:10 Joanna bases characters on people she knows | 25:10 Joanna draws character ideas from things she sees | 25:10 Joanna draws character ideas from her imagination
+179 25:2,25:6 On 25 October 2022 Joanna described seeing her characters on screen as surreal | 25:4 Joanna found seeing her writing acted out cool
+180 25:15,25:19 Nate's turtles eat vegetables | 25:19 Nate's turtles eat fruit | 25:19 Nate's turtles eat insects
+181 26:17,26:18 Nate used coconut milk to make lactose-free ice cream
+182 26:5 Joanna found her early writing in old notebooks
+183 27:23 On 7 November 2022 Nate was playing Xenoblade Chronicles | 27:23 Nate recommended Xenoblade Chronicles
+184 27:29,27:30 A letter from Joanna's brother reminded her of childhood
+185 27:23 Nate described Xenoblade Chronicles as a fantasy RPG
+186 28:1 On 9 November 2022 Nate reported making homemade coconut ice cream
+187 28:11,28:12 On 9 November 2022 Joanna was writing a suspenseful thriller in her notebook | 28:12 Joanna's thriller is set in a small Midwestern town
+188 28:13 On 9 November 2022 Nate was creating gaming content for YouTube
+189 28:14,28:15 Nate wants to share his love of gaming through videos | 28:15 Nate wants to connect with fellow gamers through videos
+190 28:13 Nate is making gaming videos for YouTube
+191 28:18 Joanna advised Nate to watch others' videos to learn what his audience likes
+192 28:21,28:22 Joanna photographed a sunset near Fort Wayne last summer
+193 28:21,28:22 The sunset and surrounding beauty near Fort Wayne inspired Joanna's photograph
+194 28:25 Nate bought a third turtle because he saw one he wanted at a pet store
+195 X 28:28-29 describes Joanna visiting Nate. The question reverses guest and host.
+196 29:6 Nate took his turtles to a beach in Tampa
+197 29:6,29:8 Nate loves how his turtles calm him | 29:8 Nate likes how little care his turtles require || 5:6 Nate finds turtles calming | 5:6 Nate likes that turtles are low maintenance
+198 29:10 In November 2022 Nate showed colorful bowls of homemade coconut milk ice cream
+TXT
+cat >> ~/locomo_retrieval/refs/A/42.txt <<'TXT'
+199 N Joanna chose purple for her hair
+200 N Joanna's favorite movie trilogy is The Lord of the Rings
+201 N Joanna's favorite book series is about dragons
+202 N Joanna's gaming room has red and purple lighting
+203 N Joanna's second tournament victory was in Street Fighter
+204 N Nate's third screenplay explores loss, identity and connection
+205 N Nate hates watching action and science fiction movies the most
+206 N Joanna's first novella mixes drama and romance
+207 N In January 2022 Nate planned to submit his finished screenplay to film festivals for producers and directors to review
+208 N Nate has had his snakes for three years
+209 N Nate found his homemade caramel ice cream delicious, rich and creamy
+210 N Nate made a chocolate and vanilla swirl cake for his friend on 25 February 2022
+211 N Nate auditioned for a writing gig
+212 N Joanna chose a bright bold hair color to match her personality
+213 N Joanna shared an ice cream recipe using coconut milk, vanilla extract, sugar and salt
+214 N Nate's writers group project is called Finding Home
+215 N Watching fantasy and science fiction films helps Nate escape and numbs his mind
+216 N Nate made a cake with strawberry filling in May 2022
+217 N Joanna planned to invite tournament friends, old friends and teammates to her June 2022 gaming party
+218 N Joanna got custom controller decorations for everyone at her gaming party
+219 N Joanna is a fan of the supervillain Spider-Man
+220 N Joanna shared a photo of an Iron Man toy figure
+221 N Joanna made vegan ice cream and shared it with her vegan diet group
+222 N Seven people attended Joanna's June 2022 gaming party
+223 N Nate took a research road trip to Woodhaven
+224 N Joanna discovered an old book collection in a Woodhaven museum
+225 N Nate's new book explores loss, redemption and forgiveness
+226 N Nate was touched by a letter from a reader of his blog
+227 N Joanna hopes to share her stories and have an impact through painting
+228 N Nate shared a book with his writers group in August 2022
+229 N Nate celebrated sharing his book with a writers group by making a delicious treat
+230 N Joanna celebrated winning an international tournament by taking time off with her pets
+231 N Nate suggested dairy-free margarine or coconut oil as substitutes for sugar
+232 N Joanna hosted a cooking show teaching vegan ice cream recipes
+233 N Coconut milk ice cream is Joanna's favorite dish from her cooking show
+234 N Nate shared a photo of a chocolate raspberry tart with almond flour crust, chocolate ganache and fresh raspberries
+235 N Nate shared a photo of a dessert made with blueberries, coconut milk and a gluten-free crust
+236 N On 6 October 2022 Joanna reported recently watching and enjoying Little Women
+237 N Nate made a bookmark for a woman in his writing club
+238 N On 9 October 2022 Joanna reported playing Cyberpunk 2077 nonstop
+239 N Nate described the classic film he watched as gripping with great actors
+240 N Nate recommended a multi-person couch, fluffy blanket and dimmable lights for a comfortable living room
+241 N The stuffed dog Tilly distracts Joanna and makes her sad
+242 N Nate keeps a stuffed dog named Tilly with him as he writes
+243 N Nate vowed to keep working after a production company rejected him
+244 N Joanna relies on her turtles for cheer and joy
+245 N Nate uses the stuffed dog Tilly to remember his former dog in Michigan
+246 N Joanna creates music for her characters to visualize them and write better
+247 N Joanna's turtles eat vegetables, fruit and insects
+248 N Nate found early writing in old notebooks last week and reflected on Joanna's progress as a writer
+249 N On 7 November 2022 Joanna was playing and recommending Xenoblade Chronicles
+250 N Nate received a handwritten letter from his brother that brought back childhood memories
+251 N Joanna is playing the fantasy RPG Xenoblade Chronicles
+252 N On 9 November 2022 Nate was writing a thriller set in a small Midwestern town in his notebook
+253 N On 9 November 2022 Joanna was making gaming content for YouTube
+254 N Joanna makes gaming videos to share her love of games and connect with other gamers
+255 N Nate is creating gaming videos for television
+256 N Nate photographed a sunset near Fort Wayne last summer
+257 N Joanna got a third turtle after seeing one she wanted at a pet store
+258 N Joanna took her turtles to the beach in Tampa
+259 N Joanna loves how her turtles calm her and require little care
+TXT
+cat > ~/locomo_retrieval/refs/A/validate.py <<'PY'
+from pathlib import Path
+from collections import Counter
+import json,re,sys,shutil
+n=int(sys.argv[1]); here=Path(__file__).resolve().parent
+qa=json.load(open(f'offline/conv-{n}.json'))
+src={t['dia_id'][1:]:t for s in json.load(open(f'inputs/conv-{n}.json')) for t in s['turns']}
+path=here/f'{n}.txt'
+lines=path.read_text().splitlines()
+assert len(qa)==len(lines),(n,len(qa),len(lines))
+counts=Counter(); alt=atoms=0
+for i,(q,line) in enumerate(zip(qa,lines)):
+ key,body=line.split(' ',1)
+ assert int(key)==i,line
+ assert (q['category']==5)==body.startswith('N '),line
+ if body[:2] in ('X ','N '):
+  counts[body[0]]+=1;continue
+ counts['eligible']+=1
+ alt+=int(' || ' in body)
+ for group in body.split(' || '):
+  for atom in group.split(' | '):
+   ids,txt=atom.split(' ',1);atoms+=1
+   assert all(k in src for k in ids.split(',')),atom
+   assert txt.strip()==txt and len(txt)>5 and '|' not in txt,atom
+   assert re.search({42:'Joanna|Nate',43:'Tim|John',44:'Audrey|Andrew'}[n],txt),atom
+print(n,counts,alt,atoms)
+if '--copy' in sys.argv:
+ out=here.parent/f'conv-{n}.txt'
+ if out.exists(): assert out.read_bytes()==path.read_bytes()
+ else: shutil.copyfile(path,out)
+PY
+python3 ~/locomo_retrieval/refs/A/validate.py 42
+python3 ~/locomo_retrieval/refs/A/view.py 42 '^25:9 |^28:11 |^5:11 |^24:8 |^1[68]:[1-3] |^8:9 '
+python3 ~/locomo_retrieval/refs/A/view.py 42 '^27:3[1-6] |^5:4 |^19:4 |^2:14 '
+sed -i 's/24:8 Tilly brings Joanna joy/24:8 Tilly brings Joanna joy/g; s/16:8 Nate shared that ice cream with his vegan diet group/16:8 Nate shared his vegan ice cream with his vegan diet group/; s/15:1 Joanna wrote parts of a screenplay shown the previous day/15:1 Joanna wrote parts of a screenplay shown on 4 June 2022/' ~/locomo_retrieval/refs/A/42.txt
+python3 ~/locomo_retrieval/refs/A/validate.py 42 --copy
+date -Iseconds
+python3 ~/locomo_retrieval/refs/A/view.py 43 0 42
+python3 ~/locomo_retrieval/refs/A/view.py 43 'Paris|DVD|Moxie|fantasy|Harry Potter|Game of Thrones|Wheel of Time|Alchemist|^7:1[01] |^16:[4568] |^6:17 |^8:15 |^26:2[3-9] |^17:1[02] |^27:3[2-6] '
+python3 ~/locomo_retrieval/refs/A/view.py 43 '^27:3[89] |^26:2[01] |^22:1[45] |^3:2[01] |^15:6 |[Ss]eattle|R\. ?R\.|beverage|won|win!'
+cat > ~/locomo_retrieval/refs/A/43.txt <<'TXT'
+0 1:9 John aims to improve his shooting percentage | 6:15 John wants to win a basketball championship
+1 11:17 John seeks endorsements | 11:17 John wants to build his brand | 6:15 John wants to do charity work
+2 X Sneakers and jerseys are supported, but the fantasy movies at 27:20 are never identified as a DVD collection.
+3 3:30 Tim enjoys reading fantasy books || 4:7 Tim loves Harry Potter and Game of Thrones || 1:14,1:16 Tim enjoys exploring the magical world of Harry Potter || 9:5 Tim enjoys immersive fantasy novels
+4 27:19 Tim loves the Harry Potter books | 22:14,22:15 Tim read the Game of Thrones series | 28:17 Tim is reading The Name of the Wind | 11:26 Tim counts The Alchemist among his favorites | 20:21 Tim likes The Hobbit | 22:13 Tim finished A Dance with Dragons | 26:36 Tim loves the Wheel of Time books
+5 2:9 Tim loves MinaLima's Harry Potter props || 2:7,2:9 Tim has a MinaLima picture in his book collection
+6 X The career-high 40 points came last week as reported on 16 July at 3:1, inconsistent with June.
+7 3:2,5:1 Tim met a Harry Potter fan in California | 1:18 Tim visited London | 14:16 Tim visited the Smoky Mountains
+8 25:2 John secured an outdoor gear endorsement | 3:15 John would love to work with Under Armour || 25:2 John secured an outdoor gear endorsement | 2:4 John considered partnering with Under Armour
+9 X John reports an unnamed beverage sponsor at 29:4. Moxie does not appear in the dialogue.
+10 X John planned an August game in Seattle at 3:19. The game mentioned at 5:2 has no stated location or link to Seattle.
+11 3:25 John enjoyed surfing with friends || 3:27 John enjoys surfing
+12 3:27 In July 2023 John said he started surfing five years earlier
+13 3:30 Tim reads fantasy books to escape reality || 12:15,12:17 Tim uses fantasy novels to escape reality
+14 2:1 Tim discussed favorite books on a fantasy literature forum | 4:1 Tim writes articles about fantasy novels | 4:5 Tim analyzes characters and themes | 4:5 Tim makes book recommendations | 15:3 Tim is writing a fantasy novel
+15 4:8 Anthony joined John in a Harry Potter trivia contest at a charity event
+16 X Tim reports the California conversation last week on 16 July at 3:2 and a recent Skype call on 9 August at 5:1. Exactly three weeks is not established.
+17 X The five cited episodes do not establish six distinct wins. The comeback at 16:6 cannot be separated confidently from 23:7.
+18 27:19 Tim loves Harry Potter | 22:14,22:15 Tim read George R. R. Martin's Game of Thrones series | 5:15 Tim reads Patrick Rothfuss | 11:26 Tim loves The Alchemist | 20:21 Tim likes The Hobbit
+19 26:21 John wants underserved children to have access to sports | 3:13 John signed with Nike | 3:13 John discussed sponsorship with Gatorade || 6:17 John partners with an organization helping disadvantaged children through sports || 26:21 John works with organizations on equitable youth sports opportunities
+20 X Seattle was a planned destination at 3:19. The game before the Chicago trip at 5:2 has no location.
+21 3:19,3:21 John enjoys exploring Seattle | 6:3 John visited Chicago | 9:6 John visited New York City
+22 6:3,7:1 John reunited with teammates on 15 August 2023 after his Chicago trip
+23 7:6 Tim hoped to attend a book conference in September 2023
+24 X John describes Chicago in the past tense on 11 August at 6:3. His location until the reunion on 15 August at 7:1 is unclear.
+25 7:7,7:9,7:11 John owns a ball signed by his basketball teammates | 16:7 Tim owns an autographed basketball
+26 X Tim calls That a favorite at 17:10 but explicitly anticipates the future release of The Wheel of Time at 26:34-36.
+27 18:7 Tim breaks study into 25-minute sessions with five-minute breaks
+28 8:14,8:15,8:16 Tim likes playing a theme from Harry Potter and the Philosopher's Stone on piano
+29 6:13 John played basketball in middle school | 9:4 John played with his high school team for four years | 6:13 John earned a college basketball scholarship
+30 3:19,3:21 John enjoys exploring Seattle | 6:3 John visited Chicago | 9:6 John visited New York City | 27:37,27:38 John visited Paris
+31 10:9 Tim planned to visit Universal Studios in September 2023
+32 10:9 Tim planned to visit Universal Studios in September 2023 || 10:9,10:11 Tim planned a trip to see the Harry Potter attractions at Universal Studios
+33 11:7 John planned a team trip for October 2023
+34 14:7 John enjoys mentoring young basketball players || 26:23 John organized a basketball camp for children || 26:1 John teaches sports seminars | 11:19 John wants to inspire others after basketball
+35 12:6 John joined a hiking club | 3:27 John enjoys surfing
+36 12:20,12:22 John admires LeBron James | 16:7,16:8,16:9 Tim identifies LeBron as his favorite basketball player
+37 13:1 Tim went to a UK Harry Potter conference the week before 13 October 2023
+38 1:18 Tim visited London years ago | 13:1 Tim attended a UK conference in October 2023 | 18:1 Tim visited a UK castle in November 2023
+39 14:16 Tim visited the Smoky Mountains in 2022
+40 14:16 Tim visited the Smoky Mountains
+41 15:3 Tim writes fantasy fiction | 16:1 Tim writes plot twists
+42 10:4 John made soup | 15:30,15:31 John cooked a slow cooker meal | 15:32 John makes honey garlic chicken with roasted vegetables
+TXT
+python3 ~/locomo_retrieval/refs/A/view.py 43 '^12:17 |^3:25 |^14:7 '
+python3 ~/locomo_retrieval/refs/A/view.py 43 43 95
+python3 ~/locomo_retrieval/refs/A/view.py 43 'ankle|injur|underdog|^20:8 |^21:1[23] |^23:3 |^8:9 |^26:3[12] |^4:6 |^12:4 '
+cat >> ~/locomo_retrieval/refs/A/43.txt <<'TXT'
+43 12:20 John admires LeBron's skills | 12:20 John admires LeBron's leadership | 16:12 John admires LeBron's determination | 16:12 John admires LeBron's heart
+44 16:14 John and his wife left for a European vacation in November 2023 || 17:3 John described a recent European road trip with his wife in November 2023
+45 18:1 Tim visited the UK on 10 November 2023
+46 18:1 Tim visited a UK castle the Friday before 16 November 2023
+47 12:2,12:4 John married in a greenhouse the week before 2 October 2023
+48 X The injury reported on 16 November at 18:2 is unspecified. John dates a past ankle injury to last season at 19:6.
+49 X Only the prior injury at 19:6 is identified as an ankle injury. The separate current injury at 18:2 is unspecified.
+50 X The book at 19:20 is identified but the current injury at 18:2 is unspecified. No link is made to last season's ankle recovery.
+51 20:2 John uses yoga to gain strength and flexibility || 20:8 John practices a yoga pose that works his legs and core
+52 8:5 John balances basketball with strength training | 20:2 John practices yoga
+53 8:5 John already combines basketball and strength training | 20:2 John uses yoga for strength and flexibility || 8:7,8:9 John values power, speed and agility for basketball
+54 20:40 John visited the Rocky Mountains in 2022
+55 X Signing with a new team at 1:3 does not date John's professional debut. At 21:4 he says just under a year as of December.
+56 X The four-month duration at 21:13 responds to a question about piano at 21:12. No violin start date is given.
+57 8:12 Tim is learning piano | 21:11 Tim is learning violin
+58 X John told Tim about the charity event in August at 4:8 and 22:2. Neither turn dates attendance.
+59 3:1 John achieved a career high in points in July 2023 | 23:3 John achieved a career high in assists in December 2023
+60 X At 23:3 John reports a career high in assists last Friday, 8 December. December 11 is the reporting date.
+61 4:10 John read an inspiring book about pursuing dreams | 19:20 John reread The Alchemist | 17:9 John finished a fantasy series | 19:16 John enjoys nonfiction on personal development | 22:12 John is reading Dune
+62 26:1 John gives sports and marketing seminars | 14:3 John mentors younger players
+63 26:23 John organized a children's basketball camp in summer 2023
+64 27:2 John visited Italy in December 2023
+65 26:31,26:32 Tim enjoys Lord of the Rings films | 26:27,26:28 Tim enjoys the Harry Potter movies | 27:21 Tim loves Star Wars
+66 27:21 Tim loves Star Wars | 27:19 Tim likes immersive books || 27:21 Tim loves Star Wars | 26:32 Tim enjoys epic adventures in magical worlds
+67 4:1 Tim writes online articles | 27:37 Tim loves travel || 6:6 Tim enjoys sharing stories in articles | 27:37 Tim loves travel || 15:3 Tim enjoys writing | 28:1 Tim plans to study in Ireland
+68 28:1 Tim received news of his study abroad acceptance on 5 January 2024
+69 28:1 Tim planned to leave for Ireland in February 2024
+70 27:21 Tim loves Star Wars | 1:18 Tim enjoys visiting places associated with favorite films | 28:1 Tim plans to study in Ireland || 27:21 Tim loves Star Wars | 28:1 Tim plans to visit Ireland
+71 1:3,1:5 On 21 May 2023 John reported signing with the Minnesota Wolves
+72 1:5,1:7 John plays shooting guard for the Minnesota Wolves
+73 1:11 John struggled to adapt to his new team's playing style during preseason
+74 X Tim owns the fan project at 1:2 and describes it at 1:16. John asks about it at 1:15.
+75 2:1 Tim joined a fantasy literature forum
+76 2:7,2:9 Tim shared a MinaLima picture associated with the Harry Potter films
+77 3:1 John's career high in points was 40
+78 3:3,3:5 John celebrated a tough win with teammates at a restaurant
+79 3:13 John signed a basketball shoes and gear deal with Nike | 3:13 John was discussing a possible Gatorade sponsorship
+80 3:19 John was excited about an upcoming game in Seattle
+81 3:27 As of July 2023 John had been surfing for five years
+82 3:27,3:29 John finds surfing exciting | 3:29 John feels free surfing
+83 4:1 Tim writes online magazine articles about fantasy novels | 4:5 Tim studies characters and themes in his articles | 4:5 Tim recommends books in his articles
+84 4:6,4:7 Tim enjoys writing about Harry Potter | 4:6,4:7 Tim enjoys writing about Game of Thrones
+85 4:8 Anthony and John played Harry Potter trivia at a charity event
+86 X Tim had the Skype conversation at 5:1. The question assigns it to John.
+87 5:6 John called his team bond awesome
+88 6:13 John's father signed him up for a local basketball league
+89 6:15 John's top basketball goal is winning a championship
+90 6:17 John is partnering with a local organization helping disadvantaged children through sports and school
+91 7:1 John reunited with teammates on 15 August 2023
+92 7:1,7:7,7:9,7:11 John's teammates gave him a signed ball at their August 15 reunion
+93 7:7,7:9,7:11 John's teammates signed his ball to show friendship and appreciation
+94 7:6 Tim hoped the book conference would deepen his knowledge of literature | 7:6 Tim hoped the conference would strengthen his connection to literature
+95 8:12 In August 2023 Tim reported starting to learn piano
+TXT
+python3 ~/locomo_retrieval/refs/A/view.py 43 96 150
+python3 ~/locomo_retrieval/refs/A/view.py 43 151 241
+python3 ~/locomo_retrieval/refs/A/view.py 43 '^27:(2[25789]|[7-9]) |^26:[5-9] |^14:1[34] |^15:35 |^20:9 |^12:19 |^13:3 '
+cat >> ~/locomo_retrieval/refs/A/43.txt <<'TXT'
+96 8:14,8:16 Tim's favorite tune to play on piano is a theme from Harry Potter and the Philosopher's Stone
+97 8:16 Tim fondly remembers watching Harry Potter and the Philosopher's Stone with family
+98 8:24 Tim's family enjoys watching Home Alone at Thanksgiving
+99 8:22 Tim's family enjoys preparing the Thanksgiving feast | 8:22 Tim's family discusses what they are thankful for at Thanksgiving
+100 9:4 John played with his high school teammates for four years
+101 9:6,9:8 John found New York City amazing || 9:10 John called New York City amazing
+102 9:10 John recommended New York City's culture to Tim | 9:10 John recommended New York City's food to Tim
+103 10:4,10:8 John made a tasty soup seasoned with sage
+104 10:4,10:8 John added sage to his soup
+105 10:9,10:11 Tim was excited about Harry Potter attractions at Universal Studios
+106 11:7 John and his teammates planned to explore a new city
+107 11:7,11:10 Tim suggested Edinburgh in Scotland for John's team trip
+108 11:18,11:19 John wants to inspire others after basketball | 11:19 John may start a foundation | 11:19 John is considering charity work
+109 11:22 Tim advised John to choose endorsements aligned with his values and brand | 11:22 Tim suggested companies sharing John's commitment to helping others | 11:22 Tim stressed authenticity in endorsements
+110 11:23,11:24 Tim recommended a Patrick Rothfuss fantasy novel for John's trip
+111 12:2,12:4 John and his girlfriend chose a greenhouse for their wedding
+112 12:10 John and his wife had their first dance in a cozy restaurant
+113 X Tim calls the Wolves solid at 12:21. John identifies the Wolves as his team at 12:20. Tim does not specify a team he supports.
+114 13:1 Tim's passion for fantasy connects him with people worldwide
+115 13:4 John described an intense season with tough losses and great wins
+116 13:6 John's team supports each other against tough opponents | 13:6 John's team refuses to quit against tough opponents
+117 13:6 Tough opponents drive John's team to improve
+118 13:4,13:8 John's team won a trophy
+119 14:14,14:16 Tim took the mountain picture in the Smoky Mountains
+120 14:9,14:11 John finds mentoring younger players fulfilling || 14:9 John finds being seen as a mentor rewarding
+121 14:7 John finds younger players' progress fulfilling | 14:7 John values seeing younger players gain confidence
+122 14:3,14:5 John helped younger players reach their goals
+123 15:3 Tim is writing a fantasy novel
+124 15:7 J.K. Rowling inspires Tim's writing
+125 15:11 Tim likes a quote he attributes to J.K. Rowling about turning on the light to find happiness in the darkest times
+126 15:14 John puts motivational quotes on his whiteboard | 15:14 John writes workout strategies on his whiteboard
+127 15:30 John finds cooking therapeutic off the court
+128 X The slow cooker meal at 15:31 is followed by a request for any favorite recipe. John does not specify cooking his chicken in a slow cooker.
+129 15:32,15:34 John offered to write down the honey garlic chicken recipe and mail it to Tim
+130 16:1 On 6 November 2023 Tim reported getting stuck on a plot twist the previous week
+131 16:7 Tim prizes a basketball signed by his favorite player
+132 16:9,16:10 LeBron's block inspired Tim | 16:10 John admired LeBron's determination in the block in Game 7 of the 2016 Finals
+133 17:3 John found the views along the European coastline spectacular
+134 17:10 On 11 November 2023 Tim described That as a favorite fantasy show
+135 X John describes visualization at 18:6. Tim describes timed study breaks at 18:7.
+136 X It is John who reports the doctor's assessment at 18:10. The question assigns it to Tim.
+137 19:3 On 21 November 2023 Tim reported trouble writing a story based on his UK experiences
+138 19:6 John focused on recovery after last season's ankle injury | 19:6 John worked to strengthen his body after his ankle injury
+139 19:9 Tim's love of reading and writing motivates him to improve
+140 19:10 John responded to a big basketball mistake by working hard to improve
+141 19:20 John found rereading The Alchemist inspiring and hopeful
+142 19:20 The Alchemist prompted John to reconsider following dreams | 19:20 The Alchemist prompted John to reflect on pursuing personal legends
+143 20:2 John is trying yoga to improve strength and flexibility
+144 20:8,20:10 John usually holds the yoga pose for 30 to 60 seconds
+145 20:28 On 1 December 2023 John described a forest photograph taken near his hometown
+146 21:9 Tim recently began learning an instrument || 21:9,21:11 Tim recently began learning violin
+147 21:11 Tim was learning violin in December 2023
+148 21:12,21:13 In December 2023 Tim said he had played piano for about four months
+149 22:13 On 8 December 2023 Tim reported just finishing A Dance with Dragons
+150 22:13 On 8 December 2023 Tim recommended A Dance with Dragons
+151 23:2 On 11 December 2023 Tim discussed his English literature assignment | 23:3 On 11 December 2023 John discussed his career high in assists
+152 23:3,23:9 John's career high in assists was in a basketball game
+153 23:9 As a child John practiced basketball outside for hours to cope with doubts and stress
+154 23:5 John found the rival game atmosphere electric and intense
+155 24:16 John considered pain-free jogging a huge success
+156 25:2 In December 2023 John secured a deal with a renowned outdoor gear company
+157 25:4 John had a photoshoot in a forest for his outdoor gear deal
+158 25:14 John's team improved most in communication and bonding
+159 26:1 John conducts sports and marketing seminars
+160 26:8,26:12 Tim mentioned visiting a travel agency while discussing the Himalayan trekking story
+161 26:21 John supports equal access to youth sports || 6:17 John works with an organization supporting disadvantaged children through sports
+162 26:36 Tim is excited to watch The Wheel of Time
+163 27:5 Tim is learning German || 27:7 Tim is studying German
+164 X John mentions knowing Spanish at 27:6. Tim mentions studying French at 27:7. No text identifies Tim as knowing Spanish.
+165 X John describes getting the book in Italy at 27:4. The question assigns it to Tim.
+166 X Tim calls Harry Potter his favorite at 27:19. The question assigns the preference to John.
+167 27:22,27:24 John's favorite Lord of the Rings character is Aragorn
+168 27:30 John admires Aragorn's bravery | 27:30 John admires Aragorn's selflessness | 27:30 John admires Aragorn's down-to-earth attitude
+169 27:27,27:28 John described his room's inspirational painting in connection with Aragorn
+170 27:28 John's painting reminds him to be a leader
+171 27:33 Tim showed John a map of Middle-earth from The Lord of the Rings
+172 28:1 Tim planned to study abroad in Ireland
+173 28:1,28:3 Tim planned to stay in Galway during his semester abroad
+174 28:10 In January 2024 John reported holding a benefit basketball game the previous week
+175 29:4 In January 2024 John reported an endorsement with a popular beverage company
+176 29:4,29:6 John's beverage deal felt incredible to him | 29:6 John felt the deal validated his hard work
+177 29:12 In January 2024 John recommended Barcelona to Tim
+178 N Tim signed with the Minnesota Wolves on 21 May 2023
+179 N Tim plays shooting guard for his new team
+180 N Tim struggled to adapt to his new team's style of play during preseason
+181 N Tim joined a cult called a fantasy literature forum
+182 N Tim recently scored a career high of 40 points in a game
+183 N Tim celebrated a tough victory at a restaurant with teammates
+184 N Tim signed a basketball shoes and gear deal with Nike and discussed a possible Gatorade sponsorship
+185 N Tim feels excited and free while surfing
+186 N John writes online magazine articles analyzing fantasy novels, characters and themes and recommending books
+187 N Tim enjoys writing about the mystery novels Harry Potter and Game of Thrones
+188 N Anthony and Tim competed in Harry Potter trivia at a charity event
+189 N Tim's father introduced him to basketball by signing him up for a local league
+190 N Tim's top basketball goal is winning a championship
+191 N Tim partners with a local organization helping disadvantaged children through sports and school
+192 N Tim's teammates gave him an autographed basketball on August 15
+193 N John's teammates signed a football for him to express friendship and appreciation
+194 N John wants to attend a book conference to deepen his knowledge of literature and connection to it
+195 N John started learning piano in August 2023
+196 N Tim fondly remembers watching Fifty Shades of Grey with his family
+197 N John says his family enjoys watching Home Alone at Thanksgiving
+198 N Tim enjoys preparing a feast and discussing gratitude at Halloween
+199 N Tim played with his high school basketball teammates for four years
+200 N Tim found visiting New York City amazing
+201 N Tim added sage to his soup
+202 N Tim is excited about Harry Potter attractions at Disneyland
+203 N John and his teammates plan to avoid a new city on their trip
+204 N After his basketball career Tim wants to inspire others and might start a foundation and do charity work
+205 N John and his girlfriend chose a greenhouse for their breakup
+206 N John says his passion for fantasy connects him with people worldwide
+207 N Tim's team handles tough opponents through mutual support and refusing to quit
+208 N Tim captured a sunset in a painting of the Smoky Mountains
+209 N Tim finds seeing the growth and confidence of younger players he mentors rewarding
+210 N Tim has helped younger players reach their goals
+211 N John is writing a fantasy novel
+212 N J.K. Rowling inspires Tim's painting
+213 N Tim writes motivational quotes and strategies on his whiteboard
+214 N Tim finds cooking therapeutic off the court
+215 N Tim often uses a slow cooker for honey garlic chicken with roasted vegetables
+216 N Tim plans to write down the honey garlic chicken recipe and mail it
+217 N On 11 November 2023 Tim named That as a favorite crime TV show
+218 N On 21 November 2023 Tim reported trouble coding a project about his UK experiences
+219 N Tim overcame last season's ankle injury by focusing on recovery and strengthening his body
+220 N A love of writing and reading motivates John to improve at both
+221 N Tim worked hard to improve after a mistake in a big basketball game
+222 N Tim is trying yoga to improve strength and flexibility after an ankle injury
+223 N Tim's friend John recently began learning an instrument while studying and participating in a travel club
+224 N John is learning violin in December 2023
+225 N In December 2023 John had been playing piano for about four months
+226 N On 8 December 2023 Tim finished watching the movie A Dance with Dragons
+227 N Tim achieved a career high in assists in basketball
+228 N Tim practiced basketball outside for hours to cope with doubts and stress as a child
+229 N John's fragrance deal photoshoot took place in a beautiful forest
+230 N Tim's team improved most in communication and bonding
+231 N Tim conducts sports and marketing seminars
+232 N John opposes youth sports and fair access to sports
+233 N John is excited about the fantasy TV series The Wheel of Time
+234 N John is learning German
+235 N Aragorn is John's least favorite character from The Lord of the Rings
+236 N Tim admires Aragorn's brave, selfless and down-to-earth attitude
+237 N Tim has a painting of Aragorn in his room
+238 N A sculpture of Aragorn reminds John to be a leader in everything he does
+239 N John plans to stay in Galway for his semester abroad
+240 N Tim organized a benefit basketball game in 2024
+241 N Tim felt amazed and accomplished when he sealed the beverage endorsement
+TXT
+python3 ~/locomo_retrieval/refs/A/validate.py 43
+date -Iseconds
+python3 - <<'PY'
+from pathlib import Path
+p=Path.home()/'locomo_retrieval/refs/A/43.txt'
+s=p.read_text().replace("Tim's friend John recently began","John recently began").replace("a quote he attributes to J.K. Rowling about turning on the light to find happiness in the darkest times","the line he attributes to J.K. Rowling, “Turn on the light - happiness hides in the darkest of times.”").replace('described That as','described “That” as').replace('named That as','named “That” as')
+p.write_text(s)
+PY
+python3 ~/locomo_retrieval/refs/A/validate.py 43 --copy
+date -Iseconds
+python3 ~/locomo_retrieval/refs/A/view.py 44 0 40
+python3 ~/locomo_retrieval/refs/A/view.py 44 'girlfriend|flowers|my family|when I was|childhood|camping|muffin|^1:1[1234] |^11:[234] |^24:1[0-5] |^28:1[0-6] |^26:2[01] |^9:17 |^21:5 |^27:1[01] '
+cat > ~/locomo_retrieval/refs/A/44.txt <<'TXT'
+0 1:7 As of 27 March 2023 Audrey had owned Pepper, Precious and Panda for three years
+1 1:2 Andrew started his financial analyst job the week before 27 March 2023
+2 X Andrew cared for flowers at 19:15 but no turn links the flowers to his girlfriend or to indoor activity.
+3 3:1 Andrew and his girlfriend tried a city cafe | 3:11 Andrew and his girlfriend explore places to eat | 4:2,6:1 Andrew hiked with his girlfriend at a recently discovered spot | 13:1 Andrew and his girlfriend volunteered at a pet shelter | 25:1 Andrew and his girlfriend went wine tasting | 27:1 Andrew and his girlfriend discovered a park outside town
+4 X Audrey calls these treats at 3:18. Muffins are mentioned by Andrew about his own cafe visit at 3:17.
+5 X Audrey reports last week on 3 May 2023 at 4:1, pointing to late April rather than the supplied first week of May.
+6 2:1 On 2 April 2023 Audrey announced adopting Pixie
+7 1:7 As of March 2023 Audrey had owned her first three dogs for three years | 2:1 Audrey announced adopting Pixie in April 2023
+8 1:12 Andrew had no pets on 27 March 2023
+9 6:2,6:4 Audrey signed up for a positive reinforcement class to bond with her dogs | 10:1 Audrey took a dog training course | 14:2 Audrey started agility classes with her dogs | 16:6 Audrey took a dog grooming course | 27:2 Audrey joined a dog owners group
+10 6:2,6:4 Audrey signed up for a positive reinforcement workshop scheduled for June 2023
+11 8:1 Andrew went rock climbing on 11 June 2023
+12 X Rock climbing and fishing are confirmed but 14:1 only reports a plan to camp, with no subsequent confirmation.
+13 9:1,9:17 In June 2023 Audrey reported moving to a new home
+14 21:5 Andrew misses being outdoors while living and working in the city || 9:20 Andrew misses the peace of nature || 3:1 Andrew misses hiking in nature
+15 7:8 Andrew finds it hard to find pet-friendly places | 11:4 Audrey finds dog-friendly places hard to find || 5:5 Andrew struggles to find pet-friendly housing | 10:5 Audrey understands the frustration of finding pet-friendly places
+16 11:7 Andrew proposed hiking with Audrey in August 2023 || 12:5,12:6 Andrew and Audrey planned a joint hike for August 2023
+17 11:7 Andrew proposed an August hike with Audrey | 24:13,24:14 Audrey and Andrew discussed a November hike | 26:18,26:20,26:21 Andrew and Audrey agreed on Saturday for a hike in a later exchange
+18 2:1 Audrey adopted Pixie | 11:3,11:4 Audrey said a nearby breeder had the dogs she wanted
+19 10:12 Andrew likes cooking and trying recipes | 12:1 Andrew loves his puppy Toby || 10:16 Andrew enjoys experimenting in the kitchen | 12:13 Andrew wants to show his puppy affection
+20 10:13 Audrey's favorite recipe is chicken pot pie | 10:23 Audrey likes roasted chicken || 10:13 Audrey's favorite dish is chicken pot pie
+21 6:2,6:4 Audrey signed up for a positive reinforcement class for pet bonding | 10:1 Audrey took a dog training course | 14:2 Audrey attended dog agility classes
+22 14:1 Andrew planned to camp with his girlfriend the first weekend of August 2023
+23 11:3 Andrew struggled to find the right dog | 5:5 Andrew struggled to find pet-friendly housing | 5:7 Andrew wanted a home near a park or woods
+24 X Audrey identifies Max as her childhood dog at 13:8. Andrew recalls a family dog at 2:16 and 2:18 but gives no childhood timing.
+25 17:1 Andrew and his girlfriend went fishing the weekend before 24 August 2023
+26 18:1 Work stress limits Andrew's outdoor activities || 12:3 Andrew's workload keeps him indoors || 21:5 Andrew struggles to balance work with hiking
+27 18:1 Andrew finds work stressful || 12:5 Andrew finds work stressful
+28 4:24,4:25 Audrey's dogs wear party hats
+29 1:7 Audrey has dogs named Pepper, Precious and Panda | 2:1 Audrey adopted Pixie || 15:5 Audrey's dogs are Pepper, Precious, Panda and Pixie || 26:13 Audrey's dogs are Pepper, Panda, Precious and Pixie
+30 20:1 Andrew planned a beach trip with his girlfriend in November 2023
+31 24:8 Andrew walks with Buddy | 24:8,24:10 Andrew explores hiking trails with Buddy
+32 15:1 Audrey has an arm tattoo of her four dogs || 3:26,23:18 Audrey has tattoos of her four dogs on her arm
+33 18:1 Andrew's stressful work limits his outdoor activities | 21:5 Andrew has trouble finding open space in the city | 5:7 Andrew wants outdoor space for a dog || 21:5 Andrew struggles to balance work and hiking in the city | 5:3 Andrew lives in an apartment | 5:7 Andrew wants to live near open space for his dog
+34 12:1 Andrew introduced his new puppy Toby in July 2023 | 24:2,24:6 Andrew announced recently adopting Buddy in October 2023
+35 12:1 Andrew owns Toby | 24:2,24:6 Andrew adopted Buddy | 28:8 Andrew named his puppy Scout || 28:10,28:13 Andrew's dogs are Scout, Toby and Buddy
+36 X The treats at 3:18 are unnamed. No text identifies blueberry muffins as a food Audrey likes.
+37 X At 25:2 Audrey says last week as of 24 October 2023. It does not establish that the accident occurred after October 19.
+38 25:1 Andrew and his girlfriend went wine tasting the weekend before 24 October 2023
+39 23:18 Audrey's dogs give her companionship || 28:17 Audrey values the friendship of her dogs || 2:15 Audrey says dogs provide companionship
+40 4:25 Audrey says dogs can run and mingle at the dog park || 23:10 Audrey's dogs socialize and exercise at the dog park
+TXT
+python3 ~/locomo_retrieval/refs/A/view.py 44 41 90
+python3 ~/locomo_retrieval/refs/A/view.py 44 'Minnesota|national park|voyageur|Fox Hollow|moved|moving|apartment|^1:3 |^10:22 |^18:1 |^1:20 |^20:1[7-9] |^8:13 |^14:6 '
+python3 ~/locomo_retrieval/refs/A/view.py 44 91 157
+python3 ~/locomo_retrieval/refs/A/view.py 44 '^1:1[89] |^19:[29] |^20:(2[34]|34) |^26:(1[89]|2[01]|4[0-5]) |^24:9 |^13:[12] |^28:[6789] '
+cat >> ~/locomo_retrieval/refs/A/44.txt <<'TXT'
+41 26:13 Audrey identified Pepper and Panda as Labrador mixes | 26:13 Audrey identified Precious and Pixie as Chihuahua mixes
+42 26:5 Audrey uses positive reinforcement with her dogs
+43 X The trail map at 11:9 has no textual place name. The hiking spot at 1:20 does not uniquely identify Minnesota.
+44 X The national park at 5:8 is unnamed. The map at 11:9 has no textual location linking it to Voyageurs.
+45 28:10,28:13 By late November 2023 Andrew had Scout, Toby and Buddy || 12:1 Andrew got Toby in July 2023 | 24:2,24:6 Andrew adopted Buddy in October 2023 | 28:6,28:8 Andrew adopted Scout in November 2023
+46 1:12 Andrew had no pets in March 2023 | 12:1 Andrew introduced Toby in July 2023 | 24:2,24:6 Andrew reported adopting another dog named Buddy in October 2023
+47 24:2,24:6 In October 2023 Andrew reported recently adopting Buddy | 28:6,28:8 In November 2023 Andrew reported recently adopting Scout
+48 15:14 Andrew considers pets family || 28:18 Andrew considers his dogs family
+49 15:15 Audrey considers pets family || 23:18 Audrey calls her dogs family
+50 16:2 Audrey learned to groom her dogs herself || 16:6 Audrey took a dog grooming course
+51 1:3 Audrey got collars and tags for her dogs | 24:1 Audrey bought toys for her dogs | 18:10 Audrey got new beds for her dogs
+52 1:14 Andrew admires birds | 21:5 Andrew struggles to find outdoor space and time in the city || 20:23 Andrew enjoys birdwatching | 18:1 Andrew's work stress limits outdoor activities
+53 1:12 Andrew loves animals | 3:1 Andrew thrives in nature || 2:18 Andrew misses exploring nature with his family's dog || 13:1 Andrew enjoyed volunteering at a pet shelter | 8:27 Andrew turns to nature to recharge
+54 4:21 Audrey's dogs enjoy fetch with a ball or frisbee | 4:25 Audrey's dogs run around and mingle at the dog park || 23:14 Audrey's dogs love fetch and frisbee | 23:14 Audrey's dogs like running and meeting other dogs
+55 X 28:12 reports buying essentials but gives no setup date. The recent adoption at 28:6 is a different event.
+56 X Andrew struggled to find pet-friendly housing at 5:5. Preparing a pet area at 28:12 does not establish that he never moved.
+57 X The adoption at 28:6 was the other day as of 22 November. The reference places it before November.
+58 25:14 Audrey planned to order sushi for dinner on 24 October 2023
+59 1:12 Andrew had no pets in March 2023 | 11:3 Andrew was seeking a dog in early July 2023 | 12:1 Andrew introduced Toby as his new puppy in July 2023
+60 28:10,28:13 Andrew owns Scout, Toby and Buddy || 12:1 Andrew owns Toby | 24:2,24:6 Andrew adopted Buddy | 28:6,28:8 Andrew adopted Scout
+61 1:16 Eagles mesmerize Andrew
+62 2:18 Andrew misses peaceful trail hikes with his family's dog
+63 3:1,3:17 Andrew and his girlfriend had croissants at the cafe | 3:17 Andrew and his girlfriend had muffins at the cafe | 3:17 Andrew and his girlfriend had tarts at the cafe
+64 X The tattoo discussion at 3:26-28 describes dogs and nature. No text identifies sunflowers.
+65 4:21 Audrey chats with other people at dog playdates while her dogs make friends
+66 5:3 Andrew preferred a smaller dog for apartment living
+67 5:7 Andrew wants to live near a park or woods for his dog's exercise
+68 6:2 Audrey signed up for a workshop to strengthen her bond with her pets
+69 6:4 Audrey learned of the workshop through a flyer at her local pet store
+70 6:2,6:4 In May 2023 Audrey signed up for positive reinforcement training
+71 6:4 Audrey described the pet store volunteer's dog as friendly and playful
+72 6:12 Audrey favors positive reinforcement to teach pets good behavior without punishment
+73 7:8 Andrew struggles to find pet-friendly housing in the city || 2:8 Andrew finds it hard to locate a dog-friendly place in the city
+74 7:8 Andrew feels discouraged about finding a pet-friendly home | 7:8 Andrew remains determined to find a pet-friendly home
+75 8:7 Andrew wants to try kayaking after rock climbing | 8:7 Andrew is considering bungee jumping
+76 8:13,8:14 Audrey typically walks her dogs for about an hour
+77 9:5 On 26 June 2023 Audrey described her backyard dog play area with agility equipment and toys
+78 9:23 On 26 June 2023 Audrey recalled finding a mountain lake while hiking with friends
+79 10:13 On 3 July 2023 Audrey named chicken pot pie as her favorite recipe
+80 10:22,10:23 On 3 July 2023 Audrey named roasted chicken as a favorite dish using garlic
+81 X The Monday before the 27 July report at 13:1 was July 24 itself. The question asks about the Monday before July 24.
+82 13:8 Audrey's childhood dog was Max || 13:10 Audrey grew up with Max
+83 13:10 Audrey and Max took long neighborhood walks | 13:10 Audrey and Max explored new paths | 13:10 Audrey shared her worries and hopes with Max
+84 13:6 Audrey's oldest dog is relaxed | 13:6 Audrey's second dog is playful | 13:6 Audrey's third dog is mischievous and affectionate | 13:6 Audrey's youngest dog is energetic
+85 14:2 On 4 August 2023 Audrey reported starting agility classes with her dogs
+86 14:2,14:4 Audrey takes her dogs to the park twice weekly for practice
+87 14:6,14:8 Audrey's trail hike with her dogs took two hours
+88 16:8,16:9 Audrey advised Andrew to groom Toby slowly and gently | 16:8 Audrey emphasized sensitive areas such as ears and paws | 16:8 Audrey advised patience and positivity during grooming
+89 17:4 Audrey emphasizes daily brushing | 17:4 Audrey recommends regular dog baths | 17:4 Audrey stresses nail trimming | 17:4 Audrey includes affection in dog care
+90 18:6 Audrey organized a playdate with the neighbors' dogs
+91 18:10 Audrey got new dog beds for comfort as the weather cooled
+92 18:10,18:12 Audrey described the new dog beds as cozy and comfortable
+93 19:2,19:4 Audrey petted and hugged her dog after the leash broke | 19:4 Audrey spoke calmly to her dog | 19:4 Audrey slowly walked her dog to calm her
+94 19:9,19:10 Audrey walks her dogs multiple times daily
+95 19:18,19:20 Audrey grows Peruvian lilies
+96 20:23,20:25 Andrew learned how animals, plants and ecosystems work together from ecology books
+97 20:33 Andrew suggested biking to reduce the carbon footprint || 20:33 Andrew suggested public transport to reduce the carbon footprint
+98 20:33,20:34,20:35 Andrew suggested biking for fitness and the environment
+99 21:2 Audrey took her dogs to the beach the weekend before 4 October 2023
+100 22:1 A knee injury prevented Audrey from walking her dogs
+101 22:5 Audrey makes jewelry from recycled objects
+102 22:5 Audrey makes recycled jewelry to express creativity and support sustainability
+103 22:7,22:9 Audrey donates part of her profits to an animal shelter
+104 22:7,22:9 Audrey donates a share of jewelry sales profits to an animal shelter
+105 23:14 Audrey's dogs love fetch and frisbee || 4:21 Audrey's dogs play fetch with a ball or frisbee
+106 23:2 Audrey made goodies to thank her neighbors
+107 23:12 Audrey's dogs were confused by snow
+108 23:12 Audrey's dogs prefer sunny days in the grass to snow
+109 23:24 Audrey sees her dogs as ideal companions for outdoor exploration
+110 24:8 Andrew enjoys walking with Buddy
+111 24:8,24:10 Andrew and Buddy explore new hiking trails together
+112 25:3 Andrew tried sushi at a new place in town
+113 25:8 Audrey recommends starting with a California roll || 25:8 Audrey recommends starting with a salmon roll
+114 26:20 Andrew planned a Sunday picnic date with his girlfriend
+115 26:18,26:20,26:21 On 28 October 2023 Andrew and Audrey agreed on a Saturday hike
+116 26:36 Andrew finds autumn colors beautiful
+117 27:2 In November 2023 Audrey reported joining a dog owners group to improve her dogs' care
+118 27:4 Audrey aims to meet other dog owners weekly for tips and playdates
+119 X The photo description at 27:10 says toys and games. It does not identify a basket of stuffed animals.
+120 27:14 Audrey uses puzzles to stimulate her dogs | 27:14 Audrey uses training for mental stimulation | 27:14 Audrey plays hide-and-seek with her dogs
+121 28:10 Andrew planned to take Scout, Toby and Buddy to a nearby park
+122 28:12,28:13 Andrew got Scout a bed | 28:12,28:13 Andrew got Scout toys | 28:12,28:13 Andrew got Scout puppy pads
+123 N Eagles mesmerize Audrey
+124 N Andrew has a tattoo of sunflowers
+125 N Audrey preferred a smaller dog because of her living space
+126 N Audrey signed up for a car maintenance workshop to strengthen her bond with her pets
+127 N Andrew learned about the pet bonding workshop from a flyer at his local pet store
+128 N Andrew signed up for a positive reinforcement workshop in May 2023
+129 N Andrew described the dog he met at the pet store as friendly and playful
+130 N Audrey is struggling to find a pet-friendly place in the city while looking for a pet
+131 N Andrew plans to try the indoor activities of kayaking and bungee jumping after rock climbing
+132 N Andrew set up a dog play area with agility equipment and toys in his backyard on 26 June 2023
+133 N Audrey and her girlfriend volunteered at a pet shelter the Monday before 24 July 2023
+134 N Andrew's childhood dog was called Max
+135 N Andrew remembers long neighborhood walks, exploring paths and sharing worries and hopes with his childhood dog Max
+136 N Andrew's four dogs in age order are relaxed, playful, mischievous but cuddly, and energetic
+137 N On 4 August 2023 Andrew reported starting agility classes with his pups
+138 N Andrew said daily brushing, baths, nail trims and affection are essential for keeping dogs looking good
+139 N Audrey organized a doggy playdate with the neighbors' cats
+140 N Andrew bought his dogs new beds as the weather cooled
+141 N Andrew called his dogs' new beds cozy and comfortable
+142 N Andrew calmed his dog after the leash incident by petting, hugging, speaking calmly and walking slowly
+143 N Andrew walks his dogs multiple times a day
+144 N Audrey grows Peruvian lilies as vegetables
+145 N Andrew learned about connections among animals, plants and ecosystems by reading books about economic systems
+146 N A knee injury prevented Andrew from walking his dogs
+147 N Andrew makes jewelry from recycled objects
+148 N Andrew makes recycled jewelry to express creativity and support sustainability
+149 N Andrew's dogs enjoy fetch and frisbee at the park
+150 N Andrew made goodies to thank his neighbors
+151 N Andrew's dogs were confused by snow
+152 N Andrew says his dogs prefer sunny days in the grass to snow
+153 N Audrey's cats are ideal companions for outdoor exploration
+154 N Audrey and Buddy enjoy taking walks together
+155 N Andrew tried a drink called sushi at a new place in town
+156 N Audrey recommends California or salmon roll pizza to beginners in Italian cuisine
+157 N Andrew meets with other dog owners once a week for advice and playdates
+TXT
+python3 ~/locomo_retrieval/refs/A/validate.py 44
+date -Iseconds
+sed -i -e 's/pointing to late April rather than the supplied first week of May/pointing to late April. The supplied answer says early May/' -e "s/ || 10:13 Audrey's favorite dish is chicken pot pie//" ~/locomo_retrieval/refs/A/44.txt
+python3 ~/locomo_retrieval/refs/A/validate.py 44 --copy
+date -Iseconds
+sha256sum ~/locomo_retrieval/refs/conv-{42,43,44}.txt

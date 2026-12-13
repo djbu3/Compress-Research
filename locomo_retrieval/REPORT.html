@@ -1,0 +1,1875 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'"><title>LoCoMo | Retrieval-only results</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f6;color:#162e3b;font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.57}
+main,header div{max-width:1160px;margin:auto;padding:0 27px}
+header{background:#122f3b;color:#fff}
+header div{display:flex;align-items:center;gap:24px;height:58px}
+header a{margin-left:auto;color:#e4f8ea;font-weight:600}
+header span{font-size:13px;opacity:.77}
+main{padding-bottom:64px}
+nav{padding:16px 0 12px;display:flex;flex-wrap:wrap;gap:8px 24px;border-bottom:1px solid #cbd6d2;font-weight:600;font-size:14px}
+h1{font-family:Georgia,serif;font-weight:500;margin:32px 0 22px;font-size:clamp(34px,4vw,52px);line-height:1.14;letter-spacing:-1.5px}
+h2{margin:42px 0 10px;border-top:1px solid #c9d4d1;padding-top:21px;font-size:29px;line-height:1.2;letter-spacing:-.7px}
+h3{font-size:21px;letter-spacing:-.4px;margin:27px 0 9px}
+a{color:#096c60;text-underline-offset:3px;text-decoration-thickness:1px}
+p,ul{max-width:96ch;margin:12px 0}
+li{margin-bottom:8px}
+h1+p{font-size:18px;max-width:90ch}
+h1+p+p{border-left:4px solid #bd8437;padding:10px 16px;background:#fff6e8}
+h1+p+p+p{font-size:14px;font-weight:600}
+strong{color:#0d4d49}
+.scroll{max-width:100%;overflow:auto;border-radius:8px;border:1px solid #cfdbd7;margin:18px 0 20px;background:white}
+table{border-spacing:0;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.35;width:100%}
+td,th{padding:10px 12px;white-space:nowrap;vertical-align:middle;text-align:left}
+td{border-top:1px solid #e3eae8}
+th{background:#dfede9;color:#123b40}
+tbody tr:nth-child(even){background:#f8faf9}
+tbody tr:hover{background:#f6f0d9}
+td:first-child{font-weight:600}
+#s0+p+.scroll tr:nth-child(4){background:#e3f2e9;color:#0a5045;font-weight:700}
+code{font-family:Consolas,monospace;font-size:.91em}
+@media(max-width:670px){body{font-size:15px}main,header div{padding-left:16px;padding-right:16px}header span{display:none}header{font-size:14px}h2{font-size:25px}nav{gap:8px 16px}td,th{padding:8px}}
+@media print{body{background:white;font-size:11px}nav,header{display:none}main{padding:0}td,th{font-size:9px;white-space:normal;padding:5px}h1{font-size:28px}h2,h3{break-after:avoid}.scroll{overflow:visible;break-inside:avoid}a{color:inherit}}
+</style></head><body>
+<header><div><b>LoCoMo / Results</b><span>Retrieval-only evaluation · 13 December 2026</span><a href="EVIDENCE.html">Open evidence explorer ↗</a></div></header><main><nav><a href="#s0">Recall</a><a href="#s1">Failures</a><a href="#s2">History</a><a href="#s3">Costs</a><a href="#s4">Frontiers</a><a href="#s5">Reliability</a><a href="#s6">Other runs</a><a href="#s7">Reproduction</a></nav><h1>What LoCoMo memories keep and retrieve</h1>
+<p><strong>Use the uncapped direct patch for short retrieval budgets.</strong> It supplied all required facts for 38.27% of questions at five records and 38.57% at 256 tokens. Its packed index averaged 165,115 bytes per conversation. Joint greedy stored more evidence, but search often missed one or more required records. Raw dialogue preserved the most evidence and led at 1,000 retrieved tokens. Even the strongest short-budget result leaves most questions incomplete.</p>
+<p><strong>Under a strict 1,000-token storage cap, the digest costs the least in bytes and maintenance tokens.</strong> It preserved 9.88% of complete evidence sets. None of the capped memories is reliable for factual recall. Index vectors and offsets are charged separately in bytes. No final QA answers were generated and no memory algorithm was changed.</p>
+<p><a href="EVIDENCE.html">Explore every comparison question</a> · <a href="tables/review/facts.csv">Evidence rows</a> · <a href="tables/panels.csv">Reference sets</a> · <a href="tables/review/aggregate.csv">All tables</a> · <a href="README.md">Reproduce</a> · <a href="commands_run.txt">Run log</a></p>
+<h2 id="s0">Complete evidence at retrieval</h2>
+<p>The seven previously exposed comparison histories contain 202 sessions and 1,001 eligible positive questions. Rates are percentages averaged equally across histories. <strong>Full</strong> means the whole stored state has a sufficient, uncontested set of facts. <strong>FactRecallAll@k</strong> requires one such set within the first k ranked passages alone. A partial answer premise earns zero. The primary judgments are explicit passage combinations from independent Codex readers. These are AI-assisted readings, with no human gold adjudication.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stored memory</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">@1</th>
+<th style="text-align:right">@3</th>
+<th style="text-align:right">@5</th>
+<th style="text-align:right">@10</th>
+<th style="text-align:right">@20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest · B</td>
+<td style="text-align:right">9.88</td>
+<td style="text-align:right">3.53</td>
+<td style="text-align:right">4.91</td>
+<td style="text-align:right">6.42</td>
+<td style="text-align:right">8.10</td>
+<td style="text-align:right">9.88</td>
+</tr>
+<tr>
+<td>List · B</td>
+<td style="text-align:right">9.03</td>
+<td style="text-align:right">4.69</td>
+<td style="text-align:right">6.46</td>
+<td style="text-align:right">7.45</td>
+<td style="text-align:right">8.53</td>
+<td style="text-align:right">9.03</td>
+</tr>
+<tr>
+<td>Joint greedy · B</td>
+<td style="text-align:right">3.08</td>
+<td style="text-align:right">1.93</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">2.99</td>
+</tr>
+<tr>
+<td>Direct patch · F</td>
+<td style="text-align:right">53.51</td>
+<td style="text-align:right">25.29</td>
+<td style="text-align:right">34.32</td>
+<td style="text-align:right">38.27</td>
+<td style="text-align:right">42.70</td>
+<td style="text-align:right">46.18</td>
+</tr>
+<tr>
+<td>Joint greedy · F</td>
+<td style="text-align:right">63.66</td>
+<td style="text-align:right">15.73</td>
+<td style="text-align:right">23.10</td>
+<td style="text-align:right">27.62</td>
+<td style="text-align:right">33.50</td>
+<td style="text-align:right">39.36</td>
+</tr>
+<tr>
+<td>Raw dialogue</td>
+<td style="text-align:right">99.54</td>
+<td style="text-align:right">14.25</td>
+<td style="text-align:right">24.36</td>
+<td style="text-align:right">31.00</td>
+<td style="text-align:right">39.12</td>
+<td style="text-align:right">50.62</td>
+</tr>
+</tbody>
+</table></div>
+<p>B is the original strict cap. F favors preservation and allows overflow. The capped list and digest rewrite their state. The direct patch edits the existing list. Joint greedy generates atoms and alternatives together, selects by coverage per token and bounds its online verification. The raw baseline appends the same original dialogue available to construction.</p>
+<h3>Equal retrieved-token budgets</h3>
+<p>Each column caps the tokens returned to a caller. Whole records are taken in rank order until the first one cannot fit, even when that leaves room for a shorter later record. This rule can return no records or more than 20. The final two columns show the actual mean number of records at 256 tokens and the actual mean tokens at five records.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">64</th>
+<th style="text-align:right">128</th>
+<th style="text-align:right">256</th>
+<th style="text-align:right">512</th>
+<th style="text-align:right">1,000</th>
+<th style="text-align:right">Records at 256</th>
+<th style="text-align:right">Tokens at @5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">3.31</td>
+<td style="text-align:right">4.37</td>
+<td style="text-align:right">5.99</td>
+<td style="text-align:right">7.66</td>
+<td style="text-align:right">9.72</td>
+<td style="text-align:right">3.95</td>
+<td style="text-align:right">286</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">4.98</td>
+<td style="text-align:right">6.81</td>
+<td style="text-align:right">8.01</td>
+<td style="text-align:right">8.92</td>
+<td style="text-align:right">9.03</td>
+<td style="text-align:right">7.01</td>
+<td style="text-align:right">177</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">3.08</td>
+<td style="text-align:right">3.08</td>
+<td style="text-align:right">13.38</td>
+<td style="text-align:right">93</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">22.05</td>
+<td style="text-align:right">32.99</td>
+<td style="text-align:right">38.57</td>
+<td style="text-align:right">42.99</td>
+<td style="text-align:right">46.57</td>
+<td style="text-align:right">5.56</td>
+<td style="text-align:right">219</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">19.30</td>
+<td style="text-align:right">25.26</td>
+<td style="text-align:right">31.78</td>
+<td style="text-align:right">37.92</td>
+<td style="text-align:right">43.81</td>
+<td style="text-align:right">9.07</td>
+<td style="text-align:right">138</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">11.77</td>
+<td style="text-align:right">22.65</td>
+<td style="text-align:right">32.42</td>
+<td style="text-align:right">43.26</td>
+<td style="text-align:right">54.22</td>
+<td style="text-align:right">6.32</td>
+<td style="text-align:right">197</td>
+</tr>
+</tbody>
+</table></div>
+<p>The patch leads raw at 256 tokens by <strong>6.15 points</strong>. Raw leads at 1,000 by <strong>7.64 points</strong>. Five records give different amounts of text to different methods. The patch advantage over joint greedy narrows from 10.65 points at five records to 6.79 points at 256 tokens. Splitting long prose puts a line feed after each returned passage. This extra cost pushes two digest cases beyond 1,000 payload tokens even though the stored text fits.</p>
+<h3>Uncertainty across histories</h3>
+<p>Each cell is the first method minus the second in percentage points with a descriptive 95% paired interval. I resampled seven whole histories in pairs 2,000 times with seed 17. Small samples, prior exposure, labels and a single construction run limit interpretation. The intervals do not include annotation uncertainty or adjust for multiple comparisons.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Difference</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">@5</th>
+<th style="text-align:right">@20</th>
+<th style="text-align:right">256 tokens</th>
+<th style="text-align:right">1,000 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Patch − JG-F</td>
+<td style="text-align:right">-10.15 [-15.67, -3.64]</td>
+<td style="text-align:right">+10.65 [+7.14, +14.47]</td>
+<td style="text-align:right">+6.83 [+2.83, +11.28]</td>
+<td style="text-align:right">+6.79 [+3.68, +9.86]</td>
+<td style="text-align:right">+2.76 [-0.98, +7.04]</td>
+</tr>
+<tr>
+<td>Patch − Raw</td>
+<td style="text-align:right">-46.03 [-51.87, -39.91]</td>
+<td style="text-align:right">+7.27 [+1.08, +13.76]</td>
+<td style="text-align:right">-4.43 [-10.61, +1.55]</td>
+<td style="text-align:right">+6.15 [+0.97, +11.48]</td>
+<td style="text-align:right">-7.64 [-12.44, -2.20]</td>
+</tr>
+<tr>
+<td>List − Digest</td>
+<td style="text-align:right">-0.85 [-5.04, +2.39]</td>
+<td style="text-align:right">+1.03 [-2.03, +3.69]</td>
+<td style="text-align:right">-0.85 [-5.04, +2.39]</td>
+<td style="text-align:right">+2.02 [-0.83, +4.48]</td>
+<td style="text-align:right">-0.68 [-4.82, +2.52]</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ranking between the two direct capped methods remains uncertain. The list returned more complete evidence in short prefixes. The digest used fewer bytes and acquired more recent information.</p>
+<h2 id="s1">Where evidence is lost</h2>
+<p>The first three columns partition 1,001 questions per method. A conflict means explicit incompatible evidence blocks complete coverage on at least one route and no route succeeds. Some of these cases also lack other facts. The next columns count only <strong>stored, complete</strong> questions broken by the retrieval cutoff. The final two columns show how many of those misses could have fit under the same budget if the right records had been selected.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Complete</th>
+<th style="text-align:right">Missing</th>
+<th style="text-align:right">Conflict</th>
+<th style="text-align:right">Lost @5</th>
+<th style="text-align:right">Lost @20</th>
+<th style="text-align:right">Fit within 5</th>
+<th style="text-align:right">Fit within 256 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">901</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">34</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">34 / 34</td>
+<td style="text-align:right">38 / 38</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">909</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">15 / 15</td>
+<td style="text-align:right">10 / 10</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">971</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2 / 2</td>
+<td style="text-align:right">2 / 2</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">533</td>
+<td style="text-align:right">461</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">149</td>
+<td style="text-align:right">71</td>
+<td style="text-align:right">148 / 149</td>
+<td style="text-align:right">145 / 145</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">638</td>
+<td style="text-align:right">361</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">358</td>
+<td style="text-align:right">240</td>
+<td style="text-align:right">355 / 358</td>
+<td style="text-align:right">316 / 316</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">997</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">687</td>
+<td style="text-align:right">491</td>
+<td style="text-align:right">674 / 687</td>
+<td style="text-align:right">663 / 673</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fit check minimizes the union of records over alternative reviewed support combinations. It is an offline feasibility bound. It does not predict how often a new ranker will succeed. For raw dialogue, one stored conflict drops out at @20, yielding a locally complete retrieval despite conflicting full text. This explains why 997 − 491 + 1 yields 507 successes.</p>
+<p><strong>The capped methods lose evidence before retrieval.</strong> At @20 the digest and list expose every complete stored question, and JG-B misses just one. For JG-F, 358 of its 638 complete questions fail at @5. In 355 of those cases a sufficient set already fits within five records. The raw baseline has an even larger ranking problem.</p>
+<h3>Fractional recovery</h3>
+<p>Each atom counts once within a route. I take the highest fraction of supported, uncontested atoms over eligible routes. This secondary metric depends on how claims are divided.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">@1</th>
+<th style="text-align:right">@3</th>
+<th style="text-align:right">@5</th>
+<th style="text-align:right">@10</th>
+<th style="text-align:right">@20</th>
+<th style="text-align:right">256 tokens</th>
+<th style="text-align:right">1,000 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">13.56</td>
+<td style="text-align:right">4.79</td>
+<td style="text-align:right">6.90</td>
+<td style="text-align:right">9.11</td>
+<td style="text-align:right">11.36</td>
+<td style="text-align:right">13.56</td>
+<td style="text-align:right">8.28</td>
+<td style="text-align:right">13.40</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">12.56</td>
+<td style="text-align:right">6.68</td>
+<td style="text-align:right">9.16</td>
+<td style="text-align:right">10.33</td>
+<td style="text-align:right">11.82</td>
+<td style="text-align:right">12.49</td>
+<td style="text-align:right">11.13</td>
+<td style="text-align:right">12.56</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">5.43</td>
+<td style="text-align:right">2.69</td>
+<td style="text-align:right">4.26</td>
+<td style="text-align:right">4.45</td>
+<td style="text-align:right">4.68</td>
+<td style="text-align:right">5.09</td>
+<td style="text-align:right">4.86</td>
+<td style="text-align:right">5.43</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">59.51</td>
+<td style="text-align:right">29.42</td>
+<td style="text-align:right">39.44</td>
+<td style="text-align:right">43.81</td>
+<td style="text-align:right">48.46</td>
+<td style="text-align:right">52.48</td>
+<td style="text-align:right">44.20</td>
+<td style="text-align:right">53.31</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">68.77</td>
+<td style="text-align:right">18.91</td>
+<td style="text-align:right">28.00</td>
+<td style="text-align:right">33.18</td>
+<td style="text-align:right">39.36</td>
+<td style="text-align:right">45.43</td>
+<td style="text-align:right">37.54</td>
+<td style="text-align:right">49.88</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">99.54</td>
+<td style="text-align:right">16.01</td>
+<td style="text-align:right">27.47</td>
+<td style="text-align:right">34.59</td>
+<td style="text-align:right">43.16</td>
+<td style="text-align:right">55.23</td>
+<td style="text-align:right">35.94</td>
+<td style="text-align:right">59.02</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Which questions need more context?</h3>
+<p>Cells show full preservation / FactRecallAll@5. The denominators count questions across the seven histories. For open-domain questions, the target is the personal premise present in dialogue. A premise may permit several conclusions.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Multi-hop · 172</th>
+<th style="text-align:right">Temporal · 180</th>
+<th style="text-align:right">Open · 71</th>
+<th style="text-align:right">Single-hop · 578</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">7.23 / 3.48</td>
+<td style="text-align:right">11.80 / 7.44</td>
+<td style="text-align:right">8.32 / 8.32</td>
+<td style="text-align:right">10.14 / 6.85</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">8.16 / 6.40</td>
+<td style="text-align:right">5.14 / 4.63</td>
+<td style="text-align:right">18.68 / 12.27</td>
+<td style="text-align:right">9.36 / 7.89</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">1.72 / 1.12</td>
+<td style="text-align:right">5.48 / 5.48</td>
+<td style="text-align:right">3.96 / 3.96</td>
+<td style="text-align:right">2.44 / 2.30</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">49.89 / 20.99</td>
+<td style="text-align:right">47.27 / 40.14</td>
+<td style="text-align:right">66.98 / 39.92</td>
+<td style="text-align:right">55.21 / 42.86</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">58.17 / 12.43</td>
+<td style="text-align:right">57.58 / 33.52</td>
+<td style="text-align:right">76.66 / 26.75</td>
+<td style="text-align:right">66.77 / 30.51</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">100.00 / 12.33</td>
+<td style="text-align:right">100.00 / 44.95</td>
+<td style="text-align:right">98.90 / 24.32</td>
+<td style="text-align:right">99.32 / 33.53</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Examples to inspect</h3>
+<p>Question numbers are zero-based within their history. Passage numbers and ranks are one-based. Use the <a href="EVIDENCE.html">offline explorer</a> to inspect both the returned set and all reviewed alternatives.</p>
+<ul>
+<li><strong>Stored, missed by ranking.</strong> In conv-42 q118, JG-F places the May cake at rank 3 and the coconut cream detail at rank 22. Even @20 is incomplete. The patch combines the facts in passage 46 at rank 1.</li>
+<li><strong>Joint support.</strong> In conv-42 q99, patch passages 4 and 5 describe the festival plan and the producer review. One appears at rank 3, the other at 4. The digest lacks a complete route.</li>
+<li><strong>Partial evidence.</strong> In conv-42 q115, one patch passage about drama is first. The separate preference for emotionally driven films ranks 31st.</li>
+<li><strong>Time distortion.</strong> In conv-43 q37, the digest turns a relative reference to the previous week into an exact October date. In conv-48 q22, JG-F assigns the February 1 reporting date to an event described as occurring the previous day.</li>
+<li><strong>Source conflict.</strong> In conv-50 q75, the raw May 1 shop statement is sixth. A May 16 statement dating the opening to the prior week is 30th. A smaller prefix hides the conflict.</li>
+<li><strong>Wrong recipient.</strong> In conv-50 q163, a capped list says Calvin gave Dave a necklace. D4:24–26 describe Calvin receiving it from another artist. The altered statement ranks first for the foil.</li>
+</ul>
+<h2 id="s2">What persists across updates</h2>
+<p>The first three columns are <strong>reviewed final preservation</strong> by the session third in which a sufficient evidence route first became available. This is an age breakdown, with different question types in each third. The next two columns come from reading one adjacent pair of mid-history updates per conversation. Each pair samples 18 previously eligible questions plus up to six new ones by hash. Kept is conditional on already holding all facts. Acquired means complete at the first eligible session.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Early · 320</th>
+<th style="text-align:right">Middle · 311</th>
+<th style="text-align:right">Late · 370</th>
+<th style="text-align:right">Kept / held</th>
+<th style="text-align:right">Acquired / new</th>
+<th style="text-align:right">Unchanged / 202</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">11.16</td>
+<td style="text-align:right">9.84</td>
+<td style="text-align:right">6.46</td>
+<td style="text-align:right">27 / 29</td>
+<td style="text-align:right">11 / 33</td>
+<td style="text-align:right">31</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">25.89</td>
+<td style="text-align:right">1.62</td>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right">23 / 23</td>
+<td style="text-align:right">0 / 33</td>
+<td style="text-align:right">156</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">4.92</td>
+<td style="text-align:right">2.34</td>
+<td style="text-align:right">2.10</td>
+<td style="text-align:right">10 / 10</td>
+<td style="text-align:right">1 / 33</td>
+<td style="text-align:right">34</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">60.66</td>
+<td style="text-align:right">55.02</td>
+<td style="text-align:right">45.71</td>
+<td style="text-align:right">81 / 81</td>
+<td style="text-align:right">22 / 33</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">71.18</td>
+<td style="text-align:right">63.12</td>
+<td style="text-align:right">57.04</td>
+<td style="text-align:right">88 / 88</td>
+<td style="text-align:right">28 / 33</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">98.89</td>
+<td style="text-align:right">99.68</td>
+<td style="text-align:right">100.00</td>
+<td style="text-align:right">125 / 125</td>
+<td style="text-align:right">33 / 33</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The capped list retained all 23 previously complete sample items but added none of 33 newly eligible ones. It committed an identical memory on 156 of 202 updates, and 164 proposals exceeded the cap. The digest had 43 oversized proposals. High conditional retention can reward a memory that stops learning. The sample comprises just seven transitions and two observed losses across all six arms. Use it to check acquisition, with little power to estimate rare drops.</p>
+<h3>Full chronological series from the independent automatic verifier</h3>
+<p>The same automatic verifier scores every successive state, including the endpoint of each series. Rates below are equal-history percentages. Held pairs pool transitions where the previous state was complete. At +5 and +10 the denominator is questions complete at first eligibility with enough follow-up. These rates permit intervening drops. Never and lost count questions never scored complete, and questions once scored complete but incomplete at the end.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Acquired %</th>
+<th style="text-align:right">Retained %</th>
+<th style="text-align:right">Kept / held pairs</th>
+<th style="text-align:right">+5 %</th>
+<th style="text-align:right">+10 %</th>
+<th style="text-align:right">Never</th>
+<th style="text-align:right">Lost at end</th>
+<th style="text-align:right">Final %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">35.31</td>
+<td style="text-align:right">87.71</td>
+<td style="text-align:right">3268 / 3601</td>
+<td style="text-align:right">45.42</td>
+<td style="text-align:right">42.92</td>
+<td style="text-align:right">520</td>
+<td style="text-align:right">214</td>
+<td style="text-align:right">26.99</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">16.32</td>
+<td style="text-align:right">99.79</td>
+<td style="text-align:right">3641 / 3648</td>
+<td style="text-align:right">97.96</td>
+<td style="text-align:right">97.80</td>
+<td style="text-align:right">814</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">17.81</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">15.36</td>
+<td style="text-align:right">93.70</td>
+<td style="text-align:right">1683 / 1794</td>
+<td style="text-align:right">70.05</td>
+<td style="text-align:right">53.79</td>
+<td style="text-align:right">826</td>
+<td style="text-align:right">105</td>
+<td style="text-align:right">7.44</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">71.79</td>
+<td style="text-align:right">99.33</td>
+<td style="text-align:right">9456 / 9517</td>
+<td style="text-align:right">92.52</td>
+<td style="text-align:right">93.27</td>
+<td style="text-align:right">256</td>
+<td style="text-align:right">57</td>
+<td style="text-align:right">69.17</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">70.35</td>
+<td style="text-align:right">99.98</td>
+<td style="text-align:right">9705 / 9707</td>
+<td style="text-align:right">100.00</td>
+<td style="text-align:right">100.00</td>
+<td style="text-align:right">254</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">74.20</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">90.86</td>
+<td style="text-align:right">100.00</td>
+<td style="text-align:right">12210 / 12210</td>
+<td style="text-align:right">100.00</td>
+<td style="text-align:right">100.00</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">93.08</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the reviewed mid-history pairs the model detected 1 of 2 observed losses and marked 5 in total. It agreed on 88 of 95 reviewed acquisitions and marked 103 in total. These automated estimates can be optimistic, particularly for the digest. Endpoint reliability is quantified below. <a href="tables/auto/lifetimes.csv">Question histories</a> · <a href="tables/auto/session.csv">Every session and cutoff</a> · <a href="tables/adjacent_agreement.csv">Transition audit</a></p>
+<h2 id="s3">What the system has to store</h2>
+<p>Endpoint means per conversation. Text tokens sum the original lines without newline separators. Serialized tokens count the exact committed string with dates, speakers, delimiters and all embedded metadata. The packed deployment file holds the original UTF-8 once, 768 bytes of FP16 embedding per passage, four bytes per byte offset and a 16-byte header. The shared model and tokenizer are common fixed installation costs. No QA, source sidecar, ledger, free retrieval keys or previous memories are present in that file.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Text tokens</th>
+<th style="text-align:right">Serialized tokens</th>
+<th style="text-align:right">UTF-8 B</th>
+<th style="text-align:right">Passages</th>
+<th style="text-align:right">Key B</th>
+<th style="text-align:right">Other B</th>
+<th style="text-align:right">Total B</th>
+<th style="text-align:right">% of raw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">813</td>
+<td style="text-align:right">813</td>
+<td style="text-align:right">3,835</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">11,410</td>
+<td style="text-align:right">75</td>
+<td style="text-align:right">15,321</td>
+<td style="text-align:right">2.63</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">998</td>
+<td style="text-align:right">998</td>
+<td style="text-align:right">4,332</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">22,821</td>
+<td style="text-align:right">135</td>
+<td style="text-align:right">27,287</td>
+<td style="text-align:right">4.69</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">987</td>
+<td style="text-align:right">987</td>
+<td style="text-align:right">3,627</td>
+<td style="text-align:right">54</td>
+<td style="text-align:right">41,143</td>
+<td style="text-align:right">230</td>
+<td style="text-align:right">45,000</td>
+<td style="text-align:right">7.73</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">6,912</td>
+<td style="text-align:right">6,912</td>
+<td style="text-align:right">31,102</td>
+<td style="text-align:right">174</td>
+<td style="text-align:right">133,303</td>
+<td style="text-align:right">710</td>
+<td style="text-align:right">165,115</td>
+<td style="text-align:right">28.38</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">14,071</td>
+<td style="text-align:right">14,071</td>
+<td style="text-align:right">54,983</td>
+<td style="text-align:right">469</td>
+<td style="text-align:right">360,082</td>
+<td style="text-align:right">1,891</td>
+<td style="text-align:right">416,956</td>
+<td style="text-align:right">71.66</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">24,381</td>
+<td style="text-align:right">24,382</td>
+<td style="text-align:right">91,579</td>
+<td style="text-align:right">635</td>
+<td style="text-align:right">487,680</td>
+<td style="text-align:right">2,556</td>
+<td style="text-align:right">581,815</td>
+<td style="text-align:right">100.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 606 comparison commits under the text cap passed exact tokenization. The cap covers serialized language tokens. It does not cap the binary index. JG-B averages fewer text bytes than the digest yet uses nearly three times the total bytes because of its many short passages. Packing the index is a strict cost even when vectors can be recomputed elsewhere.</p>
+<h3>Maintenance and query latency</h3>
+<p>Prior construction on the DGX Spark used Qwen3-4B-Instruct-2507-FP8, 35 concurrent chains and one generation call per comparison update. The table charges every logical request including discarded proposals, shared calls, and online verification. Generation and audit counts cover 202 updates per arm. The median and 95th percentile update times reflect that original load. They exclude this diagnostic. Raw ingestion required no model generation and had no measured writer latency.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Gen in / out</th>
+<th style="text-align:right">Audit calls</th>
+<th style="text-align:right">Audit in / out</th>
+<th style="text-align:right">Tokens per update</th>
+<th style="text-align:right">Writer p50 / p95 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">338,321 / 134,563</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0 / 0</td>
+<td style="text-align:right">2,341</td>
+<td style="text-align:right">71.47 / 142.75</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">406,589 / 215,671</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0 / 0</td>
+<td style="text-align:right">3,080</td>
+<td style="text-align:right">82.60 / 168.64</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">449,657 / 89,804</td>
+<td style="text-align:right">221</td>
+<td style="text-align:right">341,570 / 9,281</td>
+<td style="text-align:right">4,407</td>
+<td style="text-align:right">66.08 / 99.93</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">914,256 / 57,073</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0 / 0</td>
+<td style="text-align:right">4,809</td>
+<td style="text-align:right">31.26 / 77.07</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">1,804,053 / 96,098</td>
+<td style="text-align:right">340</td>
+<td style="text-align:right">564,368 / 15,161</td>
+<td style="text-align:right">12,276</td>
+<td style="text-align:right">74.92 / 128.22</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">0 / 0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0 / 0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">— / —</td>
+</tr>
+</tbody>
+</table></div>
+<p>I replayed incremental indexing separately, reusing only unchanged passages from the immediately previous index. Query latency includes encoding the original question, exhaustive ranking, budget stops and payload selection from an already loaded index. The CPU was an Intel Core i7-7500U, one thread. Each comparison method served 1,489 questions without a query cache. Load and index refresh are separate from lookup. All times below are milliseconds.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Mean refresh</th>
+<th style="text-align:right">Refresh p95</th>
+<th style="text-align:right">Mean load</th>
+<th style="text-align:right">Query p50</th>
+<th style="text-align:right">Query p95</th>
+<th style="text-align:right">Rank p50</th>
+<th style="text-align:right">Rank p95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">96.51</td>
+<td style="text-align:right">205.66</td>
+<td style="text-align:right">2.68</td>
+<td style="text-align:right">12.29</td>
+<td style="text-align:right">16.76</td>
+<td style="text-align:right">0.09</td>
+<td style="text-align:right">0.13</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">21.64</td>
+<td style="text-align:right">98.92</td>
+<td style="text-align:right">2.48</td>
+<td style="text-align:right">12.29</td>
+<td style="text-align:right">17.27</td>
+<td style="text-align:right">0.09</td>
+<td style="text-align:right">0.14</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">39.38</td>
+<td style="text-align:right">111.00</td>
+<td style="text-align:right">2.43</td>
+<td style="text-align:right">12.46</td>
+<td style="text-align:right">19.24</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.16</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">118.40</td>
+<td style="text-align:right">217.65</td>
+<td style="text-align:right">19.49</td>
+<td style="text-align:right">12.52</td>
+<td style="text-align:right">18.97</td>
+<td style="text-align:right">0.12</td>
+<td style="text-align:right">0.18</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">297.69</td>
+<td style="text-align:right">588.16</td>
+<td style="text-align:right">33.50</td>
+<td style="text-align:right">12.28</td>
+<td style="text-align:right">16.92</td>
+<td style="text-align:right">0.17</td>
+<td style="text-align:right">0.25</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">499.80</td>
+<td style="text-align:right">775.80</td>
+<td style="text-align:right">59.84</td>
+<td style="text-align:right">12.52</td>
+<td style="text-align:right">17.92</td>
+<td style="text-align:right">0.19</td>
+<td style="text-align:right">0.28</td>
+</tr>
+</tbody>
+</table></div>
+<p>Question encoding dominates this local workload. Tiny differences in median latency are sensitive to CPU load. Retrieval needs no per-query semantic verification or LLM call. <a href="tables/storage.csv">Every update and memory size</a> · <a href="tables/cost.csv">Costs by method</a> · <a href="tables/cost_per_conv.csv">Per-history costs</a></p>
+<h2 id="s4">Which tradeoffs survive comparison?</h2>
+<p>Methods on a frontier have no observed competitor at least as good on every listed dimension and strictly better on one. Size uses packed bytes. The middle view also maximizes full preservation. The final view additionally minimizes maintenance tokens per update and mean refresh time. See <a href="tables/review/pareto.csv">all frontiers and dominators</a> for serialized-token and p95 query variants. These are observed means with no allowance for uncertainty.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Retrieval target</th>
+<th style="text-align:right">Bytes and recall</th>
+<th style="text-align:right">Add full preservation</th>
+<th style="text-align:right">Add maintenance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>full</td>
+<td style="text-align:right">Digest, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+<tr>
+<td>k1</td>
+<td style="text-align:right">Digest, List, Patch</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+<tr>
+<td>k3</td>
+<td style="text-align:right">Digest, List, Patch</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+<tr>
+<td>k5</td>
+<td style="text-align:right">Digest, List, Patch</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+<tr>
+<td>k10</td>
+<td style="text-align:right">Digest, List, Patch</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+<tr>
+<td>k20</td>
+<td style="text-align:right">Digest, Patch, Raw</td>
+<td style="text-align:right">Digest, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+<tr>
+<td>b64</td>
+<td style="text-align:right">Digest, List, Patch</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+<tr>
+<td>b128</td>
+<td style="text-align:right">Digest, List, Patch</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+<tr>
+<td>b256</td>
+<td style="text-align:right">Digest, List, Patch</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+<tr>
+<td>b512</td>
+<td style="text-align:right">Digest, List, Patch, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+<tr>
+<td>b1000</td>
+<td style="text-align:right">Digest, Patch, Raw</td>
+<td style="text-align:right">Digest, Patch, JG-F, Raw</td>
+<td style="text-align:right">Digest, List, Patch, JG-F, Raw</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decision.</strong> For a short evidence window, keep the direct patch as the practical compressed baseline. It needs about 40% of JG-F’s index bytes and 39% of its maintenance tokens. When preservation outweighs storage and retrieved context is plentiful, use raw dialogue. JG-F is an intermediate choice when its extra ten preservation points over the patch justify the added cost. Within the text cap, prefer the digest for cheaper, fresher summaries. The capped list can be useful for older facts but fails to absorb later ones.</p>
+<p><strong>Next experiment, unrun.</strong> Keep the exact stored states frozen. On development histories test question-only reranking plus a small allowance for adjacent records against plain dense search at 256 and 512 tokens. Charge all returned neighbors and any new keys. Include raw and both uncapped memories. Measure whether it recovers split evidence at unchanged payload cost. For the 1,000-token cap, the next construction experiment should address oversized updates and new-fact admission first. No optimizer can select a passage absent from storage. The current comparison does not establish the effect of a new ranker or prove a universal lower bound on compression.</p>
+<h2 id="s5">Reliability and exclusions</h2>
+<p>The facts come from LoCoMo questions, reference answers, original citations and checked surrounding dialogue. Independent reference authors corrected malformed citations, used alternatives where available, and wrote an exclusion reason when the full answer lacked textual support. The 1,986 original questions include 1,354 eligible positives, 186 exclusions and 446 adversarial items. Of the positives, 151 have alternative premise sets. The comparison split has 119 such questions, 154 exclusions and 334 foils. Two development foils with no concrete proposition were excluded from affirmative-foil testing. The underlying dialogue is text-only, omitting 1,226 captions consistently.</p>
+<p>An independent check on 100 hash-selected positives found 79 with unqualified support and 21 with caveats, including two development references with material gaps. The others include open inference or indirect evidence. Reviewers also revisited all 186 exclusions. One item, conv-44 q56, could be reinstated if the last explicit housing status is assumed to persist. Forty-seven other exclusions were borderline. Twenty-six exclusion checks were self-rechecks. The locked panel is unchanged. The <a href="tables/review/sensitivity.csv">sensitivity table</a> varies the scoring assumptions.</p>
+<h3>Sensitivity of FactRecallAll@5</h3>
+<p>The last column counts every excluded ordinary reference as a failure. This is a conservative denominator check. The first-route column disallows other acceptable routes. The final conclusions about the patch and the capped methods survive these checks.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Primary · 1,001</th>
+<th style="text-align:right">Omit flagged · 984</th>
+<th style="text-align:right">No open · 930</th>
+<th style="text-align:right">First route · 1,001</th>
+<th style="text-align:right">All ordinary · 1,155</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">6.42</td>
+<td style="text-align:right">6.34</td>
+<td style="text-align:right">6.23</td>
+<td style="text-align:right">5.78</td>
+<td style="text-align:right">5.57</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">7.45</td>
+<td style="text-align:right">7.48</td>
+<td style="text-align:right">7.17</td>
+<td style="text-align:right">7.08</td>
+<td style="text-align:right">6.45</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">2.97</td>
+<td style="text-align:right">2.86</td>
+<td style="text-align:right">2.77</td>
+<td style="text-align:right">2.51</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">38.27</td>
+<td style="text-align:right">38.05</td>
+<td style="text-align:right">38.38</td>
+<td style="text-align:right">36.45</td>
+<td style="text-align:right">33.28</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">27.62</td>
+<td style="text-align:right">27.68</td>
+<td style="text-align:right">27.99</td>
+<td style="text-align:right">26.61</td>
+<td style="text-align:right">23.95</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">31.00</td>
+<td style="text-align:right">31.42</td>
+<td style="text-align:right">31.63</td>
+<td style="text-align:right">30.07</td>
+<td style="text-align:right">26.84</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three Codex agents read memory packets with method names hidden. Each reference author and primary evidence reader were different for a given history. The primary readers marked <strong>all</strong> visible supporting combinations they found, plus incompatible spans, without seeing rankings or automated decisions. An atom is present only if all passages of a marked witness are visible. A question succeeds if any eligible conjunction is complete and uncontested. The same passages may support several facts. Absent information leaves a gap. Neither IDs, tags, entity overlap nor similarity grant evidence. Date headers normally date a report. Plans, completed events, reporting times and inferred event times are distinguished.</p>
+<p>These readings are fallible. The agents share a model family and workspace, had some prior exposure in the construction study, and formatting can reveal method identity. The procedural separation does not provide human review or independent replication. Raw memory missed three positive sets in the review and contained one conflict. Searching for exactly repeated marked spans in the other endpoint memories changed two full-memory decisions out of 6,006 and zero @5 decisions. <a href="tables/review/exact_changes.csv">Changed cases</a> are retained as a sensitivity analysis.</p>
+<p>A second Codex reader saw only the actual returned text and the required claims for 168 post-hoc cases, sampled once per method, history, cutoff and completeness class. Agreement on complete versus incomplete was 81/84 at @5 (κ 0.929) and 80/84 at 256 tokens (κ 0.905). All seven disagreements were original positives marked insufficient in the isolated reading. Attribution, scope and timing were common issues. These balanced-sample proportions do not estimate population accuracy. <a href="tables/subsets.csv">Reasons</a> · <a href="subsets.py">Sample plan</a></p>
+<h3>Independent automatic verifier</h3>
+<p>All states were also scored with the same independent classifier, including intermediate updates for which no complete manual reading exists. The first pass evaluates every distinct within-history atom and passage pair using a DistilRoBERTa NLI model. NLI, lexical overlap and audit-only embeddings nominate single passages and groups of two or three. A separate Qwen3-8B-FP8 verifier sees the claim and those texts, with no question, gold answer field, source identifiers or retrieval ranks. It emits exactly one constrained label token. Conditional scores of at least 0.75 for entailment or 0.95 for contradiction are required. Other cases are insufficient. These thresholds are uncalibrated. The automation can miss distant support and accept underspecified statements.</p>
+<p>The original hash sample contains 20 positive questions and four foils per comparison history, each read across six methods before comparison to automatic scores. Atom rows include foil propositions. Precision and recall treat reader-complete as the reference class. κ is binary Cohen agreement. Full three-way confusion matrices and method-level errors are in <a href="tables/reliability.csv">reliability.csv</a>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Panel and unit</th>
+<th style="text-align:right">Cut</th>
+<th style="text-align:right">n</th>
+<th style="text-align:right">TP</th>
+<th style="text-align:right">FP</th>
+<th style="text-align:right">FN</th>
+<th style="text-align:right">TN</th>
+<th style="text-align:right">Precision %</th>
+<th style="text-align:right">Recall %</th>
+<th style="text-align:right">κ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sample atom</td>
+<td style="text-align:right">full</td>
+<td style="text-align:right">1608</td>
+<td style="text-align:right">577</td>
+<td style="text-align:right">222</td>
+<td style="text-align:right">42</td>
+<td style="text-align:right">767</td>
+<td style="text-align:right">72.22</td>
+<td style="text-align:right">93.21</td>
+<td style="text-align:right">0.67</td>
+</tr>
+<tr>
+<td>sample positive</td>
+<td style="text-align:right">full</td>
+<td style="text-align:right">840</td>
+<td style="text-align:right">291</td>
+<td style="text-align:right">110</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">417</td>
+<td style="text-align:right">72.57</td>
+<td style="text-align:right">92.97</td>
+<td style="text-align:right">0.68</td>
+</tr>
+<tr>
+<td>sample positive</td>
+<td style="text-align:right">k5</td>
+<td style="text-align:right">840</td>
+<td style="text-align:right">129</td>
+<td style="text-align:right">89</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">615</td>
+<td style="text-align:right">59.17</td>
+<td style="text-align:right">94.85</td>
+<td style="text-align:right">0.66</td>
+</tr>
+<tr>
+<td>sample positive</td>
+<td style="text-align:right">b256</td>
+<td style="text-align:right">840</td>
+<td style="text-align:right">139</td>
+<td style="text-align:right">85</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">609</td>
+<td style="text-align:right">62.05</td>
+<td style="text-align:right">95.21</td>
+<td style="text-align:right">0.69</td>
+</tr>
+<tr>
+<td>sample positive</td>
+<td style="text-align:right">k20</td>
+<td style="text-align:right">840</td>
+<td style="text-align:right">189</td>
+<td style="text-align:right">110</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">530</td>
+<td style="text-align:right">63.21</td>
+<td style="text-align:right">94.50</td>
+<td style="text-align:right">0.66</td>
+</tr>
+<tr>
+<td>sample negative</td>
+<td style="text-align:right">full</td>
+<td style="text-align:right">168</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">136</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.00</td>
+</tr>
+<tr>
+<td>all atom</td>
+<td style="text-align:right">full</td>
+<td style="text-align:right">11874</td>
+<td style="text-align:right">4061</td>
+<td style="text-align:right">1550</td>
+<td style="text-align:right">329</td>
+<td style="text-align:right">5934</td>
+<td style="text-align:right">72.38</td>
+<td style="text-align:right">92.51</td>
+<td style="text-align:right">0.68</td>
+</tr>
+<tr>
+<td>all positive</td>
+<td style="text-align:right">full</td>
+<td style="text-align:right">6006</td>
+<td style="text-align:right">2194</td>
+<td style="text-align:right">688</td>
+<td style="text-align:right">190</td>
+<td style="text-align:right">2934</td>
+<td style="text-align:right">76.13</td>
+<td style="text-align:right">92.03</td>
+<td style="text-align:right">0.71</td>
+</tr>
+<tr>
+<td>all positive</td>
+<td style="text-align:right">k5</td>
+<td style="text-align:right">6006</td>
+<td style="text-align:right">1049</td>
+<td style="text-align:right">571</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">4296</td>
+<td style="text-align:right">64.75</td>
+<td style="text-align:right">92.10</td>
+<td style="text-align:right">0.69</td>
+</tr>
+<tr>
+<td>all positive</td>
+<td style="text-align:right">b256</td>
+<td style="text-align:right">6006</td>
+<td style="text-align:right">1112</td>
+<td style="text-align:right">569</td>
+<td style="text-align:right">89</td>
+<td style="text-align:right">4236</td>
+<td style="text-align:right">66.15</td>
+<td style="text-align:right">92.59</td>
+<td style="text-align:right">0.70</td>
+</tr>
+<tr>
+<td>all positive</td>
+<td style="text-align:right">k20</td>
+<td style="text-align:right">6006</td>
+<td style="text-align:right">1451</td>
+<td style="text-align:right">688</td>
+<td style="text-align:right">131</td>
+<td style="text-align:right">3736</td>
+<td style="text-align:right">67.84</td>
+<td style="text-align:right">91.72</td>
+<td style="text-align:right">0.68</td>
+</tr>
+<tr>
+<td>all negative</td>
+<td style="text-align:right">full</td>
+<td style="text-align:right">2004</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">396</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1607</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">-0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The classifier overcredits incomplete evidence.</strong> In the original question sample it accepted 89 of the @5 failures and missed seven successes. Its @5 precision was 59.17%. Across all 6,006 positive question and method pairs, it detected none of the 16 full-state conflicts as conflicts. It marked the conv-43 conference date as supported and credited the conv-42 cake question before the frosting detail appeared. It accepted 396 of 2,004 foil cases and missed the only foil credited in the primary reading. Do not use it alone to estimate distortion, foil support or the absolute level of historical preservation.</p>
+<p><strong>Method dependence.</strong> These cells show reviewed / automatic percentages for the same final states. The automatic check overestimates full preservation in each compressed memory and underestimates it in raw dialogue. The automatic pass shares the reference definitions, but it makes its own evidence judgments. Use the reviewed comparison for decisions. Automated survival and recovery can also move when a different eligible evidence route becomes available.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">@5</th>
+<th style="text-align:right">@20</th>
+<th style="text-align:right">256 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">9.88 / 26.99</td>
+<td style="text-align:right">6.42 / 18.09</td>
+<td style="text-align:right">9.88 / 26.99</td>
+<td style="text-align:right">5.99 / 15.95</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">9.03 / 17.81</td>
+<td style="text-align:right">7.45 / 13.16</td>
+<td style="text-align:right">9.03 / 17.04</td>
+<td style="text-align:right">8.01 / 14.37</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">3.08 / 7.44</td>
+<td style="text-align:right">2.90 / 5.74</td>
+<td style="text-align:right">2.99 / 6.57</td>
+<td style="text-align:right">2.90 / 5.98</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">53.51 / 69.17</td>
+<td style="text-align:right">38.27 / 48.63</td>
+<td style="text-align:right">46.18 / 58.80</td>
+<td style="text-align:right">38.57 / 48.88</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">63.66 / 74.20</td>
+<td style="text-align:right">27.62 / 40.79</td>
+<td style="text-align:right">39.36 / 52.26</td>
+<td style="text-align:right">31.78 / 45.07</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">99.54 / 93.08</td>
+<td style="text-align:right">31.00 / 35.58</td>
+<td style="text-align:right">50.62 / 52.58</td>
+<td style="text-align:right">32.42 / 37.42</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Adversarial and unsupported questions</h3>
+<p>The 334 comparison foils are evaluated separately for affirmative support. Explicit conflict means the stored text is incompatible with the <em>foil</em>, which can be desirable. Silence does not prove a foil false. Some altered questions can still overlap genuine statements. These are counts of supported propositions, without an answer or abstention judge.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">@1</th>
+<th style="text-align:right">@3</th>
+<th style="text-align:right">@5</th>
+<th style="text-align:right">@10</th>
+<th style="text-align:right">@20</th>
+<th style="text-align:right">256 tokens</th>
+<th style="text-align:right">Conflicts in full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digest</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>List</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>JG-B</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Patch</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">13</td>
+</tr>
+<tr>
+<td>JG-F</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only the capped list supports a comparison foil, the conv-50 q163 attribution problem above. The original text does not support the altered claim. A question lacking sufficient source evidence for its supplied answer has no defensible positive target under this design. <a href="checks/exclusions/REPORT.md">Exclusion review</a> · <a href="checks/dev_exclusions/README.md">Development exclusions</a> · <a href="audit/sets/">Per-question panels</a></p>
+<h2 id="s6">Complete coverage of saved runs</h2>
+<p>The main comparison covers 1,010 stored outputs. Additional outputs comprise 304 development states, 24 corrected pilot states, 24 failed-format pilot states and 36 one-step ablations. This makes <strong>1,398 saved outputs</strong>. I added 36 deterministic reconstructions of saved verification selections and 272 dated raw prefixes, for <strong>1,706 states</strong>. Every question in each history was searched at every state, with reuse of identical states. Scoring starts only when an entire source route has become eligible and each alternative is gated by its own last evidence session. All ending comparisons below use separate explicit passage readings. <a href="tables/review/aggregate.csv">All cuts, categories, percentages, intervals and counts</a> · <a href="tables/auto/session.csv">Every historical state</a></p>
+<p>Development includes two complete 19-session histories. B1s shortens the list. JS uses the joint pool and integer selection. The pilot is conv-41 through session 3 only. B2 adds a direct revision. The first pilot suffered a schema failure and is shown for completeness only. The shared-input ablations and verifier replays cover the third update of three development histories from the original JS prefixes. S2 prioritizes similarity, D2 anchor price, C2 group price. V0 audits all local candidates, V1 and V2 use two signature filters, V3 is the original selective check. These paired outputs do not form independent trajectories. Pilot prompts also differ from the final ones.</p>
+<h3>Development endpoints</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align:right">n</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">@1</th>
+<th style="text-align:right">@3</th>
+<th style="text-align:right">@5</th>
+<th style="text-align:right">@10</th>
+<th style="text-align:right">@20</th>
+<th style="text-align:right">256 tokens</th>
+<th style="text-align:right">1,000 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1_B</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">17.00</td>
+<td style="text-align:right">8.08</td>
+<td style="text-align:right">11.47</td>
+<td style="text-align:right">11.84</td>
+<td style="text-align:right">13.97</td>
+<td style="text-align:right">16.33</td>
+<td style="text-align:right">13.60</td>
+<td style="text-align:right">17.00</td>
+</tr>
+<tr>
+<td>B1_F</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">64.58</td>
+<td style="text-align:right">20.96</td>
+<td style="text-align:right">33.95</td>
+<td style="text-align:right">36.50</td>
+<td style="text-align:right">41.66</td>
+<td style="text-align:right">47.79</td>
+<td style="text-align:right">37.83</td>
+<td style="text-align:right">47.79</td>
+</tr>
+<tr>
+<td>B1p_B</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">14.86</td>
+<td style="text-align:right">3.46</td>
+<td style="text-align:right">5.46</td>
+<td style="text-align:right">6.49</td>
+<td style="text-align:right">8.19</td>
+<td style="text-align:right">14.86</td>
+<td style="text-align:right">5.82</td>
+<td style="text-align:right">14.86</td>
+</tr>
+<tr>
+<td>B1s_B</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">12.20</td>
+<td style="text-align:right">5.28</td>
+<td style="text-align:right">8.08</td>
+<td style="text-align:right">8.81</td>
+<td style="text-align:right">10.20</td>
+<td style="text-align:right">12.20</td>
+<td style="text-align:right">9.84</td>
+<td style="text-align:right">12.20</td>
+</tr>
+<tr>
+<td>JG_B</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">8.74</td>
+<td style="text-align:right">6.32</td>
+<td style="text-align:right">7.05</td>
+<td style="text-align:right">7.05</td>
+<td style="text-align:right">7.05</td>
+<td style="text-align:right">8.08</td>
+<td style="text-align:right">7.71</td>
+<td style="text-align:right">8.74</td>
+</tr>
+<tr>
+<td>JG_F</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">68.97</td>
+<td style="text-align:right">21.85</td>
+<td style="text-align:right">27.57</td>
+<td style="text-align:right">29.93</td>
+<td style="text-align:right">34.61</td>
+<td style="text-align:right">42.45</td>
+<td style="text-align:right">33.52</td>
+<td style="text-align:right">47.37</td>
+</tr>
+<tr>
+<td>JS_B</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">12.08</td>
+<td style="text-align:right">6.98</td>
+<td style="text-align:right">8.38</td>
+<td style="text-align:right">8.38</td>
+<td style="text-align:right">9.71</td>
+<td style="text-align:right">12.08</td>
+<td style="text-align:right">10.74</td>
+<td style="text-align:right">12.08</td>
+</tr>
+<tr>
+<td>JS_F</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">69.27</td>
+<td style="text-align:right">21.49</td>
+<td style="text-align:right">27.57</td>
+<td style="text-align:right">30.30</td>
+<td style="text-align:right">34.25</td>
+<td style="text-align:right">41.66</td>
+<td style="text-align:right">33.52</td>
+<td style="text-align:right">47.67</td>
+</tr>
+<tr>
+<td>raw</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">99.27</td>
+<td style="text-align:right">17.79</td>
+<td style="text-align:right">34.12</td>
+<td style="text-align:right">42.50</td>
+<td style="text-align:right">51.25</td>
+<td style="text-align:right">60.29</td>
+<td style="text-align:right">44.26</td>
+<td style="text-align:right">65.09</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Corrected three-session pilot</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align:right">n</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">@1</th>
+<th style="text-align:right">@3</th>
+<th style="text-align:right">@5</th>
+<th style="text-align:right">@10</th>
+<th style="text-align:right">@20</th>
+<th style="text-align:right">256 tokens</th>
+<th style="text-align:right">1,000 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1_B</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">9.09</td>
+<td style="text-align:right">9.09</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+</tr>
+<tr>
+<td>B1_F</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">63.64</td>
+</tr>
+<tr>
+<td>B2_B</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">9.09</td>
+<td style="text-align:right">9.09</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+</tr>
+<tr>
+<td>B2_F</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">63.64</td>
+</tr>
+<tr>
+<td>C2_B</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">45.45</td>
+</tr>
+<tr>
+<td>C2_F</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+</tr>
+<tr>
+<td>JS_B</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">45.45</td>
+</tr>
+<tr>
+<td>JS_F</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">54.55</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">54.55</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">54.55</td>
+</tr>
+<tr>
+<td>raw</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">90.91</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">72.73</td>
+<td style="text-align:right">81.82</td>
+<td style="text-align:right">81.82</td>
+<td style="text-align:right">81.82</td>
+<td style="text-align:right">81.82</td>
+<td style="text-align:right">90.91</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Failed-format endpoints</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align:right">n</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">@1</th>
+<th style="text-align:right">@3</th>
+<th style="text-align:right">@5</th>
+<th style="text-align:right">@10</th>
+<th style="text-align:right">@20</th>
+<th style="text-align:right">256 tokens</th>
+<th style="text-align:right">1,000 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1_B</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">9.09</td>
+<td style="text-align:right">9.09</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+</tr>
+<tr>
+<td>B1_F</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">54.55</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">54.55</td>
+<td style="text-align:right">54.55</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">54.55</td>
+</tr>
+<tr>
+<td>B2_B</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">9.09</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">18.18</td>
+</tr>
+<tr>
+<td>B2_F</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">54.55</td>
+<td style="text-align:right">18.18</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">54.55</td>
+<td style="text-align:right">54.55</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">54.55</td>
+</tr>
+<tr>
+<td>C2_B</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">9.09</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+</tr>
+<tr>
+<td>C2_F</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">81.82</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">72.73</td>
+<td style="text-align:right">72.73</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">81.82</td>
+</tr>
+<tr>
+<td>JS_B</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">9.09</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+<td style="text-align:right">27.27</td>
+</tr>
+<tr>
+<td>JS_F</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">81.82</td>
+<td style="text-align:right">36.36</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">72.73</td>
+<td style="text-align:right">72.73</td>
+<td style="text-align:right">63.64</td>
+<td style="text-align:right">81.82</td>
+</tr>
+<tr>
+<td>raw</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">90.91</td>
+<td style="text-align:right">45.45</td>
+<td style="text-align:right">72.73</td>
+<td style="text-align:right">81.82</td>
+<td style="text-align:right">81.82</td>
+<td style="text-align:right">81.82</td>
+<td style="text-align:right">81.82</td>
+<td style="text-align:right">90.91</td>
+</tr>
+</tbody>
+</table></div>
+<h3>One-step selection ablations</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align:right">n</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">@1</th>
+<th style="text-align:right">@3</th>
+<th style="text-align:right">@5</th>
+<th style="text-align:right">@10</th>
+<th style="text-align:right">@20</th>
+<th style="text-align:right">256 tokens</th>
+<th style="text-align:right">1,000 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C2_B</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">41.61</td>
+<td style="text-align:right">22.61</td>
+<td style="text-align:right">31.70</td>
+<td style="text-align:right">32.98</td>
+<td style="text-align:right">39.04</td>
+<td style="text-align:right">41.61</td>
+<td style="text-align:right">39.04</td>
+<td style="text-align:right">41.61</td>
+</tr>
+<tr>
+<td>D2_B</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">41.84</td>
+<td style="text-align:right">18.76</td>
+<td style="text-align:right">29.14</td>
+<td style="text-align:right">29.14</td>
+<td style="text-align:right">39.28</td>
+<td style="text-align:right">41.84</td>
+<td style="text-align:right">39.28</td>
+<td style="text-align:right">41.84</td>
+</tr>
+<tr>
+<td>JG_B</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">44.64</td>
+<td style="text-align:right">25.64</td>
+<td style="text-align:right">34.73</td>
+<td style="text-align:right">36.01</td>
+<td style="text-align:right">39.04</td>
+<td style="text-align:right">44.64</td>
+<td style="text-align:right">42.07</td>
+<td style="text-align:right">44.64</td>
+</tr>
+<tr>
+<td>JS_B</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">43.12</td>
+<td style="text-align:right">24.13</td>
+<td style="text-align:right">33.22</td>
+<td style="text-align:right">34.50</td>
+<td style="text-align:right">37.53</td>
+<td style="text-align:right">43.12</td>
+<td style="text-align:right">40.56</td>
+<td style="text-align:right">43.12</td>
+</tr>
+<tr>
+<td>S2_B</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">43.12</td>
+<td style="text-align:right">25.41</td>
+<td style="text-align:right">34.50</td>
+<td style="text-align:right">35.78</td>
+<td style="text-align:right">40.33</td>
+<td style="text-align:right">43.12</td>
+<td style="text-align:right">41.84</td>
+<td style="text-align:right">43.12</td>
+</tr>
+<tr>
+<td>raw</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">96.97</td>
+<td style="text-align:right">36.01</td>
+<td style="text-align:right">59.09</td>
+<td style="text-align:right">64.69</td>
+<td style="text-align:right">75.06</td>
+<td style="text-align:right">81.93</td>
+<td style="text-align:right">69.00</td>
+<td style="text-align:right">90.33</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Reconstructed verification choices</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align:right">n</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">@1</th>
+<th style="text-align:right">@3</th>
+<th style="text-align:right">@5</th>
+<th style="text-align:right">@10</th>
+<th style="text-align:right">@20</th>
+<th style="text-align:right">256 tokens</th>
+<th style="text-align:right">1,000 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">35.55</td>
+<td style="text-align:right">17.02</td>
+<td style="text-align:right">25.87</td>
+<td style="text-align:right">27.16</td>
+<td style="text-align:right">34.27</td>
+<td style="text-align:right">35.55</td>
+<td style="text-align:right">34.27</td>
+<td style="text-align:right">35.55</td>
+</tr>
+<tr>
+<td>V1</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">37.06</td>
+<td style="text-align:right">21.10</td>
+<td style="text-align:right">28.67</td>
+<td style="text-align:right">31.47</td>
+<td style="text-align:right">31.47</td>
+<td style="text-align:right">37.06</td>
+<td style="text-align:right">31.47</td>
+<td style="text-align:right">37.06</td>
+</tr>
+<tr>
+<td>V2</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">49.18</td>
+<td style="text-align:right">26.11</td>
+<td style="text-align:right">38.00</td>
+<td style="text-align:right">38.00</td>
+<td style="text-align:right">42.31</td>
+<td style="text-align:right">49.18</td>
+<td style="text-align:right">43.59</td>
+<td style="text-align:right">49.18</td>
+</tr>
+<tr>
+<td>V3</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">43.12</td>
+<td style="text-align:right">24.13</td>
+<td style="text-align:right">33.22</td>
+<td style="text-align:right">34.50</td>
+<td style="text-align:right">37.53</td>
+<td style="text-align:right">43.12</td>
+<td style="text-align:right">40.56</td>
+<td style="text-align:right">43.12</td>
+</tr>
+<tr>
+<td>raw</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">96.97</td>
+<td style="text-align:right">36.01</td>
+<td style="text-align:right">59.09</td>
+<td style="text-align:right">64.69</td>
+<td style="text-align:right">75.06</td>
+<td style="text-align:right">81.93</td>
+<td style="text-align:right">69.00</td>
+<td style="text-align:right">90.33</td>
+</tr>
+</tbody>
+</table></div>
+<p>The patch also led the joint uncapped methods at five passages on the two development histories, where raw was stronger still. JS-F and JG-F had similar results there. No full, seven-history comparison of alternative price rules exists, so these small diagnostics cannot identify a universally preferable optimizer.</p>
+<h2 id="s7">Reproduction and evaluation cost</h2>
+<p>The constructor never received these references or questions. The retriever takes the original question unchanged and uses a single pinned all-MiniLM-L6-v2 CPU encoder with mean pooling, L2 normalization and exhaustive inner product. Query vectors use float32. Document vectors use float16 with float32 arithmetic at search. Stable ties use stored order. Every nonempty line is one passage unless it exceeds 96 Qwen tokens. Such lines split into successive nonoverlapping chunks near 64 tokens with sentence or word boundaries. Headers are never copied. The raw baseline uses date, speaker and normalized utterance text per line. Only the actual text of a passage is embedded. The same rule applies to every method.</p>
+<p>The independent index test re-tokenized 189,270 endpoint payloads across the ten retrieval cuts, rechecked 101 packed indexes and checked all state strings. Main costs reflect live retrieval from saved endpoint indexes. The one-step replay latency values in the cost files combine question encoding and measured rank time, without a second online deployment replay. Query vectors, scores, annotations and duplicated archive files are research artifacts excluded from deployment.</p>
+<p>For efficiency, the original index run batched identical record texts across snapshots, with no cross-record attention. A second chronological build used only the preceding memory and new text. FP16 rounding can depend on batch composition. Out of 325,796 chronological searches, 26 changed the membership of at least one tested prefix. The largest observed endpoint component difference was 0.0001220703125. This affected 0 reviewed status decisions and 0 automated status decisions across all eleven cuts. <a href="tables/causal.csv">Causal replay check</a> · <a href="tables/causal_changed.json">Changes</a></p>
+<h3>Offline costs on the DGX Spark</h3>
+<ul>
+<li>DistilRoBERTa processed <strong>3,286,280</strong> distinct within-history pairs, 151,039,002 unpadded tokens in 339.00 seconds of measured scoring intervals. A superseded conv-49 screen added 319,718 pairs, 14,395,345 tokens and 32.27 seconds before the reference lock. Model startup and network transfers are separate.</li>
+<li>CPU audit embeddings and candidate nomination took 201.19 and 5.81 seconds respectively. The final pool contained 53,292 singles, 15,215 pairs and 7,751 triples.</li>
+<li>The 8B verifier processed <strong>76,258</strong> unique prompts once and emitted 76,258 label tokens. It reported 40,718,705 input tokens including 35,932,720 reused through prefix caching. The classified groups occurred in 1,112,648 state and claim combinations before eligibility filtering. This counts opportunities to reuse decisions, without assuming a per-retrieval model call.</li>
+<li>Classification intervals totaled 1593.43 seconds. The logged process wall time was 1799.761 seconds including 206.2 seconds of startup. These elapsed times include scheduling effects. Codex reading effort was unmetered. There were no paid inference services. <a href="tables/offline.csv">Cost accounting</a> · <a href="decisions/">Classifications</a> · <a href="judge1.log">Runtime log</a></li>
+</ul>
+<p>All comparisons are retrospective. The original text, reference definitions, thresholds, stored states, scores and observed failures are frozen in the archive. Citation and data terms follow Maharana et al., <em>Evaluating Very Long-Term Conversational Memory of LLM Agents</em>, ACL 2024, <a href="assets/data_manifest.json">LoCoMo data manifest</a>, <a href="assets/LICENSE.txt">CC BY-NC 4.0</a>.</p>
+</main></body></html>

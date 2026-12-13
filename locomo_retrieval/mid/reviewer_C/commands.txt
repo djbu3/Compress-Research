@@ -1,0 +1,28 @@
+date -u
+mkdir -p mid/reviewer_C
+wc -l mid/conv-{42,43}/{facts,[A-F][12]}.txt
+cat mid/conv-42/{facts,A1,A2,B1,B2}.txt
+python3 mid/reviewer_C/pair.py 42 C 1 130
+python3 mid/reviewer_C/pair.py 42 C 131 260
+python3 mid/reviewer_C/pair.py 42 D 1 120
+python3 mid/reviewer_C/pair.py 42 D 121 226
+python3 mid/reviewer_C/pair.py 42 E
+python3 mid/reviewer_C/pair.py 42 F
+python3 mid/reviewer_C/pair.py 43 A
+python3 mid/reviewer_C/pair.py 43 B
+python3 mid/reviewer_C/pair.py 43 C
+python3 mid/reviewer_C/pair.py 43 D
+python3 mid/reviewer_C/pair.py 43 E 1 150
+python3 mid/reviewer_C/pair.py 43 E 151 300
+python3 mid/reviewer_C/pair.py 43 F 1 130
+python3 mid/reviewer_C/pair.py 43 F 131 217
+python3 mid/reviewer_C/pair.py 43 A 38 67
+python3 mid/reviewer_C/pair.py 43 D
+python3 mid/reviewer_C/pair.py 42 A 19 45
+cat mid/conv-42/facts.txt
+cat mid/conv-43/facts.txt
+cat mid/conv-43/facts.txt
+python3 mid.py check conv-42 conv-43
+date -u
+python3 mid.py check conv-42 conv-43
+date -u

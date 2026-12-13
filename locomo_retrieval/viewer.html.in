@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>LoCoMo · Evidence explorer</title>
+<style>
+:root{--ink:#182c39;--muted:#536572;--rule:#d5deda;--pale:#f5f7f5;--green:#146756;--dark:#112d38;--orange:#ae531b;--blue:#315891;--red:#983735}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f4ee;font:16px/1.5 'Segoe UI',system-ui,sans-serif}header{background:var(--dark);color:white}main,.wrap{width:min(94%,1240px);margin:auto}.wrap{display:flex;gap:1.5rem;align-items:center;padding:1rem 0}.wrap b{font-size:1.2rem}.wrap a{color:#ddf1e7;font-weight:500}.wrap span{margin-right:auto;color:#bed4da}
+h1,h2,h3,p{margin:.2rem 0 .85rem}h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;letter-spacing:-.04em;max-width:24ch;margin-top:.5rem}h2{letter-spacing:-.025em;font-size:1.48rem}h3{font-size:1.08rem}
+main{padding:2rem 0 5rem}label{display:grid;gap:.35rem;font-size:.81rem;font-weight:600;color:#455862}a{color:var(--green)}input,select,button{border:1px solid #b3c5c5;border-radius:.37rem;background:#fff;padding:.6rem .7rem;color:var(--ink);font:inherit;min-width:0;max-width:100%}select,input{font-weight:500;font-size:.96rem}button,select{cursor:pointer}button:hover{background:#f1f7f4}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #34967b}
+.kicker{font-size:.8rem;text-transform:uppercase;color:var(--green);font-weight:700;letter-spacing:.12em}.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.panel{background:white;border:1px solid var(--rule);border-radius:.9rem;padding:1.28rem;min-width:0}.lead{font-size:1.08rem;color:var(--muted);max-width:85ch}.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:1rem;margin:1rem 0}.sub{color:var(--muted);font-size:.89rem}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:.72rem .45rem;border-bottom:1px solid #e5eae8;white-space:nowrap}th{font-size:.78rem;color:var(--muted);background:var(--pale)}td:first-child,th:first-child{text-align:left}tr.active{background:#edf7f2}td button{padding:0;border:none;color:var(--green);background:transparent;font-weight:650}.num{font-variant-numeric:tabular-nums}.tag{display:inline-block;background:#e6eeeb;border-radius:.32rem;padding:.13rem .45rem;font-size:.83rem;font-weight:600} .ok{background:#e1f3ec;color:#105844}.bad{background:#f7e2df;color:var(--red)}.drop{background:#fbead8;color:#8d4215}.dim{background:#ebeff2;color:#44566a}
+.controls{display:grid;gap:.7rem;grid-template-columns:.75fr 1fr 1fr 1.25fr}.controls label{min-width:0}.whole{display:grid;gap:.5rem;margin:1rem 0}.whole select{width:100%}.words{font-size:1.22rem;font-weight:600;letter-spacing:-.01em}
+svg{width:100%;height:auto;display:block}svg text{font-family:'Segoe UI',system-ui,sans-serif}.route{border-top:1px solid var(--rule);margin-top:1rem;padding-top:.8rem}.line{padding:.8rem 0;border-bottom:1px solid #e6ebe9;overflow-wrap:anywhere}.line mark{background:#e7f3ed;color:#234838}.lines{max-height:740px;overflow-y:auto;padding-right:.45rem}.inset{background:var(--pale);padding:.75rem;border-radius:.5rem;margin:.6rem 0;overflow-wrap:anywhere}details{margin:.6rem 0}summary{cursor:pointer;color:var(--green);font-weight:600}.bar{height:14px;display:flex;overflow:hidden;background:#e3e8e9;border-radius:4px;margin:.6rem 0 1rem}.navbtn{display:flex;gap:.5rem}.navbtn button{font-size:.87rem}.note{border-left:4px solid #168168;padding:.6rem .8rem;background:#e6f2eb}.atom{padding:.65rem 0;border-bottom:1px solid #e5ebe8}.atom>div{margin-bottom:.5rem}#plot{min-height:10px}.tight{margin:0}.legend{display:flex;flex-wrap:wrap;gap:.6rem}.dot{border-radius:100%;display:inline-block;width:.65rem;height:.65rem;margin-right:.25rem}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.wrap span{display:none}.wrap{justify-content:space-between}.panel{padding:.95rem}.lines{max-height:480px}}
+@media(max-width:500px){.wrap{gap:.6rem;font-size:.85rem}.wrap b{font-size:1rem}.controls{grid-template-columns:1fr}.row{gap:.6rem}h1{font-size:2.1rem}}
+</style></head><body>
+<header><div class="wrap"><b>LoCoMo / Evidence</b><span>Retrieval-only evaluation · 13 December 2026</span><a href="#case">Inspect a question</a><a href="REPORT.html">Report</a></div></header>
+<main>
+<div class="kicker">Seven retrospective histories · 1,001 positive questions</div>
+<div class="row"><h1>What survived compression?</h1><label>Retrieved context<select id="cut"></select></label></div>
+<p class="lead">An evidence set succeeds when every required claim has support in the visible passages and no incompatible evidence in that set. Select a method or change the retrieval budget to explore the tradeoff.</p>
+<div class="grid">
+<section class="panel"><h2>Storage and complete recall</h2><div id="plot"></div>
+<p class="sub tight">The horizontal scale shows mean stored bytes including all vector keys and offsets, on a log scale. The stepped line traces the observed frontier for storage and the selected recall metric. Open circles show full-memory preservation.</p></section>
+<section class="panel"><h2>Measured performance</h2><div class="scroll"><table><thead><tr><th>Method</th><th>KB</th><th>Full %</th><th id="metric">Top 5 %</th><th>Partial¹ %</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p class="sub">¹ Fraction of the best sufficient path recovered, including complete recoveries. Rates give equal weight to each history. KB uses 1,000 bytes. A star indicates a method on the displayed frontier.</p></section>
+</div>
+<section class="panel"><div class="row"><h2 id="breakdown"></h2><span id="n" class="sub"></span></div><div class="bar" id="bar"></div><div id="legend" class="legend"></div><p id="hint" class="sub tight"></p></section>
+<section id="case" style="padding-top:2rem"><h2>Inspect the evidence</h2><div class="panel">
+<div class="controls"><label>History<select id="conv"></select></label><label>Method<select id="method"></select></label><label>Outcome<select id="filter"></select></label><label>Search released questions<input id="find" type="search" placeholder="e.g. vacation"></label></div>
+<div class="whole"><label>Question · zero-based ID<select id="question"></select></label></div>
+<div class="row"><div class="navbtn"><button id="back">← Previous</button><button id="next">Next →</button></div><span class="sub" id="match"></span></div>
+</div></section>
+<div class="grid"><section class="panel" id="details"></section><section class="panel"><div class="row"><h2 id="rtitle">Retrieved records</h2><label>Passages<select id="order"><option value="rank">In result</option><option value="all">All by rank</option><option value="stored">All in stored order</option></select></label></div><div class="sub" id="rsubtitle"></div><div class="lines" id="records"></div></section></div>
+<p class="sub">The original reference, source annotations and blind reviewer labels are displayed for inspection only. The search engine saw just the question. Each evidence group cites the original indexed passage numbers. A group counts collectively only when every member is visible. These are AI-assisted readings without human adjudication. The full study includes another verifier for the chronological estimates.</p>
+<p class="sub">Maharana et al., <i>Evaluating Very Long-Term Conversational Memory of LLM Agents</i>, ACL 2024. Text-only LoCoMo release with derived research annotations. <a href="assets/LICENSE.txt">CC BY-NC 4.0</a>. This file runs offline.</p>
+</main>
+<script id="payload" type="application/json">___PAYLOAD___</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('payload').textContent);
+const names={B1p_B:'B1p digest',B1_B:'B1 list',JG_B:'JG capped',B1_F:'B1 patch',JG_F:'JG uncapped',raw:'Raw dialogue'},abbr={B1p_B:'Digest',B1_B:'List',JG_B:'JG B',B1_F:'Patch',JG_F:'JG F',raw:'Raw'};
+const tags={full:'Full memory',k1:'Top 1',k3:'Top 3',k5:'Top 5',k10:'Top 10',k20:'Top 20',b64:'64 tokens',b128:'128 tokens',b256:'256 tokens',b512:'512 tokens',b1000:'1,000 tokens'};
+const select=(n,obj)=>{for(let [value,label] of Object.entries(obj)){let o=document.createElement('option');o.value=value;o.textContent=label;n.append(o)}};
+const clean=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const fmt=x=>(+x).toFixed(2),arms=Object.keys(names),cols=['#13745f','#d78138','#8397a5','#a54448'],filterNames={all:'All questions',success:'Complete',retrieval:'Retrieval miss',missing:'Storage omission',conflict:'Storage conflict',foil:'Adversarial foil',excluded:'Excluded reference'};
+select($('conv'),Object.fromEntries(Object.keys(data.histories).map(k=>[k,k])));select($('cut'),tags);select($('method'),names);select($('filter'),filterNames);
+$('method').value='B1_F';$('cut').value='k5';
+const now=()=>data.histories[$('conv').value], arm=()=>$('method').value,idx=()=>data.metrics.indexOf($('cut').value), doc=()=>now().data[arm()];
+const tag=(txt,cls='dim')=>'<span class="tag '+cls+'">'+clean(txt)+'</span>';
+function status(item,r){
+ if(item.kind!=='positive')return item.kind==='negative'?'foil':'excluded';
+ const s=r[0];return s[idx()]==='E'?'success':s[0]==='E'?'retrieval':s[0]==='C'?'conflict':'missing'
+}
+function chart(){
+ let cut=$('cut').value;
+ let pts=arms.map(a=>({a,sz:+data.cost.find(r=>r.arm===a).total_bytes/1000,f:data.results.find(r=>r.cut==='full'&&r.arm===a),v:data.results.find(r=>r.cut===cut&&r.arm===a),best:data.pareto.some(r=>r.view==='bytes_recall'&&r.cut===cut&&r.arm===a&&+r.pareto)}));
+ let x=v=>45+490*(Math.log10(v)-1)/Math.log10(75),y=v=>264-2.38*v;
+ let svg='<svg viewBox="0 0 570 316" role="img" aria-label="Complete recall by indexed size">';
+ for(let i=0;i<=100;i+=20)svg+='<path d="M45 '+y(i)+'H535" stroke="#d9e3df"/><text x="38" y="'+(y(i)+4)+'" text-anchor="end" font-size="12" fill="#50656d">'+i+'%</text>';
+ for(let i of [10,20,50,100,200,500])svg+='<text x="'+x(i)+'" y="286" text-anchor="middle" font-size="12" fill="#50656d">'+i+'</text>';
+ svg+='<text x="285" y="309" font-size="13" text-anchor="middle">Total deployment storage (KB)</text>';
+ let path='';for(const p of pts.filter(z=>z.best))path+=path?'H'+x(p.sz)+'V'+y(p.v.rate):'M'+x(p.sz)+' '+y(p.v.rate);
+ svg+='<path d="'+path+'H535" stroke="#4d987f" stroke-width="2" fill="none"/>';
+ for(const p of pts){let X=x(p.sz),Y=y(p.v.rate),Yf=y(p.f.rate),color=p.a===arm()?'#bc5318':p.best?'#146756':'#3e5674';
+ svg+='<line x1="'+X+'" x2="'+X+'" y1="'+Y+'" y2="'+Yf+'" stroke="#a9bcb9" stroke-dasharray="3 2"/><circle cx="'+X+'" cy="'+Yf+'" r="5" stroke="'+color+'" fill="white" stroke-width="1.5"/><circle cx="'+X+'" cy="'+Y+'" r="'+(p.a===arm()?7:5)+'" fill="'+color+'"/><text x="'+X+'" y="'+(Y<50?Y+22:Y-12)+'" font-size="13" font-weight="600" text-anchor="middle" fill="'+color+'" stroke="#fff" stroke-width="3" paint-order="stroke">'+abbr[p.a]+'</text>'}
+ $('plot').innerHTML=svg+'</svg>';$('metric').textContent=tags[cut]+' %';
+ $('summary').innerHTML=pts.map(p=>'<tr class="'+(p.a===arm()?'active':'')+'"><td><button data-arm="'+p.a+'">'+names[p.a]+(p.best?' *':'')+'</button></td><td>'+p.sz.toFixed(1)+'</td><td>'+fmt(p.f.rate)+'</td><td><b>'+fmt(p.v.rate)+'</b></td><td>'+fmt(p.v.fractional)+'</td></tr>').join('');
+ for(const b of $('summary').querySelectorAll('button'))b.onclick=()=>{$('method').value=b.dataset.arm;refresh()};
+ const p=pts.find(z=>z.a===arm()),values=[p.v.complete,p.v.retrieval_loss,p.v.missing,p.v.distorted];
+ $('breakdown').textContent=names[arm()]+' · '+tags[cut];$('n').textContent='Pooled counts across '+Number(p.v.n).toLocaleString('en-US')+' positive questions';
+ $('bar').innerHTML=values.map((v,i)=>'<div style="width:'+100*v/p.v.n+'%;background:'+cols[i]+'"></div>').join('');
+ $('legend').innerHTML=values.map((v,i)=>'<span><i class="dot" style="background:'+cols[i]+'"></i>'+['Complete','Stored but missed','Missing from memory','Conflicting in memory'][i]+' <b>'+v+'</b></span>').join('');
+ $('hint').textContent=+p.v.rescued?p.v.rescued+' question(s) succeed in the retrieved subset because a conflicting passage was omitted.':'';
+}
+function pick(){
+ const h=now(),d=doc(),filter=$('filter').value,needle=$('find').value.toLowerCase(),node=$('question'),old=node.value;
+ node.replaceChildren();let matches=h.ref.panel.filter(q=>(filter==='all'||status(q,d.results[q.qid])===filter)&&q.benchmark.question.toLowerCase().includes(needle));
+ for(const q of matches){let o=document.createElement('option');o.value=String(q.qid);o.textContent=q.qid+' · '+q.benchmark.question;node.append(o)}
+ if(matches.some(q=>String(q.qid)===old))node.value=old;
+ $('match').textContent=matches.length+' matches';$('next').disabled=$('back').disabled=matches.length<2;detail()
+}
+function detail(){
+ let id=$('question').value;
+ if(id===''){$('details').textContent='No questions match these filters.';$('records').textContent='';$('rsubtitle').textContent='';return}
+ let d=doc(),h=now(),q=h.ref.panel[+id],b=q.benchmark,r=d.results[id],st=status(q,r),k=idx(),order=d.order[id],rank=new Map(order.map((v,i)=>[v,i+1])),limit=k===0?order.length:k<=5?Math.min(order.length,+data.metrics[k].slice(1)):d.lens[id][k-6];
+ const line=i=>h.records[d.ids[i-1]], visible=i=>rank.get(i)<=limit;
+ let html=tag(filterNames[st],st==='success'?'ok':st==='conflict'?'bad':st==='retrieval'?'drop':'dim')+' '+tag(['','Multi-hop','Temporal','Open domain','Single hop','Adversarial'][b.category])+'<p class="words">'+clean(b.question)+'</p>';
+ let highlighted=new Set();
+ let evidence=[...new Set(b.evidence.concat(q.paths.flatMap(p=>p.sources.flat())))];
+ html+='<div class="inset"><div class="sub">'+(q.kind==='negative'?'Released adversarial foil':'Released reference')+'</div>'+clean(q.kind==='negative'?b.adversarial_answer:b.answer)+'</div>';
+ html+='<details><summary>Source annotations and reviewed turns</summary>'+evidence.map(x=>'<p><b>'+clean(x)+'</b> '+clean(h.turns[x]||'Unavailable turn')+'</p>').join('')+'</details>';
+ if(!r)html+='<p>'+clean(q.reason||'No affirmative foil')+'</p>';
+ else {
+  html+='<p class="sub">Full memory · '+({E:'complete',M:'missing evidence',C:'conflicting evidence'})[r[0][0]]+'<br>'+tags[data.metrics[k]]+' · '+fmt(100*r[1][k])+'% of required evidence</p>';
+  for(const [j,p] of q.paths.entries()){
+   html+='<div class="route"><h3>'+(j?'OR · ':'')+'Evidence set '+(j+1)+'</h3>';
+   for(const a of p.atoms){
+    let [pos,neg]=d.hits[a]||[[],[]], [f,c]=r[2][a];
+    let state=c!==null&&c<=limit?tag('Conflict','bad'):f!==null&&f<=limit?tag('Present','ok'):f!==null?tag('Not retrieved','drop'):tag('No support');
+    html+='<div class="atom"><div>'+state+' '+clean(h.ref.atoms[a])+'</div>';
+    for(let [slug,groups] of [['Support',pos],['Conflict',neg]]){
+     for(const g of groups){
+       g.forEach(i=>highlighted.add(i));html+='<details><summary>'+slug+' · '+g.map(i=>'line '+i+' (#'+rank.get(i)+')').join(' + ')+'</summary>'+g.map(i=>'<div class="inset">'+tag(visible(i)?'In result':'Outside result',visible(i)?'ok':'dim')+' '+clean(line(i))+'</div>').join('')+'</details>'
+     }
+    }
+    html+='</div>';
+   }
+   html+='</div>'
+  }
+ }
+ $('details').innerHTML=html;
+ const list=$('order').value==='stored'?order.map((x,i)=>i+1):$('order').value==='all'?order:order.slice(0,limit);
+ $('rtitle').textContent=tags[data.metrics[k]]+' · '+limit+' of '+order.length;
+ $('rsubtitle').textContent=(k? (k<=5?d.k_tokens[id][k-1]:d.b_tokens[id][k-6])+' retrieved tokens. ':'')+'Highlighted text was cited by a reviewer. Rank 1 is the highest similarity.';
+ $('records').innerHTML=list.map(i=>'<div class="line"><div class="sub">Rank '+rank.get(i)+' · Line '+i+(visible(i)?' · included':' · outside')+'</div>'+(highlighted.has(i)?'<mark>'+clean(line(i))+'</mark>':clean(line(i)))+'</div>').join('')||'<p>No passage fits.</p>';$('records').scrollTop=0
+}
+function refresh(){chart();pick()}
+for(const n of ['conv','method','cut'])$(n).onchange=refresh;
+$('question').onchange=detail;$('filter').onchange=pick;$('find').oninput=pick;$('order').onchange=detail;
+for(let [name,d] of [['back',-1],['next',1]])$(name).onclick=()=>{let n=$('question');if(n.options.length){n.selectedIndex=(n.selectedIndex+d+n.options.length)%n.options.length;detail()}};
+refresh()
+</script></body></html>

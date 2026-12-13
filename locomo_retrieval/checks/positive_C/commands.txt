@@ -1,0 +1,15 @@
+date -u
+mkdir -p checks/positive_C
+for n in 47 48 49; do head -n 7 refs/conv-$n.txt; tail -n 2 refs/conv-$n.txt; done
+python3 checks/positive_C/sample.py all -
+python3 checks/positive_C/sample.py 47 2
+python3 checks/positive_C/sample.py 47 '!drum|mafia|impost|board game|dream job|siblings|Max |dog.+trick|paw|Fortnite'
+python3 checks/positive_C/sample.py 48 2
+python3 checks/positive_C/sample.py 48 '!favorite book|Sapiens|avalanch|Sleep\b|Savana|Susie|Bogot|los(t|ing).*project|project.*crash|Bali'
+python3 checks/positive_C/sample.py 49 2
+python3 checks/positive_C/sample.py 49 @4,9,15
+python3 checks/positive_C/sample.py 47 @1
+python3 checks/positive_C/sample.py 49 '!stress|drawing|driving|travel|relax|quitting|motivat'
+python3 checks/positive_C/sample.py build
+bash checks/positive_C/verify.sh
+head -n 3 checks/positive_C/decisions.tsv

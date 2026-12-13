@@ -1,0 +1,229 @@
+Versions 2.13.0+cu130 0.1.dev19754+g3a0914114 [36, 45, 34]
+INFO 12-13 03:46:29 [api_utils.py:273] non-default args: {'seed': 17, 'max_model_len': 1536, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.28, 'kv_cache_memory_bytes': 6442450944, 'max_num_batched_tokens': 8192, 'max_num_seqs': 128, 'disable_log_stats': True, 'generation_config': 'vllm', 'model': '/work/judge'}
+INFO 12-13 03:46:38 [model.py:679] Resolved architecture: Qwen3ForCausalLM
+INFO 12-13 03:46:38 [model.py:1966] Using max model len 1536
+INFO 12-13 03:46:41 [scheduler.py:242] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 12-13 03:46:41 [kernel.py:310] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-13 03:46:41 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+WARNING 12-13 03:46:43 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(EngineCore pid=96) INFO 12-13 03:46:53 [core.py:121] Initializing a V1 LLM engine (v0.1.dev19754+g3a0914114) with config: model='/work/judge', speculative_config=None, tokenizer='/work/judge', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=1536, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=fp8, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=17, served_model_name=/work/judge, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'none', '+quant_fp8'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 256, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=96) INFO 12-13 03:46:53 [parallel_state.py:1638] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_5a4793146dc04d2b9c943fa74b159b21 backend=nccl
+[rank0]:[W1213 03:46:53.239798225 ProcessGroupGloo.cpp:524] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore pid=96) INFO 12-13 03:46:53 [parallel_state.py:1982] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=96) INFO 12-13 03:46:53 [gpu_worker.py:386] Using V2 Model Runner
+(EngineCore pid=96) INFO 12-13 03:46:54 [model_runner.py:334] Loading model from scratch...
+(EngineCore pid=96) INFO 12-13 03:46:54 [__init__.py:666] Selected CutlassFp8BlockScaledMMKernel for Fp8LinearMethod
+(EngineCore pid=96) INFO 12-13 03:46:54 [cuda.py:482] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=96) INFO 12-13 03:46:54 [flash_attn.py:825] Using FlashAttention version 2
+(EngineCore pid=96) INFO 12-13 03:46:54 [weight_utils.py:858] Filesystem type for checkpoints: EXT4. Checkpoint size: 8.79 GiB. Available RAM: 49.36 GiB.
+(EngineCore pid=96) INFO 12-13 03:46:54 [weight_utils.py:881] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=96) Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(EngineCore pid=96) Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:38<00:38, 38.37s/it]
+(EngineCore pid=96) Loading safetensors checkpoint shards: 100% Completed | 2/2 [01:13<00:00, 36.30s/it]
+(EngineCore pid=96) Loading safetensors checkpoint shards: 100% Completed | 2/2 [01:13<00:00, 36.61s/it]
+(EngineCore pid=96) 
+(EngineCore pid=96) INFO 12-13 03:48:08 [default_loader.py:430] Loading weights took 73.40 seconds
+(EngineCore pid=96) INFO 12-13 03:48:08 [model_runner.py:355] Model loading took 8.8 GiB and 74.784566 seconds
+(EngineCore pid=96) INFO 12-13 03:48:08 [topk_topp_sampler.py:62] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=96) INFO 12-13 03:48:15 [backends.py:1094] Using cache directory: /tmp/.cache/vllm/torch_compile_cache/e51810f7ba/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=96) INFO 12-13 03:48:15 [backends.py:1155] Dynamo bytecode transform time: 6.18 s
+(EngineCore pid=96) INFO 12-13 03:48:26 [backends.py:393] Compiling a graph for compile range (1, 8192) takes 9.97 s
+(EngineCore pid=96) INFO 12-13 03:48:30 [backends.py:920] collected artifacts: 37 entries, 3 artifacts, 4691241 bytes total
+(EngineCore pid=96) INFO 12-13 03:48:30 [decorators.py:708] saved AOT compiled function to /tmp/.cache/vllm/torch_compile_cache/torch_aot_compile/25894626283e2d22de61e1d7907fe537eca5bd9e25c1f8832d7beced5227fe0e/rank_0_0/model
+(EngineCore pid=96) INFO 12-13 03:48:30 [monitor.py:53] torch.compile took 20.43 s in total
+(EngineCore pid=96) INFO 12-13 03:48:30 [monitor.py:81] Initial profiling/warmup run took 0.06 s
+(EngineCore pid=96) INFO 12-13 03:48:33 [gpu_worker.py:492] Initial free memory 57.99 GiB, reserved 6.0 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=96) INFO 12-13 03:48:33 [kv_cache_utils.py:1882] GPU KV cache size: 43,680 tokens, Maximum concurrency for 1,536 tokens per request: 28.44x
+(EngineCore pid=96) INFO 12-13 03:48:34 [kernel_warmup.py:281] Using FlashInfer autotune cache file: /tmp/.cache/vllm/flashinfer_autotune_cache/0.6.17/121a/84250ac73adea0849d4697df6bd3daf10c378fdd4645b4de246bda460f97e7a0/autotune_configs.json
+(EngineCore pid=96) INFO 12-13 03:48:34 [kernel_warmup.py:238] Running FlashInfer autotune with 8192 tokens.
+(EngineCore pid=96) 2026-12-13 03:48:34,016 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=96) 2026-12-13 03:48:51,615 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=96) 2026-12-13 03:48:51,633 - INFO - autotuner.py:2269 - flashinfer.jit: [Autotuner]: Saved 0 configs to /tmp/.cache/vllm/flashinfer_autotune_cache/0.6.17/121a/84250ac73adea0849d4697df6bd3daf10c378fdd4645b4de246bda460f97e7a0/autotune_configs.json (0 new, 0 from previous config)
+(EngineCore pid=96) Capturing CUDA graphs (PIECEWISE):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 2/35 [00:00<00:02, 11.08it/s]Capturing CUDA graphs (PIECEWISE):  11%|█▏        | 4/35 [00:00<00:02, 11.31it/s]Capturing CUDA graphs (PIECEWISE):  17%|█▋        | 6/35 [00:00<00:02, 11.44it/s]Capturing CUDA graphs (PIECEWISE):  23%|██▎       | 8/35 [00:00<00:02, 11.53it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▊       | 10/35 [00:00<00:02, 11.68it/s]Capturing CUDA graphs (PIECEWISE):  34%|███▍      | 12/35 [00:01<00:01, 11.84it/s]Capturing CUDA graphs (PIECEWISE):  40%|████      | 14/35 [00:01<00:01, 11.97it/s]Capturing CUDA graphs (PIECEWISE):  46%|████▌     | 16/35 [00:01<00:01, 12.09it/s]Capturing CUDA graphs (PIECEWISE):  46%|████▌     | 16/35 [00:12<00:01, 12.09it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▊     | 17/35 [00:17<00:54,  3.01s/it]Capturing CUDA graphs (PIECEWISE):  54%|█████▍    | 19/35 [00:17<00:31,  1.99s/it]Capturing CUDA graphs (PIECEWISE):  60%|██████    | 21/35 [00:17<00:18,  1.35s/it]Capturing CUDA graphs (PIECEWISE):  66%|██████▌   | 23/35 [00:17<00:11,  1.07it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████▏  | 25/35 [00:17<00:06,  1.51it/s]Capturing CUDA graphs (PIECEWISE):  77%|███████▋  | 27/35 [00:17<00:03,  2.11it/s]Capturing CUDA graphs (PIECEWISE):  83%|████████▎ | 29/35 [00:17<00:02,  2.89it/s]Capturing CUDA graphs (PIECEWISE):  89%|████████▊ | 31/35 [00:18<00:01,  3.89it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 33/35 [00:18<00:00,  5.12it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 35/35 [00:18<00:00,  6.57it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 35/35 [00:18<00:00,  1.91it/s]
+(EngineCore pid=96) Capturing CUDA graphs (FULL):   0%|          | 0/19 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  16%|█▌        | 3/19 [00:00<00:00, 19.75it/s]Capturing CUDA graphs (FULL):  32%|███▏      | 6/19 [00:00<00:00, 20.26it/s]Capturing CUDA graphs (FULL):  47%|████▋     | 9/19 [00:00<00:00, 21.01it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 12/19 [00:00<00:00, 21.16it/s]Capturing CUDA graphs (FULL):  79%|███████▉  | 15/19 [00:00<00:00, 21.87it/s]Capturing CUDA graphs (FULL):  79%|███████▉  | 15/19 [00:13<00:00, 21.87it/s]Capturing CUDA graphs (FULL):  84%|████████▍ | 16/19 [00:31<00:13,  4.57s/it](EngineCore pid=96) INFO 12-13 03:49:43 [model_runner.py:830] Graph capturing finished in 52 secs, took 0.30 GiB
+Capturing CUDA graphs (FULL): 100%|██████████| 19/19 [00:31<00:00,  2.82s/it]Capturing CUDA graphs (FULL): 100%|██████████| 19/19 [00:31<00:00,  1.67s/it]
+(EngineCore pid=96) INFO 12-13 03:49:46 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=96) WARNING 12-13 03:49:46 [torch_utils.py:250] OMP_NUM_THREADS=3 is set; leaving Torch threads at 3 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=96) INFO 12-13 03:49:46 [core.py:344] init engine (profile, create kv cache, warmup model) took 97.68 s (compilation: 20.43 s)
+(EngineCore pid=96) INFO 12-13 03:49:46 [kernel.py:310] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore pid=96) INFO 12-13 03:49:46 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+INFO 12-13 03:49:47 [hf.py:540] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+INIT 206.2
+(EngineCore pid=96) WARNING 12-13 03:49:47 [jit_monitor.py:135] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=96) WARNING 12-13 03:49:47 [jit_monitor.py:135] Triton kernel JIT compilation during inference: _topk_log_softmax_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+PROGRESS conv-41 480 253158 224816 16.27 1797133803.6194358
+PROGRESS conv-41 970 511632 455296 25.5 1797133812.851896
+PROGRESS conv-41 1465 773311 688208 34.88 1797133822.23354
+PROGRESS conv-41 1961 1036583 920832 41.93 1797133829.282073
+PROGRESS conv-41 2453 1299266 1153472 51.24 1797133838.5861723
+PROGRESS conv-41 2943 1557261 1384352 57.92 1797133845.267681
+PROGRESS conv-41 3431 1815008 1613616 66.44 1797133853.7954443
+PROGRESS conv-41 3912 2070354 1841136 74.82 1797133862.1722817
+PROGRESS conv-41 4405 2333627 2075104 81.19 1797133868.5368934
+PROGRESS conv-41 4918 2607508 2318624 92.07 1797133879.4185734
+PROGRESS conv-41 5403 2865412 2547904 100.45 1797133887.8021169
+PROGRESS conv-41 5896 3127833 2781088 107.13 1797133894.4849231
+PROGRESS conv-41 6059 3215467 2858784 110.31 1797133897.6589255
+COMPLETE {'c': 'conv-41', 'elapsed': 110.3081526691094, 'new': 6059, 'cache_hits': 0, 'num_in': 3215467, 'prefix': 2858784, 'digest': '81d9aea47e935f82e392748865f279ce4eeaf98e2906baa3803a3e10bbaa35be'}
+PROGRESS conv-26 487 255296 228528 6.3 1797133903.9752526
+PROGRESS conv-26 973 515971 459024 15.55 1797133913.2188067
+PROGRESS conv-26 1483 785687 698672 23.36 1797133921.028976
+PROGRESS conv-26 1988 1050952 936576 31.73 1797133929.4014747
+PROGRESS conv-26 2507 1324417 1180032 40.92 1797133938.5911245
+PROGRESS conv-26 3022 1599020 1424480 50.93 1797133948.600213
+PROGRESS conv-26 3506 1853618 1649808 61.31 1797133958.9802194
+PROGRESS conv-26 4000 2114550 1882336 69.17 1797133966.8459249
+PROGRESS conv-26 4515 2389402 2124800 78.31 1797133975.9842565
+PROGRESS conv-26 5010 2653145 2359280 85.38 1797133983.0486183
+PROGRESS conv-26 5492 2907780 2585264 94.68 1797133992.3501866
+PROGRESS conv-26 6009 3183337 2827792 104.85 1797134002.524284
+PROGRESS conv-26 6496 3441827 3057008 114.49 1797134012.1572306
+PROGRESS conv-26 6997 3707892 3292128 124.18 1797134021.8521202
+PROGRESS conv-26 7492 3969020 3523600 133.91 1797134031.5768414
+PROGRESS conv-26 7972 4224548 3749104 143.77 1797134041.4445665
+PROGRESS conv-26 8472 4491137 3984464 154.2 1797134051.871915
+PROGRESS conv-26 8959 4752238 4215664 164.89 1797134062.5639956
+PROGRESS conv-26 9465 5022925 4454688 173.89 1797134071.5586178
+PROGRESS conv-26 9530 5058001 4485456 175.32 1797134072.9876328
+COMPLETE {'c': 'conv-26', 'elapsed': 175.3159192209132, 'new': 9530, 'cache_hits': 0, 'num_in': 5058001, 'prefix': 4485456, 'digest': '91bee803423c4c95f696d40db7e5ea81d500d094d82cb831590106b9ea62f67d'}
+PROGRESS conv-30 509 269631 240032 9.06 1797134082.0590863
+PROGRESS conv-30 1000 532040 473776 18.44 1797134091.4381928
+PROGRESS conv-30 1505 800923 712480 27.62 1797134100.6245558
+PROGRESS conv-30 2020 1074849 956592 36.81 1797134109.8102853
+PROGRESS conv-30 2520 1340643 1193312 46.03 1797134119.0270576
+PROGRESS conv-30 3014 1604306 1425728 56.36 1797134129.3653793
+PROGRESS conv-30 3508 1866795 1657392 65.06 1797134138.0591679
+PROGRESS conv-30 3997 2123340 1885376 73.7 1797134146.7008681
+PROGRESS conv-30 4484 2380754 2114096 82.81 1797134155.8102586
+PROGRESS conv-30 4976 2643203 2346448 92.3 1797134165.3000526
+PROGRESS conv-30 5014 2663791 2364848 92.98 1797134165.9827404
+COMPLETE {'c': 'conv-30', 'elapsed': 92.98235482606106, 'new': 5014, 'cache_hits': 0, 'num_in': 2663791, 'prefix': 2364848, 'digest': '88c4b3c2f9dd6da61e867d715b1f1a942138607101d9007506d54e5eac832aae'}
+PROGRESS conv-42 522 273895 242416 8.73 1797134174.7309732
+PROGRESS conv-42 1008 531037 470208 18.57 1797134184.5652268
+PROGRESS conv-42 1504 793269 703920 27.72 1797134193.7176635
+PROGRESS conv-42 1988 1049141 931856 36.07 1797134202.0619817
+PROGRESS conv-42 2515 1329935 1181488 45.52 1797134211.5173128
+PROGRESS conv-42 3014 1595225 1416080 59.7 1797134225.6951337
+PROGRESS conv-42 3512 1859911 1648352 73.74 1797134239.7366889
+PROGRESS conv-42 4010 2124145 1880864 84.35 1797134250.350461
+PROGRESS conv-42 4527 2398620 2123664 97.42 1797134263.419541
+PROGRESS conv-42 5050 2673626 2368272 108.64 1797134274.6314878
+PROGRESS conv-42 5530 2929777 2593328 121.74 1797134287.7341683
+PROGRESS conv-42 6023 3191247 2825360 131.58 1797134297.5720515
+PROGRESS conv-42 6510 3450913 3052672 145.12 1797134311.1144984
+PROGRESS conv-42 7010 3716784 3287040 153.98 1797134319.9762645
+PROGRESS conv-42 7512 3984371 3523936 164.93 1797134330.927191
+PROGRESS conv-42 8005 4247660 3755408 173.83 1797134339.8309016
+PROGRESS conv-42 8502 4515126 3990656 182.9 1797134348.897209
+PROGRESS conv-42 8992 4777914 4221776 192.64 1797134358.633604
+PROGRESS conv-42 9483 5040717 4453024 203.34 1797134369.3409817
+PROGRESS conv-42 9987 5311751 4690608 215.48 1797134381.4761212
+PROGRESS conv-42 10495 5586674 4931360 235.69 1797134401.6903822
+PROGRESS conv-42 10986 5852286 5164880 245.97 1797134411.9657593
+PROGRESS conv-42 11329 6039163 5327680 258.98 1797134424.97806
+COMPLETE {'c': 'conv-42', 'elapsed': 258.98184170597233, 'new': 11329, 'cache_hits': 0, 'num_in': 6039163, 'prefix': 5327680, 'digest': '92bc01b992f90af86bc116d45ceb0f2b5a54069ed173346484247dc30429d329'}
+PROGRESS conv-43 487 258187 226192 10.51 1797134435.5054836
+PROGRESS conv-43 989 524852 459840 26.66 1797134451.6554642
+PROGRESS conv-43 1473 781229 685168 37.71 1797134462.7024765
+PROGRESS conv-43 1962 1044181 914944 48.05 1797134473.0458574
+PROGRESS conv-43 2459 1310258 1148640 62.7 1797134487.6952622
+PROGRESS conv-43 2953 1573846 1381104 72.48 1797134497.4717736
+PROGRESS conv-43 3440 1831243 1607872 89.24 1797134514.2316759
+PROGRESS conv-43 3927 2090484 1836144 103.66 1797134528.6522915
+PROGRESS conv-43 4419 2356880 2068432 116.8 1797134541.7956836
+PROGRESS conv-43 4905 2617373 2297024 127.3 1797134552.2922869
+PROGRESS conv-43 5397 2884274 2530240 140.52 1797134565.514118
+PROGRESS conv-43 5888 3149975 2763936 153.89 1797134578.876352
+PROGRESS conv-43 6381 3413239 2997024 167.28 1797134592.2686427
+PROGRESS conv-43 6867 3675789 3227344 181.76 1797134606.7560263
+PROGRESS conv-43 7356 3940308 3458320 192.02 1797134617.0120695
+PROGRESS conv-43 7844 4205266 3690304 203.08 1797134628.069623
+PROGRESS conv-43 7951 4262627 3741312 204.82 1797134629.8128297
+COMPLETE {'c': 'conv-43', 'elapsed': 204.82170805893838, 'new': 7951, 'cache_hits': 0, 'num_in': 4262627, 'prefix': 3741312, 'digest': '734367b5c6872962034eb08ef20b0d354f8a597c598b6681d6eb94d013794bd2'}
+PROGRESS conv-44 491 262927 231552 11.22 1797134641.045329
+PROGRESS conv-44 981 524093 460704 18.98 1797134648.8021653
+PROGRESS conv-44 1476 788486 692544 27.3 1797134657.126894
+PROGRESS conv-44 1974 1053333 925920 38.46 1797134668.2888858
+PROGRESS conv-44 2495 1330423 1168944 49.71 1797134679.5338447
+PROGRESS conv-44 2998 1595225 1404048 58.74 1797134688.5623987
+PROGRESS conv-44 3506 1865674 1641728 70.55 1797134700.3753903
+PROGRESS conv-44 3996 2128929 1873056 79.91 1797134709.737436
+PROGRESS conv-44 4494 2397588 2108800 89.29 1797134719.1179512
+PROGRESS conv-44 4993 2664918 2342592 98.89 1797134728.7144828
+PROGRESS conv-44 5516 2945921 2589072 110.46 1797134740.2898881
+PROGRESS conv-44 6014 3212486 2824368 119.48 1797134749.3020356
+PROGRESS conv-44 6500 3478730 3055696 132.03 1797134761.8565865
+PROGRESS conv-44 6874 3682321 3232880 139.72 1797134769.5488956
+COMPLETE {'c': 'conv-44', 'elapsed': 139.723471123958, 'new': 6874, 'cache_hits': 0, 'num_in': 3682321, 'prefix': 3232880, 'digest': 'f5d8026b46f134153321de08adf2740d1fcb8801203cb092c90240ea3e84e758'}
+PROGRESS conv-47 500 265580 234256 9.63 1797134779.1894925
+PROGRESS conv-47 1007 535548 474160 18.21 1797134787.7685509
+PROGRESS conv-47 1539 816749 723216 28.08 1797134797.6448436
+PROGRESS conv-47 2044 1085996 961056 37.89 1797134807.4508462
+PROGRESS conv-47 2529 1344883 1190080 50.53 1797134820.090093
+PROGRESS conv-47 3014 1603336 1420096 58.11 1797134827.6689289
+PROGRESS conv-47 3508 1866818 1653584 68.85 1797134838.4087305
+PROGRESS conv-47 4012 2134388 1892064 79.22 1797134848.77985
+PROGRESS conv-47 4493 2391627 2118288 90.17 1797134859.7289228
+PROGRESS conv-47 4986 2654729 2350496 100.09 1797134869.6482959
+PROGRESS conv-47 5477 2917871 2583840 110.34 1797134879.9066775
+PROGRESS conv-47 5975 3185273 2820048 121.31 1797134890.871331
+PROGRESS conv-47 6237 3326676 2945264 125.05 1797134894.6162052
+COMPLETE {'c': 'conv-47', 'elapsed': 125.05454239691608, 'new': 6237, 'cache_hits': 0, 'num_in': 3326676, 'prefix': 2945264, 'digest': 'e3ccd66e4e099db999f3b9fdf2f0420c0804f5a0b7f935c116263c801ab1d8ab'}
+PROGRESS conv-48 489 261624 232144 9.03 1797134903.6622849
+PROGRESS conv-48 996 532368 468928 20.24 1797134914.8697572
+PROGRESS conv-48 1478 791953 697808 29.54 1797134924.1641784
+PROGRESS conv-48 1971 1056192 930032 39.59 1797134934.2148879
+PROGRESS conv-48 2465 1319386 1163696 53.0 1797134947.6318562
+PROGRESS conv-48 2947 1579632 1392880 64.2 1797134958.8243985
+PROGRESS conv-48 3428 1836999 1620848 72.53 1797134967.154665
+PROGRESS conv-48 3912 2094243 1848224 82.35 1797134976.975344
+PROGRESS conv-48 4422 2366882 2088160 92.58 1797134987.204968
+PROGRESS conv-48 4902 2626424 2317456 101.86 1797134996.4870324
+PROGRESS conv-48 5395 2891590 2551760 111.44 1797135006.065797
+PROGRESS conv-48 5886 3157224 2784384 123.99 1797135018.623338
+PROGRESS conv-48 6372 3417179 3012832 136.73 1797135031.3560038
+PROGRESS conv-48 6880 3691008 3255120 147.71 1797135042.337555
+PROGRESS conv-48 7383 3960355 3493152 159.34 1797135053.9730387
+PROGRESS conv-48 7874 4227515 3727552 170.38 1797135065.0068593
+PROGRESS conv-48 8358 4491135 3958256 183.59 1797135078.2171392
+PROGRESS conv-48 8398 4512988 3977584 184.47 1797135079.0965347
+COMPLETE {'c': 'conv-48', 'elapsed': 184.46759944595397, 'new': 8398, 'cache_hits': 0, 'num_in': 4512988, 'prefix': 3977584, 'digest': '7e49c9ca77888e3a7b1ffb30be1535f37cb915c7ae1c89a3a9764bf260e16abb'}
+PROGRESS conv-49 480 253739 225744 7.43 1797135086.5369782
+PROGRESS conv-49 968 514022 455264 18.35 1797135097.4628856
+PROGRESS conv-49 1451 768256 679792 27.15 1797135106.2550385
+PROGRESS conv-49 1937 1028759 908336 38.4 1797135117.5078325
+PROGRESS conv-49 2430 1294116 1141040 49.14 1797135128.249182
+PROGRESS conv-49 2924 1555619 1372656 58.89 1797135137.999115
+PROGRESS conv-49 3418 1816223 1602480 69.0 1797135148.1087432
+PROGRESS conv-49 3907 2078046 1834368 78.22 1797135157.3312502
+PROGRESS conv-49 4396 2337598 2067328 87.76 1797135166.872935
+PROGRESS conv-49 4896 2602750 2302080 96.22 1797135175.3280995
+PROGRESS conv-49 5383 2864909 2531424 105.02 1797135184.1298044
+PROGRESS conv-49 5875 3130236 2763600 115.16 1797135194.2703578
+PROGRESS conv-49 6364 3391035 2994288 124.34 1797135203.4492376
+PROGRESS conv-49 6857 3656744 3227696 135.24 1797135214.3504338
+PROGRESS conv-49 7341 3918128 3456256 145.33 1797135224.437971
+PROGRESS conv-49 7692 4106510 3622416 151.51 1797135230.6196606
+COMPLETE {'c': 'conv-49', 'elapsed': 151.51002322603017, 'new': 7692, 'cache_hits': 0, 'num_in': 4106510, 'prefix': 3622416, 'digest': 'cff8c0d0132cbef32a68614fa074103555da35184d1195e98ad76fb2b5d2aa31'}
+PROGRESS conv-50 487 260379 230256 10.82 1797135241.4486172
+PROGRESS conv-50 985 527978 465456 20.65 1797135251.2866704
+PROGRESS conv-50 1484 794579 697872 31.99 1797135262.6201644
+PROGRESS conv-50 2027 1085121 953184 43.5 1797135274.1306999
+PROGRESS conv-50 2526 1352307 1186304 54.79 1797135285.4200313
+PROGRESS conv-50 3047 1633398 1432976 66.98 1797135297.6083002
+PROGRESS conv-50 3528 1890026 1659552 75.17 1797135305.8004777
+PROGRESS conv-50 4017 2150664 1888368 83.97 1797135314.599152
+PROGRESS conv-50 4501 2410946 2116944 93.2 1797135323.8349228
+PROGRESS conv-50 4987 2672034 2344928 102.52 1797135333.1548896
+PROGRESS conv-50 5485 2938157 2577056 113.17 1797135343.7997818
+PROGRESS conv-50 5974 3201559 2807392 122.45 1797135353.0801346
+PROGRESS conv-50 6457 3461951 3036896 132.62 1797135363.2479522
+PROGRESS conv-50 6943 3725427 3266688 144.53 1797135375.1618884
+PROGRESS conv-50 7174 3851161 3376496 150.27 1797135380.9011347
+COMPLETE {'c': 'conv-50', 'elapsed': 150.26848906697705, 'new': 7174, 'cache_hits': 0, 'num_in': 3851161, 'prefix': 3376496, 'digest': '818301441012b9adf5d32834a73358ac1abef1c0bd0985f4e5831a1322ee8588'}
+WALL 1799.761
+INFO 12-13 04:16:20 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=96) INFO 12-13 04:16:20 [core.py:1326] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=96) INFO 12-13 04:16:20 [core.py:1462] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=96) INFO 12-13 04:16:20 [core.py:1493] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=96) INFO 12-13 04:16:20 [core.py:1339] [shutdown] EngineCore: exiting busy loop
