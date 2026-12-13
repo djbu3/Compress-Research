@@ -6,7 +6,7 @@ def tokens(x):return re.findall(r"@|[a-z]+|[0-9]+|[?.'!]",re.sub(r'@[a-zA-Z]+','
 def pack(rows):
     return ''.join(f'{a} {r} {b} {t} {s}\n' for a,r,b,t,s in dict.fromkeys(rows))
 def unpack(state):
-    return [(a,int(r),b,int(t),int(s)) for a,r,b,t,s in (x.split() for x in state.splitlines())]
+    return [(a,int(r) if r.isdigit() else r,b,int(t),int(s)) for a,r,b,t,s in (x.split() for x in state.splitlines())]
 def payload(state):return zlib.compress(state.encode(),6)
 def append(old,records):return pack(unpack(old)+list(records))
 def index(facts):
@@ -23,7 +23,7 @@ def execute(db,program):
     return tuple(path)
 def render(f):
     a,r,b,t,s=f
-    return f"{('January','April')[t]} @{a} {('mentor','partner','parent')[r]} @{b} {('confirmed','possible','denied')[s]}.\n"
+    return f"{('January','April')[t]} @{a} {r if isinstance(r,str) else ('mentor','partner','parent')[r]} @{b} {('confirmed','possible','denied')[s]}.\n"
 def role(w):return 0 if w in ('mentor','adviser') else 1 if w in ('partner','collaborator') else 2
 def handread(x):
     w=tokens(x);words=set(w);m=mentions(x)

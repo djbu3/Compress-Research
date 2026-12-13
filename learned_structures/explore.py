@@ -11,10 +11,14 @@ def screen(key,stage,seed,lr):
     if key.startswith('ptr'):
         import pointer
         a,stats=pointer.fit(key,seed,lr,steps,n)
-    else:a,stats=learn.bound(key,seed,lr,steps,n)
+    else:a,stats=learn.bound('cnn' if key=='cnnB' else key,seed,lr,steps,n)
     train_s=now()-t0
     cases={'id':1,'syntax':1} if tiny else ({'id':4,'syntax':4,'implicit':4} if stage=='dev' else {'id':6,'syntax':6,'implicit':6})
-    rows=evaluate(a,cases,120 if tiny else 0 if stage=='dev' else 40)
+    if key.startswith('ptr') or key=='cnnB':
+        import cases as scen
+        cases.update(nonce=1 if tiny else cases['id'])
+        rows=scen.evaluate(a,key,cases,120 if tiny else 0 if stage=='dev' else 40)
+    else:rows=evaluate(a,cases,120 if tiny else 0 if stage=='dev' else 40)
     if not tiny:
         t.save(dict(voc=a.voc,models={k:m.state_dict() for k,m in a.models.items()}),Path('models')/f'{stage}_{key}_{seed}_{lr}.pt')
     dur=now()-t0
