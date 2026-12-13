@@ -1,0 +1,34 @@
+# Testbeds for storing and retrieving complete evidence
+
+The central intervention changes which records survive together. A second intervention changes how surviving records compete for a short retrieved prefix. We separate these because retaining a needed pair can also retain enough competing text to push one of its members beyond the context budget. The [protocol](PROTOCOL.md) freezes the comparisons and the [execution log](logs/commands.tsv) records commands.
+
+## Controlled problems with known answers
+
+1. **Co-retention.** Enumerate every admissible subset in 300 designs over 12 unit records. Vary the number retained, independent versus fixed-count sampling, grouping by true pairs versus shifted pairs, and the required conjunction or alternatives. All analytic probabilities agreed within 10⁻¹⁰. With exactly six records, matching the correct grouping raises survival of a local two-fact conjunction from 22.73% to 50%. It reduces survival of two interchangeable witnesses from 77.27% to 50%. Shifting the grouping lowers the conjunction to 20%.
+2. **Irreversible updates.** At capacity two, allow the second update to use only the first decision and one possible arrival. Enumerate 110 contingent policies at each of 21 arrival probabilities. This independently checks the threshold at which it pays to retain a less valuable current fact for a future combination.
+3. **Competing representations.** The [static generator](synthetic/LOCK.md) offers true atomic records costing two units and local pairs costing three plus one consolidation operation. Some pairs carry a third fact. A noisy 32-dimensional cosine search returns an ordered whole-record prefix. Vary fact count, redundancy, topic overlap, required-set size, complementarity, same-subject temporal demand, demand drift, storage, retrieval and consolidation budgets one factor at a time. Exact selection enumerates every feasible state under estimated demand. The explicit future oracle measures regret only. Training used 256 independent synthetic instances, then eight pilot seeds and 64 fresh evaluation seeds across 21 conditions. Checkpoints contain 816,832 feasible states in aggregate across 1,344 problems, represented by counts and selected masks.
+4. **Mechanism tests.** After a null lookahead result, new seed blocks tested when complementary additions both fit, then stressed variable prices, duplicates, ties and oversized records. The [pair bound](synthetic/CERTIFICATE.md) reproduced exhaustive two-action trajectories in all 192 sparse stress cases. The [total variation extension](synthetic/TV.md) tested demand uncertainty on 64 further seeds. The [controlled report](synthetic/README.md) includes exact examples, test commands, failure logs and runtimes. Abstract prices and perfect fact identity limit extrapolation to language.
+
+## Chronological LoCoMo and archive checks
+
+The input manifest passed verification. [Regrading](src/prior.py) recovered the seven headline rows and checked delivery judgments, prefix costs and aggregate scores for [69 archived configurations](tables/prior.csv). This validates replay of saved outputs. It cannot establish the correctness of a semantic label. Earlier private checks in `locomo_discovery/tests/REVIEW.md` independently replayed 736 BM25 rows, checked 228 complete prefix tokenizations and aligned 1,793 query indices. The earlier random-order control retained 99.54% complete raw support and delivered only 0.53% at 256 tokens. The earlier masked perturbation test correctly separated eight sufficient, eight incomplete and eight contradictory cases, including removed details, date changes, swapped actors and a cancelled plan.
+
+The [three-session pilot](tables/pilot/summary.csv) used history 41, a 1,000-token storage limit, BM25 and 11 eligible positive questions. The density policy stored 8 complete cases and delivered 6 at 256 tokens for raw, versus 7 and 5 for event. The event state used just 514 tokens, so it offered little pressure on admission. A dynamic-program backtracking assertion and a later test import failure were corrected and the affected tests passed on rerun. The [local tests](tests/dp.py) compare the selector with exhaustive subsets, check a conflicted alternative and verify reversible packing.
+
+Histories 26 and 30 determined the [policy selection](design/selected.json). Seven previously exposed histories then supplied 202 updates and 1,001 positive questions. Only the serialized prior state and current input enter each update. Retrieval sees the question and deployed state. The grader uses separate witness sets for unchanged records. A complete route requires every supporting group needed by that route, with no conflicting witness for its atoms. An uncontested alternative suffices. The scorer stops before the first overflowing record. Storage includes metadata and persistent search keys are charged separately in deployment bytes.
+
+### Additional blinded review
+
+[Review code](src/recheck.py) hash-selected eight positive questions per history and shuffled 256-token deliveries from three 3,000-token event policies using hybrid ranking. AI reviewers saw reference needs, dates and delivered records in source order, with method and cached verdict hidden. The [168 comparisons](tables/checks.csv) cover just 56 distinct questions.
+
+| Cached verdict | Reviewer complete | Reviewer missing | Reviewer conflict |
+|---|---:|---:|---:|
+| Complete | 41 | 2 | 0 |
+| Missing | 2 | 117 | 3 |
+| Conflict | 3 | 0 | 0 |
+
+Binary agreement was 161/168 (95.83%). Three-way agreement was 158/168 (94.05%). All seven binary discrepancies came from four questions. Three involved the same disputed chronology across policies. The reviewer credited an explicit valid statement despite an additional incompatible date, while the grader suppressed the conflicted premise. Three other cards split missing versus conflict on a wrongly assigned purchase object. These judgments measure agreement on a narrow delivery sample. They share reference premises, many repeated records and possible model biases. There was no human adjudication or independent validation of every full state. Small method differences remain uncertain.
+
+## Bridge to natural evidence
+
+The separate [offline certificate audit](synthetic/NATURAL-LOCK.md) fixes resident records and possible additions independently of questions. It uses actual MiniLM orders and reference witnesses solely to check the inequality. No violations appeared in 83,328 hypothetical pair actions across 168 scenarios. This oracle cannot be used by a deployed writer. For transfer, [LongMemEval-S](transfer/REPORT.md) supplied 420 clock-eligible positive histories and [HotpotQA](tables/hotpot_summary.csv) supplied 7,404 evaluable validation examples after one missing-support exclusion. They test co-retention and delivery of marked messages or sentences. These positional proxies cannot certify semantic preservation.

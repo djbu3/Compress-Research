@@ -1,0 +1,9 @@
+# Secondary reading limits
+
+One model agent read the three packets separately by numbered card, blinded to method keys, other reviewers and scores for these cases. It knew the broader research question and prior aggregate trends. Similar cards were recognizable within histories. This is a contextual model judgment with no source verification or human certification.
+
+I accepted a complete alternative or a sufficiently clear paraphrase. I used the displayed reporting dates and avoided inferring adjacency, event dates or recency from row order. I marked ambiguity M, including unspecified counts, unstated motives, strengthened preferences such as especially to favorite, and a dated report of finishing a book with no indication of how recently. General affection for pets does not single out turtles. A prior no-pets report need not conflict with later adoption. No direct incompatible active conflict was evident.
+
+Borderline positive decisions include Tim adding the city after hearing its offerings together with John's invitation to help plan, trying yoga for the stated purpose plus a pose, missing family hikes with a dog for the general trail alternative, and purposeful weekly meetings for a weekly aim. I did not infer that family hikes were peaceful from a separate statement about nature generally. A weekly routine asserts stronger regularity than an aim, so the positive grade there covers the requested purpose and frequency only. These readings could vary with a stricter rubric.
+
+I later read 50.txt under the same conditions. I accepted a past-tense accident reported as on Friday with one unambiguous reporting date as the previous Friday. A week-relative purchase with a competing full date in the same record was ambiguous for month assignment in card 7. The conflicting-looking second date has no clear function, so I used M there. I did not treat a photo of a film poster as a preference.

@@ -1,0 +1,13 @@
+# Decision log · 13 December 2026
+
+Times below are UTC. [Commands](COMMANDS.md) and the individual lock files distinguish predictions made before inspection from explanations developed later.
+
+* **10:02–10:07.** Verified the prior private archive, reconciled the old retrieval branch, reused upstream prompts, records, evidence decisions and logits. Chose to investigate dependence among retention decisions. Preserved the prior projects.
+* **10:08–10:12.** Tested the pilot, fixed a failed DP reconstruction assertion before using the optimizer, and ran development. No new event policy passed the two-point rule. Kept diversity as the comparison control. Retained exact, shuffled and reversible variants as diagnostics.
+* **10:12–10:18.** Launched the seven chronological comparisons, 12-seed priorities and hidden-state interventions. The initial LongMemEval-S pilot disagreed with an exact expectation. Preserved that failure and increased Monte Carlo precision with fresh antithetic tapes.
+* **10:18–10:23.** Separated survival from higher-ranked competitors. Scored an unopened HotpotQA validation file after locking predictions. Fixed an import shadow in the test harness. Extended the single-route probability calculation to alternatives and contradictions. The independent validation uses sentence annotations.
+* **10:23–10:28.** Verified conditional cost and full-budget identities. An attempted remedy that interleaves dates helped leading items but damaged buried hits. The simple rule remained preferable. Finished the earlier exposure and lifetime replays. The independent AI check changed the ordering on a small policy contrast.
+* **10:29–10:37.** Ran the matched cross-encoder on capped states on the personal Spark. Reran warm single-query inference independently. All nine order disagreements among scored live cases preserved their binary verdict. Paired retrieval had more room to improve when more evidence survived. Applied the same physical codec to all candidate payloads.
+* **10:38 onward.** Built the private input projection, reran table checks from an isolated copy and added control results on two alternative search methods. The first portable test copy lacked the audit directory. Restoring it produced a clean 21-table match. Interactive checks exercised the selector states. No new public commit or release.
+
+**Decision.** Preserve the existing dated-event default under scarce text. Favor the reversible archive when fidelity and availability allow it. The new contribution is a testable explanation for apparently contradictory results, with one independent transfer of the mechanism. The proposal for a better semantic writer remains unvalidated.

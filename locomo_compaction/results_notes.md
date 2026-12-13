@@ -1,0 +1,34 @@
+## How to interpret preservation
+
+Neither approach reached full preservation. JG charged one row per historical line, even if that line contained several propositions. Atoms in the current session were model descriptions with cited turns. JG's initial call also generated merge alternatives. In JS and C2 the LP priced that provisional matrix. Greedy used newly covered rows per measured incremental line cost. Screening removed clear conflicts, then one bounded audit wave allowed up to two batches of twelve. The final pool admitted only passing edges or exact identity of unchanged historical lines. Fallback for a failed joint output or direct proposal retained the previous state and appended whole dated source turns where possible. When an F matrix failed, JG preserved admitted content and added dated excerpts for uncovered turns without crediting those excerpts as audited coverage. The B version used uniform maximum coverage, greedy in JG and integer optimization in JS, then enforced the exact token limit.
+
+In F, JG had audited full cover in 20/202 updates. It lacked cover in 168 and had 14 invalid joint outputs. Among the 20 covered updates, only two of the selected states fit 1,000 tokens. In B, JG covered the complete operational matrix in 3/202 updates. It used lossy coverage 164 times and the invalid-output fallback 35 times. The 164 partial selections missed 2,303 operational rows including 1,882 current rows. A different feasible wording could exist. These results do not prove a general storage lower bound. Direct methods have no matrix certificate.
+
+The direct B1 cap prompt produced 164 oversized proposals in 202 updates. Its fallback appended a complete turn on only eight of those occasions. B1p exceeded the cap 43 times and appended on 12. The frequency of unchanged state helps explain why keeping nearly all previously acquired target facts is compatible with poor final recall and poor acquisition.
+
+The broadest offline check is the frozen independent [source panel](ledger/README.md). Each history contributed six targets per chronological third, including three from the final update. Only full entailment counts. Historical survival uses the preceding state's recovered targets. Other full-chain intervals were not independently judged. Elementary dates, relative time, names, intent and qualifiers matter. An earlier report of a recurring attitude can satisfy a later undated target, so measured acquisition is recoverability of the designated panel, not necessarily newly learned content.
+
+Reviewers were separate Codex agents, with one reviewer per conversation and arm identity hidden. Formatting can suggest a method. They supplied line references for full recoveries and checked the first testable assertion on up to four sampled endpoint lines against source history. This sample is thin, especially for a two-paragraph digest. No human gold labels or duplicate adjudication were available. For example, the reviewer credited eagerness to hike with dogs as evidence of looking forward to a trip with a dog in conv-44. That borderline judgment was kept. The [A](blind/eval/reviewer_A/REVIEW.md), [B](blind/eval/reviewer_B/README.md) and [C](blind/eval/reviewer_C/REVIEW.md) notes document prior exposure, effort and uncertainty. Unmetered Codex review is separate from all measured Spark calls.
+
+## Six endpoint examples
+
+The positive cases below are independent memory checks. The failures came from the reverse audit. The [retention rows](blind/eval/fact_audit.csv), [claim checks](blind/eval/claim_audit.csv) and [session files](inputs/) provide full passages. Dates in stored lines ordinarily indicate a report and do not automatically date an event.
+
+|Outcome|Source|What persisted|
+|---|---|---|
+|B1 capped retained the result and time|conv-43 D5:2, “Last week I had a crazy game … We won it by a tight score.”|“9 August, 2023: John confirms winning tight game last week”|
+|JG capped retained relative time|conv-44 D28:1, “Last Friday I took my fur kids to the pet salon”|“22 November, 2023 Audrey took her dogs to the pet salon on Friday”|
+|JG capped retained a collaboration|conv-50 D10:12, “I've been working on some cool music collaborations with Japanese artists”|“7 July, 2023 Calvin is working on music collaborations with Japanese artists.”|
+|B1p invented a precise day|conv-42 D1:3, on January 21, “I won my first video game tournament last week”|“18 Jan 2022: Nate wins first CS:GO tournament”|
+|B1 capped converted intent into completion|conv-49 D1:4, “decided to get it repaired and sell it”|The car “was repaired before being sold.”|
+|B1 capped reversed the gift|conv-50 D4:24–27, Calvin received a necklace and showed it to Dave.|“Calvin gifted Dave a diamond pendant necklace from another artist”|
+
+## Why the extra stage was pruned
+
+The [pilot](PILOT.md) and [controlled tests](ABLATIONS.md) isolate mechanisms. C2 retained more capped pilot targets than JS (32 versus 23 of 103), but used 721 versus 506 stored tokens and lost on the nine early QA questions. B2 doubled the direct generation calls with no pilot QA gain. The pilot was repeated after malformed audit replies. The failed version is archived separately.
+
+On nine identical Stage 1 inputs, lexical topic grouping S2, individual pricing D2 and group pricing C2 each generated 18 actual alternatives under the same allowances. C2 missed 45 of 243 operational rows compared with 44 for S2 and 43 each for D2 and JS. It used 4,122 total stored tokens across updates versus 4,301 for S2, 4,120 for D2 and 4,213 for JS. Relative to JS, the 91-token aggregate reduction cost 5,980 additional maintenance tokens. The trials used token overlap weighted by inverse document frequency for relatedness, with prices used only for ranking. They cannot isolate the effect of showing numerical prices to the model. No conditional trigger was established.
+
+Exact selection matched greedy's cost and row count on all nine common prefix matrices, all 57 usable capped development matrices and all 167 usable capped evaluation matrices. Only 65 of the latter 167 selected identical sets. This is a fixed-matrix diagnostic. Different ties, model responses and histories can change future QA. No seven-history end-to-end JS or C2 comparison was run.
+
+V3 cut verification tokens by 26.8% (36,491 to 26,712) and requests from 25 to 16 against V0 on the nine frozen pools, with 17 more missed rows. Against independent blinded local review, V3 still fully admitted 43/109 invalid candidates and only 49/99 admitted edges met the combined source-and-coverage criterion. V1 flat tags admitted 107/109 and V2 structured signatures 80/109. The all-candidate Qwen reviewer also made errors. Many candidates had incorrect source pointers, so this local test and the whole-history endpoint claim test have different denominators and meanings. No speedup against the unavailable legacy service can be claimed.

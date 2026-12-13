@@ -1,0 +1,7 @@
+# Reviewer C · retrieved passages
+
+I read all 48 cases for conv-42 and conv-43 on December 13, 2026, about 04:04:53–04:05:45 UTC. I used only the passages under each separate item. I required complete uncontested support for a route, including every conjunction. An explicit conflict with a required fact would warrant C if no route succeeded. I found no such conflict. A different event does not preclude the requested one. The validator accepted 24 judgments per file.
+
+I treated standalone date prefixes as report dates. Reporting a prior action can leave its month unresolved. An obvious extra letter in a game title was compatible with its identity. In conv-42 item 3, accepting an invitation to hike with Joanna supported her invitation even though Nate also proposed hiking. In conv-43 items 9 and 11 the fragment has no named trip planner. The connection to John leaves a plausible reading, but separate ranked fragments cannot supply an omitted subject without a link. In item 22 the strong positive attitude was clear but the particular appraisal applied to the basket and crowd.
+
+This was a separate reading by one model-based reviewer with earlier exposure to related data and masked memories. Independence is procedural. Each item was assessed on its own text, without consultation of earlier judgments, questions, source histories, method identities, rankings beyond the supplied passage order, or other results. Ambiguous phrasing remains a limitation.

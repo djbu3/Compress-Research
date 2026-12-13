@@ -1,0 +1,14 @@
+# Memory writer loss study
+
+Start with [the decision](FINDING.md) or open [REPORT.html](REPORT.html) locally. The report contains an offline chart, numerical results, formalization, diagnostics, literature check and reproduction guide. See [the commands](COMMANDS.md) to rebuild from the sealed model outputs. No network service or GPU is required to recompute the evaluation.
+
+**Private research archive.** It contains benchmark dialogue, questions, original reference answers, judgments, full model prompts, generated memories and failure traces. Do not publish this folder. The public repository and earlier experiments remain untouched.
+
+## Data map
+
+* [Policy definitions](EXPERIMENTS.md), [mathematical argument](MATH.md), [paired differences](tables/pair_paired.csv), [full grid](RESULTS.md), [work](tables/work.csv) and [live calls](tables/live.csv).
+* [Individual decisions](tables/pair_queries.csv) use a history and question index. The ten grade positions are full, k = 1, 3, 5, 10, 20 and budgets 128, 256, 512, 1,000. E indicates a supported complete path, C an unresolved conflict, M insufficient evidence. Foil E means the adverse claim is supported. The questions and sufficient sets are in prior/inputs/frozen/audit/sets. See [the signed witness remapping](src/views.py).
+* out/pair/H/POLICY.gz and out/dense/H/POLICY.gz are JSON lines. The first line holds summary records. Each later array contains question index, polarity, category, first eligibility, grade string, fractions, nine prefix lengths, nine token counts, first complete support and contradiction ranks by premise, then ranked record positions to the largest requested prefix. Positions are zero-based. Prefix lengths exclude the full grade. [Lifetime](tables/life.csv) records one grade per eligible update.
+* traces/H/POLICY.jsonl.gz stores chronological deltas, previous and new SHA-256 checksums, purchased positions within the incoming pool, spend, size, elapsed CPU time and logical verification charges. Concatenate deltas then call memory.unpack to restore the state. Candidate indices and hashes are research instrumentation. The published deployment size charges only the payload and essential retrieval keys.
+* gpu/writers2, gpu/jobs, gpu/labels and gpu/score hold the new raw calls and reranking cache. The prior directory contains the strictly necessary subset of the earlier archive plus supporting provenance and scripts. [Hashes](research/prior.sha256) identify its files. No model weights are included.
+* [Direct review](tables/direct.csv), [independent cards](tables/audit.csv), [displacement](tables/intervention.csv), [per-claim scores](tables/fact_transfer.csv), [per-turn predictions](tables/predict_turns.csv) and [offline opportunities](diagnostics/OPPORTUNITY.md) explain the distinctions between detecting loss, restoring evidence and delivering it.

@@ -1,0 +1,24 @@
+# A test for whether a memory benchmark can detect order errors
+
+**Decision — pursue an evaluation study at small scale.** The current evidence supports a controlled diagnostic, a negative transfer result and an exact bound. It does not warrant a new training campaign or a submission claim.
+
+## Closest work and possible contribution
+
+[Hayashi and Shimbo](https://aclanthology.org/D19-1246/) show how commutative representations can collapse distinct orders. [Jiang et al.](https://aclanthology.org/2023.eacl-main.232/) address spurious paths. [THESEUS](https://arxiv.org/abs/2609.14528) explicitly contrasts path and endpoint measures. [Database witness minimization](https://arxiv.org/abs/2311.18157) and [intent diversification](https://www.microsoft.com/en-us/research/publication/diversifying-search-results/) already provide the language of smallest witnesses and uncertain demands. [Nguy](https://arxiv.org/abs/2608.18448) studies full supporting evidence under comparable budgets. The [focused review](research/ORDER_RELATED.md) gives stronger precedents and qualifications.
+
+The narrow idea is to report how much of a nominal retrieval benchmark **could reveal an order error at a given cost**. Pair requests that a specific representation confuses. Establish all acceptable support sets independently. Measure the fraction whose two witnesses each fit but no common witness fits. Separately stratify by whether reversing the chain preserves the destination. For our exact count collision, at 80 tokens this fraction is 100%. At 128 it falls to 30.28% by equal history weight. Beyond the largest union cost it is zero. This combines established ideas. Uniqueness is unverified.
+
+## What a skeptical reviewer should ask
+
+* The mirror template was constructed to force an exact count collision on a small fixed ontology. A normal order-sensitive model may have few such collisions. Do naturally occurring personal-memory questions admit meaningful paired alternatives at all?
+* The hidden split changes both graph structure and vocabulary. A supplied grammar solved the easier setting. An ordering rule failed to recognize the new synonym. A data construction that makes either endpoint invariant or always different is artificial.
+* The experiment fixes history length. The retention target is the set of observed tuples. There is no loss budget, noisy extraction model or authentic self-improvement loop. Real memory costs, especially dense indexing, can grow much faster. Only the text walk had a valid natural adapter, and that intervention failed transfer.
+* The budget formula is elementary and the predicted-path optimizer uses estimated probabilities. Larger optimization gains could simply reward a better calibrated model. The adaptive screen, 24 graphs, one frozen fit and repeated templates do not establish population-wide generalization.
+
+## Next experiment and stop rule
+
+1. Before selecting a new corpus, freeze three crossed axes. Use commuting versus rewired roles with identical names, nested versus possessive queries holding topology fixed, and same versus different unions at matched standalone cost. Include a synonym known only in an independently specified test grammar. Fit a token-order-sensitive linear feature model, an equal-parameter shuffled-order control, and a small sequential network. Predict a gap only inside the individual-fit and joint-infeasibility interval. Reuse the current seed schedule on development, with independent seeds and a new generator author for testing.
+2. Blindly sample a fresh set of natural two-link requests. Have two independent readers construct the swapped question and alternative dated, polarity-sensitive support, flagging incoherent reversals. Report the eligible fraction before measuring any retrieval model. Drop a natural prevalence claim if fewer than 20 of the first 100 sampled items yield valid, distinct, auditable pairs. This threshold is proposed, unrun.
+3. Compare BM25, a current order-sensitive dense model, cross-encoder and a learned path decoder at the same emitted-token charges. For exact collisions test the bound. For noncolliding representations measure actual common rankings and paired confusion. Include an ablation that deliberately hides order and one that can see order. Keep discourse anomalies, modality and recall of ordinary requests as controls. Promote larger experiments only if an advantage of at least two points over the best like-for-like control replicates on two fresh domains with positive paired lower bounds, no storage regression and a documented latency budget.
+
+The frozen 46-system run plus diagnostic cost 73.66 seconds for 24 histories. A same-shape four-cell rerun would cost about 295 seconds on this CPU at today's throughput. A new generator, training, a dense encoder and manual annotation have unmeasured costs. There has been no large-model or DGX training in this round.

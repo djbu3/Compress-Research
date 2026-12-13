@@ -1,0 +1,28 @@
+# Predicting an omission and repairing evidence
+
+Let H be the live store before an update, U the incoming session and D its event draft. Actions S append a subset of attributed turns or independently written claims from U. The resulting store is M(S). The incoming dialogue disappears after admission. Future demand Q and the factual support a future reader will need are unknown. The evaluator can later observe demands. The policy cannot.
+
+For each demand q, let P(q) be alternative sufficient sets of required propositions. A proposition holds if at least one complete supporting witness group is present and no incompatible group is present. Let F(q,M) equal one if some path in P(q) holds in full. Let G(q,M) evaluate that same predicate on records returned by a fixed question-only ranker under a token budget. A prefix can omit contradictory records, so also report the joint success F times G. More storage alone need not improve G. Reporting both uncoupled outcomes preserves comparability with the archive.
+
+## The decision variable is the addition
+
+For a particular addition i and current choice S, the expected marginal change in F is exactly
+
+    E[F(q,M(S+i)) − F(q,M(S)) | H,U,D]
+      = Pr(unsupported → supported) − Pr(supported → unsupported).
+
+The same identity holds for G and FG. It follows by splitting into the four binary transitions. Let L be a *true* local omission and Y an eventual successful repair. Even when repairs require L, the first probability equals Pr(L) times Pr(Y | L). If a proposed line may introduce a conflict, its expected gain has a second, negative term. A model that predicts a checker flag estimates a further noisy proxy. If Pr(Y | L) is constant and there are no harms, equally priced single-action choices can be ranked by true omission probability. That is a strong sufficient condition. A local verifier can miss a useful detail, an apparent gap may be filled later, or a needed detail may only be understandable together with surrounding dialogue.
+
+For example, suppose two equally costly additions have omission probabilities .9 and .4. Conditional on an omission the probabilities of resolving a future need are .01 and .8. Expected gains are .009 and .32. Even perfect knowledge of the first probabilities can select the wrong action. As the first conditional probability goes to zero, the guarantee relative to the second goes to zero. This is an elementary counterexample, with illustrative values. It does not establish which conditional probabilities occur in the real data.
+
+A probability and a number of omissions differ as well. Given independent omissions with probabilities p_j, the probability of at least one is 1 − ∏(1 − p_j), whereas the expected count is Σ p_j without any independence assumption. The probability saturates even as the count increases. Both ignore attribution, ambiguity and whether the remaining premises are available. In the two-action case where one premise needs each action, F(∅)=F({a})=F({b})=0 and F({a,b})=1. This violates diminishing returns. A third record carrying a date conflict can then reduce utility. These observations rule out a general justification for sorting by p or p per token. They do not show that a particular optimizer must perform well.
+
+## Testing that distinction
+
+E3 estimates the probability of a positive teacher flag. The retrospective diagnostic identifies every turn which, by itself, completes at least one endpoint miss on the exact inherited evidence graph. It then checks the signal before and after dividing by √(cost+8), within session, and within exact cost. This is a diagnostic of one sufficient action, with one positive even if a line resolves many demands. It omits complementary benefits. The full-policy experiment also counts all gains, multi-line gains and losses.
+
+A second diagnostic maximizes the number of distinct single-line opportunities affordable together. Within each session enumerate affordable subsets of the eligible lines. Across sessions keep a state for each set of already covered demands having multiple possible single-line witnesses. Store the largest count of covered one-witness demands at that state, breaking ties by lower total cost. Combine sets by union. This is exact for the restricted coverage objective by induction. Equal states have the same future options and one-witness demands already counted can never reappear. It can grow exponentially in the number of repeated demands and local candidates. Explicitly regrade the chosen records for potential conflicts. See the exact decomposition, shared masks, and recomputed final grades in [the diagnostics](diagnostics/OPPORTUNITY.md). The witness-based choices use future labels. Their role is to check that potentially useful repairs actually fit together, never to estimate deployed performance.
+
+## What to learn next
+
+A concrete alternative training target is the signed change in recoverable propositions or short combinations after a local repair, with independently checked damage. For synthetic graphs, draw demands from the graph generator before writing and separately sample paraphrases and competing events. Generate a draft, intervene on a randomly chosen supported correction, and record F and FG transitions against the known graph. Estimate conditional value with a length-only control and a small risk model. Keep views of the same graph in one split. Include actions with distinct antecedents, disambiguating context and corrected dates. This estimates value under that synthetic demand law only. No benchmark questions may enter this process. Test transfer on newly collected histories before interpreting the score as general memory value. This is a proposed experiment.

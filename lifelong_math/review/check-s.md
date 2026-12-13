@@ -1,0 +1,7 @@
+# Blinded review of packets 47–49
+
+An AI reviewer read only each card’s NEED, delivered records and dates for these judgments. Prior numerical work on aggregate results and bit masks means this is procedural masking. This is an additional model review, with no human adjudication. An explicit complete alternative suffices. Repeated cards are dependent observations.
+
+- 47 #2 only gives a plan to play RPGs. Excitement is absent. #3, #12 and #22 give charity work without specifying supply of necessities. #7, #14 and #16 fully support the beach alternative independently of any later changes in dog count.
+- 48 #1, #14 and #18 have a dated object substitution. The record puts the pet in the role of purchased object, with aquarium as a modifier. I counted this as conflicting event content. Under a strict logical denial rule it would be missing, since a second purchase remains possible. #3, #15 and #24 support the January alternative directly, though the extra June pet purchase creates a conflicting chronology. #6, #10 and #19 lack fresh pastries. #21 omits judgments.
+- 49 #2, #4 and #7 give enthusiasm for photos without establishing active travel. #6, #8 and #10 omit immediacy. For #11, #18 and #22 the internal May 19 date is a Friday and does not establish that Jasper was a weekend trip. For #12, #15 and #21 a change to walking habits and a later morning walk leave the onset of regular walking uncertain. #19 records a recommendation and reduced consumption without assent. #14 and #24 explicitly attribute all three exercises to Evan.

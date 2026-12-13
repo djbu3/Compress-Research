@@ -1,0 +1,83 @@
+# Where a writer-loss experiment could add evidence
+
+Literature check on 13 December 2026. E0–E5 refer to the proposed experiment families. This is a focused update to the earlier mathematical review. The paper results below are authors’ reports. They have different units, reward models, eligibility rules and memory access assumptions. None of their numbers extend our results table.
+
+## Main judgment
+
+A broad claim of inventing omission prediction, proactive repair or memory self-improvement is untenable. The question worth testing is narrower. **Can supervision from one writer’s actual omissions teach a cheap policy to preserve more supported evidence than equally expensive rules or indiscriminate additions, before the source is discarded?** A stronger claim would require improvement from failure-directed sampling over an equal amount of fresh, independently sampled synthetic supervision. Test both at the same persistent storage and retrieval budgets. Compare runs at the same generation and verification allowance as a separate control.
+
+Three particularly close comparators clarify the timing.
+
+- [Zou et al., ACL, July 2023](https://aclanthology.org/2023.acl-long.798/) supply omission labels at dialogue-utterance level in OLDS, train omission detection, and show that giving the summarizer **gold** omission labels helps recovery. This is direct precedent for E2 and E3. The remaining issue is the realized benefit of imperfect decisions on individual, attributed facts under persistent storage costs.
+- [Kang et al., arXiv, 20 July 2026, v2 July 21](https://arxiv.org/html/2607.17545v2) learn when to keep, merge, abstract or rewrite from features available before generation, with held-out harm calibration. Their Offline Abstraction-Safety decision takes place at **query time**, using question type and a context budget. A writer has to protect facts before seeing the future question and can permanently lose its source.
+- [Yu et al., WhenLoss, arXiv, 23 May 2026](https://arxiv.org/abs/2605.24579) diagnose larger write than retrieval gaps in four of six LongMemEval baselines under their default margin. They use a fixed reader with different evidence access, then predict future questions to compress at write time. A direct semantic test of raw source versus stored evidence removes reader dependence. Their decomposition does not validate any particular percentage from our archival verifier.
+
+## Comparisons by intervention
+
+| Stage | Closest other work and reported result | Implication for a fair test |
+|---|---|---|
+| E0, event baseline | [Kyrkewood, The Sleeping Agent, arXiv, 12 Aug 2026](https://arxiv.org/abs/2608.11775) finds a LoCoMo disparity between temporal and other tasks and changes retention of temporal expressions through an explicit prompt intervention. | Count the right date attached to the right event and subject. Copying a report timestamp or adding more dates can inflate a surface score. |
+| E0, layered alternative | [Gupta et al., Findings IJCNLP-AACL, Nov 2026](https://aclanthology.org/2026.findings-aacl.218/) report complementary episodic and relational stores on LoCoMo and LongMemEval-S. [Edogun et al., arXiv, 6 Nov 2026](https://arxiv.org/abs/2611.09807) compare atomic compaction with raw retrieval. The QA advantage weakens when adversarial questions enter. | Compare the atomic store, a fixed event-plus-atom mixture and matching extra raw text. Charge for both stores, their keys and indexes. Judge positive evidence and adversarial errors separately. |
+| E1, type rules | [Kwon, FACTWASH, arXiv, 4 Aug 2026](https://arxiv.org/abs/2608.03372) detects rewrite damage to source qualifications. Explicit negation is easier for rules than hedging and attribution. [Zerhoudi et al., arXiv, 24 Aug 2026](https://arxiv.org/abs/2608.22752) use type-specific retention for agent instructions over repeated compactions. | Strong controls protect speaker, modality and polarity in addition to names and numbers. Check whether the protected span remains interpretable. Rule retention in instruction files is a different target from conversational claims. |
+| E1, typed records | [Trukhina and Vashkelis, Context Codec, arXiv, 17 May 2026](https://arxiv.org/abs/2605.17304) formalize commitments with provenance, risk, conflict and fallback policies. | Typed facts and explicit risk alone are established ideas. Charge for provenance and test the extraction stage independently. |
+| E2, verification and repair | [Gupta et al., AUTOSUMM, ACL Industry, July 2025](https://aclanthology.org/2025.acl-industry.35/) combine coverage tracking, multiple consistency checks and human feedback in banking conversations. [Anand et al., MEMOIR, arXiv, 5 Nov 2026](https://arxiv.org/abs/2611.07631) screen merges offline, then use post-answer attribution for retrieval. They report 1.42% active-store reduction from gated merging. | A consistency check evaluates assertions made. Also look in the opposite direction for omitted source facts. Separate verifier cost and retrieval changes. Zero apparent losses in a small sample would still permit nonzero risk. |
+| E2, missing dependencies | [Min and Song, ReMEMBER, arXiv, 10 Aug 2026](https://arxiv.org/abs/2608.09043) identify unresolved dependencies of the current dialogue window and refine retrieved historical chunks. [Ye et al., Auto-Dreamer, arXiv, 20 May 2026](https://arxiv.org/abs/2605.20616) learn an offline consolidator with access to provenance-linked source trajectories. | Both motivate recovering missing support. Their access to earlier source material makes them unsuitable for direct numerical comparison with a writer that has discarded it. |
+| E3, cheap detector | [Benouaklil et al., INLG, Oct 2026](https://aclanthology.org/2026.inlg-long.77/) evaluate an embedding-density detector under graded deletions before French clinical summarization. They report Spearman 0.48 and about 573,000 FLOPs per document pair. | A document-level risk score can triage inspections. Demonstrating which fact to add calls for localization and a separate check that the proposed addition is true. |
+| E3, learned writer | [Yan et al., Memory-R1, ACL, July 2026](https://aclanthology.org/2026.acl-long.583/) train memory operations and answering with 152 QA pairs. [Fei et al., Hy-Memory, arXiv, 15 Oct 2026](https://arxiv.org/abs/2610.22196) use distillation over policy-written states, fine-grained probes, attributed rewards and over-storage controls on a 30B-A3B writer. | Both optimize answering. A lightweight repair selector trained by direct factual supervision should be evaluated in terms of supported additions per verification call, byte and token. Calling it a trained generator would require updating the generator itself. |
+| E4, generating training conversations | [Maharana et al., LoCoMo, ACL, Aug 2024](https://aclanthology.org/2024.acl-long.747/) generate dialogue grounded in personas and temporal event graphs with human editing. [Perera et al., AgenticAI-DialogGen, arXiv, 14 Apr 2026](https://arxiv.org/abs/2604.12179) use knowledge graphs, personas and topics to synthesize conversations and training QA. | Graph-generated dialogue has direct precedent. LoCoMo tests transfer to another graph-based, human-edited distribution. It cannot alone establish transfer to naturally occurring dialogue. |
+| E4, summary supervision | [Song et al., FeedSum, NAACL, Apr 2025](https://aclanthology.org/2025.naacl-long.38/) compare supervised and preference learning from synthetic feedback about summary completeness, faithfulness and concision. | Evaluate with independent labels. Shared feedback and evaluation errors can be learned. A generator’s proposed graph can include latent facts the conversation never conveyed. |
+| E5, directed curricula | [Yang et al., CoEvolve, ACL, July 2026](https://aclanthology.org/2026.acl-long.1055/) turn forgetting and uncertainty in trajectories into new environment-verified tasks for AppWorld and BFCL. [Zhang et al., MemSkill, arXiv, 2 Feb 2026, v3 Nov 6](https://arxiv.org/abs/2602.02474) review hard and incomplete memories to improve learned memory skills. | Failure-guided data generation and memory evolution already exist. Test whether directing a fixed synthesis budget at previous writer errors improves independent evidence preservation over uniformly drawn data. |
+| E5, proactive repair | [Lu et al., MemDream, arXiv, 28 Sep 2026](https://arxiv.org/abs/2609.34545) use three agents and GRPO to probe, diagnose and repair a memory graph offline. They report a 4.5-point LoCoMo answer F1 gain. | The differentiator to test is the value of direct evidence supervision before deleting source text, with no question simulation or answer reward at deployment. Record the costs of any offline teacher. |
+| E2–E5, time and reliability | [Patel, Supersede, arXiv, 25 Jun 2026](https://arxiv.org/abs/2606.27472) isolate stale-value failures on LongMemEval. [Godbole and Jia, Findings ACL, July 2025](https://aclanthology.org/2025.findings-acl.1175/) find disagreement among factuality measures on 11 datasets, including biases against paraphrased and distant evidence. | An appended correction can leave a false value active. Independently audit duplicate, contradiction, and missed-repair rates by stratum. Preserve historical validity intervals when the truth changes. |
+
+## Identifiable claims and stopping criteria
+
+1. **Forecast or detect.** Predicting loss from current inputs and previous legitimate state alone is a forecast. Reading a newly produced event report before source disposal is post-write detection. Reading a generated atomic alternative incurs its generation cost even if it is never saved. Label predictions at their actual unit, such as turns or atoms.
+2. **Separate opportunity from decision quality.** For a source fact, let D mean absent or distorted in the report, A mean a correct addition exists in the available pool and S mean the policy selects it. The fraction of losses recovered by additive repair is at most P(A | D), with equality only if all available fixes are selected and sufficient. Estimate P(A | D) by sampling from the source, including facts that no writer proposed. A candidate-only audit can estimate precision within the pool but cannot recover this denominator.
+3. **Estimate benefit, including harm.** Let G be supported new evidence and H a newly introduced error. Maximizing omission probability alone can spend the budget on unrepairable or redundant cases. For isolated additions, compare predicted P(G | features) and P(H | features) against token cost. For complete-evidence outcomes rerun the whole decision. Two additions can be jointly necessary and compete with existing records in retrieval. Global gains do not follow from atom accuracy.
+4. **Test synthetic transfer.** Hold out event graph families, speakers, paraphrase templates and conflict patterns together. Score only rendered facts. Hide latent graph fields and gold links from the deployed selector. Train from actual writer errors separately from injected corruptions. For E5, use equal amounts of uniform extra data, random replay, and failure-directed generation with matched model calls, token counts and independent seeds. Test on frozen independent histories. One resampling step supports a claim about that intervention alone.
+5. **Reject easy explanations.** Compare against rule flags and length-matched random or novelty-based additions. Use the same retrieval index and budget. Verify the incremental gain when charging for side records, stale claims, latency and persistent bytes. An aggregate classifier gain without a downstream evidence gain is a negative result for repair. Independent AI review provides a cross-check. Human adjudication and unseen natural histories remain important before a publication claim.
+
+## Search record
+
+I searched public web indexes, including arXiv literature search and domain searches for ACL Anthology, OpenReview, GitHub, and Semantic Scholar. I checked the primary proceedings or preprint records for the papers cited here, and the OAS method section for its information boundary. Dates are proceedings months or arXiv submission dates. A preprint link makes no claim of peer review. The search is selective and cannot establish priority or exhaust newly uploaded work.
+
+<details>
+<summary>Search terms, including follow-up checks</summary>
+
+- `2026 predictive memory compression agents evidence loss write time retrievability self improvement synthetic data memory LoCoMo`
+- `2026 agent memory self-improving write policy learned failure-driven synthetic memory training loCoMo longmemeval`
+- `2026 language models "memory" "omissions" "compression" writer memory agent repair lost information synthetic data`
+- `2026 site:arxiv.org Agent memory write omissions predictive repair evidence loss learned write time supervision`
+- `site:arxiv.org memory graph synthetic longterm conversations generated event graphs training reinforcement 2026 agent writer`
+- `site:aclanthology.org omitted facts summarization missing content recall omission correction revising summary atomic statements`
+- `site:arxiv.org "memory" "write" "compression" WhenLoss memory loss predictive write learned agent memory 2026 synthetic write`
+- `site:arxiv.org omission detection prediction dialogue summarization omission error content recall summary 2026`
+- `site:arxiv.org memory "failure-driven" generate synthetic training cases curriculum memory management LLM language agents 2026`
+- `site:aclanthology.org 2026 memory long term conversational memory graph synthetic memory management benchmark LoCoMo training agents virtual characters`
+- `site:arxiv.org "memory" "synthetic" "with known" graph conversations temporal dialogues synthetic data long-term memory training generated persona dialogs memory benchmark`
+- `site:arxiv.org "memory" "adaptive" curricular synthetic training dialogue memory loss compression curriculum long-term evidence LoCoMo learned extract 2026`
+- `site:arxiv.org "detecting omissions" summarization missing utterances post-edit omissions dialogue summary editing 2025 2026`
+- `site:openreview.net "synthetic" memory conversations generating artificial histories training memory updates agents 2026`
+- `site:arxiv.org memory compression "write" "fact retention" omissions atomic facts memory before after conversation loss measurement recall`
+- `arXiv literature long-term conversational memory synthetic data graph generation agents multi-session benchmark cognitive memory`
+- `arXiv literature LLM context compression memory preservation omission information loss fact recall agent memory write-time policy`
+- `arXiv literature adaptive failure-driven synthesis training self-evolving curriculum agent memory`
+- `arXiv literature long term memory writing training synthetic datasets qwen memory agent reward information loss answerability consolidation`
+- `arXiv literature dialogue summarization utterance omission detection mitigating missing information synthetic training missing content post-editing`
+- `arXiv literature generating conversations from graphs designed context temporal event graphs synthetic long-term memory LoCoMo simulation benchmark persona graph`
+- `arXiv literature loss aware agent memory consolidation policies distill factual coverage structured loss information rarity predicted omissions risk`
+- `site:aclanthology.org "CoEvolve" "Training LLM Agents"`
+- `site:aclanthology.org "Evaluating Very Long-Term Conversational Memory of LLM Agents" 2024`
+- `site:aclanthology.org "AgenticAI-DialogGen" OR "memory" "synthetic dialogue" memory 2026`
+- `site:aclanthology.org "Memory-R1" OR "MemSkill" 2026 memory adaptive training agents`
+- `site:github.com omission detection OLDS dialogue summarization Zou factwash Kwon`
+- `site:aclanthology.org 2025 summarization omissions missing information correct iterative factual claims repair coverage 2025 atomic`
+- `site:arxiv.org omissions "dialogue summarization" omitted utterances detection post-editing recovery 2025 omissions`
+- `site:arxiv.org memory dialogues loss information detail structured residual verbatim preservation agent memory compression summarization conversational facts LoCoMo 2026`
+- `site:openreview.net graph long-term memory training memory agents synthetic dialogues "LoCoMo" memory writers self-evolving 2026`
+- `site:arxiv.org/abs/2611 LoCoMo compression memory write agent learn fact preservation omission feedback synthetic loss`
+- `site:arxiv.org/abs/2612 LoCoMo Agent Memory improve compression writing retention synthesis`
+- `site:semanticscholar.org OLDS detection omission memory summaries extraction synthetic dialogue 2026`
+
+</details>

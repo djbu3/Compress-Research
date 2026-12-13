@@ -1,0 +1,29 @@
+# What another experiment would cost
+
+## Measured here
+
+The [instrumented ledger](tables/resources.csv) covers 111 local invocations, including failed jobs, diagnostic controls and repeated validation. It sums to 3,612.07 user plus system CPU seconds, about 1.00 thread-hour against the 3-hour target. Peak individual process RSS was 749,920 KiB. The ledger excludes uninstrumented editing, data transfer, packaging, literature search and model-reader deliberation. Concurrent task wall times do not add to the experiment duration. The local screen used no paid inference.
+
+| Work | Measurement | Scope |
+|---|---:|---|
+| Capped comparison | 744.12 s wall | 756 trajectories including cached baselines, three rankers |
+| Random and grouped priorities | 866.25 s wall | 1,344 trajectories, hybrid ranking |
+| All-route exact delivery | 198.60 s wall | 7 histories × 3 streams × 2 encoders × 2 partitions |
+| HotpotQA | 307.79 s wall | 7,405 input examples, one malformed |
+| CPU representation intervention | 2,592 texts, 101,958 input tokens in 108 batches | 648 targets, incl development, no text generation |
+| Fresh Spark reranking | 971,352 missing scores, 57,164,470 model input tokens | 168.90 s batched processing, 65.01 s forward timing, max 411,375,616 CUDA allocated bytes reported by PyTorch |
+| Live Spark | 4,368 separate searches, 132,592 scored units, 6,761,496 model tokens | 24.11 s summed warm latency |
+| Entire Spark script | 206.70 s wall after script entry | GB10, PyTorch 2.13.0+cu130, Transformers 5.15.0, process RSS 1,801.2 MiB, network-disabled model run |
+| Isolated cached replay | 102.75 s wall | All 21 regression checksums matched |
+
+The only new neural forward passes were embedding interventions and reranking. New writer and semantic verification calls in the numerical runner were zero. The 168 new direct LoCoMo readings and the 36 LongMemEval-S readings used separate AI review work. Provider token and time counters for that work were unavailable. The recorded CPU regrade times are not a substitute for the cost of creating the original witness ledger. The archived [202-update costs](inputs/tables/report/maintenance.csv) include 223,429 event and 244,754 atom tokens, versus 971,329 for B1 patch and 2,479,680 total for uncapped joint generation including 579,529 verification tokens. Original model wall times came from different serving regimes. Do not convert those times to a model-speed ranking.
+
+## Proposed next study, unrun
+
+1. **Independent evidence.** Sample 60 new fully chronological conversations with at least 20 sessions and 25 independent answerable demands per conversation. Use a separate development pool. Before seeing systems, two readers specify minimum alternatives, contradictions and time scope. After locking those, mask system identity and score all four arms at 256 and storage. That is 1,500 demands, 12,000 arm-by-cut decisions, 24,000 independent readings plus adjudication. Timing for human work is unknown. Start with a 100-card throughput and disagreement audit. Stop if timing or evidence quality is infeasible. Preserve foil controls and register how to handle shared spans and ambiguous premise sets.
+2. **A practical challenger.** Against dated events, dated atoms and lossless retrieval, test event text with an exception copied from a turn containing a temporal, relational or modal qualifier the proposed report omits. Detect omissions from the arriving session only, freeze the rule using independent development evidence, replace a lower-priority line and charge all state. Include a random same-cost exception and a plain density alternative in development. Run at C=1,000, 1,500, 3,000 and 6,000, plus uncapped. Re-evaluate all stored strings. New acquisition, loss and mixed conflicts are co-primary diagnostics alongside preservation and B256.
+3. **Matched retrieval.** Freeze E5 singles and lexical pairs with up to 32 reranker scores. Use every k and B in the present protocol. The 60 × 25 × 4 × 5 grid has 30,000 requests per retrieval policy, up to 960,000 pair scores. At observed mean lengths and batched throughput this is about 167 seconds of uncached Spark pair processing. Also test a fixed-rank law against adaptive BM25. Fail the explanation if the map from observed multiplicity and forced cost to sign fails on the new conversations, with the metric and strata fixed before scoring. Use separate masks for testing versus any design estimation.
+4. **Generator scale and uncertainty.** At 1,200 updates the prior averages project to 1.33M event and 1.45M atom writer tokens at the original model size. The exception arm reuses the same event output. A second generator doubles call count. Token lengths and speed can change, so measure 20 sessions before committing. Compare smaller and larger generators on identical sessions, use three controlled seeds for a stochastic writer, and charge all revisions and checks. Scaling the local 756-trajectory comparison linearly by history count alone gives 6,378 s wall for 60 histories at the current method grid. This is a sizing reference. The proposed grid and machine will differ.
+5. **Decision and reviewer safeguards.** Bootstrap paired conversations, preregister a primary cap and a minimum improvement before opening the new test. Report uncertainty for both primary metrics and the fraction of candidate failures attributable to reading. For orientation, use n ≈ 7.84 σ² / δ² for independent paired history differences at a two-sided 5% level and 80% power. A hypothetical 8-point standard deviation and 3-point effect imply 56 conversations. Re-estimate from independent pilot data. The present seven are insufficient. Stop escalating generation if gains disappear under matched bytes, matched scoring workloads or adjudicated evidence.
+
+No additional resources were reserved and no external messages were sent.
