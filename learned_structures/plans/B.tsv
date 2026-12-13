@@ -1,0 +1,10 @@
+id	policy	reference	endpoint	delta_pp	hypothesis	next
+B01	ptrClass	cnn	exact	3	Local relation tag supervision plus the learned order bit solves compositional demands that pooled slots miss.	Does this require a larger readout?
+B02	ptrCopy	ptrClass	exact	5	Copying the tagged word instead of its class enables consistent reuse of renamed keys.	Will unseen words be tagged?
+B03	ptrMask	ptrCopy	exact	5	Masking training relations forces their location to be inferred from context.	Do asymmetric aliases erase the advantage?
+B04	ptrClosedMask	ptrMask	exact	-5	Same weights without the lexical channel collapse unfamiliar keys.	Does a classical symbolic copy rule match the gain?
+B05	ptrRandom	ptrMask	exact	-3	Masking an equal number of random positions cannot teach contextual role slots as efficiently.	Does it help robustness to syntax instead?
+B06	ptrForward	ptrMask	pair	-10	Removing learned reversal on nested phrases destroys double wins.	Does the effect concentrate on nested wording?
+B07	ptrGlobal	ptrMask	exact	-3	Read the tagger states with global heads to test whether the execution interface explains the benefit.	Do improved hidden representations alone help?
+B08	ptrCF	ptrMask	exact	3	Minimal-pair augmentation improves context-based role tracking.	Does uniform synthetic training already suffice?
+B09	ptrKeyRule	ptrMask	exact	-3	Simple unknown-word matching has no way to isolate a renamed key from distractors.	Is the gain specific to exact string identity?
