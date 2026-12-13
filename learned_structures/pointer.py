@@ -2,8 +2,8 @@
 from learn import *
 import re
 from dataclasses import replace
-variants={'ptrClass':'plain','ptrCopy':'plain','ptrMask':'mask','ptrClosedMask':'mask','ptrGlobal':'mask','ptrForward':'mask','ptrRandom':'random','ptrCF':'cf','ptrKeyRule':'mask'}
-def selected(k):return k not in ('ptrClass','ptrClosedMask','ptrGlobal')
+variants={'ptrDual':'dual','ptrDualClass':'dual','ptrNeg':'negative','ptrClass':'plain','ptrCopy':'plain','ptrMask':'mask','ptrClosedMask':'mask','ptrGlobal':'mask','ptrForward':'mask','ptrRandom':'random','ptrCF':'cf','ptrKeyRule':'mask'}
+def selected(k):return k not in ('ptrClass','ptrClosedMask','ptrGlobal','ptrDualClass')
 class TagNet(PathNet):
     def __init__(self,n,arch,task,orient):
         super().__init__(n,arch,task,orient);self.local=nn.Linear(self.d,4)
@@ -35,7 +35,10 @@ def tagged(task,n,reg,voc):
                 pos=[j for j,v in enumerate(z[i].tolist()) if v in [1,2]]
                 candidate=[j for j,u in enumerate(x[i].tolist()) if u!=0 and u!=voc['@']]
                 wild=random.Random(i+11).sample(candidate,len(pos))
-                x[i,wild if reg=='random' else pos]=1
+                if reg!='negative':x[i,wild if reg=='random' else pos]=1
+        if reg in ('dual','negative'):
+            hide=t.rand(x.shape,generator=t.Generator().manual_seed(5521))<.2
+            x[(z==0)&(x!=voc['@'])&(x!=0)&hide]=1
     return x,y,z
 class Pointer(Directed):
     @t.no_grad()
