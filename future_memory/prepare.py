@@ -21,5 +21,15 @@ for r in read('natural/blind.json'):
         packets.append(dict(id=i+l,history=writers[prefix]+extra,utterance=u))
         incoming[i+l]=dict(prefix=prefix,extra=extra,turn=u)
 assert len(writers)==48 and len(packets)==72
-dump('natural/packets.json',packets)
-dump('writers.json',writers);dump('incoming.json',incoming)
+dump("natural/assessment.json",packets)
+# Writer inputs contain only history. Evaluator-only collision challenge, randomize b/a order for reviewer.
+import random
+for item in read('natural/pairs.json'):
+    for side in 'ab':
+        i=item['id']+side
+        writers[i]=item[side]
+        incoming[i]=dict(prefix=i,extra=[],turn=item['turn'])
+        packets.append(dict(id=i,history=writers[i],utterance=item['turn']))
+assert len(writers)==72 and len(packets)==96
+random.Random(120).shuffle(packets)
+dump('natural/packets.json',packets);dump('writers.json',writers);dump('incoming.json',incoming)
