@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export DISCOVERY="${DISCOVERY:-$PWD/inputs}"
+export BASE="$DISCOVERY/frozen" PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+export PYTHONPATH="$PWD/src:$DISCOVERY/src"
+exec "${PYTHON_BIN:-$HOME/MEMORY_RESEARCH/.venv/bin/python}" -Bu "$@"

@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+name=$1; shift
+mkdir -p logs
+printf '%s\t' "$(date -u +%FT%TZ)" >> logs/commands.tsv
+printf '%q ' ./measure "$name" "$@" >> logs/commands.tsv
+echo >> logs/commands.tsv
+exec /usr/bin/time -o "logs/$name.time" -a -f 'exit=%x wall=%e user=%U sys=%S peak_kib=%M' "$@" >"logs/$name.log" 2>&1
