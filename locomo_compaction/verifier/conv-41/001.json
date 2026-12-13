@@ -1,0 +1,568 @@
+{
+ "src": "pilot/conv-41/JS_B/001.json",
+ "calls": [
+  {
+   "kind": "V0",
+   "prompt_sha256": "20cf51a25f0adc2a2a21ac45a85a9fd8ccd6c5e8bc074a4699f010cb2d9ca391",
+   "max_tokens": 384,
+   "in_tokens": 1460,
+   "out_tokens": 42,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"N/Y/N\",\"Y/YYY/YYY\",\"Y/YY/YN\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU][YNU]/[YNU][YNU][YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1460,
+    "total_tokens": 1502,
+    "completion_tokens": 42,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 1.5726783740010433,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"17 December, 2022\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\"],[\"17 December, 2022 John wants future generations to avoid the negative impacts of poor education and infrastructure.\"],\"17 December, 2022 John wants future generations to avoid the negative impacts of poor education and infrastructure.\"],[[\"17 December, 2022\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\"],[\"17 December, 2022 John believes lack of education and crumbling infrastructure affected his neighborhood as a child.\"],\"17 December, 2022 John believes lack of education and crumbling infrastructure affected his neighborhood as a child.\"],[[\"17 December, 2022\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\\n11 Maria| Looks good! How did the extra funding help with building the school?\",\"17 December, 2022\\n11 Maria| Looks good! How did the extra funding help with building the school?\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\",\"17 December, 2022\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\"],[\"17 December, 2022 The school funding enabled repairs and renovations.\",\"17 December, 2022 The repairs and renovations made the learning environment safer and more modern.\",\"17 December, 2022 John feels involved in improving the school environment.\"],\"17 December, 2022 John shared a photo of a school that received funding, which enabled repairs and renovations, making the environment safer and more modern.\"],[[\"17 December, 2022\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\",\"17 December, 2022\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\"],[\"17 December, 2022 John wants future generations to avoid the negative impacts of poor education and infrastructure.\",\"17 December, 2022 John shared a photo of a school after it received funding.\"],\"17 December, 2022 John believes poor education and infrastructure negatively impacted his neighborhood as a child, and wants future generations to avoid this.\"],[[\"17 December, 2022\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\"],[\"17 December, 2022 John's political focus is improving education and infrastructure.\"],\"17 December, 2022 John's political focus is improving education and infrastructure.\"],[[\"17 December, 2022\\n4 John| Woah, Maria, that sounds cool! I'm doing kickboxing and it's giving me so much energy.\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\"],[\"17 December, 2022 John is doing kickboxing.\"],\"17 December, 2022 John is doing kickboxing.\"],[[\"17 December, 2022\\n11 Maria| Looks good! How did the extra funding help with building the school?\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\"],[\"17 December, 2022 The repairs and renovations made the learning environment safer and more modern.\"],\"17 December, 2022 The repairs and renovations made the learning environment safer and more modern.\"],[[\"17 December, 2022\\n1 Maria| Hey John! Long time no see! What's up?\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\"],[\"17 December, 2022 John returned from a family road trip yesterday.\"],\"17 December, 2022 John returned from a family road trip yesterday.\"]]"
+  },
+  {
+   "kind": "V0",
+   "prompt_sha256": "d48aca655479ec4c900b95e9e80db31d98ba4f7187cf382ab5eadfebb0ac538a",
+   "max_tokens": 384,
+   "in_tokens": 1325,
+   "out_tokens": 37,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"N/YY/YN\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1325,
+    "total_tokens": 1362,
+    "completion_tokens": 37,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 1.271005372000218,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"17 December, 2022\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\"],[\"17 December, 2022 Maria is volunteering at a homeless shelter.\"],\"17 December, 2022 Maria is volunteering at a homeless shelter.\"],[[\"17 December, 2022\\n15 Maria| Sounds good, John. Let's get support and great ideas from local leaders and organizations. Keep me posted on how your campaign is going.\\n16 John| Got it! Thanks, Maria. I definitely will.\"],[\"17 December, 2022 John agrees to keep Maria posted on his campaign progress.\"],\"17 December, 2022 John agrees to keep Maria posted on his campaign progress.\"],[[\"17 December, 2022\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\"],[\"17 December, 2022 John shared a photo of a school after it received funding.\"],\"17 December, 2022 John shared a photo of a school after it received funding.\"],[[\"17 December, 2022\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\",\"17 December, 2022\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\"],[\"17 December, 2022 Maria is volunteering at a homeless shelter.\",\"17 December, 2022 John hopes to get into local politics.\"],\"17 December, 2022 John returned from a family road trip yesterday and is now doing kickboxing.\"],[[\"17 December, 2022\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\\n14 John| I'm gonna chat with local leaders and organizations, get support and gather ideas for my next move.\"],[\"17 December, 2022 John plans to chat with local leaders and organizations to gather support and ideas for his political next steps.\"],\"17 December, 2022 John plans to chat with local leaders and organizations to gather support and ideas for his political next steps.\"],[[\"17 December, 2022\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\\n4 John| Woah, Maria, that sounds cool! I'm doing kickboxing and it's giving me so much energy.\"],[\"17 December, 2022 Maria is doing aerial yoga.\"],\"17 December, 2022 Maria is doing aerial yoga.\"],[[\"17 December, 2022\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\"],[\"17 December, 2022 John hopes to get into local politics.\"],\"17 December, 2022 John hopes to get into local politics.\"],[[\"17 December, 2022\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\"],[\"17 December, 2022 John feels involved in improving the school environment.\"],\"17 December, 2022 John feels involved in improving the school environment.\"]]"
+  },
+  {
+   "kind": "V0",
+   "prompt_sha256": "0d3193e2d882a3a551190822aa0b520d7b6f4481d1707c879481cbbcf6434c9f",
+   "max_tokens": 384,
+   "in_tokens": 731,
+   "out_tokens": 17,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"Y/Y/Y\",\"Y/YY/YN\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 731,
+    "total_tokens": 748,
+    "completion_tokens": 17,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 0.552644784000222,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"17 December, 2022\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\\n11 Maria| Looks good! How did the extra funding help with building the school?\"],[\"17 December, 2022 The school funding enabled repairs and renovations.\"],\"17 December, 2022 The school funding enabled repairs and renovations.\"],[[\"17 December, 2022\\n14 John| I'm gonna chat with local leaders and organizations, get support and gather ideas for my next move.\\n15 Maria| Sounds good, John. Let's get support and great ideas from local leaders and organizations. Keep me posted on how your campaign is going.\"],[\"17 December, 2022 Maria encourages John to get support and ideas from local leaders and organizations.\"],\"17 December, 2022 Maria encourages John to get support and ideas from local leaders and organizations.\"],[[\"17 December, 2022\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\",\"17 December, 2022\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\"],[\"17 December, 2022 John's political focus is improving education and infrastructure.\",\"17 December, 2022 John believes lack of education and crumbling infrastructure affected his neighborhood as a child.\"],\"17 December, 2022 John hopes to get into local politics with a focus on education and infrastructure.\"]]"
+  },
+  {
+   "kind": "dense",
+   "prompt_sha256": "2695932ad288aea573e71bf740e8f430b85ed92dbea9475680c63c06e864b774",
+   "max_tokens": 384,
+   "in_tokens": 5686,
+   "out_tokens": 82,
+   "error": null,
+   "text": "[\"Y/YYYYYYNNNNNNNNY/YYYNNNNNNNNYYYN\",\"Y/YYYYNNNNNNNNYNN/NNNNNNNNNNNNNNN\",\"Y/YYYYNNNNNNNNYNN/NNNNNNNNNNNNNNN\",\"Y/YYYYNNNNNNNNYNN/NNNNNNNNNNNNNNN\"]",
+   "grammar": "\\[\"[YNU]/[YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU]/[YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU]\",\"[YNU]/[YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU]/[YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU]\",\"[YNU]/[YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU]/[YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU]\",\"[YNU]/[YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU]/[YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU][YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 5686,
+    "total_tokens": 5768,
+    "completion_tokens": 82,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 2.670259521999469,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"17 December, 2022\\n1 Maria| Hey John! Long time no see! What's up?\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\",\"17 December, 2022\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\",\"17 December, 2022\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\\n4 John| Woah, Maria, that sounds cool! I'm doing kickboxing and it's giving me so much energy.\",\"17 December, 2022\\n4 John| Woah, Maria, that sounds cool! I'm doing kickboxing and it's giving me so much energy.\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\",\"17 December, 2022\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\",\"17 December, 2022\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\",\"17 December, 2022\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\",\"17 December, 2022\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\",\"17 December, 2022\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\",\"17 December, 2022\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\\n11 Maria| Looks good! How did the extra funding help with building the school?\",\"17 December, 2022\\n11 Maria| Looks good! How did the extra funding help with building the school?\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\",\"17 December, 2022\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\",\"17 December, 2022\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\\n14 John| I'm gonna chat with local leaders and organizations, get support and gather ideas for my next move.\",\"17 December, 2022\\n14 John| I'm gonna chat with local leaders and organizations, get support and gather ideas for my next move.\\n15 Maria| Sounds good, John. Let's get support and great ideas from local leaders and organizations. Keep me posted on how your campaign is going.\",\"17 December, 2022\\n15 Maria| Sounds good, John. Let's get support and great ideas from local leaders and organizations. Keep me posted on how your campaign is going.\\n16 John| Got it! Thanks, Maria. I definitely will.\"],[\"17 December, 2022 John returned from a family road trip yesterday.\",\"17 December, 2022 Maria is volunteering at a homeless shelter.\",\"17 December, 2022 Maria is doing aerial yoga.\",\"17 December, 2022 John is doing kickboxing.\",\"17 December, 2022 John hopes to get into local politics.\",\"17 December, 2022 John's political focus is improving education and infrastructure.\",\"17 December, 2022 John believes lack of education and crumbling infrastructure affected his neighborhood as a child.\",\"17 December, 2022 John wants future generations to avoid the negative impacts of poor education and infrastructure.\",\"17 December, 2022 John shared a photo of a school after it received funding.\",\"17 December, 2022 The school funding enabled repairs and renovations.\",\"17 December, 2022 The repairs and renovations made the learning environment safer and more modern.\",\"17 December, 2022 John feels involved in improving the school environment.\",\"17 December, 2022 John plans to chat with local leaders and organizations to gather support and ideas for his political next steps.\",\"17 December, 2022 Maria encourages John to get support and ideas from local leaders and organizations.\",\"17 December, 2022 John agrees to keep Maria posted on his campaign progress.\"],\"17 December, 2022 John returned from a family road trip yesterday and is now doing kickboxing.\"],[[\"17 December, 2022\\n1 Maria| Hey John! Long time no see! What's up?\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\",\"17 December, 2022\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\",\"17 December, 2022\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\\n4 John| Woah, Maria, that sounds cool! I'm doing kickboxing and it's giving me so much energy.\",\"17 December, 2022\\n4 John| Woah, Maria, that sounds cool! I'm doing kickboxing and it's giving me so much energy.\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\",\"17 December, 2022\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\",\"17 December, 2022\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\",\"17 December, 2022\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\",\"17 December, 2022\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\",\"17 December, 2022\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\",\"17 December, 2022\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\\n11 Maria| Looks good! How did the extra funding help with building the school?\",\"17 December, 2022\\n11 Maria| Looks good! How did the extra funding help with building the school?\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\",\"17 December, 2022\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\",\"17 December, 2022\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\\n14 John| I'm gonna chat with local leaders and organizations, get support and gather ideas for my next move.\",\"17 December, 2022\\n14 John| I'm gonna chat with local leaders and organizations, get support and gather ideas for my next move.\\n15 Maria| Sounds good, John. Let's get support and great ideas from local leaders and organizations. Keep me posted on how your campaign is going.\",\"17 December, 2022\\n15 Maria| Sounds good, John. Let's get support and great ideas from local leaders and organizations. Keep me posted on how your campaign is going.\\n16 John| Got it! Thanks, Maria. I definitely will.\"],[\"17 December, 2022 John returned from a family road trip yesterday.\",\"17 December, 2022 Maria is volunteering at a homeless shelter.\",\"17 December, 2022 Maria is doing aerial yoga.\",\"17 December, 2022 John is doing kickboxing.\",\"17 December, 2022 John hopes to get into local politics.\",\"17 December, 2022 John's political focus is improving education and infrastructure.\",\"17 December, 2022 John believes lack of education and crumbling infrastructure affected his neighborhood as a child.\",\"17 December, 2022 John wants future generations to avoid the negative impacts of poor education and infrastructure.\",\"17 December, 2022 John shared a photo of a school after it received funding.\",\"17 December, 2022 The school funding enabled repairs and renovations.\",\"17 December, 2022 The repairs and renovations made the learning environment safer and more modern.\",\"17 December, 2022 John feels involved in improving the school environment.\",\"17 December, 2022 John plans to chat with local leaders and organizations to gather support and ideas for his political next steps.\",\"17 December, 2022 Maria encourages John to get support and ideas from local leaders and organizations.\",\"17 December, 2022 John agrees to keep Maria posted on his campaign progress.\"],\"17 December, 2022 John hopes to get into local politics with a focus on education and infrastructure.\"],[[\"17 December, 2022\\n1 Maria| Hey John! Long time no see! What's up?\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\",\"17 December, 2022\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\",\"17 December, 2022\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\\n4 John| Woah, Maria, that sounds cool! I'm doing kickboxing and it's giving me so much energy.\",\"17 December, 2022\\n4 John| Woah, Maria, that sounds cool! I'm doing kickboxing and it's giving me so much energy.\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\",\"17 December, 2022\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\",\"17 December, 2022\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\",\"17 December, 2022\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\",\"17 December, 2022\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\",\"17 December, 2022\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\",\"17 December, 2022\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\\n11 Maria| Looks good! How did the extra funding help with building the school?\",\"17 December, 2022\\n11 Maria| Looks good! How did the extra funding help with building the school?\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\",\"17 December, 2022\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\",\"17 December, 2022\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\\n14 John| I'm gonna chat with local leaders and organizations, get support and gather ideas for my next move.\",\"17 December, 2022\\n14 John| I'm gonna chat with local leaders and organizations, get support and gather ideas for my next move.\\n15 Maria| Sounds good, John. Let's get support and great ideas from local leaders and organizations. Keep me posted on how your campaign is going.\",\"17 December, 2022\\n15 Maria| Sounds good, John. Let's get support and great ideas from local leaders and organizations. Keep me posted on how your campaign is going.\\n16 John| Got it! Thanks, Maria. I definitely will.\"],[\"17 December, 2022 John returned from a family road trip yesterday.\",\"17 December, 2022 Maria is volunteering at a homeless shelter.\",\"17 December, 2022 Maria is doing aerial yoga.\",\"17 December, 2022 John is doing kickboxing.\",\"17 December, 2022 John hopes to get into local politics.\",\"17 December, 2022 John's political focus is improving education and infrastructure.\",\"17 December, 2022 John believes lack of education and crumbling infrastructure affected his neighborhood as a child.\",\"17 December, 2022 John wants future generations to avoid the negative impacts of poor education and infrastructure.\",\"17 December, 2022 John shared a photo of a school after it received funding.\",\"17 December, 2022 The school funding enabled repairs and renovations.\",\"17 December, 2022 The repairs and renovations made the learning environment safer and more modern.\",\"17 December, 2022 John feels involved in improving the school environment.\",\"17 December, 2022 John plans to chat with local leaders and organizations to gather support and ideas for his political next steps.\",\"17 December, 2022 Maria encourages John to get support and ideas from local leaders and organizations.\",\"17 December, 2022 John agrees to keep Maria posted on his campaign progress.\"],\"17 December, 2022 John believes poor education and infrastructure negatively impacted his neighborhood as a child, and wants future generations to avoid this.\"],[[\"17 December, 2022\\n1 Maria| Hey John! Long time no see! What's up?\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\",\"17 December, 2022\\n2 John| Hey Maria! Good to see you. Just got back from a family road trip yesterday, it was fun! Anything exciting happening for you?\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\",\"17 December, 2022\\n3 Maria| Been busy volunteering at the homeless shelter and keeping fit. Just started doing aerial yoga, it's great. Have you tried any other cool workout classes?\\n4 John| Woah, Maria, that sounds cool! I'm doing kickboxing and it's giving me so much energy.\",\"17 December, 2022\\n4 John| Woah, Maria, that sounds cool! I'm doing kickboxing and it's giving me so much energy.\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\",\"17 December, 2022\\n5 Maria| Cool, John. Kickboxing is a perfect way to stay in shape and de-stress. Do you have any goals you're working towards?\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\",\"17 December, 2022\\n6 John| Yeah Maria, I'm really hoping to get into local politics. I love helping the community and making it a better place.\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\",\"17 December, 2022\\n7 Maria| Woohoo, John! That's awesome! Any specific areas you want to tackle?\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\",\"17 December, 2022\\n8 John| I'm passionate about improving education and infrastructure in our community. Those are my main focuses.\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\",\"17 December, 2022\\n9 Maria| Wow, John! It's great to hear that. Could you tell me what got you interested in those topics?\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\",\"17 December, 2022\\n10 John| Growing up, I saw how lack of education and crumbling infrastructure affected my neighborhood. I don't want future generations to go through that, so I think schools and infrastructure should be funded properly. Here's a pic of a school last year, after they got the funding.\\n11 Maria| Looks good! How did the extra funding help with building the school?\",\"17 December, 2022\\n11 Maria| Looks good! How did the extra funding help with building the school?\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\",\"17 December, 2022\\n12 John| It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\",\"17 December, 2022\\n13 Maria| Wow John, it really made a difference for schools and students! It must have been great to be involved. What's your next move in politics?\\n14 John| I'm gonna chat with local leaders and organizations, get support and gather ideas for my next move.\",\"17 December, 2022\\n14 John| I'm gonna chat with local leaders and organizations, get support and gather ideas for my next move.\\n15 Maria| Sounds good, John. Let's get support and great ideas from local leaders and organizations. Keep me posted on how your campaign is going.\",\"17 December, 2022\\n15 Maria| Sounds good, John. Let's get support and great ideas from local leaders and organizations. Keep me posted on how your campaign is going.\\n16 John| Got it! Thanks, Maria. I definitely will.\"],[\"17 December, 2022 John returned from a family road trip yesterday.\",\"17 December, 2022 Maria is volunteering at a homeless shelter.\",\"17 December, 2022 Maria is doing aerial yoga.\",\"17 December, 2022 John is doing kickboxing.\",\"17 December, 2022 John hopes to get into local politics.\",\"17 December, 2022 John's political focus is improving education and infrastructure.\",\"17 December, 2022 John believes lack of education and crumbling infrastructure affected his neighborhood as a child.\",\"17 December, 2022 John wants future generations to avoid the negative impacts of poor education and infrastructure.\",\"17 December, 2022 John shared a photo of a school after it received funding.\",\"17 December, 2022 The school funding enabled repairs and renovations.\",\"17 December, 2022 The repairs and renovations made the learning environment safer and more modern.\",\"17 December, 2022 John feels involved in improving the school environment.\",\"17 December, 2022 John plans to chat with local leaders and organizations to gather support and ideas for his political next steps.\",\"17 December, 2022 Maria encourages John to get support and ideas from local leaders and organizations.\",\"17 December, 2022 John agrees to keep Maria posted on his campaign progress.\"],\"17 December, 2022 John shared a photo of a school that received funding, which enabled repairs and renovations, making the environment safer and more modern.\"]]"
+  }
+ ],
+ "errors": [],
+ "reference": {
+  "n8": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n7": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "c4": [
+   "Y",
+   "YYY",
+   "YYY"
+  ],
+  "c3": [
+   "Y",
+   "YY",
+   "YN"
+  ],
+  "n6": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n4": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n11": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n1": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n2": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n15": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n9": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c1": [
+   "N",
+   "YY",
+   "YN"
+  ],
+  "n13": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n3": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n5": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n12": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n10": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n14": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c2": [
+   "Y",
+   "YY",
+   "YN"
+  ]
+ },
+ "dense": {
+  "c1": [
+   "Y",
+   "YYYYYYNNNNNNNNY",
+   "YYYNNNNNNNNYYYN"
+  ],
+  "c2": [
+   "Y",
+   "YYYYNNNNNNNNYNN",
+   "NNNNNNNNNNNNNNN"
+  ],
+  "c3": [
+   "Y",
+   "YYYYNNNNNNNNYNN",
+   "NNNNNNNNNNNNNNN"
+  ],
+  "c4": [
+   "Y",
+   "YYYYNNNNNNNNYNN",
+   "NNNNNNNNNNNNNNN"
+  ]
+ },
+ "reference_seconds": 3.396328530001483,
+ "V3": {
+  "edges": {
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "c4": [
+    "n10",
+    "n11",
+    "n12"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.00247029999991355
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -11803.0,
+    "bound": -11803.0,
+    "gap": 0.0,
+    "seconds": 0.013552899999922374
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n9",
+   "n13",
+   "n14",
+   "n15",
+   "c4"
+  ],
+  "omitted": [
+   "n6",
+   "n7",
+   "n8"
+  ],
+  "tokens": 209,
+  "seconds": 0.017317599998932565
+ },
+ "V0": {
+  "edges": {
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "c2": [
+    "n6"
+   ],
+   "c3": [
+    "n8"
+   ],
+   "c4": [
+    "n10",
+    "n11",
+    "n12"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.001307700000324985
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -13762.0,
+    "bound": -13762.0,
+    "gap": 0.0,
+    "seconds": 0.01325879999967583
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n8",
+   "n9",
+   "n13",
+   "n14",
+   "n15",
+   "c4"
+  ],
+  "omitted": [
+   "n7"
+  ],
+  "tokens": 252,
+  "seconds": 0.016146099998877617
+ },
+ "signature_seconds": 0.0013811999997415114,
+ "V1": {
+  "edges": {
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "c2": [
+    "n6",
+    "n7"
+   ],
+   "c3": [
+    "n8",
+    "n9"
+   ],
+   "c4": [
+    "n10",
+    "n11",
+    "n12"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": 243.0,
+    "bound": 243.0,
+    "gap": 0.0,
+    "seconds": 0.01082909899923834
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": 243,
+  "selected": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n13",
+   "n14",
+   "n15",
+   "c2",
+   "c3",
+   "c4"
+  ],
+  "omitted": [],
+  "tokens": 243,
+  "seconds": 0.012254498999027419
+ },
+ "V2": {
+  "edges": {
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.001167399999758345
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -12753.0,
+    "bound": -12753.0,
+    "gap": 0.0,
+    "seconds": 0.0015014000000519445
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n12",
+   "n13",
+   "n14",
+   "n15"
+  ],
+  "omitted": [
+   "n10",
+   "n11"
+  ],
+  "tokens": 260,
+  "seconds": 0.004581600000165054
+ }
+}

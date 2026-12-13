@@ -1,0 +1,365 @@
+# LoCoMo experiment invocation log, local private copy
+# Commands ran in separate shells, sometimes concurrently. This is an audit log, NOT a script.
+# SSH user and LAN host are represented as "$SPARK". No private key contents are present.
+# The version of a source file at run time is given by the phase snapshot. Inference wrappers and failed commands are included.
+# Supplementary exact commands are in dataset_commands.txt, inventory.md, ledger/commands.txt, expert/README.md, EXPLORER_NOTES.md, ABLATIONS.md and the review folders under blind/.
+cd /home/seokjoo/locomo_compaction
+cp "/mnt/c/Users/Seok-Joo Kwak/Documents/Memory_Compaction_LoCoMo_Research_Handoff.md" handoff.md
+uv venv --python 3.12 .venv
+uv pip install --offline numpy scipy tokenizers nltk regex requests pyyaml
+uv pip freeze > requirements.txt
+./.venv/bin/python tests.py   # first assertion failed because two five-token lines cannot fit eight tokens, corrected test cap to ten
+./.venv/bin/python tests.py > constructor_tests.log && cat constructor_tests.log
+# Versioned command entries. Shell blocks include some source edits and observations made in the same command.
+
+# 01
+cat > spark_download.sh <<'EOF'
+set -eu
+mkdir -p ~/locomo_1213/model
+cd ~/locomo_1213/model
+base=https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507-FP8/resolve/8591804019c8b22094c3b5b4454e0edc05dffc98
+for f in LICENSE config.json generation_config.json merges.txt tokenizer.json tokenizer_config.json vocab.json model.safetensors; do
+  curl -fLsS --retry 3 "$base/$f" -o "$f"
+  sha256sum "$f"
+done
+EOF
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK"  'bash -s' < spark_download.sh > model_hashes.txt
+
+# 02
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'cat ~/locomo_1213/model/tokenizer.json' > tokenizer.json && sha256sum tokenizer.json
+
+# 03
+cat > launch.sh <<'EOF'
+set -eu
+cd ~/locomo_1213
+docker run -d --rm --name locomo-1213 --gpus all --shm-size=4g -p 127.0.0.1:18723:8000 -v "$PWD/model:/model:ro" -e HF_HUB_OFFLINE=1 -e VLLM_USAGE_STATS_ENABLED=0 -e DO_NOT_TRACK=1 vllm/vllm-openai:qwen38 /model --served-model-name local --max-model-len 32768 --max-num-seqs 48 --max-num-batched-tokens 4096 --kv-cache-memory-bytes 16106127360 --gpu-memory-utilization 0.28 --enable-prefix-caching --generation-config vllm --disable-log-requests
+EOF
+tail -1 model_hashes.txt; ls
+
+# 04
+cat > common.py <<'PY'
+import hashlib,json,time,threading,requests
+from pathlib import Path
+from tokenizers import Tokenizer
+tok=Tokenizer.from_file("tokenizer.json")
+def count(s): return len(tok.encode(s,add_special_tokens=False).ids)
+def sha(s):return hashlib.sha256(s.encode()).hexdigest()
+def dump(p,v):
+    p=Path(p);p.parent.mkdir(exist_ok=True,parents=True)
+    tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(v,ensure_ascii=False,indent=1,allow_nan=False));tmp.replace(p)
+local=threading.local()
+def infer(prompt,max_tokens,kind):
+    t=time.perf_counter()
+    d=dict(kind=kind,prompt_sha256=sha(prompt),max_tokens=max_tokens,in_tokens=0,out_tokens=0,error=None,text='')
+    try:
+        if count(prompt)+max_tokens>32720: raise ValueError('context overflow')
+        if not hasattr(local,'s'):local.s=requests.Session()
+        r=local.s.post('http://127.0.0.1:18723/v1/chat/completions',json=dict(
+            model='local',messages=[dict(role='user',content=prompt)],temperature=0,seed=17,max_tokens=max_tokens),timeout=600)
+        if not r.ok:raise ValueError(r.text[:500])
+        obj=r.json();msg=obj['choices'][0];u=obj['usage']
+        d.update(in_tokens=u['prompt_tokens'],out_tokens=u['completion_tokens'],usage=u,text=msg['message']['content'],finish=msg['finish_reason'])
+        if d['finish']!='stop':d['error']=d['finish']
+    except Exception as e:d['error']=repr(e)
+    d['seconds']=time.perf_counter()-t
+    return d
+PY
+cat model_hashes.txt | tail -1; uv pip freeze > requirements.txt
+
+# 05
+sed -i -e 's/p,p,e,8/p,p,e,10/g' -e "s/\['tokens'\]<=8/['tokens']<=10/" tests.py
+sed -i "s/P.HARD if cap/(P.HARD.replace('1000','1500').replace('800-900','1250-1350') if cap==1500 else P.HARD) if cap/" construct.py
+.venv/bin/python tests.py > constructor_tests.log && cat constructor_tests.log; tail -1 model_hashes.txt; date -u
+
+# 06
+while ! grep -q '^b6154d74332140fd6dfbfbe70bbb3650dd6955861132bd59dda6789e6322b485  model.safetensors' model_hashes.txt; do sleep 4; done
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK"  'bash -s' < launch.sh
+
+# 07
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 -N -L 127.0.0.1:18723:127.0.0.1:18723 "$SPARK" 
+
+# 08
+./run_local.sh freeze.py && ./run_local.sh tests.py && .venv/bin/python -m unittest test_data test_qa_batch 2>&1 | tail -6; tail -1 model_hashes.txt; date -u
+
+# 09
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'docker logs -f locomo-1213' > spark_server.log 2>&1
+
+# 10
+cp launch.sh launch_rejected.sh; cp spark_server.log spark_start_failure.log; sed -i 's/ --disable-log-requests/ --disable-uvicorn-access-log/' launch.sh
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'bash -s && docker logs -f locomo-1213' < launch.sh > spark_server.log 2>&1
+
+# 11
+bash pilot.sh
+
+# 12
+cp launch.sh launch_fp8_failed.sh; cp spark_server.log spark_fp8_failure.log; sed -i 's/-e VLLM_USAGE_STATS_ENABLED=0/-e VLLM_USE_DEEP_GEMM=0 -e VLLM_DISABLED_KERNELS=DeepGemmFp8BlockScaledMMKernel -e VLLM_NO_USAGE_STATS=1/' launch.sh
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'bash -s && docker logs -f locomo-1213' < launch.sh > spark_server.log 2>&1
+
+# 13
+mkdir pilot_format_failure
+mv pilot pilot.log pilot_check.log pilot_format_failure/
+cp common.py construct.py chain.py prompts.py optimize.py freeze.py resolved_config.yaml resource_plan.json prompt_manifest.json pilot_format_failure/
+cat > grammar.py <<'PY'
+"""Structural decoding only. No labels, content hints or hidden facts."""
+import json,re
+def grammar(kind,prompt):
+    text=r'"[^"\\\n\r]+"'
+    number=r'[1-9][0-9]?'
+    def array(item,n=0):
+        return r'\['+item+'(,'+item+')'+('{0,'+str(n-1)+'}' if n else '*')+r'\]'
+    if kind in ('audit','V0','dense'):
+        triples=json.loads(prompt.splitlines()[-1])
+        def fmt(n):
+            return '"[YNU]/'+'[YNU]'*n+'/'+'[YNU]'*n+'"'
+        return r'\['+','.join(fmt(len(t[1])) for t in triples)+r'\]'
+    if kind=='joint':
+        atom=r'\['+number+','+text+r'\]'
+        merge=r'\['+array(number,6)+','+text+r'\]'
+        return r'\{"atoms":'+array(atom,24)+',"merges":('+array(merge,4)+r'|\[\])\}'
+    if kind=='additional':
+        n=len(json.loads(prompt.splitlines()[-1]))
+        return r'\['+','.join([text]*n)+r'\]'
+    if kind in ('direct','revision'):
+        pre=r'\{'
+        if 'use a patch' in prompt:pre+=r'"remove":(\[\]|'+array(r'[1-9][0-9]*',2)+'),'
+        return pre+'"records":'+array(text)+r'\}'
+PY
+python3 - <<'PY'
+p='common.py'
+s=open(p).read().replace("import hashlib","from grammar import grammar\nimport hashlib").replace("        r=local.s.post",'''        fmt=grammar(kind,prompt)
+        extra={} if not fmt else dict(structured_outputs=dict(regex=fmt))
+        d['grammar']=fmt
+        r=local.s.post''').replace("max_tokens=max_tokens),timeout","max_tokens=max_tokens,**extra),timeout")
+open(p,'w').write(s)
+p='prompts.py'
+s=open(p).read().replace("Use [] for remove if no replacement is needed.","Usually remove NOTHING. Use [] for remove. Only replace an old line if the new text also preserves ALL of the old information about the same event. Replace at most two. Never remove current turn numbers.").replace("Write compact dated lines","Treat previous memory as equally important. Do not reset memory to only the latest session. Write compact dated lines")
+open(p,'w').write(s)
+p='freeze.py';s=open(p).read().replace("files=['chain.py'","files=['grammar.py','chain.py'");open(p,'w').write(s)
+PY
+./run_local.sh freeze.py && ./run_local.sh tests.py
+./run_local.sh chain.py pilot conv-41 --horizon 3 --workers 8 > pilot.log 2>&1 && ./run_local.sh validate.py pilot | tee pilot_check.log
+
+# 14
+./run_local.sh pilot_report.py && ./run_local.sh summarize.py pilot && python3 blind.py make pilot pilot --arms B1,B2,JS,C2 && ./run_local.sh early_qa.py pilot --workers 24 > early.log && ./run_local.sh ablate.py pilot conv-41 > paired41.log 2>&1 && ./run_local.sh verifier_study.py pilot conv-41 > verifier41.log 2>&1
+
+# 15
+mkdir -p pilot/config
+cp common.py grammar.py prompts.py construct.py chain.py freeze.py resolved_config.yaml resource_plan.json prompt_manifest.json pilot/config/
+cat >> prompts.py <<'PY'
+HISTORY="""Preserve PRIOR EVENTS as well as today's. First compress the previous memory into the history field, keeping its specific dates and names across ALL earlier sessions, aiming for up to 550 tokens. Then write today's important new facts as records, aiming for up to 200 tokens. Use compact, telegraphic, self-contained dated entries. Both fields become the memory, with a combined hard limit of 1000 tokens. If they will not fit, keep distinctive events, relationships, preferences, goals and time-specific changes across the whole timeline. Return {"history":["dated older entry",...],"records":["dated new entry",...]}."""
+PY
+python3 - <<'PY'
+p='construct.py'
+s=open(p).read().replace("    log['proposals']=[]",'''    if prev and cap==1000:prompt=P.DIRECT+'\\n'+P.HISTORY+allowed(prev,session)+'\\nRemember to write history FIRST, then today.'
+    log['proposals']=[]''').replace("            retained=[] if cap else",'''            if prev and cap==1000:
+                history=obj['history']
+                assert isinstance(history,list) and history and all(valid(s) for s in history)
+                records=history+records
+            retained=[] if cap else''')
+open(p,'w').write(s)
+p='grammar.py';s=open(p).read().replace("        if 'use a patch'",'''        if 'write history FIRST' in prompt:pre+='"history":'+array(text)+','
+        if 'use a patch' ''');open(p,'w').write(s)
+PY
+./run_local.sh freeze.py && ./run_local.sh tests.py
+./run_local.sh chain.py dev conv-26,conv-30 --arms B1,JS,JG --workers 12 > dev.log 2>&1 && ./run_local.sh validate.py dev && ./run_local.sh summarize.py dev && ./run_local.sh qa_batch.py dev --workers 32 --split dev > devqa.log 2>&1 && ./run_local.sh qa_summary.py dev --split dev > devqa_summary.log
+
+# 16
+cat > review_packets.py <<'PY'
+from pathlib import Path
+import json,random
+from construct import triple
+from common import dump
+panel=[]
+for folder,c in [('pilot','conv-41'),('dev','conv-26'),('dev','conv-30')]:
+    for k in range(1,4):
+        src=Path(folder)/c/'JS_B'/f'{k:03}.json'
+        if not src.exists():raise SystemExit('waiting for '+str(src))
+        data=json.loads(src.read_text())
+        if 'pool' not in data:continue
+        for i,item in data['pool'].items():
+            if not item['stage']:continue
+            panel.append(((c,k,i),triple(data['facts'],item)))
+random.Random(176).shuffle(panel)
+dump('expert/key.json',{str(k):a for k,(a,b) in enumerate(panel)})
+dump('expert/cases.json',{str(k):b for k,(a,b) in enumerate(panel)})
+print(len(panel))
+PY
+until ./run_local.sh review_packets.py; do sleep 10; done
+
+# 17
+while ! test -f expert/cases.json; do sleep 5; done
+./run_local.sh ablate.py dev conv-26,conv-30 > paired_dev.log 2>&1 && ./run_local.sh verifier_study.py dev conv-26,conv-30 > verifier_dev.log 2>&1 && ./run_local.sh paired_report.py > paired_summary.log
+
+# 18
+./run_local.sh facts_report.py pilot; cat paired_summary.log; ./run_local.sh verifier_report.py; tail -4 dev.log; date -u
+
+# 19
+./run_local.sh verifier_report.py; head -5 expert/metrics.csv|cut -c1-200; tail -5 dev.log; date -u; cat expert/README.md | head -20
+
+# 20
+mkdir -p dev/config
+cp common.py grammar.py construct.py prompts.py chain.py freeze.py resource_plan.json prompt_manifest.json resolved_config.yaml dev/config/
+cat >> prompts.py <<'PY'
+SHORT="""Hard cap 1000 tokens. Compact older events FIRST in at most 12 dated lines, 25 words each. Cover both speakers across early, middle and recent sessions. Group by topic and speaker. Preserve rare specific details, names, numbers, dates, plans, changes and relationships. Then distill the current session into up to four 25-word dated lines. Remove redundant detail and greetings. Return {"history":["older facts",...],"records":["new facts",...]}. Both fields are stored. Keep entries short."""
+PY
+python3 - <<'PY'
+p='construct.py'
+s=open(p).read().replace("    log['proposals']=[]",'''    if arm=='B1s' and prev and cap==1000:
+        prompt=P.DIRECT+'\\n'+P.SHORT+allowed(prev,session)+'\\nCondense history FIRST, then today. Keep dates and use short entries.'
+    log['proposals']=[]''').replace("arm in ['B1','B2']","arm in ['B1','B2','B1s']")
+open(p,'w').write(s)
+p='grammar.py'
+s=open(p).read().replace("        if 'write history FIRST'",'''        if 'Condense history FIRST' in prompt:return pre+'"history":'+array(text,12)+',"records":'+array(text,4)+r'\\}'
+        if 'write history FIRST' ''')
+open(p,'w').write(s)
+PY
+./run_local.sh freeze.py && ./run_local.sh tests.py && ./run_local.sh chain.py short conv-26,conv-30 --tracks B --arms B1s --workers 2 > short.log 2>&1 && ./run_local.sh validate.py short && ./run_local.sh summarize.py short && ./run_local.sh qa_batch.py short --workers 24 --split dev > shortqa.log 2>&1 && ./run_local.sh qa_summary.py short --split dev > shortqa_summary.log
+
+# 21
+mkdir -p short/config
+cp common.py prompts.py construct.py grammar.py chain.py freeze.py resource_plan.json prompt_manifest.json resolved_config.yaml short/config/
+cat >> prompts.py <<'PY'
+PROSE="""Write a concise two-paragraph biographical digest in JSON. Keep two strings only, NO lists. Use a dense timeline with dates, names, terse phrases and explicit uncertainty. Combine related developments and preserve distinctive details from both people. Limit ALL output to 1000 Qwen tokens. Aim for about 180 words in 'history' covering the ENTIRE earlier period and 70 words in 'today' covering this session. Use complete sentences only where helpful. Return {"history":"compressed earlier timeline","today":"current dated events"}."""
+PY
+python3 - <<'PY'
+p='construct.py';s=open(p).read().replace("    log['proposals']=[]",'''    if arm=='B1p' and prev and cap==1000:
+        prompt=P.DIRECT+'\\n'+P.PROSE+allowed(prev,session)+'\\nWrite the two-paragraph digest of earlier history and current events. Maximum 250 words.'
+    log['proposals']=[]''').replace("arm in ['B1','B2','B1s']","arm in ['B1','B2','B1s','B1p']").replace("            records=obj['records'];remove=obj.get('remove',[])","""            if arm=='B1p' and prev and cap==1000:
+                obj=dict(history=[obj['history']],records=[obj['today']])
+            records=obj['records'];remove=obj.get('remove',[])""")
+s=s.replace("assert isinstance(history,list) and history and all(valid(s) for s in history)","assert isinstance(history,list) and history and all(valid(s) or (arm=='B1p' and type(s)==str and 1500<=len(s)<5000 and len(s.splitlines())==1) for s in history)")
+open(p,'w').write(s)
+p='grammar.py';s=open(p).read().replace("        if 'Condense history FIRST'",'''        if 'Write the two-paragraph digest' in prompt:return pre+'"history":'+text+',"today":'+text+r'\\}'
+        if 'Condense history FIRST' ''');open(p,'w').write(s)
+PY
+./run_local.sh freeze.py && ./run_local.sh tests.py && ./run_local.sh chain.py prose conv-26,conv-30 --tracks B --arms B1p --workers 2 > prose.log 2>&1 && ./run_local.sh validate.py prose && ./run_local.sh summarize.py prose && ./run_local.sh qa_batch.py prose --workers 24 --split dev > proseq.log 2>&1 && ./run_local.sh qa_summary.py prose --split dev > proseq_summary.log
+
+# 22
+sed -i "s/simple in \['B1','B1s'\]/simple in ['B1','B1s','B1p']/;s/Path('short' if arm/Path('prose' if arm=='B1p' else 'short' if arm/" lock_eval.py
+cat >> dev_manifest.md <<'EOF'
+
+B1s produced long internal lists inside its last permitted line on both sixth updates and failed the line-length guard. A final direct format, B1p, explicitly compresses history and today into one paragraph each with no list pressure. It allows up to 4,999 characters in the history paragraph subject to the same 1,000-token total. All three direct cap variants use identical first-session instructions, but are separate executions and can differ under continuous batching. No further prompt search.
+EOF
+cat > prepare_dev.py <<'PY'
+from pathlib import Path
+from time import sleep
+import subprocess
+sets={'devjoint':[('dev',a+'_'+t) for a in ['JS','JG'] for t in ['B','F']],
+      'devdirect':[('dev','B1_B'),('dev','B1_F'),('short','B1s_B'),('prose','B1p_B')]}
+for name,dirs in sets.items():
+    while not all(Path(folder,c,d,'019.json').exists() for folder,d in dirs for c in ['conv-26','conv-30']):sleep(10)
+    for c in ['conv-26','conv-30']:
+        base=Path(name,c)
+        base.mkdir(exist_ok=True,parents=True)
+        for folder,d in dirs:
+            if not (base/d).exists():(base/d).symlink_to(Path('../..',folder,c,d))
+    subprocess.run(['python3','blind.py','make',name,'dev','--convs','conv-26,conv-30'],check=True)
+PY
+python3 prepare_dev.py
+
+# 23
+./run_local.sh validate.py devjoint && ./run_local.sh summarize.py devjoint && ./run_local.sh checks.py devjoint && ./run_local.sh qa_batch.py dev --workers 24 --split dev > early_dev_qa.log 2>&1 && ./run_local.sh qa_summary.py dev --split dev > early_dev_summary.log
+
+# 24
+./run_local.sh facts_report.py devjoint; python3 - <<'PY'
+import csv
+s=list(csv.DictReader(open('devjoint/same_matrix.csv')))
+print([r for r in s if r['exact_tokens']!=r['greedy_tokens'] or r['exact_missed']!=r['greedy_missed']][:2])
+PY
+tail -3 early_dev_qa.log|cut -c1-170; date -u; head -10 blind/devjoint/per_conversation.csv |cut -c1-120
+
+# 25
+./run_local.sh chain.py prose conv-30 --tracks B --arms B1p --workers 1 > resume_prose.log 2>&1
+
+# 26
+while ! test -f prose/conv-30/B1p_B/019.json; do sleep 8; done
+./run_local.sh validate.py prose && ./run_local.sh summarize.py prose && ./run_local.sh qa_batch.py prose --workers 24 --split dev > proseq.log 2>&1 && ./run_local.sh qa_summary.py prose --split dev > proseq_summary.log
+
+# 27
+./run_local.sh checks.py dev short && cat dev/method_summary.csv |cut -c1-205; tail -4 devqa.log|cut -c1-155; date -u
+
+# 28
+sed -i -e "s/panel=\[('B',simple)/panel=[('B','B1'),('B',simple)/" -e 's/1489\*4/1489*5/g' lock_eval.py
+sed -i 's/len(endpoints)==28/len(endpoints)==35/' endpoint_qa.py
+sed -i 's/ThreadPoolExecutor(28)/ThreadPoolExecutor(35)/' run_eval.py
+cat >> selection.md <<'EOF'
+
+Include the longer-list B1 capped arm as an additional simple control. It scored the highest development QA of the cap controls (9.58) even though it required fallback on 30 of 38 updates and exactly copied its previous memory 27 times. B1s scored 7.78 with 27 fallbacks and is pruned. Thus there are three capped methods and two preservation-first methods, 35 trajectories. Compare against the strongest simple capped QA on the seven histories, reporting both simple controls, usability failures and all paired intervals.
+EOF
+cat > campaign.sh <<'EOF'
+#!/bin/bash
+set -eu
+./run_local.sh run_eval.py >> evaluation.log 2>&1
+./run_local.sh validate.py eval > eval_validation.log
+./run_local.sh summarize.py eval > eval_summary.log
+python3 blind.py make eval eval
+./run_local.sh endpoint_qa.py > endpoint.log 2>&1
+./run_local.sh qa_summary.py eval --split eval > endpoint_summary.log
+./run_local.sh qa_budget.py
+./run_local.sh checks.py eval > eval_checks.log
+EOF
+tail -4 selection.md; date -u
+
+# 29
+mkdir -p prose/config
+cp common.py construct.py grammar.py prompts.py chain.py freeze.py resolved_config.yaml resource_plan.json prompt_manifest.json prose/config/
+sed -i "s|/chat/completions',json=dict(|/chat/completions',headers={'Connection':'close'},json=dict(|" common.py
+./run_local.sh tests.py && ./run_local.sh freeze.py && ./run_local.sh lock_eval.py JG B1p && bash campaign.sh
+
+# 30
+./run_local.sh facts_report.py devdirect; cat blind/devdirect/summary.csv|cut -c1-230; date -u; cat blind/devdirect/REVIEW.md |head -8; python3 monitor.py
+
+# 31
+./run_local.sh validate.py eval; date -u; python3 - <<'PY'
+from pathlib import Path
+import json,statistics,collections
+for arm in ['JG_B','JG_F','B1p_B','B1_F','B1_B']:
+ files=sorted(Path('eval').glob(f'conv-*/{arm}/*.json'))
+ logs=[json.loads(f.read_text()) for f in files]
+ print(arm,len(logs),'max tokens',max(l['tokens'] for l in logs),'fallback',sum('source_fallback'in l for l in logs),'avg tokens',round(statistics.mean(l['tokens'] for l in logs)),collections.Counter(e.split(':')[0] for l in logs for e in set(l['errors'])))
+PY
+
+# 32
+./run_local.sh checks.py eval > eval_checks_pre.log && cat eval/robustness.csv
+
+# 33
+python3 blind.py score blind/eval && ./run_local.sh facts_report.py eval && ./run_local.sh support_detail.py > support_detail.log && cat support_detail.log; cat blind/eval/paired.csv; date -u
+
+# 34
+(python3 ledger/freeze.py --check && ./run_local.sh tests.py && ./run_local.sh -m unittest test_data test_qa_batch test_blind) > final_tests.log 2>&1 && tail -12 final_tests.log
+
+# 35
+./run_local.sh tables.py eval && ./run_local.sh diagnostics.py > diagnostics.log && cat diagnostics.log && cat eval/TABLES.md
+
+# 36
+./run_local.sh verify_artifacts.py > verification_final.log 2>&1 && tail -10 verification_final.log
+
+# 37
+python3 explorer.py pilot dev short prose eval
+
+# 38
+ssh -F /dev/null -i ~/.ssh/dgx_spark -o BatchMode=yes -o ConnectTimeout=6 "$SPARK" 'docker stop locomo-1213'
+
+# 39
+./run_local.sh closed_pool.py > closed_pool.log && cat closed_pool.log
+
+# 40
+node explorer_verify.js > explorer_verify.log 2>&1 && cat explorer_verify.log
+
+# 41
+./run_local.sh evidence_origin.py > evidence_origin.log && cat evidence_origin.log
+
+# 42
+python3 render_report.py
+
+# 43
+python3 render_report.py
+
+# 44
+python3 archive.py && ./run_local.sh test_package.py
+# Other analysis commands
+./run_local.sh checks.py pilot
+./run_local.sh checks.py prose
+./run_local.sh tables.py dev
+python3 monitor.py   # repeated during long GPU run
+# See pilot.sh and campaign.sh for exact inner invocations.

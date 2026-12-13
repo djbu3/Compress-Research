@@ -1,0 +1,57 @@
+# Run from the study directory on a fresh copy of the original public packet and labels templates.
+# Manual reading and annotation are recorded by the two scripts. Files already exist here.
+date -Iseconds
+ls blind/devdirect/labels
+python3 blind.py show blind/devdirect conv-26 targets
+python3 - <<'PY'
+import json
+for c in [26,30]:
+ d=json.load(open('blind/devdirect/public/conv-%s/states.json'%c))
+ print(c,[(k,v['n'],len(v['memory'].splitlines())) for k,v in d.items()])
+PY
+python3 blind/show_union.py blind/devdirect 26 | wc -l
+python3 blind/show_union.py blind/devdirect 30 | wc -l
+python3 blind/show_union.py blind/devdirect 26
+python3 blind.py show blind/devdirect conv-30 targets
+python3 blind/show_union.py blind/devdirect 30 | sed -n '1,160p'
+python3 blind/show_union.py blind/devdirect 30 | sed -n '161,300p'
+python3 blind/show_union.py blind/devdirect 30 | sed -n '301,365p'
+python3 blind.py show blind/devdirect conv-30 s07 | sed -n '260,312p'
+# Manual annotation code adapted from blind/devjoint/annotate.py header.
+python3 blind/devdirect/annotate.py
+sha256sum blind/devdirect/labels/retention-*.json
+date -Iseconds
+python3 blind.py show blind/devdirect conv-26 claims
+python3 blind.py show blind/devdirect conv-30 claims
+python3 blind.py sources blind/devdirect conv-26 '^D1:|^D3:(1[1-9]|20) |^D4:1[1-6] |^D6:[3-8] |^D10:|^D15:[1-7] |^D17:8 |^D19:1 |support group|join(ed|ing) .*group'
+python3 blind.py sources blind/devdirect conv-30 'Marley|contemporary|flooring|Finding Freedom|^D1:(2|1[4-9]|24) |^D3:|^D4:1[0-4] |^D7:[4-6] |^D11:[7-9] |^D13:1[4-8] |^D19:[1-4] |rehears'
+python3 blind.py sources blind/devdirect conv-26 'open(ness)?|empath|understand|joining|join.*LGBTQ|joined|group'
+python3 blind.py sources blind/devdirect conv-30 'studio.*(focus|contemporary|speciali[zs]|emphas)|contemporary|^D18:[1-6] |rehears'
+date -Iseconds
+cat BLIND.md
+python3 blind.py show blind/devdirect conv-26 claims
+python3 blind.py show blind/devdirect conv-30 claims
+python3 blind.py sources blind/devdirect conv-26 'open(ness)?|empath'
+python3 blind.py sources blind/devdirect conv-30 'contemporary|studio.*focus|^D18:[1-5] |rehears'
+python3 blind.py show blind/devdirect conv-26 claims | cut -c1-175
+python3 blind.py show blind/devdirect conv-30 claims | cut -c1-175
+python3 blind.py sources blind/devdirect conv-26 '^D1:'
+python3 blind.py sources blind/devdirect conv-30 '^D18:|^D1:([1-9]|1[0-2]) |^D4:1[13] '
+python3 blind.py sources blind/devdirect conv-30 '^D2:8 |^D1:(1[3-9]|2[0-5]) |^D3:[23] |^D7:[56] |^D13:1[5-8] '
+python3 blind.py sources blind/devdirect conv-26 '^D3:(1[13789]|20) |^D4:1[13] |^D10:2[24] |^D17:8 |^D19:1 '
+python3 blind/devdirect/claims.py
+python3 blind.py check blind/devdirect conv-26
+python3 blind.py check blind/devdirect conv-30
+sha256sum blind/devdirect/labels/conv-*.json
+python3 blind.py score blind/devdirect
+date -Iseconds
+cat blind/devdirect/annotate.py
+sha256sum blind/devdirect/labels/retention-*.json
+stat -c '%w %n' blind/devdirect/labels/retention-*.json
+python3 - <<'PY'
+from collections import Counter
+import json
+for c in [26,30]:
+ d=json.load(open('blind/devdirect/labels/conv-%s.json'%c))
+ print(c,len(d['states']),Counter(''.join(d['states'].values())), Counter(r[0] for r in d['claims'].values()))
+PY

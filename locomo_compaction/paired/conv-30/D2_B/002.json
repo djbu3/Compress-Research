@@ -1,0 +1,2370 @@
+{
+ "arm": "D2",
+ "track": "B",
+ "session": 2,
+ "previous_hash": "dc8c7cc50709c00bc83b4401e9b954a8ea5290d2452a06603335862c42e0ca74",
+ "calls": [
+  {
+   "kind": "additional",
+   "prompt_sha256": "a9dc28387c93027e9ff7524a70b3bb63b2ad1d44d38acba22c6d0748128c195d",
+   "max_tokens": 420,
+   "in_tokens": 374,
+   "out_tokens": 68,
+   "error": null,
+   "text": "[\"29 Jan 2023 Jon thinks dance studio process is exciting but nerve-wracking; Gina thinks building it will be worth it.\",\"29 Jan 2023 Jon searches for ideal dance studio location; shares water-side ideal; finds downtown spot with great light; hopes water-side location will inspire.\"]",
+   "grammar": "\\[\"[^\"\\\\\\n\\r]+\",\"[^\"\\\\\\n\\r]+\"\\]",
+   "usage": {
+    "prompt_tokens": 374,
+    "total_tokens": 442,
+    "completion_tokens": 68,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 3.894979610999144,
+   "shared": false,
+   "prompt": "Generate compact alternative memory records for the provided local fact groups.\nUse only the supplied permitted evidence. Preserve the meaning of every fact\nyou claim, including subject/object roles, dates, quantities, modality, negation,\nand uncertainty. Do not infer completed actions from plans or hopes.\n\nDual prices describe the current optimization model. They are not importance\nscores and never authorize dropping a low-price fact that you claim to cover.\nToken targets are preferences, not permission to omit information or invent\nabbreviations that need an unavailable dictionary.\n\nGenerate at most the requested total number of candidates. You may return an\nempty list if no faithful useful alternative is apparent. Do not copy hidden\nsource text into metadata or rely on facts that appear only in the prompt.\nEach returned record must stand alone with its explicitly retained context.\n\nReturn JSON only. Do not claim that the result is verified or globally optimal.\nRespond as a JSON array of strings, ONE short merged statement per group, in order. No IDs. Include each report date and each subject. Prefer fewer tokens than input and keep all facts in that group.\n[[\"29 January, 2023 Jon believes the dance studio process is exciting but nerve-wracking.\", \"29 January, 2023 Gina believes the process of building the studio will be worth it.\"], [\"29 January, 2023 Jon has been searching for the ideal location for his dance studio.\", \"20 January, 2023 Jon shares his ideal dance studio location by the water.\", \"29 January, 2023 Jon found a downtown location for his dance studio with great natural light.\", \"20 January, 2023 Jon hopes to find a studio location by the water that will inspire him and others.\"]]"
+  },
+  {
+   "kind": "audit",
+   "prompt_sha256": "314760e984f9dc9f4d70e30135c14552c329b307541658ca2a1747a8fbed1869",
+   "max_tokens": 384,
+   "in_tokens": 1966,
+   "out_tokens": 52,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1966,
+    "total_tokens": 2018,
+    "completion_tokens": 52,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 3.3287735230005637,
+   "shared": false,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"29 January, 2023\\n1 Gina| Hey Jon! Long time no see! Things have been hectic lately. I just launched an ad campaign for my clothing store in hopes of growing the business. Starting my own store and taking risks is both scary and rewarding. I'm excited to see where it takes me!\"],[\"29 January, 2023 Gina launched an ad campaign for her clothing store.\"],\"29 January, 2023 Gina launched an ad campaign for her clothing store.\"],[[\"29 January, 2023\\n1 Gina| Hey Jon! Long time no see! Things have been hectic lately. I just launched an ad campaign for my clothing store in hopes of growing the business. Starting my own store and taking risks is both scary and rewarding. I'm excited to see where it takes me!\\n2 Jon| Hey Gina! Whoa, your store looks great! All your hard work really paid off - congrats! Must be awesome to see your stuff on display.\"],[\"29 January, 2023 Gina's ad campaign aims to grow her business.\"],\"29 January, 2023 Gina's ad campaign aims to grow her business.\"],[[\"29 January, 2023\\n2 Jon| Hey Gina! Whoa, your store looks great! All your hard work really paid off - congrats! Must be awesome to see your stuff on display.\\n3 Gina| Thanks a bunch! It's awesome seeing my vision happen. How's the dance studio going? Did you find the right spot?\"],[\"29 January, 2023 Gina views launching her own store as both scary and rewarding.\"],\"29 January, 2023 Gina views launching her own store as both scary and rewarding.\"],[[\"29 January, 2023\\n3 Gina| Thanks a bunch! It's awesome seeing my vision happen. How's the dance studio going? Did you find the right spot?\\n4 Jon| Hey Gina! Thanks for asking. I'm on the hunt for the ideal spot for my dance studio and it's been quite a journey! I've been looking at different places and picturing how the space would look. I even found a place with great natural light! Oh, I've been to Paris yesterday! It was sooo cool.\"],[\"29 January, 2023 Gina is excited about the potential of her store.\"],\"29 January, 2023 Gina is excited about the potential of her store.\"],[[\"29 January, 2023\\n4 Jon| Hey Gina! Thanks for asking. I'm on the hunt for the ideal spot for my dance studio and it's been quite a journey! I've been looking at different places and picturing how the space would look. I even found a place with great natural light! Oh, I've been to Paris yesterday! It was sooo cool.\\n5 Gina| Wow, nice spot! Where is it? Got any other features you want to think about before you decide? Paris?! That is really great Jon! Never had a chance to visit it. Been only to Rome once.\"],[\"29 January, 2023 Jon has been searching for the ideal location for his dance studio.\"],\"29 January, 2023 Jon has been searching for the ideal location for his dance studio.\"],[[\"29 January, 2023\\n5 Gina| Wow, nice spot! Where is it? Got any other features you want to think about before you decide? Paris?! That is really great Jon! Never had a chance to visit it. Been only to Rome once.\\n6 Jon| It's downtown which is awesome cuz it's easy to get to. Plus the natural light! Gotta check the size & floor quality too. We need a good dance floor with enough bounce for me & my students to dance safely.\"],[\"29 January, 2023 Jon visited Paris yesterday.\"],\"29 January, 2023 Jon visited Paris yesterday.\"],[[\"29 January, 2023\\n6 Jon| It's downtown which is awesome cuz it's easy to get to. Plus the natural light! Gotta check the size & floor quality too. We need a good dance floor with enough bounce for me & my students to dance safely.\\n7 Gina| Definitely! Dance floors help avoid injuries and make dancing more enjoyable. You thinking about it is great. Any particular type of flooring you like?\"],[\"29 January, 2023 Jon found a downtown location for his dance studio with great natural light.\"],\"29 January, 2023 Jon found a downtown location for his dance studio with great natural light.\"],[[\"29 January, 2023\\n7 Gina| Definitely! Dance floors help avoid injuries and make dancing more enjoyable. You thinking about it is great. Any particular type of flooring you like?\\n8 Jon| Yeah, good flooring's crucial. I'm after Marley flooring, which is what dance studios usually use. It's great 'cause it's grippy but still lets you move, plus it's tough and easy to keep clean.\"],[\"29 January, 2023 Jon is considering Marley flooring for his dance studio.\"],\"29 January, 2023 Jon is considering Marley flooring for his dance studio.\"],[[\"29 January, 2023\\n8 Jon| Yeah, good flooring's crucial. I'm after Marley flooring, which is what dance studios usually use. It's great 'cause it's grippy but still lets you move, plus it's tough and easy to keep clean.\\n9 Gina| Sounds great! Marley's perfect; it's got the right amount of grip and movement. Can't wait to see your dance studio done!\"],[\"29 January, 2023 Jon values good flooring for safety and student comfort.\"],\"29 January, 2023 Jon values good flooring for safety and student comfort.\"],[[\"29 January, 2023\\n10 Jon| Yeah, can't wait to see it done! Looking for the right place and getting everything ready has been a mix of exciting and nerve-wracking, but I'm determined to make it work. It'll be worth it!\\n11 Gina| Believe in yourself, Jon! The process may be tough, but you got this. Push through and it'll be worth it. Don't forget to take breaks and dance it out when you need to destress!\"],[\"29 January, 2023 Jon is determined to make his dance studio successful.\"],\"29 January, 2023 Jon is determined to make his dance studio successful.\"],[[\"29 January, 2023\\n11 Gina| Believe in yourself, Jon! The process may be tough, but you got this. Push through and it'll be worth it. Don't forget to take breaks and dance it out when you need to destress!\\n12 Jon| Glad I have you in my corner! Gotta make time to dance and vent, that's for sure. We'll make it through this - hang in there!\"],[\"29 January, 2023 Gina encourages Jon to take breaks and dance to destress.\"],\"29 January, 2023 Gina encourages Jon to take breaks and dance to destress.\"],[[\"29 January, 2023\\n12 Jon| Glad I have you in my corner! Gotta make time to dance and vent, that's for sure. We'll make it through this - hang in there!\\n13 Gina| Thanks, Jon! Appreciate your support!\"],[\"29 January, 2023 Jon agrees to take time to dance and vent when needed.\"],\"29 January, 2023 Jon agrees to take time to dance and vent when needed.\"]]"
+  },
+  {
+   "kind": "audit",
+   "prompt_sha256": "7b4792848548a373e823f3d04436ae45c6d956fd6b69772251e212793e52dd39",
+   "max_tokens": 384,
+   "in_tokens": 959,
+   "out_tokens": 26,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"Y/Y/Y\",\"Y/YY/YN\",\"Y/Y/Y\",\"Y/Y/N\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 959,
+    "total_tokens": 985,
+    "completion_tokens": 26,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 2.062559551999584,
+   "shared": false,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"29 January, 2023\\n13 Gina| Thanks, Jon! Appreciate your support!\\n14 Jon| Let's keep going and chase our dreams!\"],[\"29 January, 2023 Jon expresses confidence that success is nearly here.\"],\"29 January, 2023 Jon expresses confidence that success is nearly here.\"],[[\"29 January, 2023\\n15 Gina| Yeah! We've done so much, and there's nothing but good stuff coming. Let's keep going after our goals and making them happen.\\n16 Jon| Success is almost here. We got this!\"],[\"29 January, 2023 Gina and Jon support each other in pursuing their goals.\"],\"29 January, 2023 Gina and Jon support each other in pursuing their goals.\"],[[\"29 January, 2023\\n9 Gina| Sounds great! Marley's perfect; it's got the right amount of grip and movement. Can't wait to see your dance studio done!\\n10 Jon| Yeah, can't wait to see it done! Looking for the right place and getting everything ready has been a mix of exciting and nerve-wracking, but I'm determined to make it work. It'll be worth it!\",\"29 January, 2023\\n14 Jon| Let's keep going and chase our dreams!\\n15 Gina| Yeah! We've done so much, and there's nothing but good stuff coming. Let's keep going after our goals and making them happen.\"],[\"29 January, 2023 Jon believes the dance studio process is exciting but nerve-wracking.\",\"29 January, 2023 Gina believes the process of building the studio will be worth it.\"],\"29 Jan 2023 Jon thinks dance studio process is exciting but nerve-wracking; Gina thinks building it will be worth it.\"],[[\"29 January, 2023\\n9 Gina| Sounds great! Marley's perfect; it's got the right amount of grip and movement. Can't wait to see your dance studio done!\\n10 Jon| Yeah, can't wait to see it done! Looking for the right place and getting everything ready has been a mix of exciting and nerve-wracking, but I'm determined to make it work. It'll be worth it!\"],[\"29 January, 2023 Jon believes the dance studio process is exciting but nerve-wracking.\"],\"29 January, 2023 Jon believes the dance studio process is exciting but nerve-wracking.\"],[[\"29 January, 2023\\n14 Jon| Let's keep going and chase our dreams!\\n15 Gina| Yeah! We've done so much, and there's nothing but good stuff coming. Let's keep going after our goals and making them happen.\"],[\"29 January, 2023 Gina believes the process of building the studio will be worth it.\"],\"29 January, 2023 Gina believes the process of building the studio will be worth it.\"]]"
+  }
+ ],
+ "errors": [],
+ "reconstruction_pool_seconds": 0.02159849900090194,
+ "facts": {
+  "h1": {
+   "text": "20 January, 2023 Gina greets Jon warmly.",
+   "source": "h1",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina greets Jon warmly."
+  },
+  "h2": {
+   "text": "20 January, 2023 Jon lost his job as a banker yesterday.",
+   "source": "h2",
+   "origin": "history",
+   "evidence": "20 January, 2023 Jon lost his job as a banker yesterday."
+  },
+  "h3": {
+   "text": "20 January, 2023 Jon is passionate about dancing and wants to share it with others.",
+   "source": "h3",
+   "origin": "history",
+   "evidence": "20 January, 2023 Jon is passionate about dancing and wants to share it with others."
+  },
+  "h4": {
+   "text": "20 January, 2023 Gina's favorite dance style is contemporary.",
+   "source": "h4",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina's favorite dance style is contemporary."
+  },
+  "h5": {
+   "text": "20 January, 2023 Jon suggests going to a dance class.",
+   "source": "h5",
+   "origin": "history",
+   "evidence": "20 January, 2023 Jon suggests going to a dance class."
+  },
+  "h6": {
+   "text": "20 January, 2023 Gina agrees to plan a dance session soon.",
+   "source": "h6",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina agrees to plan a dance session soon."
+  },
+  "h7": {
+   "text": "20 January, 2023 Jon proposes to show Gina his dance moves next Friday.",
+   "source": "h7",
+   "origin": "history",
+   "evidence": "20 January, 2023 Jon proposes to show Gina his dance moves next Friday."
+  },
+  "h8": {
+   "text": "20 January, 2023 Gina agrees to attend Jon's dance moves on next Friday.",
+   "source": "h8",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina agrees to attend Jon's dance moves on next Friday."
+  },
+  "h9": {
+   "text": "20 January, 2023 Jon expresses excitement about the dance session.",
+   "source": "h9",
+   "origin": "history",
+   "evidence": "20 January, 2023 Jon expresses excitement about the dance session."
+  },
+  "h10": {
+   "text": "20 January, 2023 Gina asks what Jon got.",
+   "source": "h10",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina asks what Jon got."
+  },
+  "h11": {
+   "text": "20 January, 2023 Jon shares a photo from his dance crew winning first place in a local competition last year.",
+   "source": "h11",
+   "origin": "history",
+   "evidence": "20 January, 2023 Jon shares a photo from his dance crew winning first place in a local competition last year."
+  },
+  "h12": {
+   "text": "20 January, 2023 Gina competed in dance competitions and shows in the past.",
+   "source": "h12",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina competed in dance competitions and shows in the past."
+  },
+  "h13": {
+   "text": "20 January, 2023 Gina won first place at a regional dance competition at age fifteen.",
+   "source": "h13",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina won first place at a regional dance competition at age fifteen."
+  },
+  "h14": {
+   "text": "20 January, 2023 Gina's winning dance piece was called 'Finding Freedom' and was contemporary.",
+   "source": "h14",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina's winning dance piece was called 'Finding Freedom' and was contemporary."
+  },
+  "h15": {
+   "text": "20 January, 2023 Jon shares his ideal dance studio location by the water.",
+   "source": "h15",
+   "origin": "history",
+   "evidence": "20 January, 2023 Jon shares his ideal dance studio location by the water."
+  },
+  "h16": {
+   "text": "20 January, 2023 Gina expresses interest in the studio's location and asks about rehearsal and store space.",
+   "source": "h16",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina expresses interest in the studio's location and asks about rehearsal and store space."
+  },
+  "h17": {
+   "text": "20 January, 2023 Jon hopes to find a studio location by the water that will inspire him and others.",
+   "source": "h17",
+   "origin": "history",
+   "evidence": "20 January, 2023 Jon hopes to find a studio location by the water that will inspire him and others."
+  },
+  "h18": {
+   "text": "20 January, 2023 Gina expresses enthusiasm for the studio's view.",
+   "source": "h18",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina expresses enthusiasm for the studio's view."
+  },
+  "h19": {
+   "text": "20 January, 2023 Jon rehearses with a small group of dancers after work, practicing contemporary and hip-hop dances.",
+   "source": "h19",
+   "origin": "history",
+   "evidence": "20 January, 2023 Jon rehearses with a small group of dancers after work, practicing contemporary and hip-hop dances."
+  },
+  "h20": {
+   "text": "20 January, 2023 Gina enjoys contemporary dance for stress relief and shares that she and Jon both love it.",
+   "source": "h20",
+   "origin": "history",
+   "evidence": "20 January, 2023 Gina enjoys contemporary dance for stress relief and shares that she and Jon both love it."
+  },
+  "n1": {
+   "text": "29 January, 2023 Gina launched an ad campaign for her clothing store.",
+   "origin": "current",
+   "source": "D2:1",
+   "turn": 1,
+   "span": "Hey Jon! Long time no see! Things have been hectic lately. I just launched an ad campaign for my clothing store in hopes of growing the business. Starting my own store and taking risks is both scary and rewarding. I'm excited to see where it takes me!",
+   "evidence": "29 January, 2023\n1 Gina| Hey Jon! Long time no see! Things have been hectic lately. I just launched an ad campaign for my clothing store in hopes of growing the business. Starting my own store and taking risks is both scary and rewarding. I'm excited to see where it takes me!"
+  },
+  "n2": {
+   "text": "29 January, 2023 Gina's ad campaign aims to grow her business.",
+   "origin": "current",
+   "source": "D2:2",
+   "turn": 2,
+   "span": "Hey Gina! Whoa, your store looks great! All your hard work really paid off - congrats! Must be awesome to see your stuff on display.",
+   "evidence": "29 January, 2023\n1 Gina| Hey Jon! Long time no see! Things have been hectic lately. I just launched an ad campaign for my clothing store in hopes of growing the business. Starting my own store and taking risks is both scary and rewarding. I'm excited to see where it takes me!\n2 Jon| Hey Gina! Whoa, your store looks great! All your hard work really paid off - congrats! Must be awesome to see your stuff on display."
+  },
+  "n3": {
+   "text": "29 January, 2023 Gina views launching her own store as both scary and rewarding.",
+   "origin": "current",
+   "source": "D2:3",
+   "turn": 3,
+   "span": "Thanks a bunch! It's awesome seeing my vision happen. How's the dance studio going? Did you find the right spot?",
+   "evidence": "29 January, 2023\n2 Jon| Hey Gina! Whoa, your store looks great! All your hard work really paid off - congrats! Must be awesome to see your stuff on display.\n3 Gina| Thanks a bunch! It's awesome seeing my vision happen. How's the dance studio going? Did you find the right spot?"
+  },
+  "n4": {
+   "text": "29 January, 2023 Gina is excited about the potential of her store.",
+   "origin": "current",
+   "source": "D2:4",
+   "turn": 4,
+   "span": "Hey Gina! Thanks for asking. I'm on the hunt for the ideal spot for my dance studio and it's been quite a journey! I've been looking at different places and picturing how the space would look. I even found a place with great natural light! Oh, I've been to Paris yesterday! It was sooo cool.",
+   "evidence": "29 January, 2023\n3 Gina| Thanks a bunch! It's awesome seeing my vision happen. How's the dance studio going? Did you find the right spot?\n4 Jon| Hey Gina! Thanks for asking. I'm on the hunt for the ideal spot for my dance studio and it's been quite a journey! I've been looking at different places and picturing how the space would look. I even found a place with great natural light! Oh, I've been to Paris yesterday! It was sooo cool."
+  },
+  "n5": {
+   "text": "29 January, 2023 Jon has been searching for the ideal location for his dance studio.",
+   "origin": "current",
+   "source": "D2:5",
+   "turn": 5,
+   "span": "Wow, nice spot! Where is it? Got any other features you want to think about before you decide? Paris?! That is really great Jon! Never had a chance to visit it. Been only to Rome once.",
+   "evidence": "29 January, 2023\n4 Jon| Hey Gina! Thanks for asking. I'm on the hunt for the ideal spot for my dance studio and it's been quite a journey! I've been looking at different places and picturing how the space would look. I even found a place with great natural light! Oh, I've been to Paris yesterday! It was sooo cool.\n5 Gina| Wow, nice spot! Where is it? Got any other features you want to think about before you decide? Paris?! That is really great Jon! Never had a chance to visit it. Been only to Rome once."
+  },
+  "n6": {
+   "text": "29 January, 2023 Jon visited Paris yesterday.",
+   "origin": "current",
+   "source": "D2:6",
+   "turn": 6,
+   "span": "It's downtown which is awesome cuz it's easy to get to. Plus the natural light! Gotta check the size & floor quality too. We need a good dance floor with enough bounce for me & my students to dance safely.",
+   "evidence": "29 January, 2023\n5 Gina| Wow, nice spot! Where is it? Got any other features you want to think about before you decide? Paris?! That is really great Jon! Never had a chance to visit it. Been only to Rome once.\n6 Jon| It's downtown which is awesome cuz it's easy to get to. Plus the natural light! Gotta check the size & floor quality too. We need a good dance floor with enough bounce for me & my students to dance safely."
+  },
+  "n7": {
+   "text": "29 January, 2023 Jon found a downtown location for his dance studio with great natural light.",
+   "origin": "current",
+   "source": "D2:7",
+   "turn": 7,
+   "span": "Definitely! Dance floors help avoid injuries and make dancing more enjoyable. You thinking about it is great. Any particular type of flooring you like?",
+   "evidence": "29 January, 2023\n6 Jon| It's downtown which is awesome cuz it's easy to get to. Plus the natural light! Gotta check the size & floor quality too. We need a good dance floor with enough bounce for me & my students to dance safely.\n7 Gina| Definitely! Dance floors help avoid injuries and make dancing more enjoyable. You thinking about it is great. Any particular type of flooring you like?"
+  },
+  "n8": {
+   "text": "29 January, 2023 Jon is considering Marley flooring for his dance studio.",
+   "origin": "current",
+   "source": "D2:8",
+   "turn": 8,
+   "span": "Yeah, good flooring's crucial. I'm after Marley flooring, which is what dance studios usually use. It's great 'cause it's grippy but still lets you move, plus it's tough and easy to keep clean.",
+   "evidence": "29 January, 2023\n7 Gina| Definitely! Dance floors help avoid injuries and make dancing more enjoyable. You thinking about it is great. Any particular type of flooring you like?\n8 Jon| Yeah, good flooring's crucial. I'm after Marley flooring, which is what dance studios usually use. It's great 'cause it's grippy but still lets you move, plus it's tough and easy to keep clean."
+  },
+  "n9": {
+   "text": "29 January, 2023 Jon values good flooring for safety and student comfort.",
+   "origin": "current",
+   "source": "D2:9",
+   "turn": 9,
+   "span": "Sounds great! Marley's perfect; it's got the right amount of grip and movement. Can't wait to see your dance studio done!",
+   "evidence": "29 January, 2023\n8 Jon| Yeah, good flooring's crucial. I'm after Marley flooring, which is what dance studios usually use. It's great 'cause it's grippy but still lets you move, plus it's tough and easy to keep clean.\n9 Gina| Sounds great! Marley's perfect; it's got the right amount of grip and movement. Can't wait to see your dance studio done!"
+  },
+  "n10": {
+   "text": "29 January, 2023 Jon believes the dance studio process is exciting but nerve-wracking.",
+   "origin": "current",
+   "source": "D2:10",
+   "turn": 10,
+   "span": "Yeah, can't wait to see it done! Looking for the right place and getting everything ready has been a mix of exciting and nerve-wracking, but I'm determined to make it work. It'll be worth it!",
+   "evidence": "29 January, 2023\n9 Gina| Sounds great! Marley's perfect; it's got the right amount of grip and movement. Can't wait to see your dance studio done!\n10 Jon| Yeah, can't wait to see it done! Looking for the right place and getting everything ready has been a mix of exciting and nerve-wracking, but I'm determined to make it work. It'll be worth it!"
+  },
+  "n11": {
+   "text": "29 January, 2023 Jon is determined to make his dance studio successful.",
+   "origin": "current",
+   "source": "D2:11",
+   "turn": 11,
+   "span": "Believe in yourself, Jon! The process may be tough, but you got this. Push through and it'll be worth it. Don't forget to take breaks and dance it out when you need to destress!",
+   "evidence": "29 January, 2023\n10 Jon| Yeah, can't wait to see it done! Looking for the right place and getting everything ready has been a mix of exciting and nerve-wracking, but I'm determined to make it work. It'll be worth it!\n11 Gina| Believe in yourself, Jon! The process may be tough, but you got this. Push through and it'll be worth it. Don't forget to take breaks and dance it out when you need to destress!"
+  },
+  "n12": {
+   "text": "29 January, 2023 Gina encourages Jon to take breaks and dance to destress.",
+   "origin": "current",
+   "source": "D2:12",
+   "turn": 12,
+   "span": "Glad I have you in my corner! Gotta make time to dance and vent, that's for sure. We'll make it through this - hang in there!",
+   "evidence": "29 January, 2023\n11 Gina| Believe in yourself, Jon! The process may be tough, but you got this. Push through and it'll be worth it. Don't forget to take breaks and dance it out when you need to destress!\n12 Jon| Glad I have you in my corner! Gotta make time to dance and vent, that's for sure. We'll make it through this - hang in there!"
+  },
+  "n13": {
+   "text": "29 January, 2023 Jon agrees to take time to dance and vent when needed.",
+   "origin": "current",
+   "source": "D2:13",
+   "turn": 13,
+   "span": "Thanks, Jon! Appreciate your support!",
+   "evidence": "29 January, 2023\n12 Jon| Glad I have you in my corner! Gotta make time to dance and vent, that's for sure. We'll make it through this - hang in there!\n13 Gina| Thanks, Jon! Appreciate your support!"
+  },
+  "n14": {
+   "text": "29 January, 2023 Jon expresses confidence that success is nearly here.",
+   "origin": "current",
+   "source": "D2:14",
+   "turn": 14,
+   "span": "Let's keep going and chase our dreams!",
+   "evidence": "29 January, 2023\n13 Gina| Thanks, Jon! Appreciate your support!\n14 Jon| Let's keep going and chase our dreams!"
+  },
+  "n15": {
+   "text": "29 January, 2023 Gina believes the process of building the studio will be worth it.",
+   "origin": "current",
+   "source": "D2:15",
+   "turn": 15,
+   "span": "Yeah! We've done so much, and there's nothing but good stuff coming. Let's keep going after our goals and making them happen.",
+   "evidence": "29 January, 2023\n14 Jon| Let's keep going and chase our dreams!\n15 Gina| Yeah! We've done so much, and there's nothing but good stuff coming. Let's keep going after our goals and making them happen."
+  },
+  "n16": {
+   "text": "29 January, 2023 Gina and Jon support each other in pursuing their goals.",
+   "origin": "current",
+   "source": "D2:16",
+   "turn": 16,
+   "span": "Success is almost here. We got this!",
+   "evidence": "29 January, 2023\n15 Gina| Yeah! We've done so much, and there's nothing but good stuff coming. Let's keep going after our goals and making them happen.\n16 Jon| Success is almost here. We got this!"
+  }
+ },
+ "pool": {
+  "h1": {
+   "text": "20 January, 2023 Gina greets Jon warmly.",
+   "claimed": [
+    "h1"
+   ],
+   "stage": 0,
+   "cost": 15,
+   "hash": "ee0114be6425e911ec5e2094cb9f3ecc8847f95b37bae6871cb87be355e4ccfe"
+  },
+  "h2": {
+   "text": "20 January, 2023 Jon lost his job as a banker yesterday.",
+   "claimed": [
+    "h2"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "ee527bcea79340f8f36581e5f4b97d3b86e8af9f229a35a8c380cea2e0afeb22"
+  },
+  "h3": {
+   "text": "20 January, 2023 Jon is passionate about dancing and wants to share it with others.",
+   "claimed": [
+    "h3"
+   ],
+   "stage": 0,
+   "cost": 22,
+   "hash": "fffdcb6d89faba34a3afed4739827faf9d08d1a64175339bc020fe0598536d60"
+  },
+  "h4": {
+   "text": "20 January, 2023 Gina's favorite dance style is contemporary.",
+   "claimed": [
+    "h4"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "cfa7d65b99034c8ac11847e28025036c0c860f6e9d83845b49075d76168bd463"
+  },
+  "h5": {
+   "text": "20 January, 2023 Jon suggests going to a dance class.",
+   "claimed": [
+    "h5"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "78adfddc7f4a579a9b24be49c564d0be07e84ec209f1b08b7b744c72dcc9e499"
+  },
+  "h6": {
+   "text": "20 January, 2023 Gina agrees to plan a dance session soon.",
+   "claimed": [
+    "h6"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "0e838942b790b91f7237eb31571d2bc97f89bd2d01f3274ee09181c9a05512ad"
+  },
+  "h7": {
+   "text": "20 January, 2023 Jon proposes to show Gina his dance moves next Friday.",
+   "claimed": [
+    "h7"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "732ed8324495e285b097b771b68cef7017d01db26a0db442dc507660e909e503"
+  },
+  "h8": {
+   "text": "20 January, 2023 Gina agrees to attend Jon's dance moves on next Friday.",
+   "claimed": [
+    "h8"
+   ],
+   "stage": 0,
+   "cost": 21,
+   "hash": "36c669da6c7fa03d7b63928548ac1a3ada984bad196bc6a82cb6be8a8b9e5039"
+  },
+  "h9": {
+   "text": "20 January, 2023 Jon expresses excitement about the dance session.",
+   "claimed": [
+    "h9"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "82c4a1fbbf48cc1dc438586dd63da953f52fc934ff317d24f4a55d7ad4f575d1"
+  },
+  "h10": {
+   "text": "20 January, 2023 Gina asks what Jon got.",
+   "claimed": [
+    "h10"
+   ],
+   "stage": 0,
+   "cost": 15,
+   "hash": "0aa3b056ccde5166f363b7b4333ea263624982952d31dbf2e933dab5a078aaf8"
+  },
+  "h11": {
+   "text": "20 January, 2023 Jon shares a photo from his dance crew winning first place in a local competition last year.",
+   "claimed": [
+    "h11"
+   ],
+   "stage": 0,
+   "cost": 27,
+   "hash": "f4fa974ae3f8e68b423aaa53f55219ee433e391a4ef7d05ec9a9b8d49504f094"
+  },
+  "h12": {
+   "text": "20 January, 2023 Gina competed in dance competitions and shows in the past.",
+   "claimed": [
+    "h12"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "4e6df30b4efa7036c16a341207263e411ae5cf1e0e1db215b2f414dfc0dca9a6"
+  },
+  "h13": {
+   "text": "20 January, 2023 Gina won first place at a regional dance competition at age fifteen.",
+   "claimed": [
+    "h13"
+   ],
+   "stage": 0,
+   "cost": 22,
+   "hash": "9a000d58a6b4d7b468b47218f3e84095889233d49994977b85bceddc0ca01919"
+  },
+  "h14": {
+   "text": "20 January, 2023 Gina's winning dance piece was called 'Finding Freedom' and was contemporary.",
+   "claimed": [
+    "h14"
+   ],
+   "stage": 0,
+   "cost": 24,
+   "hash": "3c4f63d7ed005b9f6ed56f9fced30a787da07080b46bad2b94acc09b015234fa"
+  },
+  "h15": {
+   "text": "20 January, 2023 Jon shares his ideal dance studio location by the water.",
+   "claimed": [
+    "h15"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "81d588bff1a32131aae5a0cbad0814148b9e75448d7db2cc48880e0b5828ddf7"
+  },
+  "h16": {
+   "text": "20 January, 2023 Gina expresses interest in the studio's location and asks about rehearsal and store space.",
+   "claimed": [
+    "h16"
+   ],
+   "stage": 0,
+   "cost": 25,
+   "hash": "2e8768bb9f6f6f933fe04939236978c80723b76483e80510764cbbbaa305f4fc"
+  },
+  "h17": {
+   "text": "20 January, 2023 Jon hopes to find a studio location by the water that will inspire him and others.",
+   "claimed": [
+    "h17"
+   ],
+   "stage": 0,
+   "cost": 26,
+   "hash": "e2e07d85457b7a3989d625607758dc9aadc68038095ea487b3b0cc20d0e40cb9"
+  },
+  "h18": {
+   "text": "20 January, 2023 Gina expresses enthusiasm for the studio's view.",
+   "claimed": [
+    "h18"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "0b6827d6852fe485922dfa001136a25a32dc9eaa379209bd25b007d442f90e53"
+  },
+  "h19": {
+   "text": "20 January, 2023 Jon rehearses with a small group of dancers after work, practicing contemporary and hip-hop dances.",
+   "claimed": [
+    "h19"
+   ],
+   "stage": 0,
+   "cost": 28,
+   "hash": "006e13e056f9f963e8eec6591e1e439271a544ccbe8399e969e762096e1ea8b8"
+  },
+  "h20": {
+   "text": "20 January, 2023 Gina enjoys contemporary dance for stress relief and shares that she and Jon both love it.",
+   "claimed": [
+    "h20"
+   ],
+   "stage": 0,
+   "cost": 26,
+   "hash": "02259211439e98ce66d757955f00c05d598946a2941465b472fc6dfa19159f88"
+  },
+  "n1": {
+   "text": "29 January, 2023 Gina launched an ad campaign for her clothing store.",
+   "claimed": [
+    "n1"
+   ],
+   "stage": 1,
+   "cost": 19,
+   "hash": "cf0c3415ce37742e27fe1c27bdbe8e3eca124591f38c9996bb7d374f7d5b2bd7"
+  },
+  "n2": {
+   "text": "29 January, 2023 Gina's ad campaign aims to grow her business.",
+   "claimed": [
+    "n2"
+   ],
+   "stage": 1,
+   "cost": 19,
+   "hash": "72d9d6de73e8d6b28d8d6c67bec37f3555b185d3b4160a42cc20a09b066d2c89"
+  },
+  "n3": {
+   "text": "29 January, 2023 Gina views launching her own store as both scary and rewarding.",
+   "claimed": [
+    "n3"
+   ],
+   "stage": 1,
+   "cost": 21,
+   "hash": "d70829ca2a5fd5ad62316db2405705707cd4f6a784eb5ceebc27aeec8462789f"
+  },
+  "n4": {
+   "text": "29 January, 2023 Gina is excited about the potential of her store.",
+   "claimed": [
+    "n4"
+   ],
+   "stage": 1,
+   "cost": 19,
+   "hash": "c0f9582168f4b8d187cbada4692272f7362466a6b38fc38d5ae601b7dafd3390"
+  },
+  "n5": {
+   "text": "29 January, 2023 Jon has been searching for the ideal location for his dance studio.",
+   "claimed": [
+    "n5"
+   ],
+   "stage": 1,
+   "cost": 22,
+   "hash": "adbd8ea63b01528e32d8ee349ffe9d75f763a7974e5027870b052eb09de86aea"
+  },
+  "n6": {
+   "text": "29 January, 2023 Jon visited Paris yesterday.",
+   "claimed": [
+    "n6"
+   ],
+   "stage": 1,
+   "cost": 14,
+   "hash": "de45205c33cb4e1defb770cfb73c46772fb2123f01fb69d641a56cc3a3433094"
+  },
+  "n7": {
+   "text": "29 January, 2023 Jon found a downtown location for his dance studio with great natural light.",
+   "claimed": [
+    "n7"
+   ],
+   "stage": 1,
+   "cost": 23,
+   "hash": "3e83380519024c5db4294222f3bca83fe45fec5d0d08c503ed738294ae01bd1d"
+  },
+  "n8": {
+   "text": "29 January, 2023 Jon is considering Marley flooring for his dance studio.",
+   "claimed": [
+    "n8"
+   ],
+   "stage": 1,
+   "cost": 20,
+   "hash": "8e4e6699202d2f057363a77a4bc05c9e66cecfdc5f57681af34d3f69db95f4ae"
+  },
+  "n9": {
+   "text": "29 January, 2023 Jon values good flooring for safety and student comfort.",
+   "claimed": [
+    "n9"
+   ],
+   "stage": 1,
+   "cost": 19,
+   "hash": "97ee7f400de76c769fa363aebbb4ac73e8e1f62d166340542d6e763c1cc6ebea"
+  },
+  "n10": {
+   "text": "29 January, 2023 Jon believes the dance studio process is exciting but nerve-wracking.",
+   "claimed": [
+    "n10"
+   ],
+   "stage": 1,
+   "cost": 23,
+   "hash": "5013da8805c6d081a73c11d19ca57082c57855ad16e188645fd8aa55ae089e6d"
+  },
+  "n11": {
+   "text": "29 January, 2023 Jon is determined to make his dance studio successful.",
+   "claimed": [
+    "n11"
+   ],
+   "stage": 1,
+   "cost": 19,
+   "hash": "dd1b86605104a199b5e561998b2534de44997de596f093acf5265aa27147b3bc"
+  },
+  "n12": {
+   "text": "29 January, 2023 Gina encourages Jon to take breaks and dance to destress.",
+   "claimed": [
+    "n12"
+   ],
+   "stage": 1,
+   "cost": 21,
+   "hash": "08610ca8e4e99d010953f99fe0cc449d84e061d8fb66ce28feb767ea8b9a36a8"
+  },
+  "n13": {
+   "text": "29 January, 2023 Jon agrees to take time to dance and vent when needed.",
+   "claimed": [
+    "n13"
+   ],
+   "stage": 1,
+   "cost": 21,
+   "hash": "b92fc1f2981326f64eb9e58cb56b022648dcbb50a6e1acb4431d83e5b7279279"
+  },
+  "n14": {
+   "text": "29 January, 2023 Jon expresses confidence that success is nearly here.",
+   "claimed": [
+    "n14"
+   ],
+   "stage": 1,
+   "cost": 18,
+   "hash": "3ca9ba1c08f5a022388451f7fae0891bde5789c7ccc1324ef720c45702aa5355"
+  },
+  "n15": {
+   "text": "29 January, 2023 Gina believes the process of building the studio will be worth it.",
+   "claimed": [
+    "n15"
+   ],
+   "stage": 1,
+   "cost": 22,
+   "hash": "0a438bd94dfc02e7d352391abecf275fbeb32be944e981d95e3649f4b8be4f37"
+  },
+  "n16": {
+   "text": "29 January, 2023 Gina and Jon support each other in pursuing their goals.",
+   "claimed": [
+    "n16"
+   ],
+   "stage": 1,
+   "cost": 20,
+   "hash": "adcf059a22c538e51c6b11f9856c9f6599c55fcf1166b82e91067a45666f9663"
+  },
+  "c1": {
+   "text": "29 January, 2023 Gina launched an ad campaign for her clothing store to grow her business.",
+   "claimed": [
+    "n1",
+    "n2"
+   ],
+   "stage": 1,
+   "cost": 23,
+   "hash": "efb3af18e3791459f4b9e41230c3ffb986c543c77474774e91d60de0efda432d",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "gina"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "launch",
+       "arguments": [
+        "ad",
+        "campaign",
+        "cloth",
+        "stor",
+        "grow",
+        "business"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "gina"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "launch",
+       "arguments": [
+        "ad",
+        "campaign",
+        "cloth",
+        "stor"
+       ]
+      },
+      {
+       "names": [
+        "gina"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [
+        "plan"
+       ],
+       "negative": false,
+       "predicate": "ad",
+       "arguments": [
+        "campaign",
+        "grow",
+        "business"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "match",
+       "conflicts": [],
+       "unknown": [],
+       "argument_recall": 1.0,
+       "clause": 0
+      },
+      {
+       "status": "conflict",
+       "conflicts": [
+        "modality"
+       ],
+       "unknown": [
+        "relation_unknown"
+       ],
+       "argument_recall": 1.0,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "c2": {
+   "text": "29 January, 2023 Jon is searching for a downtown dance studio location with great natural light after visiting Paris.",
+   "claimed": [
+    "n5",
+    "n6",
+    "n7"
+   ],
+   "stage": 1,
+   "cost": 26,
+   "hash": "5261d4a13b35e815c2775a1b50d6ad704d4d764237b9466a729dcf4fc904950b",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "jon",
+        "paris"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [
+        "after"
+       ],
+       "mode": [],
+       "negative": false,
+       "predicate": "search",
+       "arguments": [
+        "downtown",
+        "danc",
+        "studio",
+        "location",
+        "great",
+        "natural",
+        "light",
+        "visit"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "search",
+       "arguments": [
+        "ideal",
+        "location",
+        "danc",
+        "studio"
+       ]
+      },
+      {
+       "names": [
+        "jon",
+        "paris"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [
+        "yesterday"
+       ],
+       "mode": [],
+       "negative": false,
+       "predicate": "visit",
+       "arguments": []
+      },
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "found",
+       "arguments": [
+        "downtown",
+        "location",
+        "danc",
+        "studio",
+        "great",
+        "natural",
+        "light"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "match",
+       "conflicts": [],
+       "unknown": [],
+       "argument_recall": 0.75,
+       "clause": 0
+      },
+      {
+       "status": "conflict",
+       "conflicts": [
+        "relative_time"
+       ],
+       "unknown": [
+        "relation_unknown"
+       ],
+       "argument_recall": null,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown"
+       ],
+       "argument_recall": 1.0,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "c3": {
+   "text": "29 January, 2023 Jon wants Marley flooring for his dance studio because it is grippy, allows movement, and is easy to clean.",
+   "claimed": [
+    "n8",
+    "n9"
+   ],
+   "stage": 1,
+   "cost": 33,
+   "hash": "f0a1f9563c61e98c1f166d45b1f1f7a447d7085356aaaec1b23c99174d8551eb",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "jon",
+        "marley"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [
+        "desire"
+       ],
+       "negative": false,
+       "predicate": "floor",
+       "arguments": [
+        "danc",
+        "studio",
+        "becaus",
+        "grippy",
+        "allow",
+        "movement",
+        "easy",
+        "clean"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "jon",
+        "marley"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [
+        "uncertain"
+       ],
+       "negative": false,
+       "predicate": "floor",
+       "arguments": [
+        "danc",
+        "studio"
+       ]
+      },
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "valu",
+       "arguments": [
+        "good",
+        "floor",
+        "safety",
+        "student",
+        "comfort"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "conflict",
+       "conflicts": [
+        "modality"
+       ],
+       "unknown": [],
+       "argument_recall": 1.0,
+       "clause": 0
+      },
+      {
+       "status": "conflict",
+       "conflicts": [
+        "modality"
+       ],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.0,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "c4": {
+   "text": "29 January, 2023 Jon finds the dance studio process exciting but nerve-wracking, yet is determined and confident success is nearly here.",
+   "claimed": [
+    "n10",
+    "n11",
+    "n14"
+   ],
+   "stage": 1,
+   "cost": 32,
+   "hash": "9191d738210a545c820b53e2d084c4caee27369cd7c2465c8325990a514176e1",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "find",
+       "arguments": [
+        "danc",
+        "studio",
+        "process",
+        "excit",
+        "but",
+        "nerv",
+        "wrack",
+        "yet",
+        "determin",
+        "confident",
+        "success",
+        "nearly"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [
+        "opinion"
+       ],
+       "negative": false,
+       "predicate": "danc",
+       "arguments": [
+        "studio",
+        "process",
+        "excit",
+        "but",
+        "nerv",
+        "wrack"
+       ]
+      },
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "determin",
+       "arguments": [
+        "make",
+        "danc",
+        "studio",
+        "successful"
+       ]
+      },
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "express",
+       "arguments": [
+        "confidenc",
+        "success",
+        "nearly"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "conflict",
+       "conflicts": [
+        "modality"
+       ],
+       "unknown": [
+        "relation_unknown"
+       ],
+       "argument_recall": 1.0,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.5,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.6666666666666666,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "t0": {
+   "text": "29 Jan 2023 Jon thinks dance studio process is exciting but nerve-wracking; Gina thinks building it will be worth it.",
+   "claimed": [
+    "n10",
+    "n15"
+   ],
+   "stage": 2,
+   "cost": 30,
+   "hash": "3855c8cdacebaa0e711ee611312ffccf5cf8449639db222ec1aed8eccaeab87d",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "unknown",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [
+        "opinion"
+       ],
+       "negative": false,
+       "predicate": "danc",
+       "arguments": [
+        "studio",
+        "process",
+        "excit",
+        "but",
+        "nerv",
+        "wrack"
+       ]
+      },
+      {
+       "names": [
+        "gina"
+       ],
+       "numbers": [],
+       "calendar": [],
+       "relative": [],
+       "mode": [
+        "opinion",
+        "future"
+       ],
+       "negative": false,
+       "predicate": "build",
+       "arguments": [
+        "worth"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [
+        "opinion"
+       ],
+       "negative": false,
+       "predicate": "danc",
+       "arguments": [
+        "studio",
+        "process",
+        "excit",
+        "but",
+        "nerv",
+        "wrack"
+       ]
+      },
+      {
+       "names": [
+        "gina"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [
+        "opinion",
+        "future"
+       ],
+       "negative": false,
+       "predicate": "process",
+       "arguments": [
+        "build",
+        "studio",
+        "worth"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "match",
+       "conflicts": [],
+       "unknown": [],
+       "argument_recall": 1.0,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "number_or_date",
+        "calendar",
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.3333333333333333,
+       "clause": 1
+      }
+     ]
+    }
+   }
+  },
+  "t1": {
+   "text": "29 Jan 2023 Jon searches for ideal dance studio location; shares water-side ideal; finds downtown spot with great light; hopes water-side location will inspire.",
+   "claimed": [
+    "n5",
+    "h15",
+    "n7",
+    "h17"
+   ],
+   "stage": 2,
+   "cost": 35,
+   "hash": "a7bd555bb2edcd4e080b94c8bcef9032454851233add93774a73899932f0dd9f",
+   "signature": {
+    "flat": false,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 0.8,
+     "flat_missing": [
+      "20"
+     ],
+     "candidate": [
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "search",
+       "arguments": [
+        "ideal",
+        "danc",
+        "studio",
+        "location"
+       ]
+      },
+      {
+       "names": [],
+       "numbers": [],
+       "calendar": [],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "water",
+       "arguments": [
+        "side",
+        "ideal"
+       ]
+      },
+      {
+       "names": [],
+       "numbers": [],
+       "calendar": [],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "find",
+       "arguments": [
+        "downtown",
+        "spot",
+        "great",
+        "light"
+       ]
+      },
+      {
+       "names": [],
+       "numbers": [],
+       "calendar": [],
+       "relative": [],
+       "mode": [
+        "hope",
+        "future"
+       ],
+       "negative": false,
+       "predicate": "water",
+       "arguments": [
+        "side",
+        "location",
+        "inspir"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "search",
+       "arguments": [
+        "ideal",
+        "location",
+        "danc",
+        "studio"
+       ]
+      },
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "20",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "ideal",
+       "arguments": [
+        "danc",
+        "studio",
+        "location",
+        "water"
+       ]
+      },
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "29",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "found",
+       "arguments": [
+        "downtown",
+        "location",
+        "danc",
+        "studio",
+        "great",
+        "natural",
+        "light"
+       ]
+      },
+      {
+       "names": [
+        "jon"
+       ],
+       "numbers": [
+        "20",
+        "2023"
+       ],
+       "calendar": [
+        "jan"
+       ],
+       "relative": [],
+       "mode": [
+        "hope",
+        "future"
+       ],
+       "negative": false,
+       "predicate": "find",
+       "arguments": [
+        "studio",
+        "location",
+        "water",
+        "inspir",
+        "other"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "match",
+       "conflicts": [],
+       "unknown": [],
+       "argument_recall": 1.0,
+       "clause": 0
+      },
+      {
+       "status": "conflict",
+       "conflicts": [
+        "number_or_date"
+       ],
+       "unknown": [
+        "relation_unknown"
+       ],
+       "argument_recall": 0.75,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.42857142857142855,
+       "clause": 0
+      },
+      {
+       "status": "conflict",
+       "conflicts": [
+        "number_or_date",
+        "modality"
+       ],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.4,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  }
+ },
+ "signature_seconds": 0.0010347999977966538,
+ "initial": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "n16": [
+    "n16"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": 736.0,
+    "bound": 736.0,
+    "gap": 0.0,
+    "seconds": 0.00769569900148781
+   }
+  ],
+  "prices": {
+   "h1": 15.0,
+   "h2": 18.0,
+   "h3": 22.0,
+   "h4": 17.0,
+   "h5": 17.0,
+   "h6": 18.0,
+   "h7": 20.0,
+   "h8": 21.0,
+   "h9": 17.0,
+   "h10": 15.0,
+   "h11": 27.0,
+   "h12": 20.0,
+   "h13": 22.0,
+   "h14": 24.0,
+   "h15": 20.0,
+   "h16": 25.0,
+   "h17": 26.0,
+   "h18": 18.0,
+   "h19": 28.0,
+   "h20": 26.0,
+   "n1": 19.0,
+   "n2": 19.0,
+   "n3": 21.0,
+   "n4": 19.0,
+   "n5": 22.0,
+   "n6": 14.0,
+   "n7": 23.0,
+   "n8": 20.0,
+   "n9": 19.0,
+   "n10": 23.0,
+   "n11": 19.0,
+   "n12": 21.0,
+   "n13": 21.0,
+   "n14": 18.0,
+   "n15": 22.0,
+   "n16": 20.0
+  },
+  "mode": "MIP",
+  "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "lp_objective": 736.0,
+  "lp_seconds": 0.02644950000103563,
+  "full_tokens": 736,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "h18",
+   "h19",
+   "h20",
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "n15",
+   "n16"
+  ],
+  "omitted": [],
+  "tokens": 736,
+  "seconds": 0.03693039900099393
+ },
+ "groups": [
+  [
+   "n10",
+   "n15"
+  ],
+  [
+   "n5",
+   "h15",
+   "n7",
+   "h17"
+  ]
+ ],
+ "ranking": [
+  {
+   "group": [
+    "n10",
+    "n15"
+   ],
+   "score": 23.0,
+   "similarity": 0.3673782187659444
+  },
+  {
+   "group": [
+    "n5",
+    "h15",
+    "n7",
+    "h17"
+   ],
+   "score": 22.0,
+   "similarity": 0.7896789212554214
+  },
+  {
+   "group": [
+    "n15",
+    "n10",
+    "h18"
+   ],
+   "score": 22.0,
+   "similarity": 0.45564766303695275
+  },
+  {
+   "group": [
+    "n13",
+    "n12",
+    "h6",
+    "h8"
+   ],
+   "score": 21.0,
+   "similarity": 0.49742234470909436
+  },
+  {
+   "group": [
+    "n3",
+    "n4",
+    "h20",
+    "n1"
+   ],
+   "score": 21.0,
+   "similarity": 0.39169665312282287
+  },
+  {
+   "group": [
+    "n12",
+    "n13"
+   ],
+   "score": 21.0,
+   "similarity": 0.18817431137659857
+  },
+  {
+   "group": [
+    "n8",
+    "n9",
+    "h15",
+    "n11"
+   ],
+   "score": 20.0,
+   "similarity": 0.40205861181877894
+  },
+  {
+   "group": [
+    "n1",
+    "n2",
+    "n4",
+    "h16"
+   ],
+   "score": 19.0,
+   "similarity": 0.6680164255130077
+  },
+  {
+   "group": [
+    "n4",
+    "n1",
+    "h16",
+    "n3"
+   ],
+   "score": 19.0,
+   "similarity": 0.47572400017224803
+  },
+  {
+   "group": [
+    "n2",
+    "n1"
+   ],
+   "score": 19.0,
+   "similarity": 0.3675207319269688
+  },
+  {
+   "group": [
+    "n11",
+    "h15",
+    "n8",
+    "n5"
+   ],
+   "score": 19.0,
+   "similarity": 0.30486349093421217
+  },
+  {
+   "group": [
+    "n9",
+    "n8"
+   ],
+   "score": 19.0,
+   "similarity": 0.18931399314107525
+  },
+  {
+   "group": [
+    "n14",
+    "h9",
+    "h18",
+    "h16"
+   ],
+   "score": 18.0,
+   "similarity": 0.4089401950980991
+  },
+  {
+   "group": [
+    "n6",
+    "h2"
+   ],
+   "score": 14.0,
+   "similarity": 0.2455940127031522
+  }
+ ],
+ "group_seconds": 0.0009694999989733333,
+ "provisional": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "t0": [
+    "n10",
+    "n15"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": 721.0,
+    "bound": 721.0,
+    "gap": 0.0,
+    "seconds": 0.013458499999615015
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": 721,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "h18",
+   "h19",
+   "h20",
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "n16",
+   "t0"
+  ],
+  "omitted": [],
+  "tokens": 721,
+  "seconds": 0.017291100000875304
+ },
+ "audit_ids": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n8",
+  "n9",
+  "n11",
+  "n12",
+  "n13",
+  "n14",
+  "n16",
+  "t0",
+  "n10",
+  "n15"
+ ],
+ "judgments": {
+  "n1": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n2": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n3": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n4": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n5": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n6": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n7": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n8": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n9": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n11": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n12": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n13": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n14": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n16": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "t0": [
+   "Y",
+   "YY",
+   "YN"
+  ],
+  "n10": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n15": [
+   "Y",
+   "Y",
+   "N"
+  ]
+ },
+ "target_errors": [],
+ "final": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "t0": [
+    "n10"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.00191860000086308
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -34321.0,
+    "bound": -34321.0,
+    "gap": 0.0,
+    "seconds": 0.0019726000009541167
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "h18",
+   "h19",
+   "h20",
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "n16"
+  ],
+  "omitted": [
+   "n15"
+  ],
+  "tokens": 714,
+  "seconds": 0.008139498999298667
+ },
+ "lossy": true,
+ "memory": "20 January, 2023 Gina greets Jon warmly.\n20 January, 2023 Jon lost his job as a banker yesterday.\n20 January, 2023 Jon is passionate about dancing and wants to share it with others.\n20 January, 2023 Gina's favorite dance style is contemporary.\n20 January, 2023 Jon suggests going to a dance class.\n20 January, 2023 Gina agrees to plan a dance session soon.\n20 January, 2023 Jon proposes to show Gina his dance moves next Friday.\n20 January, 2023 Gina agrees to attend Jon's dance moves on next Friday.\n20 January, 2023 Jon expresses excitement about the dance session.\n20 January, 2023 Gina asks what Jon got.\n20 January, 2023 Jon shares a photo from his dance crew winning first place in a local competition last year.\n20 January, 2023 Gina competed in dance competitions and shows in the past.\n20 January, 2023 Gina won first place at a regional dance competition at age fifteen.\n20 January, 2023 Gina's winning dance piece was called 'Finding Freedom' and was contemporary.\n20 January, 2023 Jon shares his ideal dance studio location by the water.\n20 January, 2023 Gina expresses interest in the studio's location and asks about rehearsal and store space.\n20 January, 2023 Jon hopes to find a studio location by the water that will inspire him and others.\n20 January, 2023 Gina expresses enthusiasm for the studio's view.\n20 January, 2023 Jon rehearses with a small group of dancers after work, practicing contemporary and hip-hop dances.\n20 January, 2023 Gina enjoys contemporary dance for stress relief and shares that she and Jon both love it.\n29 January, 2023 Gina launched an ad campaign for her clothing store.\n29 January, 2023 Gina's ad campaign aims to grow her business.\n29 January, 2023 Gina views launching her own store as both scary and rewarding.\n29 January, 2023 Gina is excited about the potential of her store.\n29 January, 2023 Jon has been searching for the ideal location for his dance studio.\n29 January, 2023 Jon visited Paris yesterday.\n29 January, 2023 Jon found a downtown location for his dance studio with great natural light.\n29 January, 2023 Jon is considering Marley flooring for his dance studio.\n29 January, 2023 Jon values good flooring for safety and student comfort.\n29 January, 2023 Jon believes the dance studio process is exciting but nerve-wracking.\n29 January, 2023 Jon is determined to make his dance studio successful.\n29 January, 2023 Gina encourages Jon to take breaks and dance to destress.\n29 January, 2023 Jon agrees to take time to dance and vent when needed.\n29 January, 2023 Jon expresses confidence that success is nearly here.\n29 January, 2023 Gina and Jon support each other in pursuing their goals.\n",
+ "tokens": 714,
+ "bytes": 2655,
+ "text_tokens": 714,
+ "records": 35,
+ "memory_hash": "00c33900f37b9f49d609670fe2471156b01b558f6cf8e470a13ce3542ab0a0fb",
+ "seconds": 9.377515582998967,
+ "conv": "conv-30",
+ "parent": "dev/conv-30/JS_B/002.json",
+ "parent_prompt": "321d557e41c109d61779b4854ebabbd287affece400d393f6c00c68cc268871d"
+}

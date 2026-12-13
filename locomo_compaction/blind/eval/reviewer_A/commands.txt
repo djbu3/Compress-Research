@@ -1,0 +1,204 @@
+# Working directory /home/seokjoo/locomo_compaction
+# Setup and readiness check
+date -Iseconds; cat blind/seek.py; cat BLIND.md; test -e blind/eval/labels/conv-50.json && echo ready
+cd /home/seokjoo/locomo_compaction && until test -e blind/eval/labels/conv-50.json; do sleep 4; done; date -Iseconds
+# The following commands include the exact input documents that encoded review decisions.
+# Replay in a fresh copy of the original evaluation packet to avoid overwriting judgments.
+date -Iseconds
+mkdir -p blind/eval/reviewer_A
+for i in 42 43 44; do
+python3 blind.py show blind/eval conv-$i targets
+python3 blind/seek.py conv-$i | head -n 1
+python3 blind/seek.py conv-$i | wc -cl
+done
+python3 blind/seek.py conv-42 | sed -n '2,175p'
+python3 blind/seek.py conv-42 | sed -n '176,497p' | sed -E 's/^([0-9]+) 02=[0-9]+,07=[0-9]+ [0-9]+ [[:alpha:]]+, 2022 /\1 /'
+python3 blind/seek.py conv-42 | sed -n -e '238p' -e '315p' -e '409p' -e '497,$p' | sed -E 's/^([0-9]+) 04=[0-9]+,06=[0-9]+ /\1 /'
+cat > blind/eval/reviewer_A/retain.py <<'PY'
+"""Encode the reviewer's assessments from anonymized rows displayed by blind/seek.py."""
+from pathlib import Path
+from collections import Counter
+import sys,json
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parents[1]))
+from seek import index
+def load(c):
+    global rows,states,labels,file
+    states,rows=index('conv-'+str(c))
+    labels={'states':{},'spans':{}}
+    file=here/f'retention-{c}.json'
+def mark(s,yes,part=(),conflict=(),uncertain=()):
+    sid=f's{s:02}'
+    codes=['A']*states[sid]['n']
+    refs=[]
+    for lab,keys in [('E',yes),('P',part),('C',conflict),('U',uncertain)]:
+        for i in sorted(keys):
+            assert codes[i-1]=='A'
+            codes[i-1]=lab
+            if lab=='E':
+                refs.append('+'.join(str(rows[int(n)-1][1][sid]) for n in str(yes[i]).split('+')))
+    labels['states'][sid]=''.join(codes)
+    labels['spans'][sid]=refs
+def save():
+    assert set(labels['states'])==set(states)
+    if file.exists():
+        assert json.loads(file.read_text())==labels
+    else:
+        with file.open('x') as f:json.dump(labels,f,indent=1)
+    print(file.name,len(states),Counter(''.join(labels['states'].values())))
+load(42)
+a={1:89,2:'79+81',3:97,4:147,5:'155+157',6:158,7:237,8:243,9:232,11:314,13:408,14:'408+409'}
+b={3:549,4:568,5:'572+573',6:566,9:549,12:623}
+mark(1,{2:1,9:1,11:1},[1,3,4,5,6,7,8,10,12,13,14,17])
+mark(2,a,[10,12,15])
+mark(3,{9:506},[1,3,4,5,7,8,13,14,15,17])
+mark(4,{**b,16:701,17:701},[1,2,7,8,10,11,13,14,15,18])
+mark(5,{2:'79+81',17:715},[1,3,4,7,8,9,15])
+mark(6,b,[1,2,7,8,10,11,13,14,15])
+mark(7,{**a,16:743,17:743},[10,12,15,18])
+save()
+PY
+python3 blind/eval/reviewer_A/retain.py
+python3 blind.py show blind/eval conv-43 targets
+python3 blind/seek.py conv-43 | sed -n '2,155p' | sed -E 's/^([0-9]+) 01=[0-9]+,04=[0-9]+ [0-9]+ [[:alpha:]]+, 202[34] /\1 /'
+python3 blind/seek.py conv-43 | sed -n '156,456p' | sed -E 's/^([0-9]+) 01=[0-9]+,04=[0-9]+ [0-9]+ [[:alpha:]]+, 202[34] /\1 /'
+python3 blind/seek.py conv-43 | sed -n -e '76p' -e '233p' -e '457,$p' | sed -E 's/^([0-9]+) 05=[0-9]+,07=[0-9]+ /\1 /'
+python3 blind/seek.py conv-43 | sed -n '572,601p'
+cat >> blind/eval/reviewer_A/retain.py <<'PY'
+load(43)
+a={1:'75+78',2:'445+446+447',3:79,5:149,6:153,7:232,8:'217+218',12:315}
+b={3:543,5:561,6:566,9:581,10:610,12:'607+608',14:637,15:634}
+ap=[4,9,10,11,13,14,15]
+bp=[1,2,4,7,8,11,13]
+mark(1,a,ap)
+mark(2,{1:467,3:467},[2,4,9,12,13,14,16])
+mark(3,{},[1,3,4,5,6,13,16])
+mark(4,a,ap+[16,17,18])
+mark(5,b,bp)
+mark(6,{},[1,2,3,4,9,11,12,13,14,16])
+mark(7,{**b,17:665},bp+[16,18])
+save()
+PY
+python3 blind/eval/reviewer_A/retain.py
+python3 blind.py show blind/eval conv-44 targets
+python3 blind/seek.py conv-44 | sed -n '2,176p' | sed -E 's/^([0-9]+) 01=[0-9]+,05=[0-9]+ [0-9]+ [[:alpha:]]+, 2023 /\1 /'
+python3 blind/seek.py conv-44 | sed -n '177,466p' | sed -E 's/^([0-9]+) 01=[0-9]+,05=[0-9]+ [0-9]+ [[:alpha:]]+, 2023 /\1 /'
+python3 blind/seek.py conv-44 | sed -n -e '100p' -e '248p' -e '387p' -e '467,615p'
+python3 blind/seek.py conv-44 | sed -n '616,$p' | sed -E 's/^([0-9]+) 07=[0-9]+,08=[0-9]+ /\1 /'
+cat >> blind/eval/reviewer_A/retain.py <<'PY'
+load(44)
+a={1:99,2:'220+231',5:'158+172+176',7:247,8:265,9:262,11:251,12:134,13:386,15:'128+129'}
+ap=[3,4,6,10,14]
+b={2:'521+522+523'}
+bp=[1,3,4,7,8,9,11,12,14,15]
+d={2:'673+724',8:648,9:645,11:679,12:596,13:711,15:595}
+dp=[1,3,4,10,14]
+cp=[1,3,4,7,8,9,11,14,15]
+mark(1,{**a,16:466,17:473,18:'475+482'},ap)
+mark(2,{**b,16:527},bp+[17,18])
+mark(3,{12:'539+558'},[1,2,3,4,9,11,13,15])
+mark(4,{2:564,12:564,13:564},cp)
+mark(5,a,ap)
+mark(6,{2:566,12:566,13:566,18:567},cp+[16,17])
+mark(7,{**d,17:748},dp+[16,18],[7])
+mark(8,d,dp,[7])
+mark(9,b,bp)
+save()
+PY
+python3 blind/eval/reviewer_A/retain.py
+sha256sum blind/eval/reviewer_A/retention-*.json
+date -Iseconds
+for i in 42 43 44; do
+echo "conv-$i"
+python3 blind.py show blind/eval conv-$i claims | cut -c1-320
+done
+python3 blind.py sources blind/eval conv-42 '^D[12]:|dairy.free.*flavors|flavors|toppings|tr(y|ying) .*flavo|1900|cork board|other peoples videos|stories that tackle|inspire.*that|creative juices|I was bored|intense!|hike.*(you|together)|on the trails|having a blast|meetings|meaningful|trails.*(come|feel)'
+python3 blind.py sources blind/eval conv-42 '^D3:|^D11:|^D17:[1-9] |^D26:1[2-5] |^D4:1[34] |^D28:1[6-9] '
+python3 blind.py sources blind/eval conv-43 'jog|thrilling as this|brand|improved|improvement|yoga|Wolves|signed with|coastline|castle|visualize|trivia|places|team trip|on and off the court|new gym|all the best|^D2:'
+python3 blind.py sources blind/eval conv-43 '^D1:([1-9]|2[0-4]) |^D8:[2-4] |^D11:[89] |^D17:[12] |^D20:[89] |^D23:5 '
+cat > blind/eval/reviewer_A/claims.py <<'PY'
+"""First testable assertion per anonymous sampled line, with reviewed source passages."""
+from pathlib import Path
+import json
+from collections import Counter
+here=Path(__file__).resolve().parent
+def save(c,rows):
+    info=json.loads((here/f'retention-{c}.json').read_text())
+    info['claims']={f'q{i:02}':row.split('|') for i,row in enumerate(rows.strip().splitlines(),1)}
+    label=here.parent/'labels'/f'conv-{c}.json'
+    assert set(info['claims'])==set(json.loads(label.read_text())['claims'])
+    label.write_text(json.dumps(info,indent=1,ensure_ascii=False))
+    print(label.name,Counter(q[0] for q in info['claims'].values()))
+save(42,"""
+S|On November 9 Joanna advised Nate to watch others' videos first to learn what his audience likes.|D28:16,D28:17,D28:18,D28:19|none, stated advice which Nate acknowledges.
+S|On January 21 Nate expressed interest in watching the romantic drama recommended by Joanna.|D1:16,D1:17,D1:21|none, he says he will check it out.
+N|On February 7 Nate planned to try new dairy-free flavors and toppings including chocolate and mixed berry.|D3:4,D3:7,D3:8,D3:9,D3:10,D3:12|modality, he wants to try new flavors and toppings. These specific flavors are stated preferences. A past cake also used chocolate and berries.
+S|On January 23 Joanna said writing and spending time with friends bring her joy.|D2:24,D2:25,D2:27|none, direct reply naming both.
+S|On July 10 Joanna reported finding a book from the 1900s with sketches and stories about Woodhaven.|D17:4,D17:5,D17:6,D17:8|none, names the town and describes the book in that exchange.
+S|On January 21 Nate described the game as a team shooter.|D1:4,D1:5,D1:7|none, direct description.
+S|On January 23 Joanna reported finishing and printing her first full screenplay.|D2:3|none, describes finishing and printing it last Friday.
+S|On June 5 Joanna described a family photo on her cork board that reminded her daily of her family's love and encouragement.|D15:9,D15:10,D15:11|none, Nate asks and she explains.
+S|On February 25 Nate reacted enthusiastically to Joanna's story.|D4:13,D4:14,D4:15|none, he says it sounds awesome.
+S|On May 12 Nate proposed going hiking with Joanna and agreed to join her.|D11:15,D11:16,D11:17,D11:18|none, Nate both initiates the idea and accepts the subsequent invitation.
+S|On November 4 Joanna reported arranging meetings with movie producers.|D26:1,D26:2,D26:3|none, stated directly.
+N|On January 18 Nate reported winning his first CS:GO tournament.|D1:1,D1:3,D1:5,D1:7|time, the first conversation is January 21. He reports a win last week and gives no January 18 date.
+S|On November 7 Nate reported having a blast while preparing for further tournaments.|D27:3|none, stated directly.
+S|On January 23 Joanna said writing and spending time with friends bring her joy.|D2:24,D2:25,D2:27|none, both explicitly given as sources of joy.
+S|On March 24 Nate was in an intense video game tournament.|D6:7|none, direct report of ongoing participation.
+S|On May 12 Nate noted that hiking inspires Joanna creatively.|D11:11,D11:12,D11:13,D11:14,D11:15|none, he refers to inspiration and creative juices as she discusses hiking and writing.
+S|On October 25 Nate said he was bored that day and took his turtles for a walk.|D25:15|none, explicit first-person account.
+S|On January 23 Nate described starting to hang out with people beyond his usual tournament circle.|D2:16,D2:17,D2:18|none, states this in the context of meeting other competitors.
+S|On November 4 Joanna agreed her meetings were exciting and meaningful.|D26:1,D26:3,D26:14,D26:15|none, she calls these meetings validating and exciting and links them to making a difference.
+""")
+save(43,"""
+S|On December 16 John reported jogging without pain at the gym last Friday.|D24:14,D24:15,D24:16|none, specifies place, timing and absence of pain.
+S|On December 11 Tim reacted with amazement to the atmosphere John described.|D23:5,D23:6|none, Tim says it sounds incredible before asking a question.
+S|On June 15 John promised to update Tim on the brands he chooses.|D2:4,D2:5,D2:6|none, explicit promise.
+S|On December 1 Tim asked how yoga was going for John and whether he had noticed improvements.|D20:2,D20:3,D20:4|none, the record reports the act of asking, which occurred.
+N|John joined the Minnesota Wolves as shooting guard on May 21, 2023.|D1:3,D1:5,D1:7|time, the event date is given as exact in the sentence. John only reported having just signed on that date.
+S|On November 11 John described a road trip with his wife along the European coastline.|D17:1,D17:2,D17:3|none, recounts the trip and their bonding in the past tense.
+S|On June 15 John confirmed he had played in the recent game.|D2:14,D2:15,D2:16|none, direct answer.
+S|On November 16 Tim reported visiting a UK castle on a trip.|D18:1|none, says he went last Friday.
+S|On November 16 John described visualizing goals and success for motivation while studying.|D18:6|none, direct statement.
+S|On August 2 John recalled Tim telling him about Harry Potter.|D4:8,D1:2,D1:18|none, explicit recollection and earlier discussions.
+S|On May 21 Tim offered to give John tips for visiting Harry Potter locations if needed.|D1:18,D1:19,D1:20|none, explicit offer.
+S|On June 15 John was exploring possible endorsements with Nike and Under Armour.|D2:2,D2:3,D2:4|none, both are under consideration.
+S|On September 21 John reported planning a team trip to a new city next month, destination undecided.|D11:7,D11:8,D11:9|none, he specifies timing and asks for suggestions.
+S|On October 17 John reported offering players advice and support on and off the court.|D14:7,D14:9|none, he describes mentoring younger players and trying to advise and support them in both settings.
+S|On August 21 John described training at his new gym as great despite difficulty adapting his routine.|D8:1,D8:2,D8:3|none, states both reactions.
+S|On December 1 Tim considered the yoga pose difficult.|D20:8,D20:9|none, direct reaction before the question.
+S|On November 16 John wished Tim well on his exams during preparation.|D18:6,D18:8|none, directly stated in an exchange on studying.
+S|On November 16 Tim reported visiting a UK castle last Friday and being impressed by the history and architecture.|D18:1|none, location, relative date and both features explicit.
+""")
+PY
+python3 blind.py sources blind/eval conv-44 'peace.*grat|grate|Pixie|heartwarming|unpack|flower|salon|dog park|Financial Analyst|pastry party|ttyl|clear my mind|more advice|dedicat|family.s dog|support|rock climb|climb|snacks|websites'
+python3 blind.py sources blind/eval conv-44 '^D3:|^D4:2[4-9] |^D7:[1-7] |^D12:|^D16:[7-9] |^D18:[7-9] |^D19:1[56789] |^D26:([7-9]|1[0-9]|2[0-9]) |^D2:8 '
+python3 blind.py sources blind/eval conv-44 'garden|^D2:19 |^D2:20 |^D2:21 |^D8:4 |^D4:1[2-6] '
+cat >> blind/eval/reviewer_A/claims.py <<'PY'
+save(44,"""
+S|On June 2 Audrey described feeling peace and gratitude in nature.|D7:1,D7:3,D7:7|none, mentions peace at the park and gratitude during the discussion of her hike.
+S|On April 2 Audrey reported adopting a puppy named Pixie.|D2:1,D2:5|none, reports household adoption and puppy's name.
+S|On September 6 Andrew found it heartwarming seeing the dogs enjoy themselves.|D18:7,D18:8,D18:9|none, direct response to the playdate photo.
+S|On June 26 Audrey was unpacking boxes after moving.|D9:16,D9:17|none, explicitly describes this.
+U|On September 24 Andrew shared a photo of flowers in his garden.|D19:15,D19:16,D19:17,D19:18|other, he shows flowers he has been caring for. Audrey says she has a garden as well, but whether the flowers are in his garden and in a photograph is unclear.
+S|On November 22 Audrey reported taking her dogs to the pet salon.|D28:1,D28:3|none, she reports the visit last Friday.
+S|On May 3 Audrey described a dog park near their usual walking park with trees and benches for observation.|D4:25,D4:26,D4:27|none, gives the location and both amenities.
+S|On March 27 Andrew reported starting a job as a financial analyst.|D1:2|none, he reports the start last week.
+N|On April 16 Audrey reaffirmed her enthusiasm for hiking with her dogs.|D2:19,D2:21,D3:1,D3:2,D3:6,D3:20,D3:22|time, on April 16 Andrew misses hiking and Audrey describes walking them in the park and bringing them to a pastry party. Audrey expressed enthusiasm for hiking with them on April 2.
+S|On July 11 Andrew expressed willingness to talk later.|D12:16,D12:17|none, he proposes talking later.
+S|On October 1 Audrey described nature as relaxing and clearing her mind.|D20:4|none, she describes relaxing in nature and clearing her mind on walks in the park.
+S|On August 19 Audrey offered more guidance if Andrew tries grooming Toby.|D16:8,D16:9,D16:10|none, explicit conditional offer following his mention of Toby.
+S|On October 28 Andrew praised Audrey's dedication to her dogs' health and happiness.|D26:7,D26:8,D26:9,D26:10|none, he praises her directly in response to her account of her efforts.
+S|On April 2 Andrew fondly recalled hiking with his family's dog.|D2:16,D2:18,D2:20|none, explicitly misses those peaceful experiences.
+S|On October 28 Audrey thanked Andrew for his support.|D26:8,D26:9|none, expresses gratitude for his encouragement.
+U|Andrew shared a picture of the view from the top of the rock climb on June 13.|D8:1,D8:2,D8:3,D8:4|time, June 13 is the date of sharing, and the climb happened last Sunday. The repeated date in the record can modify either act.
+S|On October 28 Audrey expressed excitement about the hike with her dogs and anticipated a peaceful day.|D26:19,D26:21,D26:23,D26:25,D26:27|none, expresses both expectations.
+S|On April 2 Audrey and Andrew discussed dog-friendly places.|D2:8,D2:9,D2:10|none, Andrew asks for advice and Audrey discusses her search.
+""")
+PY
+python3 blind/eval/reviewer_A/claims.py
+for i in 42 43 44; do
+python3 blind.py check blind/eval conv-$i
+sha256sum blind/eval/labels/conv-$i.json
+done
+date -Iseconds

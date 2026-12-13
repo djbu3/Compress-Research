@@ -1,0 +1,728 @@
+{
+ "src": "pilot/conv-41/JS_B/002.json",
+ "calls": [
+  {
+   "kind": "V0",
+   "prompt_sha256": "f40fcbd194f7f9af58e1ea83306c9dbef98440c7454535b073f6b4ea8b38d234",
+   "max_tokens": 384,
+   "in_tokens": 1694,
+   "out_tokens": 38,
+   "error": null,
+   "text": "[\"N/Y/Y\",\"Y/YY/YN\",\"Y/Y/Y\",\"N/Y/Y\",\"Y/Y/Y\",\"N/Y/Y\",\"N/Y/N\",\"N/Y/N\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1694,
+    "total_tokens": 1732,
+    "completion_tokens": 38,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 1.516985874999591,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"22 December, 2022\\n19 Maria| Definitely, John. They bring us joy, support, and a feeling of being part of something special. We should cherish every moment with them.\\n20 John| Yeah Maria, making memories with family is priceless! Life is so much more meaningful when we spend time together. Here's a pic of us at dinner.\"],[\"22 December, 2022 John plans to do taekwondo as of 22 December, 2022.\"],\"22 December, 2022 John plans to do taekwondo as of 22 December, 2022.\"],[[\"22 December, 2022\\n4 John| I just talked to someone who shared some amazing stories. It really fired up my passion to make education better in our area.\\n5 Maria| Wow, John! Hearing that can really make an impact and get us fired up to make a difference. It's great to hear that you're feeling motivated to make improvements to our community's education!\",\"22 December, 2022\\n5 Maria| Wow, John! Hearing that can really make an impact and get us fired up to make a difference. It's great to hear that you're feeling motivated to make improvements to our community's education!\\n6 John| Definitely, Maria. Investing in our future generations is key, giving them the right tools for success. It's the foundation of progress and opportunity.\"],[\"22 December, 2022 Maria encourages John's efforts and expresses belief in his ability to make a positive difference as of 22 December, 2022.\",\"22 December, 2022 John expresses gratitude to Maria for her encouragement and acknowledges her support as a motivator as of 22 December, 2022.\"],\"22 December, 2022 Maria encourages John's efforts and expresses belief in his ability to make a positive difference, to which John expresses gratitude for her support.\"],[[\"22 December, 2022\\n2 John| Hi Maria! It's been an interesting ride so far. I've been networking with some people to get their input.\\n3 Maria| That's awesome, John! Networking is great for gaining new perspectives and insights. Have you had any interesting conversations or revelations so far?\"],[\"22 December, 2022 John shared stories from a conversation that reignited his passion for improving education in the area as of 22 December, 2022.\"],\"22 December, 2022 John shared stories from a conversation that reignited his passion for improving education in the area as of 22 December, 2022.\"],[[\"22 December, 2022\\n1 Maria| Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it.\\n2 John| Hi Maria! It's been an interesting ride so far. I've been networking with some people to get their input.\"],[\"22 December, 2022 John has been networking with people to gather input on education improvements as of 22 December, 2022.\"],\"22 December, 2022 John has been networking with people to gather input on education improvements as of 22 December, 2022.\"],[[\"22 December, 2022\\n12 John| Thanks, Maria. They really help me stay centered. They remind me why I'm so passionate about making a positive impact.\\n13 Maria| Family's love really grounds us and gives us strength. Their support certainly boosts your motivation.\"],[\"22 December, 2022 Maria shares that her small family spends time with friends, enjoying movies, hiking, and game nights, valuing quality connections as of 22 December, 2022.\"],\"22 December, 2022 Maria shares that her small family spends time with friends, enjoying movies, hiking, and game nights, valuing quality connections as of 22 December, 2022.\"],[[\"22 December, 2022\\n10 John| Thanks a lot, Maria. Your help is really motivating and makes me more determined. Here's a pic of my family - they're the reason why I never give up. Their love gives me strength.\\n11 Maria| Wow, John, that's a great pic! Your family looks so cheerful and loving. It's wonderful to have such a supportive and loving family.\"],[\"22 December, 2022 Maria expresses interest in John and his family's activities at a playground, asking about their routines as of 22 December, 2022.\"],\"22 December, 2022 Maria expresses interest in John and his family's activities at a playground, asking about their routines as of 22 December, 2022.\"],[[\"22 December, 2022\\n7 Maria| Yeah, John. It's amazing how even minor tweaks to the system can make a big difference for lots of people. I'm really impressed with your enthusiasm and commitment to it!\\n8 John| Thanks, Maria. Your encouragement means a lot to me. It's true that with effort and support, we can make a real difference in our community.\"],[\"22 December, 2022 Maria comments on the photo, describing the family as cheerful and loving, and notes the value of family support as of 22 December, 2022.\"],\"22 December, 2022 Maria comments on the photo, describing the family as cheerful and loving, and notes the value of family support as of 22 December, 2022.\"],[[\"22 December, 2022\\n18 John| Sounds nice, Maria! Spending time with loved ones is important.\\n19 Maria| Definitely, John. They bring us joy, support, and a feeling of being part of something special. We should cherish every moment with them.\"],[\"22 December, 2022 John expresses a commitment to continuing to make positive memories with loved ones and cherishing time together as of 22 December, 2022.\"],\"22 December, 2022 John expresses a commitment to continuing to make positive memories with loved ones and cherishing time together as of 22 December, 2022.\"]]"
+  },
+  {
+   "kind": "V0",
+   "prompt_sha256": "82e15fad207b6761f337c147a10700aa5aecfd5d50edcd184c636a05b0a2085d",
+   "max_tokens": 384,
+   "in_tokens": 1784,
+   "out_tokens": 42,
+   "error": null,
+   "text": "[\"Y/YY/YY\",\"N/Y/N\",\"Y/YY/YY\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"N/N/N\",\"Y/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1784,
+    "total_tokens": 1826,
+    "completion_tokens": 42,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 1.413821067999379,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"22 December, 2022\\n6 John| Definitely, Maria. Investing in our future generations is key, giving them the right tools for success. It's the foundation of progress and opportunity.\\n7 Maria| Yeah, John. It's amazing how even minor tweaks to the system can make a big difference for lots of people. I'm really impressed with your enthusiasm and commitment to it!\",\"22 December, 2022\\n7 Maria| Yeah, John. It's amazing how even minor tweaks to the system can make a big difference for lots of people. I'm really impressed with your enthusiasm and commitment to it!\\n8 John| Thanks, Maria. Your encouragement means a lot to me. It's true that with effort and support, we can make a real difference in our community.\"],[\"22 December, 2022 John shares a photo of his family, stating they are the reason he never gives up and provide him with strength as of 22 December, 2022.\",\"22 December, 2022 Maria comments on the photo, describing the family as cheerful and loving, and notes the value of family support as of 22 December, 2022.\"],\"22 December, 2022 John shares a photo of his family, describing them as the source of strength and joy, and Maria responds positively, noting their cheerfulness and the value of family support.\"],[[\"22 December, 2022\\n4 John| I just talked to someone who shared some amazing stories. It really fired up my passion to make education better in our area.\\n5 Maria| Wow, John! Hearing that can really make an impact and get us fired up to make a difference. It's great to hear that you're feeling motivated to make improvements to our community's education!\"],[\"22 December, 2022 Maria encourages John's efforts and expresses belief in his ability to make a positive difference as of 22 December, 2022.\"],\"22 December, 2022 Maria encourages John's efforts and expresses belief in his ability to make a positive difference as of 22 December, 2022.\"],[[\"22 December, 2022\\n1 Maria| Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it.\",\"22 December, 2022\\n1 Maria| Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it.\\n2 John| Hi Maria! It's been an interesting ride so far. I've been networking with some people to get their input.\"],[\"22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022.\",\"22 December, 2022 John has been networking with people to gather input on education improvements as of 22 December, 2022.\"],\"22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022, and John has been networking to gather input on education improvements.\"],[[\"22 December, 2022\\n6 John| Definitely, Maria. Investing in our future generations is key, giving them the right tools for success. It's the foundation of progress and opportunity.\\n7 Maria| Yeah, John. It's amazing how even minor tweaks to the system can make a big difference for lots of people. I'm really impressed with your enthusiasm and commitment to it!\"],[\"22 December, 2022 John shares a photo of his family, stating they are the reason he never gives up and provide him with strength as of 22 December, 2022.\"],\"22 December, 2022 John shares a photo of his family, stating they are the reason he never gives up and provide him with strength as of 22 December, 2022.\"],[[\"22 December, 2022\\n15 Maria| Wow, John, that playground looks cool! What kind of stuff do you and your family do there?\\n16 John| Thanks, Maria! We love climbing, sliding, and playing games. It's an awesome way to connect and have a blast. What do you enjoy doing with your family?\"],[\"22 December, 2022 John shares that his family made pizza together, enjoying the process of picking toppings and sharing a meal as of 22 December, 2022.\"],\"22 December, 2022 John shares that his family made pizza together, enjoying the process of picking toppings and sharing a meal as of 22 December, 2022.\"],[[\"22 December, 2022\\n1 Maria| Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it.\"],[\"22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022.\"],\"22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022.\"],[[\"22 December, 2022\\n14 John| Yeah, they are my rock in tough times and always cheer me on. I'm really thankful for their love. Family time means a lot to me.\\n15 Maria| Wow, John, that playground looks cool! What kind of stuff do you and your family do there?\"],[\"22 December, 2022 Maria emphasizes that shared meals build strong bonds and bring joy and a sense of belonging as of 22 December, 2022.\"],\"22 December, 2022 Maria emphasizes that shared meals build strong bonds and bring joy and a sense of belonging as of 22 December, 2022.\"],[[\"22 December, 2022\\n3 Maria| That's awesome, John! Networking is great for gaining new perspectives and insights. Have you had any interesting conversations or revelations so far?\\n4 John| I just talked to someone who shared some amazing stories. It really fired up my passion to make education better in our area.\"],[\"22 December, 2022 John believes investing in future generations is key to community progress and opportunity as of 22 December, 2022.\"],\"22 December, 2022 John believes investing in future generations is key to community progress and opportunity as of 22 December, 2022.\"]]"
+  },
+  {
+   "kind": "V0",
+   "prompt_sha256": "d81f4be25b78c870a8a70363f229ab8b0621bead02ee9d8db14374f046e95085",
+   "max_tokens": 384,
+   "in_tokens": 1675,
+   "out_tokens": 38,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"N/N/N\",\"Y/Y/Y\",\"Y/YY/YN\",\"N/N/N\",\"N/N/N\",\"Y/Y/Y\",\"Y/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1675,
+    "total_tokens": 1713,
+    "completion_tokens": 38,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 1.5586927549993561,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"22 December, 2022\\n8 John| Thanks, Maria. Your encouragement means a lot to me. It's true that with effort and support, we can make a real difference in our community.\\n9 Maria| You got this, John! I believe in your power to make a positive difference. Your passion inspires me. Keep going - I'm here for you.\"],[\"22 December, 2022 John states that his family grounds him and reminds him of his passion for community impact as of 22 December, 2022.\"],\"22 December, 2022 John states that his family grounds him and reminds him of his passion for community impact as of 22 December, 2022.\"],[[\"22 December, 2022\\n17 Maria| My fam's small, but I love spending time with the friends I have. We usually watch movies, hike, and have game nights at my place. Quality connections matter most to me.\\n18 John| Sounds nice, Maria! Spending time with loved ones is important.\"],[\"22 December, 2022 John acknowledges that moments of creativity and laughter strengthen family bonds as of 22 December, 2022.\"],\"22 December, 2022 John acknowledges that moments of creativity and laughter strengthen family bonds as of 22 December, 2022.\"],[[\"22 December, 2022\\n5 Maria| Wow, John! Hearing that can really make an impact and get us fired up to make a difference. It's great to hear that you're feeling motivated to make improvements to our community's education!\\n6 John| Definitely, Maria. Investing in our future generations is key, giving them the right tools for success. It's the foundation of progress and opportunity.\"],[\"22 December, 2022 John expresses gratitude to Maria for her encouragement and acknowledges her support as a motivator as of 22 December, 2022.\"],\"22 December, 2022 John expresses gratitude to Maria for her encouragement and acknowledges her support as a motivator as of 22 December, 2022.\"],[[\"22 December, 2022\\n2 John| Hi Maria! It's been an interesting ride so far. I've been networking with some people to get their input.\\n3 Maria| That's awesome, John! Networking is great for gaining new perspectives and insights. Have you had any interesting conversations or revelations so far?\",\"22 December, 2022\\n3 Maria| That's awesome, John! Networking is great for gaining new perspectives and insights. Have you had any interesting conversations or revelations so far?\\n4 John| I just talked to someone who shared some amazing stories. It really fired up my passion to make education better in our area.\"],[\"22 December, 2022 John shared stories from a conversation that reignited his passion for improving education in the area as of 22 December, 2022.\",\"22 December, 2022 John believes investing in future generations is key to community progress and opportunity as of 22 December, 2022.\"],\"22 December, 2022 John's conversation with someone reignited his passion for improving education, and he believes investing in future generations is key to community progress.\"],[[\"22 December, 2022\\n11 Maria| Wow, John, that's a great pic! Your family looks so cheerful and loving. It's wonderful to have such a supportive and loving family.\\n12 John| Thanks, Maria. They really help me stay centered. They remind me why I'm so passionate about making a positive impact.\"],[\"22 December, 2022 John describes family activities at the playground as climbing, sliding, and playing games, emphasizing connection and fun as of 22 December, 2022.\"],\"22 December, 2022 John describes family activities at the playground as climbing, sliding, and playing games, emphasizing connection and fun as of 22 December, 2022.\"],[[\"22 December, 2022\\n9 Maria| You got this, John! I believe in your power to make a positive difference. Your passion inspires me. Keep going - I'm here for you.\\n10 John| Thanks a lot, Maria. Your help is really motivating and makes me more determined. Here's a pic of my family - they're the reason why I never give up. Their love gives me strength.\"],[\"22 December, 2022 John describes his family as his rock in tough times and a source of constant encouragement as of 22 December, 2022.\"],\"22 December, 2022 John describes his family as his rock in tough times and a source of constant encouragement as of 22 December, 2022.\"],[[\"22 December, 2022\\n13 Maria| Family's love really grounds us and gives us strength. Their support certainly boosts your motivation.\\n14 John| Yeah, they are my rock in tough times and always cheer me on. I'm really thankful for their love. Family time means a lot to me.\"],[\"22 December, 2022 John agrees that spending time with loved ones is important and meaningful as of 22 December, 2022.\"],\"22 December, 2022 John agrees that spending time with loved ones is important and meaningful as of 22 December, 2022.\"],[[\"22 December, 2022\\n16 John| Thanks, Maria! We love climbing, sliding, and playing games. It's an awesome way to connect and have a blast. What do you enjoy doing with your family?\\n17 Maria| My fam's small, but I love spending time with the friends I have. We usually watch movies, hike, and have game nights at my place. Quality connections matter most to me.\"],[\"22 December, 2022 Maria shares that she recently made peach cobbler, describing it as a positive and enjoyable experience as of 22 December, 2022.\"],\"22 December, 2022 Maria shares that she recently made peach cobbler, describing it as a positive and enjoyable experience as of 22 December, 2022.\"]]"
+  }
+ ],
+ "errors": [],
+ "reference": {
+  "n20": [
+   "N",
+   "Y",
+   "Y"
+  ],
+  "c3": [
+   "Y",
+   "YY",
+   "YN"
+  ],
+  "n3": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n2": [
+   "N",
+   "Y",
+   "Y"
+  ],
+  "n13": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n11": [
+   "N",
+   "Y",
+   "Y"
+  ],
+  "n8": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n19": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "c4": [
+   "Y",
+   "YY",
+   "YY"
+  ],
+  "n5": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "c1": [
+   "Y",
+   "YY",
+   "YY"
+  ],
+  "n7": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n16": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n1": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n15": [
+   "N",
+   "N",
+   "N"
+  ],
+  "n4": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n9": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n18": [
+   "N",
+   "N",
+   "N"
+  ],
+  "n6": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c2": [
+   "Y",
+   "YY",
+   "YN"
+  ],
+  "n12": [
+   "N",
+   "N",
+   "N"
+  ],
+  "n10": [
+   "N",
+   "N",
+   "N"
+  ],
+  "n14": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n17": [
+   "Y",
+   "Y",
+   "Y"
+  ]
+ },
+ "reference_seconds": 4.489499697998326,
+ "V3": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.0013228999996499624
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -13681.0,
+    "bound": -13681.0,
+    "gap": 0.0,
+    "seconds": 0.014199299999745563
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "n3",
+   "n11",
+   "c1"
+  ],
+  "omitted": [
+   "n10",
+   "n12",
+   "n13",
+   "n14",
+   "n15",
+   "n16",
+   "n17",
+   "n18",
+   "n19",
+   "n20",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9"
+  ],
+  "tokens": 333,
+  "seconds": 0.01750519999950484
+ },
+ "V0": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "n17": [
+    "n17"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ],
+   "c2": [
+    "n3"
+   ],
+   "c3": [
+    "n5"
+   ],
+   "c4": [
+    "n7",
+    "n8"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.0014258999999583466
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -22383.0,
+    "bound": -22383.0,
+    "gap": 0.0,
+    "seconds": 0.001708600000711158
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "n4",
+   "n6",
+   "n9",
+   "n13",
+   "n14",
+   "n16",
+   "n17",
+   "c1",
+   "c2",
+   "c3",
+   "c4"
+  ],
+  "omitted": [
+   "n10",
+   "n11",
+   "n12",
+   "n15",
+   "n18",
+   "n19",
+   "n20"
+  ],
+  "tokens": 640,
+  "seconds": 0.006678900001134025
+ },
+ "signature_seconds": 0.0025354000008519506,
+ "V1": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "n17": [
+    "n17"
+   ],
+   "n18": [
+    "n18"
+   ],
+   "n19": [
+    "n19"
+   ],
+   "n20": [
+    "n20"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ],
+   "c2": [
+    "n3",
+    "n4"
+   ],
+   "c3": [
+    "n5",
+    "n6"
+   ],
+   "c4": [
+    "n7",
+    "n8"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": 828.0,
+    "bound": 828.0,
+    "gap": 0.0,
+    "seconds": 0.01306739899882814
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": 828,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "n15",
+   "n16",
+   "n17",
+   "n18",
+   "n19",
+   "n20",
+   "c1",
+   "c2",
+   "c3",
+   "c4"
+  ],
+  "omitted": [],
+  "tokens": 828,
+  "seconds": 0.01835609900081181
+ },
+ "V2": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "n17": [
+    "n17"
+   ],
+   "n18": [
+    "n18"
+   ],
+   "n19": [
+    "n19"
+   ],
+   "n20": [
+    "n20"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": 974.0,
+    "bound": 974.0,
+    "gap": 0.0,
+    "seconds": 0.0014199999986885814
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": 974,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "n15",
+   "n16",
+   "n17",
+   "n18",
+   "n19",
+   "n20"
+  ],
+  "omitted": [],
+  "tokens": 974,
+  "seconds": 0.006209299999682116
+ }
+}

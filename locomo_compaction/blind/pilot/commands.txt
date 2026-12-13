@@ -1,0 +1,28 @@
+# Run in /home/seokjoo/locomo_compaction. For reproduction use an unscored copy with original packet and blank form.
+date -Iseconds
+ls blind/pilot/labels
+cat blind/pilot/labels/conv-41.json
+python3 blind.py show blind/pilot conv-41 targets
+python3 blind.py show blind/pilot conv-41 s01,s02,s03,s04,s05
+python3 blind.py show blind/pilot conv-41 s06,s07,s08,s09,s10
+python3 blind.py show blind/pilot conv-41 s11,s12,s13,s14,s15,s16
+# Preliminary syntax and range check before the completion block was appended, omit for regeneration
+# python3 blind/pilot/annotate.py
+python3 blind.py show blind/pilot conv-41 s17,s18,s19,s20,s21
+# Final annotated file includes all 21 states
+python3 blind/pilot/annotate.py
+python3 - <<'PY'
+import blind
+states=blind.read('blind/pilot/public/conv-41/states.json')
+review=blind.read('blind/pilot/labels/retention-41.json')
+print(len(blind.decoded(states,review)))
+PY
+sha256sum blind/pilot/labels/retention-41.json
+date -Iseconds
+python3 blind.py show blind/pilot conv-41 claims
+python3 blind.py sources blind/pilot conv-41 '^D'
+python3 blind/pilot/claims.py
+python3 blind.py check blind/pilot conv-41
+sha256sum blind/pilot/labels/conv-41.json
+python3 blind.py score blind/pilot
+date -Iseconds

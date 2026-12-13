@@ -1,0 +1,1057 @@
+{
+ "src": "dev/conv-30/JS_B/003.json",
+ "calls": [
+  {
+   "kind": "V0",
+   "prompt_sha256": "2754987f59fc703f89f06923fcd5699c4aa18c058a169480b9b857c17cf08291",
+   "max_tokens": 384,
+   "in_tokens": 1579,
+   "out_tokens": 41,
+   "error": null,
+   "text": "[\"N/Y/N\",\"Y/Y/Y\",\"Y/YY/YN\",\"Y/Y/Y\",\"N/YN/NY\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1579,
+    "total_tokens": 1620,
+    "completion_tokens": 41,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 2.926904697000282,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"1 February, 2023\\n7 Jon| Your store looks great - your customers will be so comfy.\\n8 Gina| Thanks! Making my spot comfortable and inviting for my customers is key. I want 'em to feel like they're in a cool oasis. Just creating an experience that'll make 'em wanna come back.\"],[\"1 February, 2023 Jon expresses confidence in his ability to succeed with his dance studio despite uncertainty.\"],\"1 February, 2023 Jon expresses confidence in his ability to succeed with his dance studio despite uncertainty.\"],[[\"1 February, 2023\\n6 Gina| Thanks! It took a bit of time but I wanted to make the place look like my own style and make my customers feel cozy. I chose furniture that looks great and is comfy too. The chandelier adds a nice glam feel while matching the style of the store.\\n7 Jon| Your store looks great - your customers will be so comfy.\"],[\"1 February, 2023 Gina expresses determination to achieve her store goals despite the challenges.\"],\"1 February, 2023 Gina expresses determination to achieve her store goals despite the challenges.\"],[[\"1 February, 2023\\n2 Gina| Hi Jon! So happy you're pushing forward with dancing! Inspiring 💪 I emailed some wholesalers and one replied and said yes today! I'm over the moon because now I can expand my clothing store and get closer to my customers. Check it out - here's a pic!\\n3 Jon| Wow, Gina! You found the perfect spot for your store. Way to go, hard work's paying off!\",\"1 February, 2023\\n3 Jon| Wow, Gina! You found the perfect spot for your store. Way to go, hard work's paying off!\\n4 Gina| Thanks! Glad you like it. Yeah, it's a great spot. Here's a peek at the space I designed. Cozy and inviting - perfect for customers to check out all the trendy pieces.\"],[\"1 February, 2023 Gina designs a store space that is cozy and inviting, with a focus on customer comfort and a glam aesthetic.\",\"1 February, 2023 Gina selects furniture and decor to reflect her personal style and create a comfortable, welcoming atmosphere.\"],\"1 February, 2023 Gina designs a store space with a cozy, inviting aesthetic and selects furniture and decor to reflect her personal style and ensure customer comfort.\"],[[\"1 February, 2023\\n12 Gina| Thanks, Jon! I'll try my best. You're gonna do great with your dance studio, just keep going and stay positive! We'll get through this!\\n13 Jon| Thanks! Your words mean a lot. I'm staying positive and pushing forward. We've put our hearts into our dreams and I'm sure we'll make it.\"],[\"1 February, 2023 Gina expresses hope that her store will become a successful and memorable experience for customers.\"],\"1 February, 2023 Gina expresses hope that her store will become a successful and memorable experience for customers.\"],[[\"1 February, 2023\\n1 Jon| Hey Gina, hope you're doing ok! Still following my passion for dance. It's been bumpy, but I'm determined to make it work. I'm still searching for a place to open my dance studio.\",\"1 February, 2023\\n1 Jon| Hey Gina, hope you're doing ok! Still following my passion for dance. It's been bumpy, but I'm determined to make it work. I'm still searching for a place to open my dance studio.\\n2 Gina| Hi Jon! So happy you're pushing forward with dancing! Inspiring 💪 I emailed some wholesalers and one replied and said yes today! I'm over the moon because now I can expand my clothing store and get closer to my customers. Check it out - here's a pic!\"],[\"1 February, 2023 Jon continues pursuing his passion for dance despite job loss.\",\"1 February, 2023 Gina receives a positive response from a wholesaler regarding her clothing store expansion.\"],\"1 February, 2023 Jon continues pursuing his passion for dance despite job loss, while Gina receives a positive response from a wholesaler that enables her store expansion.\"],[[\"1 February, 2023\\n3 Jon| Wow, Gina! You found the perfect spot for your store. Way to go, hard work's paying off!\\n4 Gina| Thanks! Glad you like it. Yeah, it's a great spot. Here's a peek at the space I designed. Cozy and inviting - perfect for customers to check out all the trendy pieces.\"],[\"1 February, 2023 Gina selects furniture and decor to reflect her personal style and create a comfortable, welcoming atmosphere.\"],\"1 February, 2023 Gina selects furniture and decor to reflect her personal style and create a comfortable, welcoming atmosphere.\"],[[\"1 February, 2023\\n10 Gina| Thanks. Your support means a lot. I'm sure with my hard work and effort, I can make a special shopping experience for my customers. It's tough but I'm up for the challenge!\\n11 Jon| I'm always here to support you! Go create something awesome with your store. Keep it up!\"],[\"1 February, 2023 Gina shares a photo of her store design with Jon, showing progress in her business.\"],\"1 February, 2023 Gina shares a photo of her store design with Jon, showing progress in her business.\"],[[\"1 February, 2023\\n1 Jon| Hey Gina, hope you're doing ok! Still following my passion for dance. It's been bumpy, but I'm determined to make it work. I'm still searching for a place to open my dance studio.\"],[\"1 February, 2023 Jon continues pursuing his passion for dance despite job loss.\"],\"1 February, 2023 Jon continues pursuing his passion for dance despite job loss.\"]]"
+  },
+  {
+   "kind": "V0",
+   "prompt_sha256": "c3e4a2d369b5470f68cfcbbb9f062949e7e0d57b4ad539609df8aa004fc63ea6",
+   "max_tokens": 384,
+   "in_tokens": 1563,
+   "out_tokens": 37,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"N/NN/NY\",\"N/N/N\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"N/N/N\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1563,
+    "total_tokens": 1600,
+    "completion_tokens": 37,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 2.57552919400041,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"1 February, 2023\\n1 Jon| Hey Gina, hope you're doing ok! Still following my passion for dance. It's been bumpy, but I'm determined to make it work. I'm still searching for a place to open my dance studio.\\n2 Gina| Hi Jon! So happy you're pushing forward with dancing! Inspiring 💪 I emailed some wholesalers and one replied and said yes today! I'm over the moon because now I can expand my clothing store and get closer to my customers. Check it out - here's a pic!\"],[\"1 February, 2023 Gina receives a positive response from a wholesaler regarding her clothing store expansion.\"],\"1 February, 2023 Gina receives a positive response from a wholesaler regarding her clothing store expansion.\"],[[\"1 February, 2023\\n6 Gina| Thanks! It took a bit of time but I wanted to make the place look like my own style and make my customers feel cozy. I chose furniture that looks great and is comfy too. The chandelier adds a nice glam feel while matching the style of the store.\\n7 Jon| Your store looks great - your customers will be so comfy.\",\"1 February, 2023\\n7 Jon| Your store looks great - your customers will be so comfy.\\n8 Gina| Thanks! Making my spot comfortable and inviting for my customers is key. I want 'em to feel like they're in a cool oasis. Just creating an experience that'll make 'em wanna come back.\"],[\"1 February, 2023 Gina expresses determination to achieve her store goals despite the challenges.\",\"1 February, 2023 Jon expresses confidence in his ability to succeed with his dance studio despite uncertainty.\"],\"1 February, 2023 Gina remains determined to succeed in her store despite challenges, and Jon expresses confidence in his own dance studio despite uncertainty.\"],[[\"1 February, 2023\\n8 Gina| Thanks! Making my spot comfortable and inviting for my customers is key. I want 'em to feel like they're in a cool oasis. Just creating an experience that'll make 'em wanna come back.\\n9 Jon| That's a great goal! Creating a special experience for customers is the key to making them feel welcome and coming back. I think you can create that space you're imagining.\"],[\"1 February, 2023 Gina encourages Jon to take breaks and dance to destress, reinforcing mutual support.\"],\"1 February, 2023 Gina encourages Jon to take breaks and dance to destress, reinforcing mutual support.\"],[[\"1 February, 2023\\n11 Jon| I'm always here to support you! Go create something awesome with your store. Keep it up!\\n12 Gina| Thanks, Jon! I'll try my best. You're gonna do great with your dance studio, just keep going and stay positive! We'll get through this!\"],[\"1 February, 2023 Jon praises Gina's store design, noting its appeal and potential for customer comfort.\"],\"1 February, 2023 Jon praises Gina's store design, noting its appeal and potential for customer comfort.\"],[[\"1 February, 2023\\n2 Gina| Hi Jon! So happy you're pushing forward with dancing! Inspiring 💪 I emailed some wholesalers and one replied and said yes today! I'm over the moon because now I can expand my clothing store and get closer to my customers. Check it out - here's a pic!\\n3 Jon| Wow, Gina! You found the perfect spot for your store. Way to go, hard work's paying off!\"],[\"1 February, 2023 Gina designs a store space that is cozy and inviting, with a focus on customer comfort and a glam aesthetic.\"],\"1 February, 2023 Gina designs a store space that is cozy and inviting, with a focus on customer comfort and a glam aesthetic.\"],[[\"1 February, 2023\\n4 Gina| Thanks! Glad you like it. Yeah, it's a great spot. Here's a peek at the space I designed. Cozy and inviting - perfect for customers to check out all the trendy pieces.\\n5 Jon| Wow, it looks great! Must've taken you ages to design it. What made you pick out the furniture and decor?\"],[\"1 February, 2023 Gina emphasizes creating a 'cool oasis' experience to encourage customer return visits.\"],\"1 February, 2023 Gina emphasizes creating a 'cool oasis' experience to encourage customer return visits.\"],[[\"1 February, 2023\\n5 Jon| Wow, it looks great! Must've taken you ages to design it. What made you pick out the furniture and decor?\\n6 Gina| Thanks! It took a bit of time but I wanted to make the place look like my own style and make my customers feel cozy. I chose furniture that looks great and is comfy too. The chandelier adds a nice glam feel while matching the style of the store.\"],[\"1 February, 2023 Jon expresses support for Gina's store development and confidence in her ability to create a special shopping experience.\"],\"1 February, 2023 Jon expresses support for Gina's store development and confidence in her ability to create a special shopping experience.\"],[[\"1 February, 2023\\n9 Jon| That's a great goal! Creating a special experience for customers is the key to making them feel welcome and coming back. I think you can create that space you're imagining.\\n10 Gina| Thanks. Your support means a lot. I'm sure with my hard work and effort, I can make a special shopping experience for my customers. It's tough but I'm up for the challenge!\"],[\"1 February, 2023 Jon agrees to take time to dance and vent when needed as a way to manage stress.\"],\"1 February, 2023 Jon agrees to take time to dance and vent when needed as a way to manage stress.\"]]"
+  },
+  {
+   "kind": "V0",
+   "prompt_sha256": "242ab00f9694fcb2b3cec034e850eb2082dc11c175c9cc67b1adf527884547c0",
+   "max_tokens": 384,
+   "in_tokens": 695,
+   "out_tokens": 13,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"Y/YY/YN\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 695,
+    "total_tokens": 708,
+    "completion_tokens": 13,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 0.854976398000872,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"1 February, 2023\\n13 Jon| Thanks! Your words mean a lot. I'm staying positive and pushing forward. We've put our hearts into our dreams and I'm sure we'll make it.\\n14 Gina| Sure thing, Jon! Stay motivated and keep going. Hard work pays off eventually. We can do this!\"],[\"1 February, 2023 Jon expresses hope that both their ventures will succeed through persistence and mutual encouragement.\"],\"1 February, 2023 Jon expresses hope that both their ventures will succeed through persistence and mutual encouragement.\"],[[\"1 February, 2023\\n4 Gina| Thanks! Glad you like it. Yeah, it's a great spot. Here's a peek at the space I designed. Cozy and inviting - perfect for customers to check out all the trendy pieces.\\n5 Jon| Wow, it looks great! Must've taken you ages to design it. What made you pick out the furniture and decor?\",\"1 February, 2023\\n5 Jon| Wow, it looks great! Must've taken you ages to design it. What made you pick out the furniture and decor?\\n6 Gina| Thanks! It took a bit of time but I wanted to make the place look like my own style and make my customers feel cozy. I chose furniture that looks great and is comfy too. The chandelier adds a nice glam feel while matching the style of the store.\"],[\"1 February, 2023 Gina emphasizes creating a 'cool oasis' experience to encourage customer return visits.\",\"1 February, 2023 Jon expresses support for Gina's store development and confidence in her ability to create a special shopping experience.\"],\"1 February, 2023 Gina aims to create a 'cool oasis' experience that will make customers feel welcome and encourage return visits, with Jon expressing support for her vision.\"]]"
+  }
+ ],
+ "errors": [],
+ "reference": {
+  "n8": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n7": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c2": [
+   "Y",
+   "YY",
+   "YN"
+  ],
+  "n13": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c1": [
+   "N",
+   "YN",
+   "NY"
+  ],
+  "n4": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n11": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n1": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n2": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c4": [
+   "N",
+   "NN",
+   "NY"
+  ],
+  "n9": [
+   "N",
+   "N",
+   "N"
+  ],
+  "n12": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n3": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n5": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n6": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n10": [
+   "N",
+   "N",
+   "N"
+  ],
+  "n14": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c3": [
+   "Y",
+   "YY",
+   "YN"
+  ]
+ },
+ "reference_seconds": 6.357410289001564,
+ "V3": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "h21": [
+    "h21"
+   ],
+   "h22": [
+    "h22"
+   ],
+   "h23": [
+    "h23"
+   ],
+   "h24": [
+    "h24"
+   ],
+   "h25": [
+    "h25"
+   ],
+   "h26": [
+    "h26"
+   ],
+   "h27": [
+    "h27"
+   ],
+   "h28": [
+    "h28"
+   ],
+   "h29": [
+    "h29"
+   ],
+   "h30": [
+    "h30"
+   ],
+   "h31": [
+    "h31"
+   ],
+   "h32": [
+    "h32"
+   ],
+   "h33": [
+    "h33"
+   ],
+   "h34": [
+    "h34"
+   ],
+   "h35": [
+    "h35"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ],
+   "c2": [
+    "n3",
+    "n4"
+   ],
+   "c4": [
+    "n7",
+    "n8"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.006772400000045309
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -45108.0,
+    "bound": -45108.0,
+    "gap": 0.0,
+    "seconds": 0.0054115999992063735
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "h18",
+   "h19",
+   "h20",
+   "h21",
+   "h22",
+   "h23",
+   "h24",
+   "h25",
+   "h26",
+   "h27",
+   "h28",
+   "h29",
+   "h30",
+   "h31",
+   "h32",
+   "h33",
+   "h34",
+   "h35",
+   "n5",
+   "n6",
+   "n10",
+   "n12",
+   "n14",
+   "c1",
+   "c2",
+   "c4"
+  ],
+  "omitted": [
+   "n11",
+   "n13",
+   "n9"
+  ],
+  "tokens": 938,
+  "seconds": 0.017547499999636784
+ },
+ "V0": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "h21": [
+    "h21"
+   ],
+   "h22": [
+    "h22"
+   ],
+   "h23": [
+    "h23"
+   ],
+   "h24": [
+    "h24"
+   ],
+   "h25": [
+    "h25"
+   ],
+   "h26": [
+    "h26"
+   ],
+   "h27": [
+    "h27"
+   ],
+   "h28": [
+    "h28"
+   ],
+   "h29": [
+    "h29"
+   ],
+   "h30": [
+    "h30"
+   ],
+   "h31": [
+    "h31"
+   ],
+   "h32": [
+    "h32"
+   ],
+   "h33": [
+    "h33"
+   ],
+   "h34": [
+    "h34"
+   ],
+   "h35": [
+    "h35"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "c2": [
+    "n3"
+   ],
+   "c3": [
+    "n5"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.0014221000001271022
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -45067.0,
+    "bound": -45067.0,
+    "gap": 0.0,
+    "seconds": 0.007585899998957757
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "h18",
+   "h19",
+   "h20",
+   "h21",
+   "h22",
+   "h23",
+   "h24",
+   "h25",
+   "h26",
+   "h27",
+   "h28",
+   "h29",
+   "h30",
+   "h31",
+   "h32",
+   "h33",
+   "h34",
+   "h35",
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n11",
+   "n12",
+   "n13",
+   "n14"
+  ],
+  "omitted": [
+   "n10",
+   "n8",
+   "n9"
+  ],
+  "tokens": 979,
+  "seconds": 0.016477899998790235
+ },
+ "signature_seconds": 0.0017958000007638475,
+ "V1": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "h21": [
+    "h21"
+   ],
+   "h22": [
+    "h22"
+   ],
+   "h23": [
+    "h23"
+   ],
+   "h24": [
+    "h24"
+   ],
+   "h25": [
+    "h25"
+   ],
+   "h26": [
+    "h26"
+   ],
+   "h27": [
+    "h27"
+   ],
+   "h28": [
+    "h28"
+   ],
+   "h29": [
+    "h29"
+   ],
+   "h30": [
+    "h30"
+   ],
+   "h31": [
+    "h31"
+   ],
+   "h32": [
+    "h32"
+   ],
+   "h33": [
+    "h33"
+   ],
+   "h34": [
+    "h34"
+   ],
+   "h35": [
+    "h35"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ],
+   "c2": [
+    "n3",
+    "n4"
+   ],
+   "c3": [
+    "n5",
+    "n6"
+   ],
+   "c4": [
+    "n7",
+    "n8"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": 997.0,
+    "bound": 997.0,
+    "gap": 0.0,
+    "seconds": 0.008289500001410488
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": 997,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "h18",
+   "h19",
+   "h20",
+   "h21",
+   "h22",
+   "h23",
+   "h24",
+   "h25",
+   "h26",
+   "h27",
+   "h28",
+   "h29",
+   "h30",
+   "h31",
+   "h32",
+   "h33",
+   "h34",
+   "h35",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "c1",
+   "c2",
+   "c3",
+   "c4"
+  ],
+  "omitted": [],
+  "tokens": 997,
+  "seconds": 0.014027699999132892
+ },
+ "V2": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "h21": [
+    "h21"
+   ],
+   "h22": [
+    "h22"
+   ],
+   "h23": [
+    "h23"
+   ],
+   "h24": [
+    "h24"
+   ],
+   "h25": [
+    "h25"
+   ],
+   "h26": [
+    "h26"
+   ],
+   "h27": [
+    "h27"
+   ],
+   "h28": [
+    "h28"
+   ],
+   "h29": [
+    "h29"
+   ],
+   "h30": [
+    "h30"
+   ],
+   "h31": [
+    "h31"
+   ],
+   "h32": [
+    "h32"
+   ],
+   "h33": [
+    "h33"
+   ],
+   "h34": [
+    "h34"
+   ],
+   "h35": [
+    "h35"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": 1052.0,
+    "bound": 1052.0,
+    "gap": 0.0,
+    "seconds": 0.0015044000010675518
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -46053.0,
+    "bound": -46053.0,
+    "gap": 0.0,
+    "seconds": 0.007725100000243401
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": 1052,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "h18",
+   "h20",
+   "h21",
+   "h22",
+   "h23",
+   "h24",
+   "h25",
+   "h26",
+   "h27",
+   "h28",
+   "h29",
+   "h30",
+   "h31",
+   "h32",
+   "h33",
+   "h34",
+   "h35",
+   "n1",
+   "n2",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n14"
+  ],
+  "omitted": [
+   "h19",
+   "n3"
+  ],
+  "tokens": 994,
+  "seconds": 0.017909899999722256
+ }
+}

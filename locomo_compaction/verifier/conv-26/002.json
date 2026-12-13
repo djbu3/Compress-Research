@@ -1,0 +1,579 @@
+{
+ "src": "dev/conv-26/JS_B/002.json",
+ "calls": [
+  {
+   "kind": "V0",
+   "prompt_sha256": "a8944bb1fe069428677a137e54f5753ac5e81dd38e3cd8f6566e7b8e1461cf62",
+   "max_tokens": 384,
+   "in_tokens": 1760,
+   "out_tokens": 41,
+   "error": null,
+   "text": "[\"N/Y/Y\",\"Y/Y/Y\",\"Y/YYNY/YNYY\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"N/Y/Y\",\"Y/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU][YNU][YNU]/[YNU][YNU][YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1760,
+    "total_tokens": 1801,
+    "completion_tokens": 41,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 2.9369690969997464,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"25 May, 2023\\n6 Caroline| That's great, Mel! Taking time for yourself is so important. You're doing an awesome job looking after yourself and your family!\\n7 Melanie| Thanks, Caroline. It's still a work in progress, but I'm doing my best. My kids are so excited about summer break! We're thinking about going camping next month. Any fun plans for the summer?\"],[\"25 May, 2023 Caroline chose an adoption agency that supports LGBTQ+ individuals.\"],\"25 May, 2023 Caroline chose an adoption agency that supports LGBTQ+ individuals.\"],[[\"25 May, 2023\\n10 Caroline| Thanks, Mel! My goal is to give kids a loving home. I'm truly grateful for all the support I've got from friends and mentors. Now the hard work starts to turn my dream into a reality. And here's one of the adoption agencies I'm looking into. It's a lot to take in, but I'm feeling hopeful and optimistic.\\n11 Melanie| Wow, that agency looks great! What made you pick it?\"],[\"25 May, 2023 Caroline believes she can provide a safe and loving home for children as a single parent.\"],\"25 May, 2023 Caroline believes she can provide a safe and loving home for children as a single parent.\"],[[\"25 May, 2023\\n5 Melanie| Yeah, it's tough. So I'm carving out some me-time each day - running, reading, or playing my violin - which refreshes me and helps me stay present for my fam!\\n6 Caroline| That's great, Mel! Taking time for yourself is so important. You're doing an awesome job looking after yourself and your family!\",\"25 May, 2023\\n6 Caroline| That's great, Mel! Taking time for yourself is so important. You're doing an awesome job looking after yourself and your family!\\n7 Melanie| Thanks, Caroline. It's still a work in progress, but I'm doing my best. My kids are so excited about summer break! We're thinking about going camping next month. Any fun plans for the summer?\",\"25 May, 2023\\n7 Melanie| Thanks, Caroline. It's still a work in progress, but I'm doing my best. My kids are so excited about summer break! We're thinking about going camping next month. Any fun plans for the summer?\\n8 Caroline| Researching adoption agencies — it's been a dream to have a family and give a loving home to kids who need it.\",\"25 May, 2023\\n8 Caroline| Researching adoption agencies — it's been a dream to have a family and give a loving home to kids who need it.\\n9 Melanie| Wow, Caroline! That's awesome! Taking in kids in need - you're so kind. Your future family is gonna be so lucky to have you!\"],[\"25 May, 2023 Caroline is researching adoption agencies to build a family for children in need.\",\"25 May, 2023 Caroline chose an adoption agency that supports LGBTQ+ individuals.\",\"25 May, 2023 Caroline hopes to create a loving home for children who need one.\",\"25 May, 2023 Caroline feels hopeful and optimistic about the adoption process.\"],\"25 May, 2023 Caroline is researching and choosing an LGBTQ+-supportive adoption agency, feeling hopeful and optimistic about creating a loving home for children.\"],[[\"25 May, 2023\\n9 Melanie| Wow, Caroline! That's awesome! Taking in kids in need - you're so kind. Your future family is gonna be so lucky to have you!\\n10 Caroline| Thanks, Mel! My goal is to give kids a loving home. I'm truly grateful for all the support I've got from friends and mentors. Now the hard work starts to turn my dream into a reality. And here's one of the adoption agencies I'm looking into. It's a lot to take in, but I'm feeling hopeful and optimistic.\"],[\"25 May, 2023 Melanie expresses excitement about Caroline's adoption plans and admiration for her caring heart.\"],\"25 May, 2023 Melanie expresses excitement about Caroline's adoption plans and admiration for her caring heart.\"],[[\"25 May, 2023\\n3 Melanie| Thanks, Caroline! The event was really thought-provoking. I'm starting to realize that self-care is really important. It's a journey for me, but when I look after myself, I'm able to better look after my family.\\n4 Caroline| I totally agree, Melanie. Taking care of ourselves is so important - even if it's not always easy. Great that you're prioritizing self-care.\"],[\"25 May, 2023 Melanie spends time each day on self-care activities like running, reading, or playing violin.\"],\"25 May, 2023 Melanie spends time each day on self-care activities like running, reading, or playing violin.\"],[[\"25 May, 2023\\n7 Melanie| Thanks, Caroline. It's still a work in progress, but I'm doing my best. My kids are so excited about summer break! We're thinking about going camping next month. Any fun plans for the summer?\\n8 Caroline| Researching adoption agencies — it's been a dream to have a family and give a loving home to kids who need it.\"],[\"25 May, 2023 Caroline hopes to create a loving home for children who need one.\"],\"25 May, 2023 Caroline hopes to create a loving home for children who need one.\"],[[\"25 May, 2023\\n1 Melanie| Hey Caroline, since we last chatted, I've had a lot of things happening to me. I ran a charity race for mental health last Saturday – it was really rewarding. Really made me think about taking care of our minds.\"],[\"25 May, 2023 Melanie ran a charity race for mental health last Saturday.\"],\"25 May, 2023 Melanie ran a charity race for mental health last Saturday.\"],[[\"25 May, 2023\\n1 Melanie| Hey Caroline, since we last chatted, I've had a lot of things happening to me. I ran a charity race for mental health last Saturday – it was really rewarding. Really made me think about taking care of our minds.\\n2 Caroline| That charity race sounds great, Mel! Making a difference & raising awareness for mental health is super rewarding - I'm really proud of you for taking part!\"],[\"25 May, 2023 Caroline praised Melanie's participation in the mental health charity race.\"],\"25 May, 2023 Caroline praised Melanie's participation in the mental health charity race.\"]]"
+  },
+  {
+   "kind": "V0",
+   "prompt_sha256": "abe5c058b3671318fd9d1b4e25d03fa71fae6d1a0475f2dfbc4683851cb8ee61",
+   "max_tokens": 384,
+   "in_tokens": 1822,
+   "out_tokens": 45,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"N/NYU/NYU\",\"Y/Y/Y\",\"N/N/N\",\"Y/YY/YY\",\"Y/YN/YN\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU][YNU]/[YNU][YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1822,
+    "total_tokens": 1867,
+    "completion_tokens": 45,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 3.1829310929988424,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"25 May, 2023\\n11 Melanie| Wow, that agency looks great! What made you pick it?\\n12 Caroline| I chose them 'cause they help LGBTQ+ folks with adoption. Their inclusivity and support really spoke to me.\"],[\"25 May, 2023 Melanie sees Caroline's adoption journey as a meaningful and positive chapter.\"],\"25 May, 2023 Melanie sees Caroline's adoption journey as a meaningful and positive chapter.\"],[[\"25 May, 2023\\n8 Caroline| Researching adoption agencies — it's been a dream to have a family and give a loving home to kids who need it.\\n9 Melanie| Wow, Caroline! That's awesome! Taking in kids in need - you're so kind. Your future family is gonna be so lucky to have you!\"],[\"25 May, 2023 Caroline feels hopeful and optimistic about the adoption process.\"],\"25 May, 2023 Caroline feels hopeful and optimistic about the adoption process.\"],[[\"25 May, 2023\\n2 Caroline| That charity race sounds great, Mel! Making a difference & raising awareness for mental health is super rewarding - I'm really proud of you for taking part!\\n3 Melanie| Thanks, Caroline! The event was really thought-provoking. I'm starting to realize that self-care is really important. It's a journey for me, but when I look after myself, I'm able to better look after my family.\"],[\"25 May, 2023 Melanie realized self-care is important and is prioritizing it.\"],\"25 May, 2023 Melanie realized self-care is important and is prioritizing it.\"],[[\"25 May, 2023\\n9 Melanie| Wow, Caroline! That's awesome! Taking in kids in need - you're so kind. Your future family is gonna be so lucky to have you!\\n10 Caroline| Thanks, Mel! My goal is to give kids a loving home. I'm truly grateful for all the support I've got from friends and mentors. Now the hard work starts to turn my dream into a reality. And here's one of the adoption agencies I'm looking into. It's a lot to take in, but I'm feeling hopeful and optimistic.\",\"25 May, 2023\\n10 Caroline| Thanks, Mel! My goal is to give kids a loving home. I'm truly grateful for all the support I've got from friends and mentors. Now the hard work starts to turn my dream into a reality. And here's one of the adoption agencies I'm looking into. It's a lot to take in, but I'm feeling hopeful and optimistic.\\n11 Melanie| Wow, that agency looks great! What made you pick it?\",\"25 May, 2023\\n11 Melanie| Wow, that agency looks great! What made you pick it?\\n12 Caroline| I chose them 'cause they help LGBTQ+ folks with adoption. Their inclusivity and support really spoke to me.\"],[\"25 May, 2023 Melanie expresses excitement about Caroline's adoption plans and admiration for her caring heart.\",\"25 May, 2023 Caroline believes she can provide a safe and loving home for children as a single parent.\",\"25 May, 2023 Melanie sees Caroline's adoption journey as a meaningful and positive chapter.\"],\"25 May, 2023 Melanie expresses admiration for Caroline's adoption journey, believing she will provide a safe and loving home and is entering a meaningful new chapter.\"],[[\"25 May, 2023\\n5 Melanie| Yeah, it's tough. So I'm carving out some me-time each day - running, reading, or playing my violin - which refreshes me and helps me stay present for my fam!\\n6 Caroline| That's great, Mel! Taking time for yourself is so important. You're doing an awesome job looking after yourself and your family!\"],[\"25 May, 2023 Caroline is researching adoption agencies to build a family for children in need.\"],\"25 May, 2023 Caroline is researching adoption agencies to build a family for children in need.\"],[[\"25 May, 2023\\n4 Caroline| I totally agree, Melanie. Taking care of ourselves is so important - even if it's not always easy. Great that you're prioritizing self-care.\\n5 Melanie| Yeah, it's tough. So I'm carving out some me-time each day - running, reading, or playing my violin - which refreshes me and helps me stay present for my fam!\"],[\"25 May, 2023 Melanie plans to go camping with her family next month.\"],\"25 May, 2023 Melanie plans to go camping with her family next month.\"],[[\"25 May, 2023\\n1 Melanie| Hey Caroline, since we last chatted, I've had a lot of things happening to me. I ran a charity race for mental health last Saturday – it was really rewarding. Really made me think about taking care of our minds.\",\"25 May, 2023\\n1 Melanie| Hey Caroline, since we last chatted, I've had a lot of things happening to me. I ran a charity race for mental health last Saturday – it was really rewarding. Really made me think about taking care of our minds.\\n2 Caroline| That charity race sounds great, Mel! Making a difference & raising awareness for mental health is super rewarding - I'm really proud of you for taking part!\"],[\"25 May, 2023 Melanie ran a charity race for mental health last Saturday.\",\"25 May, 2023 Caroline praised Melanie's participation in the mental health charity race.\"],\"25 May, 2023 Melanie ran a charity race for mental health last Saturday, and Caroline praised her participation.\"],[[\"25 May, 2023\\n2 Caroline| That charity race sounds great, Mel! Making a difference & raising awareness for mental health is super rewarding - I'm really proud of you for taking part!\\n3 Melanie| Thanks, Caroline! The event was really thought-provoking. I'm starting to realize that self-care is really important. It's a journey for me, but when I look after myself, I'm able to better look after my family.\",\"25 May, 2023\\n3 Melanie| Thanks, Caroline! The event was really thought-provoking. I'm starting to realize that self-care is really important. It's a journey for me, but when I look after myself, I'm able to better look after my family.\\n4 Caroline| I totally agree, Melanie. Taking care of ourselves is so important - even if it's not always easy. Great that you're prioritizing self-care.\"],[\"25 May, 2023 Melanie realized self-care is important and is prioritizing it.\",\"25 May, 2023 Melanie spends time each day on self-care activities like running, reading, or playing violin.\"],\"25 May, 2023 Melanie has started prioritizing self-care through daily activities like running, reading, or playing violin.\"]]"
+  }
+ ],
+ "errors": [],
+ "reference": {
+  "n7": [
+   "N",
+   "Y",
+   "Y"
+  ],
+  "n11": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c3": [
+   "Y",
+   "YYNY",
+   "YNYY"
+  ],
+  "n10": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n4": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n8": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n1": [
+   "N",
+   "Y",
+   "Y"
+  ],
+  "n2": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n12": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n9": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n3": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c4": [
+   "N",
+   "NYU",
+   "NYU"
+  ],
+  "n6": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n5": [
+   "N",
+   "N",
+   "N"
+  ],
+  "c1": [
+   "Y",
+   "YY",
+   "YY"
+  ],
+  "c2": [
+   "Y",
+   "YN",
+   "YN"
+  ]
+ },
+ "reference_seconds": 6.119900189998589,
+ "V3": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "c1": [
+    "n1"
+   ],
+   "c2": [
+    "n3"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.0014002999996591825
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -16681.0,
+    "bound": -16681.0,
+    "gap": 0.0,
+    "seconds": 0.0033951000004890375
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "n1",
+   "n2",
+   "n3",
+   "n5",
+   "n9",
+   "n10",
+   "n11",
+   "n12"
+  ],
+  "omitted": [
+   "n4",
+   "n6",
+   "n7",
+   "n8"
+  ],
+  "tokens": 336,
+  "seconds": 0.008288000000902684
+ },
+ "V0": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ],
+   "c2": [
+    "n3"
+   ],
+   "c3": [
+    "n6",
+    "n9"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.001510799998868606
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -18654.0,
+    "bound": -18654.0,
+    "gap": 0.0,
+    "seconds": 0.01566400000046997
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "n3",
+   "n4",
+   "n8",
+   "n10",
+   "n11",
+   "n12",
+   "c1",
+   "c3"
+  ],
+  "omitted": [
+   "n5",
+   "n7"
+  ],
+  "tokens": 365,
+  "seconds": 0.01983259999906295
+ },
+ "signature_seconds": 0.0014477000004262663,
+ "V1": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ],
+   "c2": [
+    "n3",
+    "n4"
+   ],
+   "c4": [
+    "n10",
+    "n11",
+    "n12"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": 356.0,
+    "bound": 356.0,
+    "gap": 0.0,
+    "seconds": 0.009567900000547525
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": 356,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "c1",
+   "c2",
+   "c4"
+  ],
+  "omitted": [],
+  "tokens": 356,
+  "seconds": 0.011937299999772222
+ },
+ "V2": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": 428.0,
+    "bound": 428.0,
+    "gap": 0.0,
+    "seconds": 0.0018196999990323093
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": 428,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12"
+  ],
+  "omitted": [],
+  "tokens": 428,
+  "seconds": 0.004152299999987008
+ }
+}

@@ -1,0 +1,40 @@
+test_category_rules (test_data.DataTests.test_category_rules) ... ok
+test_endpoint_only_and_resume (test_data.DataTests.test_endpoint_only_and_resume) ... {"conv": "c", "arm": "B", "track": "B", "session": 2, "max_tokens": 64, "workers": 2, "resumed": 0, "new_requests": 4, "new_errors": 0, "wall_seconds": 0.002284799998960807, "start_unix": 1797124321.309738, "path": "qa/fake/c/B_B.jsonl"}
+{"conv": "c", "arm": "B", "track": "B", "session": 2, "max_tokens": 64, "workers": 2, "resumed": 4, "new_requests": 0, "new_errors": 0, "wall_seconds": 0.00019269999938842375, "start_unix": 1797124321.3124208, "path": "qa/fake/c/B_B.jsonl"}
+{"conv": "c", "arm": "B", "track": "B", "session": 2, "max_tokens": 64, "workers": 2, "resumed": 2, "new_requests": 2, "new_errors": 0, "wall_seconds": 0.0010978000009345124, "start_unix": 1797124321.3130066, "path": "qa/fake/c/B_B.jsonl"}
+ok
+test_full_score_adapter (test_data.DataTests.test_full_score_adapter) ... ok
+test_qa_untrusted_text (test_data.DataTests.test_qa_untrusted_text) ... ok
+test_release_views (test_data.DataTests.test_release_views) ... ok
+test_abstention_safety (test_qa_batch.BatchTests.test_abstention_safety) ... ok
+test_missing_pair (test_qa_batch.BatchTests.test_missing_pair) ... ok
+test_verified_pipeline_and_uncertainty (test_qa_batch.BatchTests.test_verified_pipeline_and_uncertainty) ... Endpoint run/c1/A_B/001.json
+{"conv": "c1", "arm": "A", "track": "B", "session": 1, "max_tokens": 64, "workers": 2, "resumed": 0, "new_requests": 3, "new_errors": 0, "wall_seconds": 0.00192590000006021, "start_unix": 1797124321.5732975, "path": "qa/run/c1/A_B.jsonl"}
+Endpoint run/c1/B_B/001.json
+{"conv": "c1", "arm": "B", "track": "B", "session": 1, "max_tokens": 64, "workers": 2, "resumed": 0, "new_requests": 3, "new_errors": 0, "wall_seconds": 0.0015309999998862622, "start_unix": 1797124321.5756483, "path": "qa/run/c1/B_B.jsonl"}
+Endpoint run/c2/B_B/001.json
+{"conv": "c2", "arm": "B", "track": "B", "session": 1, "max_tokens": 64, "workers": 2, "resumed": 0, "new_requests": 2, "new_errors": 0, "wall_seconds": 0.0012569999998959247, "start_unix": 1797124321.5775888, "path": "qa/run/c2/B_B.jsonl"}
+Endpoint run/c2/A_B/001.json
+{"conv": "c2", "arm": "A", "track": "B", "session": 1, "max_tokens": 64, "workers": 2, "resumed": 0, "new_requests": 2, "new_errors": 2, "wall_seconds": 0.001351899998553563, "start_unix": 1797124321.5795481, "path": "qa/run/c2/A_B.jsonl"}
+{"status": "complete", "split": "eval", "workers": 2, "started_unix": 1797124321.5723865, "wall_seconds": 0.00864489999912621, "skipped": [{"path": "run/c1/INCOMPLETE_B", "found": 0, "required": 1, "reason": "incomplete chain"}], "completed_chains": 4, "planned_chains": 4, "new_requests": 10, "new_errors": 2}
+Endpoint run/c1/A_B/001.json
+{"conv": "c1", "arm": "A", "track": "B", "session": 1, "max_tokens": 64, "workers": 2, "resumed": 3, "new_requests": 0, "new_errors": 0, "wall_seconds": 0.0003369999994902173, "start_unix": 1797124321.5824234, "path": "qa/run/c1/A_B.jsonl"}
+Endpoint run/c1/B_B/001.json
+{"conv": "c1", "arm": "B", "track": "B", "session": 1, "max_tokens": 64, "workers": 2, "resumed": 3, "new_requests": 0, "new_errors": 0, "wall_seconds": 0.0003090999998676125, "start_unix": 1797124321.5832887, "path": "qa/run/c1/B_B.jsonl"}
+Endpoint run/c2/B_B/001.json
+{"conv": "c2", "arm": "B", "track": "B", "session": 1, "max_tokens": 64, "workers": 2, "resumed": 2, "new_requests": 0, "new_errors": 0, "wall_seconds": 0.0002595999994809972, "start_unix": 1797124321.5840747, "path": "qa/run/c2/B_B.jsonl"}
+Endpoint run/c2/A_B/001.json
+{"conv": "c2", "arm": "A", "track": "B", "session": 1, "max_tokens": 64, "workers": 2, "resumed": 2, "new_requests": 0, "new_errors": 0, "wall_seconds": 0.0002554000002419343, "start_unix": 1797124321.5847895, "path": "qa/run/c2/A_B.jsonl"}
+{"status": "complete", "split": "eval", "workers": 2, "started_unix": 1797124321.5811577, "wall_seconds": 0.004008500000054482, "skipped": [{"path": "run/c1/INCOMPLETE_B", "found": 0, "required": 1, "reason": "incomplete chain"}], "completed_chains": 4, "planned_chains": 4, "new_requests": 0, "new_errors": 0}
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.289s
+
+OK
+{"track": "B", "arm": "A", "metric": "qa14", "conversations": 2, "questions": 3, "score_sum": 2.0, "micro": 0.6666666666666666, "macro": 0.5, "lo95": 0.0, "hi95": 1.0, "worst_conv": "c2", "worst": 0.0}
+{"track": "B", "arm": "A", "metric": "cat5", "conversations": 2, "questions": 2, "score_sum": 1.0, "micro": 0.5, "macro": 0.5, "lo95": 0.0, "hi95": 1.0, "worst_conv": "c2", "worst": 0.0}
+{"track": "B", "arm": "B", "metric": "qa14", "conversations": 2, "questions": 3, "score_sum": 0.0, "micro": 0.0, "macro": 0.0, "lo95": 0.0, "hi95": 0.0, "worst_conv": "c1", "worst": 0.0}
+{"track": "B", "arm": "B", "metric": "cat5", "conversations": 2, "questions": 2, "score_sum": 2.0, "micro": 1.0, "macro": 1.0, "lo95": 1.0, "hi95": 1.0, "worst_conv": "c1", "worst": 1.0}
+{"track": "B", "arm": "A", "reference": "B", "metric": "qa14", "n_pairs": 2, "mean_pp": 50.0, "lo95_pp": 0.0, "hi95_pp": 100.0, "qa14_2pp": "MEETS_QA_MARGIN"}
+{"track": "B", "arm": "B", "reference": "A", "metric": "qa14", "n_pairs": 2, "mean_pp": -50.0, "lo95_pp": -100.0, "hi95_pp": 0.0, "qa14_2pp": "INCONCLUSIVE"}

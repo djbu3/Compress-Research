@@ -1,0 +1,1578 @@
+{
+ "arm": "JG",
+ "track": "B",
+ "session": 2,
+ "previous_hash": "20de624ca5432f530b17138baa41550bc75b8e7527dc0819a0d5f68b3f603569",
+ "calls": [
+  {
+   "kind": "audit",
+   "prompt_sha256": "99503bd531b6e3d2826977ebf794f5515a23a580dbec9a00c82e509a96664813",
+   "max_tokens": 384,
+   "in_tokens": 2243,
+   "out_tokens": 51,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"N/Y/N\",\"N/Y/N\",\"N/Y/N\",\"N/Y/N\",\"N/Y/N\",\"N/Y/N\",\"N/Y/N\",\"Y/Y/Y\",\"N/Y/N\",\"N/Y/N\",\"N/Y/N\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 2243,
+    "total_tokens": 2294,
+    "completion_tokens": 51,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 1.5323632929994346,
+   "shared": false,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"22 December, 2022\\n2 John| Hi Maria! It's been an interesting ride so far. I've been networking with some people to get their input.\\n3 Maria| That's awesome, John! Networking is great for gaining new perspectives and insights. Have you had any interesting conversations or revelations so far?\"],[\"22 December, 2022 John shared stories from a conversation that reignited his passion for improving education in the area as of 22 December, 2022.\"],\"22 December, 2022 John shared stories from a conversation that reignited his passion for improving education in the area as of 22 December, 2022.\"],[[\"22 December, 2022\\n3 Maria| That's awesome, John! Networking is great for gaining new perspectives and insights. Have you had any interesting conversations or revelations so far?\\n4 John| I just talked to someone who shared some amazing stories. It really fired up my passion to make education better in our area.\"],[\"22 December, 2022 John believes investing in future generations is key to community progress and opportunity as of 22 December, 2022.\"],\"22 December, 2022 John believes investing in future generations is key to community progress and opportunity as of 22 December, 2022.\"],[[\"22 December, 2022\\n4 John| I just talked to someone who shared some amazing stories. It really fired up my passion to make education better in our area.\\n5 Maria| Wow, John! Hearing that can really make an impact and get us fired up to make a difference. It's great to hear that you're feeling motivated to make improvements to our community's education!\"],[\"22 December, 2022 Maria encourages John's efforts and expresses belief in his ability to make a positive difference as of 22 December, 2022.\"],\"22 December, 2022 Maria encourages John's efforts and expresses belief in his ability to make a positive difference as of 22 December, 2022.\"],[[\"22 December, 2022\\n5 Maria| Wow, John! Hearing that can really make an impact and get us fired up to make a difference. It's great to hear that you're feeling motivated to make improvements to our community's education!\\n6 John| Definitely, Maria. Investing in our future generations is key, giving them the right tools for success. It's the foundation of progress and opportunity.\"],[\"22 December, 2022 John expresses gratitude to Maria for her encouragement and acknowledges her support as a motivator as of 22 December, 2022.\"],\"22 December, 2022 John expresses gratitude to Maria for her encouragement and acknowledges her support as a motivator as of 22 December, 2022.\"],[[\"22 December, 2022\\n6 John| Definitely, Maria. Investing in our future generations is key, giving them the right tools for success. It's the foundation of progress and opportunity.\\n7 Maria| Yeah, John. It's amazing how even minor tweaks to the system can make a big difference for lots of people. I'm really impressed with your enthusiasm and commitment to it!\"],[\"22 December, 2022 John shares a photo of his family, stating they are the reason he never gives up and provide him with strength as of 22 December, 2022.\"],\"22 December, 2022 John shares a photo of his family, stating they are the reason he never gives up and provide him with strength as of 22 December, 2022.\"],[[\"22 December, 2022\\n7 Maria| Yeah, John. It's amazing how even minor tweaks to the system can make a big difference for lots of people. I'm really impressed with your enthusiasm and commitment to it!\\n8 John| Thanks, Maria. Your encouragement means a lot to me. It's true that with effort and support, we can make a real difference in our community.\"],[\"22 December, 2022 Maria comments on the photo, describing the family as cheerful and loving, and notes the value of family support as of 22 December, 2022.\"],\"22 December, 2022 Maria comments on the photo, describing the family as cheerful and loving, and notes the value of family support as of 22 December, 2022.\"],[[\"22 December, 2022\\n8 John| Thanks, Maria. Your encouragement means a lot to me. It's true that with effort and support, we can make a real difference in our community.\\n9 Maria| You got this, John! I believe in your power to make a positive difference. Your passion inspires me. Keep going - I'm here for you.\"],[\"22 December, 2022 John states that his family grounds him and reminds him of his passion for community impact as of 22 December, 2022.\"],\"22 December, 2022 John states that his family grounds him and reminds him of his passion for community impact as of 22 December, 2022.\"],[[\"22 December, 2022\\n9 Maria| You got this, John! I believe in your power to make a positive difference. Your passion inspires me. Keep going - I'm here for you.\\n10 John| Thanks a lot, Maria. Your help is really motivating and makes me more determined. Here's a pic of my family - they're the reason why I never give up. Their love gives me strength.\"],[\"22 December, 2022 John describes his family as his rock in tough times and a source of constant encouragement as of 22 December, 2022.\"],\"22 December, 2022 John describes his family as his rock in tough times and a source of constant encouragement as of 22 December, 2022.\"],[[\"22 December, 2022\\n10 John| Thanks a lot, Maria. Your help is really motivating and makes me more determined. Here's a pic of my family - they're the reason why I never give up. Their love gives me strength.\\n11 Maria| Wow, John, that's a great pic! Your family looks so cheerful and loving. It's wonderful to have such a supportive and loving family.\"],[\"22 December, 2022 Maria expresses interest in John and his family's activities at a playground, asking about their routines as of 22 December, 2022.\"],\"22 December, 2022 Maria expresses interest in John and his family's activities at a playground, asking about their routines as of 22 December, 2022.\"],[[\"22 December, 2022\\n11 Maria| Wow, John, that's a great pic! Your family looks so cheerful and loving. It's wonderful to have such a supportive and loving family.\\n12 John| Thanks, Maria. They really help me stay centered. They remind me why I'm so passionate about making a positive impact.\"],[\"22 December, 2022 John describes family activities at the playground as climbing, sliding, and playing games, emphasizing connection and fun as of 22 December, 2022.\"],\"22 December, 2022 John describes family activities at the playground as climbing, sliding, and playing games, emphasizing connection and fun as of 22 December, 2022.\"],[[\"22 December, 2022\\n12 John| Thanks, Maria. They really help me stay centered. They remind me why I'm so passionate about making a positive impact.\\n13 Maria| Family's love really grounds us and gives us strength. Their support certainly boosts your motivation.\"],[\"22 December, 2022 Maria shares that her small family spends time with friends, enjoying movies, hiking, and game nights, valuing quality connections as of 22 December, 2022.\"],\"22 December, 2022 Maria shares that her small family spends time with friends, enjoying movies, hiking, and game nights, valuing quality connections as of 22 December, 2022.\"],[[\"22 December, 2022\\n13 Maria| Family's love really grounds us and gives us strength. Their support certainly boosts your motivation.\\n14 John| Yeah, they are my rock in tough times and always cheer me on. I'm really thankful for their love. Family time means a lot to me.\"],[\"22 December, 2022 John agrees that spending time with loved ones is important and meaningful as of 22 December, 2022.\"],\"22 December, 2022 John agrees that spending time with loved ones is important and meaningful as of 22 December, 2022.\"]]"
+  },
+  {
+   "kind": "audit",
+   "prompt_sha256": "521c2f90c955429f94a0205d0e39d3d9080b59e94aae50bf9169ec6e462b2a31",
+   "max_tokens": 384,
+   "in_tokens": 1770,
+   "out_tokens": 41,
+   "error": null,
+   "text": "[\"N/Y/N\",\"N/Y/N\",\"N/Y/N\",\"N/Y/N\",\"N/Y/Y\",\"N/Y/N\",\"Y/YY/YY\",\"Y/Y/Y\",\"Y/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1770,
+    "total_tokens": 1811,
+    "completion_tokens": 41,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 1.413561593999475,
+   "shared": false,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"22 December, 2022\\n14 John| Yeah, they are my rock in tough times and always cheer me on. I'm really thankful for their love. Family time means a lot to me.\\n15 Maria| Wow, John, that playground looks cool! What kind of stuff do you and your family do there?\"],[\"22 December, 2022 Maria emphasizes that shared meals build strong bonds and bring joy and a sense of belonging as of 22 December, 2022.\"],\"22 December, 2022 Maria emphasizes that shared meals build strong bonds and bring joy and a sense of belonging as of 22 December, 2022.\"],[[\"22 December, 2022\\n15 Maria| Wow, John, that playground looks cool! What kind of stuff do you and your family do there?\\n16 John| Thanks, Maria! We love climbing, sliding, and playing games. It's an awesome way to connect and have a blast. What do you enjoy doing with your family?\"],[\"22 December, 2022 John shares that his family made pizza together, enjoying the process of picking toppings and sharing a meal as of 22 December, 2022.\"],\"22 December, 2022 John shares that his family made pizza together, enjoying the process of picking toppings and sharing a meal as of 22 December, 2022.\"],[[\"22 December, 2022\\n16 John| Thanks, Maria! We love climbing, sliding, and playing games. It's an awesome way to connect and have a blast. What do you enjoy doing with your family?\\n17 Maria| My fam's small, but I love spending time with the friends I have. We usually watch movies, hike, and have game nights at my place. Quality connections matter most to me.\"],[\"22 December, 2022 Maria shares that she recently made peach cobbler, describing it as a positive and enjoyable experience as of 22 December, 2022.\"],\"22 December, 2022 Maria shares that she recently made peach cobbler, describing it as a positive and enjoyable experience as of 22 December, 2022.\"],[[\"22 December, 2022\\n17 Maria| My fam's small, but I love spending time with the friends I have. We usually watch movies, hike, and have game nights at my place. Quality connections matter most to me.\\n18 John| Sounds nice, Maria! Spending time with loved ones is important.\"],[\"22 December, 2022 John acknowledges that moments of creativity and laughter strengthen family bonds as of 22 December, 2022.\"],\"22 December, 2022 John acknowledges that moments of creativity and laughter strengthen family bonds as of 22 December, 2022.\"],[[\"22 December, 2022\\n18 John| Sounds nice, Maria! Spending time with loved ones is important.\\n19 Maria| Definitely, John. They bring us joy, support, and a feeling of being part of something special. We should cherish every moment with them.\"],[\"22 December, 2022 John expresses a commitment to continuing to make positive memories with loved ones and cherishing time together as of 22 December, 2022.\"],\"22 December, 2022 John expresses a commitment to continuing to make positive memories with loved ones and cherishing time together as of 22 December, 2022.\"],[[\"22 December, 2022\\n19 Maria| Definitely, John. They bring us joy, support, and a feeling of being part of something special. We should cherish every moment with them.\\n20 John| Yeah Maria, making memories with family is priceless! Life is so much more meaningful when we spend time together. Here's a pic of us at dinner.\"],[\"22 December, 2022 John plans to do taekwondo as of 22 December, 2022.\"],\"22 December, 2022 John plans to do taekwondo as of 22 December, 2022.\"],[[\"22 December, 2022\\n1 Maria| Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it.\",\"22 December, 2022\\n1 Maria| Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it.\\n2 John| Hi Maria! It's been an interesting ride so far. I've been networking with some people to get their input.\"],[\"22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022.\",\"22 December, 2022 John has been networking with people to gather input on education improvements as of 22 December, 2022.\"],\"22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022, and John has been networking to gather input on education improvements.\"],[[\"22 December, 2022\\n1 Maria| Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it.\"],[\"22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022.\"],\"22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022.\"],[[\"22 December, 2022\\n1 Maria| Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it.\\n2 John| Hi Maria! It's been an interesting ride so far. I've been networking with some people to get their input.\"],[\"22 December, 2022 John has been networking with people to gather input on education improvements as of 22 December, 2022.\"],\"22 December, 2022 John has been networking with people to gather input on education improvements as of 22 December, 2022.\"]]"
+  }
+ ],
+ "errors": [],
+ "reconstruction_pool_seconds": 0.005408199998782948,
+ "facts": {
+  "h1": {
+   "text": "17 December, 2022 John returned from a family road trip yesterday.",
+   "source": "h1",
+   "origin": "history",
+   "evidence": "17 December, 2022 John returned from a family road trip yesterday."
+  },
+  "h2": {
+   "text": "17 December, 2022 Maria is volunteering at a homeless shelter.",
+   "source": "h2",
+   "origin": "history",
+   "evidence": "17 December, 2022 Maria is volunteering at a homeless shelter."
+  },
+  "h3": {
+   "text": "17 December, 2022 Maria is doing aerial yoga.",
+   "source": "h3",
+   "origin": "history",
+   "evidence": "17 December, 2022 Maria is doing aerial yoga."
+  },
+  "h4": {
+   "text": "17 December, 2022 John is doing kickboxing.",
+   "source": "h4",
+   "origin": "history",
+   "evidence": "17 December, 2022 John is doing kickboxing."
+  },
+  "h5": {
+   "text": "17 December, 2022 John hopes to get into local politics.",
+   "source": "h5",
+   "origin": "history",
+   "evidence": "17 December, 2022 John hopes to get into local politics."
+  },
+  "h6": {
+   "text": "17 December, 2022 John shared a photo of a school after it received funding.",
+   "source": "h6",
+   "origin": "history",
+   "evidence": "17 December, 2022 John shared a photo of a school after it received funding."
+  },
+  "h7": {
+   "text": "17 December, 2022 John plans to chat with local leaders and organizations to gather support and ideas for his political next steps.",
+   "source": "h7",
+   "origin": "history",
+   "evidence": "17 December, 2022 John plans to chat with local leaders and organizations to gather support and ideas for his political next steps."
+  },
+  "h8": {
+   "text": "17 December, 2022 Maria encourages John to get support and ideas from local leaders and organizations.",
+   "source": "h8",
+   "origin": "history",
+   "evidence": "17 December, 2022 Maria encourages John to get support and ideas from local leaders and organizations."
+  },
+  "h9": {
+   "text": "17 December, 2022 John agrees to keep Maria posted on his campaign progress.",
+   "source": "h9",
+   "origin": "history",
+   "evidence": "17 December, 2022 John agrees to keep Maria posted on his campaign progress."
+  },
+  "h10": {
+   "text": "17 December, 2022 John shared a photo of a school that received funding, which enabled repairs and renovations, making the environment safer and more modern.",
+   "source": "h10",
+   "origin": "history",
+   "evidence": "17 December, 2022 John shared a photo of a school that received funding, which enabled repairs and renovations, making the environment safer and more modern."
+  },
+  "n1": {
+   "text": "22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:1",
+   "turn": 1,
+   "span": "Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it.",
+   "evidence": "22 December, 2022\n1 Maria| Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it."
+  },
+  "n2": {
+   "text": "22 December, 2022 John has been networking with people to gather input on education improvements as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:2",
+   "turn": 2,
+   "span": "Hi Maria! It's been an interesting ride so far. I've been networking with some people to get their input.",
+   "evidence": "22 December, 2022\n1 Maria| Hey John, been a few days since we chatted. In the meantime, I donated my old car to a homeless shelter I volunteer at yesterday. How's the campaign going? I'm keen to hearabout it.\n2 John| Hi Maria! It's been an interesting ride so far. I've been networking with some people to get their input."
+  },
+  "n3": {
+   "text": "22 December, 2022 John shared stories from a conversation that reignited his passion for improving education in the area as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:3",
+   "turn": 3,
+   "span": "That's awesome, John! Networking is great for gaining new perspectives and insights. Have you had any interesting conversations or revelations so far?",
+   "evidence": "22 December, 2022\n2 John| Hi Maria! It's been an interesting ride so far. I've been networking with some people to get their input.\n3 Maria| That's awesome, John! Networking is great for gaining new perspectives and insights. Have you had any interesting conversations or revelations so far?"
+  },
+  "n4": {
+   "text": "22 December, 2022 John believes investing in future generations is key to community progress and opportunity as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:4",
+   "turn": 4,
+   "span": "I just talked to someone who shared some amazing stories. It really fired up my passion to make education better in our area.",
+   "evidence": "22 December, 2022\n3 Maria| That's awesome, John! Networking is great for gaining new perspectives and insights. Have you had any interesting conversations or revelations so far?\n4 John| I just talked to someone who shared some amazing stories. It really fired up my passion to make education better in our area."
+  },
+  "n5": {
+   "text": "22 December, 2022 Maria encourages John's efforts and expresses belief in his ability to make a positive difference as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:5",
+   "turn": 5,
+   "span": "Wow, John! Hearing that can really make an impact and get us fired up to make a difference. It's great to hear that you're feeling motivated to make improvements to our community's education!",
+   "evidence": "22 December, 2022\n4 John| I just talked to someone who shared some amazing stories. It really fired up my passion to make education better in our area.\n5 Maria| Wow, John! Hearing that can really make an impact and get us fired up to make a difference. It's great to hear that you're feeling motivated to make improvements to our community's education!"
+  },
+  "n6": {
+   "text": "22 December, 2022 John expresses gratitude to Maria for her encouragement and acknowledges her support as a motivator as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:6",
+   "turn": 6,
+   "span": "Definitely, Maria. Investing in our future generations is key, giving them the right tools for success. It's the foundation of progress and opportunity.",
+   "evidence": "22 December, 2022\n5 Maria| Wow, John! Hearing that can really make an impact and get us fired up to make a difference. It's great to hear that you're feeling motivated to make improvements to our community's education!\n6 John| Definitely, Maria. Investing in our future generations is key, giving them the right tools for success. It's the foundation of progress and opportunity."
+  },
+  "n7": {
+   "text": "22 December, 2022 John shares a photo of his family, stating they are the reason he never gives up and provide him with strength as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:7",
+   "turn": 7,
+   "span": "Yeah, John. It's amazing how even minor tweaks to the system can make a big difference for lots of people. I'm really impressed with your enthusiasm and commitment to it!",
+   "evidence": "22 December, 2022\n6 John| Definitely, Maria. Investing in our future generations is key, giving them the right tools for success. It's the foundation of progress and opportunity.\n7 Maria| Yeah, John. It's amazing how even minor tweaks to the system can make a big difference for lots of people. I'm really impressed with your enthusiasm and commitment to it!"
+  },
+  "n8": {
+   "text": "22 December, 2022 Maria comments on the photo, describing the family as cheerful and loving, and notes the value of family support as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:8",
+   "turn": 8,
+   "span": "Thanks, Maria. Your encouragement means a lot to me. It's true that with effort and support, we can make a real difference in our community.",
+   "evidence": "22 December, 2022\n7 Maria| Yeah, John. It's amazing how even minor tweaks to the system can make a big difference for lots of people. I'm really impressed with your enthusiasm and commitment to it!\n8 John| Thanks, Maria. Your encouragement means a lot to me. It's true that with effort and support, we can make a real difference in our community."
+  },
+  "n9": {
+   "text": "22 December, 2022 John states that his family grounds him and reminds him of his passion for community impact as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:9",
+   "turn": 9,
+   "span": "You got this, John! I believe in your power to make a positive difference. Your passion inspires me. Keep going - I'm here for you.",
+   "evidence": "22 December, 2022\n8 John| Thanks, Maria. Your encouragement means a lot to me. It's true that with effort and support, we can make a real difference in our community.\n9 Maria| You got this, John! I believe in your power to make a positive difference. Your passion inspires me. Keep going - I'm here for you."
+  },
+  "n10": {
+   "text": "22 December, 2022 John describes his family as his rock in tough times and a source of constant encouragement as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:10",
+   "turn": 10,
+   "span": "Thanks a lot, Maria. Your help is really motivating and makes me more determined. Here's a pic of my family - they're the reason why I never give up. Their love gives me strength.",
+   "evidence": "22 December, 2022\n9 Maria| You got this, John! I believe in your power to make a positive difference. Your passion inspires me. Keep going - I'm here for you.\n10 John| Thanks a lot, Maria. Your help is really motivating and makes me more determined. Here's a pic of my family - they're the reason why I never give up. Their love gives me strength."
+  },
+  "n11": {
+   "text": "22 December, 2022 Maria expresses interest in John and his family's activities at a playground, asking about their routines as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:11",
+   "turn": 11,
+   "span": "Wow, John, that's a great pic! Your family looks so cheerful and loving. It's wonderful to have such a supportive and loving family.",
+   "evidence": "22 December, 2022\n10 John| Thanks a lot, Maria. Your help is really motivating and makes me more determined. Here's a pic of my family - they're the reason why I never give up. Their love gives me strength.\n11 Maria| Wow, John, that's a great pic! Your family looks so cheerful and loving. It's wonderful to have such a supportive and loving family."
+  },
+  "n12": {
+   "text": "22 December, 2022 John describes family activities at the playground as climbing, sliding, and playing games, emphasizing connection and fun as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:12",
+   "turn": 12,
+   "span": "Thanks, Maria. They really help me stay centered. They remind me why I'm so passionate about making a positive impact.",
+   "evidence": "22 December, 2022\n11 Maria| Wow, John, that's a great pic! Your family looks so cheerful and loving. It's wonderful to have such a supportive and loving family.\n12 John| Thanks, Maria. They really help me stay centered. They remind me why I'm so passionate about making a positive impact."
+  },
+  "n13": {
+   "text": "22 December, 2022 Maria shares that her small family spends time with friends, enjoying movies, hiking, and game nights, valuing quality connections as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:13",
+   "turn": 13,
+   "span": "Family's love really grounds us and gives us strength. Their support certainly boosts your motivation.",
+   "evidence": "22 December, 2022\n12 John| Thanks, Maria. They really help me stay centered. They remind me why I'm so passionate about making a positive impact.\n13 Maria| Family's love really grounds us and gives us strength. Their support certainly boosts your motivation."
+  },
+  "n14": {
+   "text": "22 December, 2022 John agrees that spending time with loved ones is important and meaningful as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:14",
+   "turn": 14,
+   "span": "Yeah, they are my rock in tough times and always cheer me on. I'm really thankful for their love. Family time means a lot to me.",
+   "evidence": "22 December, 2022\n13 Maria| Family's love really grounds us and gives us strength. Their support certainly boosts your motivation.\n14 John| Yeah, they are my rock in tough times and always cheer me on. I'm really thankful for their love. Family time means a lot to me."
+  },
+  "n15": {
+   "text": "22 December, 2022 Maria emphasizes that shared meals build strong bonds and bring joy and a sense of belonging as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:15",
+   "turn": 15,
+   "span": "Wow, John, that playground looks cool! What kind of stuff do you and your family do there?",
+   "evidence": "22 December, 2022\n14 John| Yeah, they are my rock in tough times and always cheer me on. I'm really thankful for their love. Family time means a lot to me.\n15 Maria| Wow, John, that playground looks cool! What kind of stuff do you and your family do there?"
+  },
+  "n16": {
+   "text": "22 December, 2022 John shares that his family made pizza together, enjoying the process of picking toppings and sharing a meal as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:16",
+   "turn": 16,
+   "span": "Thanks, Maria! We love climbing, sliding, and playing games. It's an awesome way to connect and have a blast. What do you enjoy doing with your family?",
+   "evidence": "22 December, 2022\n15 Maria| Wow, John, that playground looks cool! What kind of stuff do you and your family do there?\n16 John| Thanks, Maria! We love climbing, sliding, and playing games. It's an awesome way to connect and have a blast. What do you enjoy doing with your family?"
+  },
+  "n17": {
+   "text": "22 December, 2022 Maria shares that she recently made peach cobbler, describing it as a positive and enjoyable experience as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:17",
+   "turn": 17,
+   "span": "My fam's small, but I love spending time with the friends I have. We usually watch movies, hike, and have game nights at my place. Quality connections matter most to me.",
+   "evidence": "22 December, 2022\n16 John| Thanks, Maria! We love climbing, sliding, and playing games. It's an awesome way to connect and have a blast. What do you enjoy doing with your family?\n17 Maria| My fam's small, but I love spending time with the friends I have. We usually watch movies, hike, and have game nights at my place. Quality connections matter most to me."
+  },
+  "n18": {
+   "text": "22 December, 2022 John acknowledges that moments of creativity and laughter strengthen family bonds as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:18",
+   "turn": 18,
+   "span": "Sounds nice, Maria! Spending time with loved ones is important.",
+   "evidence": "22 December, 2022\n17 Maria| My fam's small, but I love spending time with the friends I have. We usually watch movies, hike, and have game nights at my place. Quality connections matter most to me.\n18 John| Sounds nice, Maria! Spending time with loved ones is important."
+  },
+  "n19": {
+   "text": "22 December, 2022 John expresses a commitment to continuing to make positive memories with loved ones and cherishing time together as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:19",
+   "turn": 19,
+   "span": "Definitely, John. They bring us joy, support, and a feeling of being part of something special. We should cherish every moment with them.",
+   "evidence": "22 December, 2022\n18 John| Sounds nice, Maria! Spending time with loved ones is important.\n19 Maria| Definitely, John. They bring us joy, support, and a feeling of being part of something special. We should cherish every moment with them."
+  },
+  "n20": {
+   "text": "22 December, 2022 John plans to do taekwondo as of 22 December, 2022.",
+   "origin": "current",
+   "source": "D2:20",
+   "turn": 20,
+   "span": "Yeah Maria, making memories with family is priceless! Life is so much more meaningful when we spend time together. Here's a pic of us at dinner.",
+   "evidence": "22 December, 2022\n19 Maria| Definitely, John. They bring us joy, support, and a feeling of being part of something special. We should cherish every moment with them.\n20 John| Yeah Maria, making memories with family is priceless! Life is so much more meaningful when we spend time together. Here's a pic of us at dinner."
+  }
+ },
+ "pool": {
+  "h1": {
+   "text": "17 December, 2022 John returned from a family road trip yesterday.",
+   "claimed": [
+    "h1"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "5bc23ce01ddfa24b8c843f5309550e3f52fd255e12fa321a2af4b59ac640c66c"
+  },
+  "h2": {
+   "text": "17 December, 2022 Maria is volunteering at a homeless shelter.",
+   "claimed": [
+    "h2"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "eec74d319d46e3b8ca84f6d9c0d6316d13437dbcc10b6ec8c2fa522dff78a6b8"
+  },
+  "h3": {
+   "text": "17 December, 2022 Maria is doing aerial yoga.",
+   "claimed": [
+    "h3"
+   ],
+   "stage": 0,
+   "cost": 15,
+   "hash": "ad69f2ada8e3a44b13edcaf74b6af3ed4452e1097185dcd8e7abe5a182ed193f"
+  },
+  "h4": {
+   "text": "17 December, 2022 John is doing kickboxing.",
+   "claimed": [
+    "h4"
+   ],
+   "stage": 0,
+   "cost": 15,
+   "hash": "bb2562b258492e2b2a7a23421078865bfe082343d60b66d429fd15495bba38f9"
+  },
+  "h5": {
+   "text": "17 December, 2022 John hopes to get into local politics.",
+   "claimed": [
+    "h5"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "8646e1c206efaf01ee505dfe486ee730978cea7d5eb7b3e9d13130ea55bced86"
+  },
+  "h6": {
+   "text": "17 December, 2022 John shared a photo of a school after it received funding.",
+   "claimed": [
+    "h6"
+   ],
+   "stage": 0,
+   "cost": 21,
+   "hash": "f2dde5d4fff1aa346efdbb93881d04ade9704146714e6d6522c3c574eee51b94"
+  },
+  "h7": {
+   "text": "17 December, 2022 John plans to chat with local leaders and organizations to gather support and ideas for his political next steps.",
+   "claimed": [
+    "h7"
+   ],
+   "stage": 0,
+   "cost": 29,
+   "hash": "1cfea1d413f0a7af0aaf4da19a1299b184dba9c9194728b43d1a4229e10daba6"
+  },
+  "h8": {
+   "text": "17 December, 2022 Maria encourages John to get support and ideas from local leaders and organizations.",
+   "claimed": [
+    "h8"
+   ],
+   "stage": 0,
+   "cost": 23,
+   "hash": "2482ecb8c24cea6c828a98d4ea0d1c77e2a1bec00606ee3336eca79ebe5e7bbf"
+  },
+  "h9": {
+   "text": "17 December, 2022 John agrees to keep Maria posted on his campaign progress.",
+   "claimed": [
+    "h9"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "0c1367db0b84a20da131816e0191fe1da0fc9dcd7b1b9beffe749f5af89add93"
+  },
+  "h10": {
+   "text": "17 December, 2022 John shared a photo of a school that received funding, which enabled repairs and renovations, making the environment safer and more modern.",
+   "claimed": [
+    "h10"
+   ],
+   "stage": 0,
+   "cost": 34,
+   "hash": "744d9da42323f564ace9db428e4513ccdd1496666c97321d4db926161a308dce"
+  },
+  "n1": {
+   "text": "22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022.",
+   "claimed": [
+    "n1"
+   ],
+   "stage": 1,
+   "cost": 33,
+   "hash": "78342714cd7e7624cf8ae0a187ccb106e09a22da48f40842d4cbb8bc99016894"
+  },
+  "n2": {
+   "text": "22 December, 2022 John has been networking with people to gather input on education improvements as of 22 December, 2022.",
+   "claimed": [
+    "n2"
+   ],
+   "stage": 1,
+   "cost": 34,
+   "hash": "d510a3ade8c709bab944e316310ff5cd1c1098dc853004fecba92d1bfac559a6"
+  },
+  "n3": {
+   "text": "22 December, 2022 John shared stories from a conversation that reignited his passion for improving education in the area as of 22 December, 2022.",
+   "claimed": [
+    "n3"
+   ],
+   "stage": 1,
+   "cost": 39,
+   "hash": "4b248406241b5776ae76a1f0d45e6919adb7621d192886366a8ff785a8c51058"
+  },
+  "n4": {
+   "text": "22 December, 2022 John believes investing in future generations is key to community progress and opportunity as of 22 December, 2022.",
+   "claimed": [
+    "n4"
+   ],
+   "stage": 1,
+   "cost": 35,
+   "hash": "e7840420c77b3939863a5236bca0d2b5a953b5ded5353b7902341dcc31bdc829"
+  },
+  "n5": {
+   "text": "22 December, 2022 Maria encourages John's efforts and expresses belief in his ability to make a positive difference as of 22 December, 2022.",
+   "claimed": [
+    "n5"
+   ],
+   "stage": 1,
+   "cost": 38,
+   "hash": "06292d3eb9656211d46797b3a72ae8c82c6435e9e492f945a3ed1c2eae368232"
+  },
+  "n6": {
+   "text": "22 December, 2022 John expresses gratitude to Maria for her encouragement and acknowledges her support as a motivator as of 22 December, 2022.",
+   "claimed": [
+    "n6"
+   ],
+   "stage": 1,
+   "cost": 38,
+   "hash": "c124b91ebcb0393a3447f53196a57023b2cff0edbdc85d82cb31eabd363c0b65"
+  },
+  "n7": {
+   "text": "22 December, 2022 John shares a photo of his family, stating they are the reason he never gives up and provide him with strength as of 22 December, 2022.",
+   "claimed": [
+    "n7"
+   ],
+   "stage": 1,
+   "cost": 44,
+   "hash": "def38a39a2f78e1b4aa83791c2dec4036eed05148c26e1f45dfa60c6e6692e18"
+  },
+  "n8": {
+   "text": "22 December, 2022 Maria comments on the photo, describing the family as cheerful and loving, and notes the value of family support as of 22 December, 2022.",
+   "claimed": [
+    "n8"
+   ],
+   "stage": 1,
+   "cost": 43,
+   "hash": "c82ec92d7dea1ad0ad68a4b3fce360f76ec7c20089d5aab96ddf962cfcf66dec"
+  },
+  "n9": {
+   "text": "22 December, 2022 John states that his family grounds him and reminds him of his passion for community impact as of 22 December, 2022.",
+   "claimed": [
+    "n9"
+   ],
+   "stage": 1,
+   "cost": 38,
+   "hash": "c7299055da87b8373067cebaeaa21bebe12aeed56b3aebc1cc96c6606542cab2"
+  },
+  "n10": {
+   "text": "22 December, 2022 John describes his family as his rock in tough times and a source of constant encouragement as of 22 December, 2022.",
+   "claimed": [
+    "n10"
+   ],
+   "stage": 1,
+   "cost": 38,
+   "hash": "facc1940d1fd133f30315a02e66894d041f187a9a5b1be3171b6f970028fe917"
+  },
+  "n11": {
+   "text": "22 December, 2022 Maria expresses interest in John and his family's activities at a playground, asking about their routines as of 22 December, 2022.",
+   "claimed": [
+    "n11"
+   ],
+   "stage": 1,
+   "cost": 40,
+   "hash": "471201b6dbede40a8622ca325791d06b5fa1f194027d6a22d47cdcafef8ae933"
+  },
+  "n12": {
+   "text": "22 December, 2022 John describes family activities at the playground as climbing, sliding, and playing games, emphasizing connection and fun as of 22 December, 2022.",
+   "claimed": [
+    "n12"
+   ],
+   "stage": 1,
+   "cost": 42,
+   "hash": "18c9772fe3643c13e8581db64bf7b4f06ec5fe2379a25118bda869b597bdd1ef"
+  },
+  "n13": {
+   "text": "22 December, 2022 Maria shares that her small family spends time with friends, enjoying movies, hiking, and game nights, valuing quality connections as of 22 December, 2022.",
+   "claimed": [
+    "n13"
+   ],
+   "stage": 1,
+   "cost": 46,
+   "hash": "8490872f848a45fb14a91d4ffb2b3f603fb2185b5a0ec5eabd9cfe66e6fd63e2"
+  },
+  "n14": {
+   "text": "22 December, 2022 John agrees that spending time with loved ones is important and meaningful as of 22 December, 2022.",
+   "claimed": [
+    "n14"
+   ],
+   "stage": 1,
+   "cost": 34,
+   "hash": "d4c6409da18f089c36a915f0e45519c7d4f27b3ddc106240df0a3ed824d7dfed"
+  },
+  "n15": {
+   "text": "22 December, 2022 Maria emphasizes that shared meals build strong bonds and bring joy and a sense of belonging as of 22 December, 2022.",
+   "claimed": [
+    "n15"
+   ],
+   "stage": 1,
+   "cost": 38,
+   "hash": "2956919324573fb01d2d0d9a168a1eda5ae7357da9a29b66dab8e473bcbfa4b5"
+  },
+  "n16": {
+   "text": "22 December, 2022 John shares that his family made pizza together, enjoying the process of picking toppings and sharing a meal as of 22 December, 2022.",
+   "claimed": [
+    "n16"
+   ],
+   "stage": 1,
+   "cost": 41,
+   "hash": "d323fd533687133bdad8b5b275c2cc170290eaae49afff3641a95e62a9eacb39"
+  },
+  "n17": {
+   "text": "22 December, 2022 Maria shares that she recently made peach cobbler, describing it as a positive and enjoyable experience as of 22 December, 2022.",
+   "claimed": [
+    "n17"
+   ],
+   "stage": 1,
+   "cost": 41,
+   "hash": "033e24b7da1e2a42ed461b2e0a14237e88e5930ce5e39dc2723b57fed0e3e24d"
+  },
+  "n18": {
+   "text": "22 December, 2022 John acknowledges that moments of creativity and laughter strengthen family bonds as of 22 December, 2022.",
+   "claimed": [
+    "n18"
+   ],
+   "stage": 1,
+   "cost": 33,
+   "hash": "505d3450933e19e713f43c7d82c926eb5da4a9b021bb8d2ad1645abfd70a2d09"
+  },
+  "n19": {
+   "text": "22 December, 2022 John expresses a commitment to continuing to make positive memories with loved ones and cherishing time together as of 22 December, 2022.",
+   "claimed": [
+    "n19"
+   ],
+   "stage": 1,
+   "cost": 40,
+   "hash": "9c96e43a82015c0f7738b72e439b7ad621a307c38ea60cd04b38107cb1b5e706"
+  },
+  "n20": {
+   "text": "22 December, 2022 John plans to do taekwondo as of 22 December, 2022.",
+   "claimed": [
+    "n20"
+   ],
+   "stage": 1,
+   "cost": 30,
+   "hash": "247761df87ead3594a63d0aa877b1925e561965c38e5ee19bd8b4fdf4820e3a5"
+  },
+  "c1": {
+   "text": "22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022, and John has been networking to gather input on education improvements.",
+   "claimed": [
+    "n1",
+    "n2"
+   ],
+   "stage": 1,
+   "cost": 45,
+   "hash": "49ce35cb62d654424ddaa17ac42c24b55f4646ec9be61ff795bcdd2b5e22bfff",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "unknown",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "maria"
+       ],
+       "numbers": [
+        "22",
+        "2022",
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec",
+        "dec"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "donat",
+       "arguments": [
+        "old",
+        "car",
+        "homeless",
+        "shelter",
+        "volunteer"
+       ]
+      },
+      {
+       "names": [
+        "john"
+       ],
+       "numbers": [],
+       "calendar": [],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "network",
+       "arguments": [
+        "gather",
+        "input",
+        "education",
+        "improvement"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "maria"
+       ],
+       "numbers": [
+        "22",
+        "2022",
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec",
+        "dec"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "donat",
+       "arguments": [
+        "old",
+        "car",
+        "homeless",
+        "shelter",
+        "volunteer"
+       ]
+      },
+      {
+       "names": [
+        "john"
+       ],
+       "numbers": [
+        "22",
+        "2022",
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec",
+        "dec"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "network",
+       "arguments": [
+        "peopl",
+        "gather",
+        "input",
+        "education",
+        "improvement"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "match",
+       "conflicts": [],
+       "unknown": [],
+       "argument_recall": 1.0,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "number_or_date",
+        "calendar"
+       ],
+       "argument_recall": 0.8,
+       "clause": 1
+      }
+     ]
+    }
+   }
+  },
+  "c2": {
+   "text": "22 December, 2022 John's conversation with someone reignited his passion for improving education, and he believes investing in future generations is key to community progress.",
+   "claimed": [
+    "n3",
+    "n4"
+   ],
+   "stage": 1,
+   "cost": 35,
+   "hash": "329bc48810bb8354925ff5246e947f5050c1dbebe243c381afb646ed972d4282",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "john"
+       ],
+       "numbers": [
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec"
+       ],
+       "relative": [],
+       "mode": [
+        "opinion"
+       ],
+       "negative": false,
+       "predicate": "conversation",
+       "arguments": [
+        "someon",
+        "reignit",
+        "passion",
+        "improv",
+        "education",
+        "invest",
+        "futur",
+        "generation",
+        "key",
+        "community",
+        "progress"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "john"
+       ],
+       "numbers": [
+        "22",
+        "2022",
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec",
+        "dec"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "story",
+       "arguments": [
+        "conversation",
+        "reignit",
+        "passion",
+        "improv",
+        "education",
+        "area"
+       ]
+      },
+      {
+       "names": [
+        "john"
+       ],
+       "numbers": [
+        "22",
+        "2022",
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec",
+        "dec"
+       ],
+       "relative": [],
+       "mode": [
+        "opinion"
+       ],
+       "negative": false,
+       "predicate": "invest",
+       "arguments": [
+        "futur",
+        "generation",
+        "key",
+        "community",
+        "progress",
+        "opportunity"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "conflict",
+       "conflicts": [
+        "modality"
+       ],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.6666666666666666,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown"
+       ],
+       "argument_recall": 0.8333333333333334,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "c3": {
+   "text": "22 December, 2022 Maria encourages John's efforts and expresses belief in his ability to make a positive difference, to which John expresses gratitude for her support.",
+   "claimed": [
+    "n5",
+    "n6"
+   ],
+   "stage": 1,
+   "cost": 35,
+   "hash": "7eb8d3cc194d58e7f29ec89cd2fcffa55288b1aa43dfd609bea0438924685c95",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "maria",
+        "john",
+        "john"
+       ],
+       "numbers": [
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "encourag",
+       "arguments": [
+        "effort",
+        "express",
+        "belief",
+        "ability",
+        "make",
+        "positiv",
+        "differenc",
+        "which",
+        "express",
+        "gratitud",
+        "support"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "maria",
+        "john"
+       ],
+       "numbers": [
+        "22",
+        "2022",
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec",
+        "dec"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "encourag",
+       "arguments": [
+        "effort",
+        "express",
+        "belief",
+        "ability",
+        "make",
+        "positiv",
+        "differenc"
+       ]
+      },
+      {
+       "names": [
+        "john",
+        "maria"
+       ],
+       "numbers": [
+        "22",
+        "2022",
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec",
+        "dec"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "express",
+       "arguments": [
+        "gratitud",
+        "encouragement",
+        "acknowledg",
+        "support",
+        "motivator"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "match",
+       "conflicts": [],
+       "unknown": [],
+       "argument_recall": 1.0,
+       "clause": 0
+      },
+      {
+       "status": "conflict",
+       "conflicts": [
+        "attribution"
+       ],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.4,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "c4": {
+   "text": "22 December, 2022 John shares a photo of his family, describing them as the source of strength and joy, and Maria responds positively, noting their cheerfulness and the value of family support.",
+   "claimed": [
+    "n7",
+    "n8"
+   ],
+   "stage": 1,
+   "cost": 43,
+   "hash": "9037f85012c358cf5c6499ed264921b109975a70babf634331c61bbffab11a6b",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "john"
+       ],
+       "numbers": [
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "photo",
+       "arguments": [
+        "family",
+        "describ",
+        "sourc",
+        "strength",
+        "joy"
+       ]
+      },
+      {
+       "names": [
+        "maria"
+       ],
+       "numbers": [],
+       "calendar": [],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "respond",
+       "arguments": [
+        "positively",
+        "not",
+        "cheerfulness",
+        "valu",
+        "family",
+        "support"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "john"
+       ],
+       "numbers": [
+        "22",
+        "2022",
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec",
+        "dec"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": true,
+       "predicate": "photo",
+       "arguments": [
+        "family",
+        "stat",
+        "reason",
+        "give",
+        "up",
+        "provid",
+        "strength"
+       ]
+      },
+      {
+       "names": [
+        "maria"
+       ],
+       "numbers": [
+        "22",
+        "2022",
+        "22",
+        "2022"
+       ],
+       "calendar": [
+        "dec",
+        "dec"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "comment",
+       "arguments": [
+        "photo",
+        "describ",
+        "family",
+        "cheerful",
+        "lov",
+        "note",
+        "valu",
+        "family",
+        "support"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "conflict",
+       "conflicts": [
+        "polarity"
+       ],
+       "unknown": [
+        "arguments_missing"
+       ],
+       "argument_recall": 0.2857142857142857,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "number_or_date",
+        "calendar",
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.375,
+       "clause": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ "signature_seconds": 0.0006972000010136981,
+ "provisional": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "n17": [
+    "n17"
+   ],
+   "n18": [
+    "n18"
+   ],
+   "n19": [
+    "n19"
+   ],
+   "n20": [
+    "n20"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "greedy",
+    "seconds": 0.0006209999992279336
+   }
+  ],
+  "prices": null,
+  "mode": "JG",
+  "full_tokens": 952,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "n15",
+   "n16",
+   "n17",
+   "n18",
+   "n19",
+   "n20",
+   "c1"
+  ],
+  "omitted": [],
+  "tokens": 952,
+  "seconds": 0.011377299999367096
+ },
+ "audit_ids": [
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n8",
+  "n9",
+  "n10",
+  "n11",
+  "n12",
+  "n13",
+  "n14",
+  "n15",
+  "n16",
+  "n17",
+  "n18",
+  "n19",
+  "n20",
+  "c1",
+  "n1",
+  "n2"
+ ],
+ "judgments": {
+  "n3": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n4": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n5": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n6": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n7": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n8": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n9": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n10": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n11": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n12": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n13": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n14": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n15": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n16": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n17": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n18": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n19": [
+   "N",
+   "Y",
+   "Y"
+  ],
+  "n20": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "c1": [
+   "Y",
+   "YY",
+   "YY"
+  ],
+  "n1": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n2": [
+   "Y",
+   "Y",
+   "Y"
+  ]
+ },
+ "target_errors": [],
+ "final": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "greedy",
+    "seconds": 0.00012720000086119398
+   },
+   {
+    "budget": 1000,
+    "status": "greedy",
+    "seconds": 0.00018399999862594996
+   }
+  ],
+  "prices": null,
+  "mode": "JG",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "n3",
+   "n11",
+   "c1"
+  ],
+  "omitted": [
+   "n10",
+   "n12",
+   "n13",
+   "n14",
+   "n15",
+   "n16",
+   "n17",
+   "n18",
+   "n19",
+   "n20",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9"
+  ],
+  "tokens": 333,
+  "seconds": 0.00324200000068231
+ },
+ "lossy": true,
+ "memory": "17 December, 2022 John returned from a family road trip yesterday.\n17 December, 2022 Maria is volunteering at a homeless shelter.\n17 December, 2022 Maria is doing aerial yoga.\n17 December, 2022 John is doing kickboxing.\n17 December, 2022 John hopes to get into local politics.\n17 December, 2022 John shared a photo of a school after it received funding.\n17 December, 2022 John plans to chat with local leaders and organizations to gather support and ideas for his political next steps.\n17 December, 2022 Maria encourages John to get support and ideas from local leaders and organizations.\n17 December, 2022 John agrees to keep Maria posted on his campaign progress.\n17 December, 2022 John shared a photo of a school that received funding, which enabled repairs and renovations, making the environment safer and more modern.\n22 December, 2022 John shared stories from a conversation that reignited his passion for improving education in the area as of 22 December, 2022.\n22 December, 2022 Maria expresses interest in John and his family's activities at a playground, asking about their routines as of 22 December, 2022.\n22 December, 2022 Maria donated her old car to a homeless shelter she volunteers at on 22 December, 2022, and John has been networking to gather input on education improvements.\n",
+ "tokens": 333,
+ "bytes": 1297,
+ "text_tokens": 333,
+ "records": 13,
+ "memory_hash": "b7357fa47a162154a1d5227a44ebdc3e4970a0d50cf004d7bb9be3ac53233d3c",
+ "seconds": 2.969874386999436,
+ "conv": "conv-41",
+ "parent": "pilot/conv-41/JS_B/002.json",
+ "parent_prompt": "f2e8bc6c665ae5d77ec70d20d7ea80dec362dfd380c6605be211294f7e200ea7",
+ "identical_closed_pool": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "greedy",
+    "seconds": 0.000128099998619291
+   },
+   {
+    "budget": 1000,
+    "status": "greedy",
+    "seconds": 0.0001267000006919261
+   }
+  ],
+  "prices": null,
+  "mode": "JG",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "n3",
+   "n11",
+   "c1"
+  ],
+  "omitted": [
+   "n10",
+   "n12",
+   "n13",
+   "n14",
+   "n15",
+   "n16",
+   "n17",
+   "n18",
+   "n19",
+   "n20",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9"
+  ],
+  "tokens": 333,
+  "seconds": 0.002059799999187817
+ }
+}

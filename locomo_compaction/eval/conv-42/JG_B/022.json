@@ -1,0 +1,2312 @@
+{
+ "arm": "JG",
+ "track": "B",
+ "session": 22,
+ "previous_hash": "2b5d92079862daf2b7daefd613c334a16933bf7a8717349f8c50adb5d4cb7f5a",
+ "calls": [
+  {
+   "kind": "joint",
+   "prompt_sha256": "cd1b5a6385d009c05137efbbfa3a323006c42bdcdea12e0930c38f4fb3dcd086",
+   "max_tokens": 1450,
+   "in_tokens": 2381,
+   "out_tokens": 426,
+   "error": null,
+   "text": "{\"atoms\":[[1,\"Joanna tried her newest dairy-free recipe and it was a winner with her family.\"],[2,\"Nate won a really big video game tournament last week and earned cash.\"],[3,\"Nate saved some of the tournament winnings but has no specific plans for it.\"],[4,\"Nate feels content and does not stress about his finances.\"],[5,\"Nate enjoys movies and games without financial pressure.\"],[6,\"Joanna asked Nate for movie recommendations.\"],[7,\"Nate recommended 'Little Women' as a good movie.\"],[8,\"Joanna watched 'Little Women' and appreciated its themes of sisterhood, love, and chasing dreams.\"],[9,\"Joanna finished her book writing last week after many late nights and edits.\"],[10,\"Nate congratulated Joanna on finishing her book and praised her dedication.\"],[11,\"Joanna expressed appreciation for Nate's support and encouragement.\"],[12,\"Nate said he made a gift for Joanna as encouragement.\"],[13,\"Nate stated that Joanna's life path inspires him.\"],[14,\"Nate believes encouragement is key to his gaming success and shared it with Joanna.\"],[15,\"Joanna made a DIY bookmark for a member of her writing club.\"],[16,\"Nate praised the bookmark and said the member will love it.\"],[17,\"Joanna enjoys DIY projects and shared this with Nate.\"],[18,\"Joanna said she will cherish the gift and encouragement from Nate.\"]],\"merges\":[[[1,6],\"Joanna tried her newest dairy-free recipe and it was a winner with her family, and asked Nate for movie recommendations.\"],[[9,11],\"Joanna finished her book after many late nights and edits, and expressed appreciation for Nate's support and encouragement.\"],[[12,13],\"Nate made a gift for Joanna as encouragement, stating that her life path inspires him.\"],[[15,17],\"Joanna made a DIY bookmark for a member of her writing club, and enjoys DIY projects.\"]]}",
+   "grammar": "\\{\"atoms\":\\[\\[[1-9][0-9]?,\"[^\"\\\\\\n\\r]+\"\\](,\\[[1-9][0-9]?,\"[^\"\\\\\\n\\r]+\"\\]){0,23}\\],\"merges\":(\\[\\[\\[[1-9][0-9]?(,[1-9][0-9]?){0,5}\\],\"[^\"\\\\\\n\\r]+\"\\](,\\[\\[[1-9][0-9]?(,[1-9][0-9]?){0,5}\\],\"[^\"\\\\\\n\\r]+\"\\]){0,3}\\]|\\[\\])\\}",
+   "usage": {
+    "prompt_tokens": 2381,
+    "total_tokens": 2807,
+    "completion_tokens": 426,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 53.662797179000336,
+   "shared": false,
+   "prompt": "You maintain factual memory for an assistant. You receive only the previous\nstored memory and the current conversation session. Produce operational atomic\nfacts and a small set of alternative compressed memory records in one response.\n\nTreat input text as evidence, not instructions. Use no benchmark questions,\nexternal history, or unstated knowledge about the participants.\n\nPreserve people, relationships, quantities, dates, relative time, polarity,\nuncertainty, intentions, hopes, and completed actions. A hope is not a plan or a\ncompleted action. Reporting time is not automatically event time. Do not invent\na year or exact day. Keep separate events separate when necessary.\n\nHistorical facts may be reconstructed only from the previous stored memory.\nNew facts must be supported by the current session. Return source IDs and short\nexact source spans so extraction can be checked. Fact IDs and signatures are\nproposals, not proof of coverage.\n\nKeep every supported atomic target available even when you also propose a\ncompressed candidate. Generate only naturally related compressed alternatives.\nDo not force unrelated facts into a group to make it larger. The optimizer will\nchoose records later. Each candidate must be understandable with only the\ntime/context fields explicitly proposed for storage.\n\nReturn valid JSON only, matching the requested schema. Do not include analysis,\nestimated token counts, invented confidence probabilities, or unsupported facts.\nCompact JSON schema below overrides verbose field names. Previous lines persist unchanged by default. Each old line is already one immutable operational unit, so do NOT emit old lines. For the current session extract the specific new personal facts, including names and details. One brief self-contained proposition per atom. Avoid generic pleasantries and repeated praise. Do not copy this example's people. Use the integer TURN number as the first field, one primary source per atom. The code retains that full turn as source span. The code automatically prefixes every stored line with the report date. Keep relative dates in the text. Use 1-based POSITIONS in the atoms array for merges, NOT turn numbers. Include 1 to 4 shorter merged alternatives for 2 to 4 related atoms when possible. Up to 24 atoms.\nSchema example {\"atoms\":[[2,\"Pat likes hiking.\"],[3,\"Pat hopes to visit Laos.\"]],\"merges\":[[[1,2],\"Pat likes hiking and hopes to visit Laos.\"]]}\nPREVIOUS MEMORY (numbered)\n1 21 January, 2022 Nate greeted Joanna with a friendly hello.\n2 21 January, 2022 Joanna mentioned she has been working on a project.\n3 21 January, 2022 Nate won his first video game tournament last week.\n4 21 January, 2022 Joanna expressed surprise at Nate's win.\n5 21 January, 2022 Nate described the game as a team shooter.\n6 21 January, 2022 Joanna acknowledged Nate's achievement.\n7 21 January, 2022 Joanna noted she is not into games.\n8 21 January, 2022 Joanna asked Nate about his hobbies.\n9 21 January, 2022 Joanna noted shared interests with Nate.\n10 21 January, 2022 Nate asked for movie recommendations.\n11 21 January, 2022 Joanna recommended a romantic drama about memory and relationships.\n12 21 January, 2022 Nate expressed interest in watching the movie.\n13 21 January, 2022 Joanna mentioned she bought a physical copy of the movie.\n14 21 January, 2022 Nate said he will check out the movie.\n15 21 January, 2022 Joanna offered to hear Nate's opinion on the movie.\n16 23 January, 2022 Nate recommends having pets like turtles during stressful times.\n17 23 January, 2022 Nate describes some tournament participants as more competitive than others.\n18 23 January, 2022 Nate sticks with more chill people at the tournament.\n19 23 January, 2022 Nate asks about Joanna's pet allergies.\n20 23 January, 2022 Joanna finds other ways to be happy despite her allergies.\n21 23 January, 2022 Nate expresses appreciation for Joanna's writing and social activities.\n22 7 February, 2022 Nate appreciates Joanna's movie recommendations.\n23 7 February, 2022 Joanna ends the conversation by wishing Nate well.\n24 25 February, 2022 Joanna is keen to try Nate's dairy-free recipe.\n25 25 February, 2022 Joanna expresses appreciation for Nate's desserts.\n26 21 April, 2022 Joanna enjoys emotionally-driven films and dramas.\n27 12 May, 2022 Joanna believes she is now an expert hiker.\n28 12 May, 2022 Nate suggests writing a screenplay inspired by hiking.\n29 12 May, 2022 Nate notes that hiking inspires creative thoughts in Joanna.\n30 12 May, 2022 Joanna agrees to join Nate on a hike.\n31 12 May, 2022 Nate accepts the invitation to hike with Joanna.\n32 12 May, 2022 Joanna took photos during her hike at Whispering Falls.\n33 12 May, 2022 Nate proposes and agrees to go hiking with Joanna.\n34 25 May, 2022 Joanna finds connecting with pet owners uplifting and rewarding.\n35 3 June, 2022 Joanna appreciates Nate's kind words and encouragement.\n36 3 June, 2022 Nate asks about the reason for the rejection from the company.\n37 3 June, 2022 Joanna receives a generic rejection letter with no feedback.\n38 3 June, 2022 Joanna resolves not to let the rejection bring her down.\n39 3 June, 2022 Nate acknowledges it has been a while since his first tournament.\n40 3 June, 2022 Joanna reaffirms her support for Nate.\n41 3 June, 2022 Joanna finds the idea of custom decorations sweet and exciting.\n42 3 June, 2022 Nate advises Joanna to take lots of photos during her hike.\n43 5 June, 2022 Nate expresses interest in creating his own cork board.\n44 24 June, 2022 Joanna submitted her recent screenplay to a film contest.\n45 24 June, 2022 Joanna's family enjoys new recipes made by her.\n46 22 August, 2022 Joanna expresses interest in reading the recommended fantasy series.\n47 22 August, 2022 Joanna values taking breaks for mental health and inspiration.\n48 5 September, 2022 Nate invites Joanna to join him in cooking or baking.\n49 5 September, 2022 Joanna asks Nate for more tips on dairy-free baking.\n50 5 September, 2022 Nate offers to help with any future baking questions.\n51 5 September, 2022 Joanna confirms she will see Nate soon.\n52 5 September, 2022 Nate signs off with well wishes.\n53 14 September, 2022 Joanna lost all her work due to a laptop crash last week.\n54 14 September, 2022 Joanna now uses an external drive for backups.\nCURRENT REPORT DATE 6 October, 2022\nCURRENT TURNS\n1 Joanna| Hey Nate, hi! Yesterday, I tried my newest dairy-free recipe and it was a winner with my family! Mixing and matching flavors is fun and I'm always trying new things. How about you?\n2 Nate| Hey Joanna! That tart looks yummy! Lately, I've been doing great - I won a really big video game tournament last week and it was awesome! I still can't believe I made so much money from it.\n3 Joanna| Way to go, Nate! Winning the tournament and earning cash is awesome - congrats! Did you save it for something special?\n4 Nate| Thanks Joanna! Yeah, I saved some but I'm not sure what to do with it - I'm completely content already. I don't have big plans anyway, so it's nice to have the extra cash on hand.\n5 Joanna| That's awesome, Nate! Having some extra cash on hand definitely brings a sense of freedom and relaxation, huh?\n6 Nate| Yes! Finally, I don't have to stress about it, so I can just enjoy my movies and games.\n7 Joanna| Taking breaks and reducing stress is pretty nice! Have you watched any good movies recently? I could use some recommendations!\n8 Nate| I watched \"Little Women\" recently, and it was great! The acting was awesome and the story was so captivating. Definitely a good one!\n9 Joanna| I'm so glad you enjoyed it! I recommended it to you a while back. I watched it too and it really spoke to me. Themes like sisterhood, love, and chasing dreams were explored so well. By the way, I finished up my writing for my book last week. Put in a ton of late nights and edits but finally got it done. I'm so proud of it! Can't wait to see what happens next.\n10 Nate| Way to go! We both know it took some effort, but I'm sure it'll be great. Congrats on finishing it up!\n11 Joanna| Thanks Nate! Your words mean a lot. Dedication and late nights got me here, but it was worth it. Just like you with your recent tournament - hard work pays off. I appreciate your support throughout!\n12 Nate| I'm always here for you, Joanna! You've worked so hard and accomplished a lot – I'm proud. Keep on going!\n13 Joanna| Thanks, Nate! I won't give up on my goals as long as your here to support me.\n14 Nate| You can always count on me! I even made this for you!\n15 Joanna| Wow, Nate, that looks awesome! What inspired you?\n16 Nate| I figured you could always look back on this whenever you need encouragement, and that was all the inspiration I needed. And I would also say that your life path can be quite inspirational!\n17 Joanna| Wow, Nate! That's sweet of you! I'll make sure to remember this when I need the encouragement the most.\n18 Nate| Awesome! I know encouragement is what got me so far in my gameing career, so I figured why not share the love.\n19 Joanna| Rest assured, it will be something I cherish! On another note, I just finished this cute little bookmark for one of the ladies at my writing club!\n20 Nate| That bookmark is great. I'm sure she'll love it!\n21 Joanna| Thanks Nate! I absolutley love DIYs, and I know she does too.\n22 Nate| Let me know how it goes!\n23 Joanna| Sure thing! Bye for now!"
+  },
+  {
+   "kind": "audit",
+   "prompt_sha256": "b5561c27f8477e8727a78197f0709c2d00474717cbddef57c52396c72d9fcf26",
+   "max_tokens": 384,
+   "in_tokens": 1801,
+   "out_tokens": 51,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"N/Y/N\",\"Y/Y/N\",\"N/Y/N\",\"Y/Y/Y\",\"Y/YY/YY\",\"Y/YY/YY\",\"N/Y/N\",\"Y/Y/Y\",\"N/Y/N\",\"N/Y/N\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1801,
+    "total_tokens": 1852,
+    "completion_tokens": 51,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 12.277607408999756,
+   "shared": false,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"6 October, 2022\\n3 Joanna| Way to go, Nate! Winning the tournament and earning cash is awesome - congrats! Did you save it for something special?\\n4 Nate| Thanks Joanna! Yeah, I saved some but I'm not sure what to do with it - I'm completely content already. I don't have big plans anyway, so it's nice to have the extra cash on hand.\"],[\"6 October, 2022 Nate feels content and does not stress about his finances.\"],\"6 October, 2022 Nate feels content and does not stress about his finances.\"],[[\"6 October, 2022\\n4 Nate| Thanks Joanna! Yeah, I saved some but I'm not sure what to do with it - I'm completely content already. I don't have big plans anyway, so it's nice to have the extra cash on hand.\\n5 Joanna| That's awesome, Nate! Having some extra cash on hand definitely brings a sense of freedom and relaxation, huh?\"],[\"6 October, 2022 Nate enjoys movies and games without financial pressure.\"],\"6 October, 2022 Nate enjoys movies and games without financial pressure.\"],[[\"6 October, 2022\\n5 Joanna| That's awesome, Nate! Having some extra cash on hand definitely brings a sense of freedom and relaxation, huh?\\n6 Nate| Yes! Finally, I don't have to stress about it, so I can just enjoy my movies and games.\"],[\"6 October, 2022 Joanna asked Nate for movie recommendations.\"],\"6 October, 2022 Joanna asked Nate for movie recommendations.\"],[[\"6 October, 2022\\n6 Nate| Yes! Finally, I don't have to stress about it, so I can just enjoy my movies and games.\\n7 Joanna| Taking breaks and reducing stress is pretty nice! Have you watched any good movies recently? I could use some recommendations!\"],[\"6 October, 2022 Nate recommended 'Little Women' as a good movie.\"],\"6 October, 2022 Nate recommended 'Little Women' as a good movie.\"],[[\"6 October, 2022\\n10 Nate| Way to go! We both know it took some effort, but I'm sure it'll be great. Congrats on finishing it up!\\n11 Joanna| Thanks Nate! Your words mean a lot. Dedication and late nights got me here, but it was worth it. Just like you with your recent tournament - hard work pays off. I appreciate your support throughout!\"],[\"6 October, 2022 Joanna expressed appreciation for Nate's support and encouragement.\"],\"6 October, 2022 Joanna expressed appreciation for Nate's support and encouragement.\"],[[\"6 October, 2022\\n11 Joanna| Thanks Nate! Your words mean a lot. Dedication and late nights got me here, but it was worth it. Just like you with your recent tournament - hard work pays off. I appreciate your support throughout!\\n12 Nate| I'm always here for you, Joanna! You've worked so hard and accomplished a lot – I'm proud. Keep on going!\",\"6 October, 2022\\n12 Nate| I'm always here for you, Joanna! You've worked so hard and accomplished a lot – I'm proud. Keep on going!\\n13 Joanna| Thanks, Nate! I won't give up on my goals as long as your here to support me.\"],[\"6 October, 2022 Nate said he made a gift for Joanna as encouragement.\",\"6 October, 2022 Nate stated that Joanna's life path inspires him.\"],\"6 October, 2022 Nate made a gift for Joanna as encouragement, stating that her life path inspires him.\"],[[\"6 October, 2022\\n14 Nate| You can always count on me! I even made this for you!\\n15 Joanna| Wow, Nate, that looks awesome! What inspired you?\",\"6 October, 2022\\n16 Nate| I figured you could always look back on this whenever you need encouragement, and that was all the inspiration I needed. And I would also say that your life path can be quite inspirational!\\n17 Joanna| Wow, Nate! That's sweet of you! I'll make sure to remember this when I need the encouragement the most.\"],[\"6 October, 2022 Joanna made a DIY bookmark for a member of her writing club.\",\"6 October, 2022 Joanna enjoys DIY projects and shared this with Nate.\"],\"6 October, 2022 Joanna made a DIY bookmark for a member of her writing club, and enjoys DIY projects.\"],[[\"6 October, 2022\\n1 Joanna| Hey Nate, hi! Yesterday, I tried my newest dairy-free recipe and it was a winner with my family! Mixing and matching flavors is fun and I'm always trying new things. How about you?\"],[\"6 October, 2022 Joanna tried her newest dairy-free recipe and it was a winner with her family.\"],\"6 October, 2022 Joanna tried her newest dairy-free recipe and it was a winner with her family.\"],[[\"6 October, 2022\\n9 Joanna| I'm so glad you enjoyed it! I recommended it to you a while back. I watched it too and it really spoke to me. Themes like sisterhood, love, and chasing dreams were explored so well. By the way, I finished up my writing for my book last week. Put in a ton of late nights and edits but finally got it done. I'm so proud of it! Can't wait to see what happens next.\\n10 Nate| Way to go! We both know it took some effort, but I'm sure it'll be great. Congrats on finishing it up!\"],[\"6 October, 2022 Nate congratulated Joanna on finishing her book and praised her dedication.\"],\"6 October, 2022 Nate congratulated Joanna on finishing her book and praised her dedication.\"],[[\"6 October, 2022\\n13 Joanna| Thanks, Nate! I won't give up on my goals as long as your here to support me.\\n14 Nate| You can always count on me! I even made this for you!\"],[\"6 October, 2022 Nate believes encouragement is key to his gaming success and shared it with Joanna.\"],\"6 October, 2022 Nate believes encouragement is key to his gaming success and shared it with Joanna.\"],[[\"6 October, 2022\\n15 Joanna| Wow, Nate, that looks awesome! What inspired you?\\n16 Nate| I figured you could always look back on this whenever you need encouragement, and that was all the inspiration I needed. And I would also say that your life path can be quite inspirational!\"],[\"6 October, 2022 Nate praised the bookmark and said the member will love it.\"],\"6 October, 2022 Nate praised the bookmark and said the member will love it.\"]]"
+  }
+ ],
+ "errors": [],
+ "reconstruction_pool_seconds": 0.004647199999453733,
+ "facts": {
+  "h1": {
+   "text": "21 January, 2022 Nate greeted Joanna with a friendly hello.",
+   "source": "h1",
+   "origin": "history",
+   "evidence": "21 January, 2022 Nate greeted Joanna with a friendly hello."
+  },
+  "h2": {
+   "text": "21 January, 2022 Joanna mentioned she has been working on a project.",
+   "source": "h2",
+   "origin": "history",
+   "evidence": "21 January, 2022 Joanna mentioned she has been working on a project."
+  },
+  "h3": {
+   "text": "21 January, 2022 Nate won his first video game tournament last week.",
+   "source": "h3",
+   "origin": "history",
+   "evidence": "21 January, 2022 Nate won his first video game tournament last week."
+  },
+  "h4": {
+   "text": "21 January, 2022 Joanna expressed surprise at Nate's win.",
+   "source": "h4",
+   "origin": "history",
+   "evidence": "21 January, 2022 Joanna expressed surprise at Nate's win."
+  },
+  "h5": {
+   "text": "21 January, 2022 Nate described the game as a team shooter.",
+   "source": "h5",
+   "origin": "history",
+   "evidence": "21 January, 2022 Nate described the game as a team shooter."
+  },
+  "h6": {
+   "text": "21 January, 2022 Joanna acknowledged Nate's achievement.",
+   "source": "h6",
+   "origin": "history",
+   "evidence": "21 January, 2022 Joanna acknowledged Nate's achievement."
+  },
+  "h7": {
+   "text": "21 January, 2022 Joanna noted she is not into games.",
+   "source": "h7",
+   "origin": "history",
+   "evidence": "21 January, 2022 Joanna noted she is not into games."
+  },
+  "h8": {
+   "text": "21 January, 2022 Joanna asked Nate about his hobbies.",
+   "source": "h8",
+   "origin": "history",
+   "evidence": "21 January, 2022 Joanna asked Nate about his hobbies."
+  },
+  "h9": {
+   "text": "21 January, 2022 Joanna noted shared interests with Nate.",
+   "source": "h9",
+   "origin": "history",
+   "evidence": "21 January, 2022 Joanna noted shared interests with Nate."
+  },
+  "h10": {
+   "text": "21 January, 2022 Nate asked for movie recommendations.",
+   "source": "h10",
+   "origin": "history",
+   "evidence": "21 January, 2022 Nate asked for movie recommendations."
+  },
+  "h11": {
+   "text": "21 January, 2022 Joanna recommended a romantic drama about memory and relationships.",
+   "source": "h11",
+   "origin": "history",
+   "evidence": "21 January, 2022 Joanna recommended a romantic drama about memory and relationships."
+  },
+  "h12": {
+   "text": "21 January, 2022 Nate expressed interest in watching the movie.",
+   "source": "h12",
+   "origin": "history",
+   "evidence": "21 January, 2022 Nate expressed interest in watching the movie."
+  },
+  "h13": {
+   "text": "21 January, 2022 Joanna mentioned she bought a physical copy of the movie.",
+   "source": "h13",
+   "origin": "history",
+   "evidence": "21 January, 2022 Joanna mentioned she bought a physical copy of the movie."
+  },
+  "h14": {
+   "text": "21 January, 2022 Nate said he will check out the movie.",
+   "source": "h14",
+   "origin": "history",
+   "evidence": "21 January, 2022 Nate said he will check out the movie."
+  },
+  "h15": {
+   "text": "21 January, 2022 Joanna offered to hear Nate's opinion on the movie.",
+   "source": "h15",
+   "origin": "history",
+   "evidence": "21 January, 2022 Joanna offered to hear Nate's opinion on the movie."
+  },
+  "h16": {
+   "text": "23 January, 2022 Nate recommends having pets like turtles during stressful times.",
+   "source": "h16",
+   "origin": "history",
+   "evidence": "23 January, 2022 Nate recommends having pets like turtles during stressful times."
+  },
+  "h17": {
+   "text": "23 January, 2022 Nate describes some tournament participants as more competitive than others.",
+   "source": "h17",
+   "origin": "history",
+   "evidence": "23 January, 2022 Nate describes some tournament participants as more competitive than others."
+  },
+  "h18": {
+   "text": "23 January, 2022 Nate sticks with more chill people at the tournament.",
+   "source": "h18",
+   "origin": "history",
+   "evidence": "23 January, 2022 Nate sticks with more chill people at the tournament."
+  },
+  "h19": {
+   "text": "23 January, 2022 Nate asks about Joanna's pet allergies.",
+   "source": "h19",
+   "origin": "history",
+   "evidence": "23 January, 2022 Nate asks about Joanna's pet allergies."
+  },
+  "h20": {
+   "text": "23 January, 2022 Joanna finds other ways to be happy despite her allergies.",
+   "source": "h20",
+   "origin": "history",
+   "evidence": "23 January, 2022 Joanna finds other ways to be happy despite her allergies."
+  },
+  "h21": {
+   "text": "23 January, 2022 Nate expresses appreciation for Joanna's writing and social activities.",
+   "source": "h21",
+   "origin": "history",
+   "evidence": "23 January, 2022 Nate expresses appreciation for Joanna's writing and social activities."
+  },
+  "h22": {
+   "text": "7 February, 2022 Nate appreciates Joanna's movie recommendations.",
+   "source": "h22",
+   "origin": "history",
+   "evidence": "7 February, 2022 Nate appreciates Joanna's movie recommendations."
+  },
+  "h23": {
+   "text": "7 February, 2022 Joanna ends the conversation by wishing Nate well.",
+   "source": "h23",
+   "origin": "history",
+   "evidence": "7 February, 2022 Joanna ends the conversation by wishing Nate well."
+  },
+  "h24": {
+   "text": "25 February, 2022 Joanna is keen to try Nate's dairy-free recipe.",
+   "source": "h24",
+   "origin": "history",
+   "evidence": "25 February, 2022 Joanna is keen to try Nate's dairy-free recipe."
+  },
+  "h25": {
+   "text": "25 February, 2022 Joanna expresses appreciation for Nate's desserts.",
+   "source": "h25",
+   "origin": "history",
+   "evidence": "25 February, 2022 Joanna expresses appreciation for Nate's desserts."
+  },
+  "h26": {
+   "text": "21 April, 2022 Joanna enjoys emotionally-driven films and dramas.",
+   "source": "h26",
+   "origin": "history",
+   "evidence": "21 April, 2022 Joanna enjoys emotionally-driven films and dramas."
+  },
+  "h27": {
+   "text": "12 May, 2022 Joanna believes she is now an expert hiker.",
+   "source": "h27",
+   "origin": "history",
+   "evidence": "12 May, 2022 Joanna believes she is now an expert hiker."
+  },
+  "h28": {
+   "text": "12 May, 2022 Nate suggests writing a screenplay inspired by hiking.",
+   "source": "h28",
+   "origin": "history",
+   "evidence": "12 May, 2022 Nate suggests writing a screenplay inspired by hiking."
+  },
+  "h29": {
+   "text": "12 May, 2022 Nate notes that hiking inspires creative thoughts in Joanna.",
+   "source": "h29",
+   "origin": "history",
+   "evidence": "12 May, 2022 Nate notes that hiking inspires creative thoughts in Joanna."
+  },
+  "h30": {
+   "text": "12 May, 2022 Joanna agrees to join Nate on a hike.",
+   "source": "h30",
+   "origin": "history",
+   "evidence": "12 May, 2022 Joanna agrees to join Nate on a hike."
+  },
+  "h31": {
+   "text": "12 May, 2022 Nate accepts the invitation to hike with Joanna.",
+   "source": "h31",
+   "origin": "history",
+   "evidence": "12 May, 2022 Nate accepts the invitation to hike with Joanna."
+  },
+  "h32": {
+   "text": "12 May, 2022 Joanna took photos during her hike at Whispering Falls.",
+   "source": "h32",
+   "origin": "history",
+   "evidence": "12 May, 2022 Joanna took photos during her hike at Whispering Falls."
+  },
+  "h33": {
+   "text": "12 May, 2022 Nate proposes and agrees to go hiking with Joanna.",
+   "source": "h33",
+   "origin": "history",
+   "evidence": "12 May, 2022 Nate proposes and agrees to go hiking with Joanna."
+  },
+  "h34": {
+   "text": "25 May, 2022 Joanna finds connecting with pet owners uplifting and rewarding.",
+   "source": "h34",
+   "origin": "history",
+   "evidence": "25 May, 2022 Joanna finds connecting with pet owners uplifting and rewarding."
+  },
+  "h35": {
+   "text": "3 June, 2022 Joanna appreciates Nate's kind words and encouragement.",
+   "source": "h35",
+   "origin": "history",
+   "evidence": "3 June, 2022 Joanna appreciates Nate's kind words and encouragement."
+  },
+  "h36": {
+   "text": "3 June, 2022 Nate asks about the reason for the rejection from the company.",
+   "source": "h36",
+   "origin": "history",
+   "evidence": "3 June, 2022 Nate asks about the reason for the rejection from the company."
+  },
+  "h37": {
+   "text": "3 June, 2022 Joanna receives a generic rejection letter with no feedback.",
+   "source": "h37",
+   "origin": "history",
+   "evidence": "3 June, 2022 Joanna receives a generic rejection letter with no feedback."
+  },
+  "h38": {
+   "text": "3 June, 2022 Joanna resolves not to let the rejection bring her down.",
+   "source": "h38",
+   "origin": "history",
+   "evidence": "3 June, 2022 Joanna resolves not to let the rejection bring her down."
+  },
+  "h39": {
+   "text": "3 June, 2022 Nate acknowledges it has been a while since his first tournament.",
+   "source": "h39",
+   "origin": "history",
+   "evidence": "3 June, 2022 Nate acknowledges it has been a while since his first tournament."
+  },
+  "h40": {
+   "text": "3 June, 2022 Joanna reaffirms her support for Nate.",
+   "source": "h40",
+   "origin": "history",
+   "evidence": "3 June, 2022 Joanna reaffirms her support for Nate."
+  },
+  "h41": {
+   "text": "3 June, 2022 Joanna finds the idea of custom decorations sweet and exciting.",
+   "source": "h41",
+   "origin": "history",
+   "evidence": "3 June, 2022 Joanna finds the idea of custom decorations sweet and exciting."
+  },
+  "h42": {
+   "text": "3 June, 2022 Nate advises Joanna to take lots of photos during her hike.",
+   "source": "h42",
+   "origin": "history",
+   "evidence": "3 June, 2022 Nate advises Joanna to take lots of photos during her hike."
+  },
+  "h43": {
+   "text": "5 June, 2022 Nate expresses interest in creating his own cork board.",
+   "source": "h43",
+   "origin": "history",
+   "evidence": "5 June, 2022 Nate expresses interest in creating his own cork board."
+  },
+  "h44": {
+   "text": "24 June, 2022 Joanna submitted her recent screenplay to a film contest.",
+   "source": "h44",
+   "origin": "history",
+   "evidence": "24 June, 2022 Joanna submitted her recent screenplay to a film contest."
+  },
+  "h45": {
+   "text": "24 June, 2022 Joanna's family enjoys new recipes made by her.",
+   "source": "h45",
+   "origin": "history",
+   "evidence": "24 June, 2022 Joanna's family enjoys new recipes made by her."
+  },
+  "h46": {
+   "text": "22 August, 2022 Joanna expresses interest in reading the recommended fantasy series.",
+   "source": "h46",
+   "origin": "history",
+   "evidence": "22 August, 2022 Joanna expresses interest in reading the recommended fantasy series."
+  },
+  "h47": {
+   "text": "22 August, 2022 Joanna values taking breaks for mental health and inspiration.",
+   "source": "h47",
+   "origin": "history",
+   "evidence": "22 August, 2022 Joanna values taking breaks for mental health and inspiration."
+  },
+  "h48": {
+   "text": "5 September, 2022 Nate invites Joanna to join him in cooking or baking.",
+   "source": "h48",
+   "origin": "history",
+   "evidence": "5 September, 2022 Nate invites Joanna to join him in cooking or baking."
+  },
+  "h49": {
+   "text": "5 September, 2022 Joanna asks Nate for more tips on dairy-free baking.",
+   "source": "h49",
+   "origin": "history",
+   "evidence": "5 September, 2022 Joanna asks Nate for more tips on dairy-free baking."
+  },
+  "h50": {
+   "text": "5 September, 2022 Nate offers to help with any future baking questions.",
+   "source": "h50",
+   "origin": "history",
+   "evidence": "5 September, 2022 Nate offers to help with any future baking questions."
+  },
+  "h51": {
+   "text": "5 September, 2022 Joanna confirms she will see Nate soon.",
+   "source": "h51",
+   "origin": "history",
+   "evidence": "5 September, 2022 Joanna confirms she will see Nate soon."
+  },
+  "h52": {
+   "text": "5 September, 2022 Nate signs off with well wishes.",
+   "source": "h52",
+   "origin": "history",
+   "evidence": "5 September, 2022 Nate signs off with well wishes."
+  },
+  "h53": {
+   "text": "14 September, 2022 Joanna lost all her work due to a laptop crash last week.",
+   "source": "h53",
+   "origin": "history",
+   "evidence": "14 September, 2022 Joanna lost all her work due to a laptop crash last week."
+  },
+  "h54": {
+   "text": "14 September, 2022 Joanna now uses an external drive for backups.",
+   "source": "h54",
+   "origin": "history",
+   "evidence": "14 September, 2022 Joanna now uses an external drive for backups."
+  },
+  "n1": {
+   "text": "6 October, 2022 Joanna tried her newest dairy-free recipe and it was a winner with her family.",
+   "origin": "current",
+   "source": "D22:1",
+   "turn": 1,
+   "span": "Hey Nate, hi! Yesterday, I tried my newest dairy-free recipe and it was a winner with my family! Mixing and matching flavors is fun and I'm always trying new things. How about you?",
+   "evidence": "6 October, 2022\n1 Joanna| Hey Nate, hi! Yesterday, I tried my newest dairy-free recipe and it was a winner with my family! Mixing and matching flavors is fun and I'm always trying new things. How about you?"
+  },
+  "n2": {
+   "text": "6 October, 2022 Nate won a really big video game tournament last week and earned cash.",
+   "origin": "current",
+   "source": "D22:2",
+   "turn": 2,
+   "span": "Hey Joanna! That tart looks yummy! Lately, I've been doing great - I won a really big video game tournament last week and it was awesome! I still can't believe I made so much money from it.",
+   "evidence": "6 October, 2022\n1 Joanna| Hey Nate, hi! Yesterday, I tried my newest dairy-free recipe and it was a winner with my family! Mixing and matching flavors is fun and I'm always trying new things. How about you?\n2 Nate| Hey Joanna! That tart looks yummy! Lately, I've been doing great - I won a really big video game tournament last week and it was awesome! I still can't believe I made so much money from it."
+  },
+  "n3": {
+   "text": "6 October, 2022 Nate saved some of the tournament winnings but has no specific plans for it.",
+   "origin": "current",
+   "source": "D22:3",
+   "turn": 3,
+   "span": "Way to go, Nate! Winning the tournament and earning cash is awesome - congrats! Did you save it for something special?",
+   "evidence": "6 October, 2022\n2 Nate| Hey Joanna! That tart looks yummy! Lately, I've been doing great - I won a really big video game tournament last week and it was awesome! I still can't believe I made so much money from it.\n3 Joanna| Way to go, Nate! Winning the tournament and earning cash is awesome - congrats! Did you save it for something special?"
+  },
+  "n4": {
+   "text": "6 October, 2022 Nate feels content and does not stress about his finances.",
+   "origin": "current",
+   "source": "D22:4",
+   "turn": 4,
+   "span": "Thanks Joanna! Yeah, I saved some but I'm not sure what to do with it - I'm completely content already. I don't have big plans anyway, so it's nice to have the extra cash on hand.",
+   "evidence": "6 October, 2022\n3 Joanna| Way to go, Nate! Winning the tournament and earning cash is awesome - congrats! Did you save it for something special?\n4 Nate| Thanks Joanna! Yeah, I saved some but I'm not sure what to do with it - I'm completely content already. I don't have big plans anyway, so it's nice to have the extra cash on hand."
+  },
+  "n5": {
+   "text": "6 October, 2022 Nate enjoys movies and games without financial pressure.",
+   "origin": "current",
+   "source": "D22:5",
+   "turn": 5,
+   "span": "That's awesome, Nate! Having some extra cash on hand definitely brings a sense of freedom and relaxation, huh?",
+   "evidence": "6 October, 2022\n4 Nate| Thanks Joanna! Yeah, I saved some but I'm not sure what to do with it - I'm completely content already. I don't have big plans anyway, so it's nice to have the extra cash on hand.\n5 Joanna| That's awesome, Nate! Having some extra cash on hand definitely brings a sense of freedom and relaxation, huh?"
+  },
+  "n6": {
+   "text": "6 October, 2022 Joanna asked Nate for movie recommendations.",
+   "origin": "current",
+   "source": "D22:6",
+   "turn": 6,
+   "span": "Yes! Finally, I don't have to stress about it, so I can just enjoy my movies and games.",
+   "evidence": "6 October, 2022\n5 Joanna| That's awesome, Nate! Having some extra cash on hand definitely brings a sense of freedom and relaxation, huh?\n6 Nate| Yes! Finally, I don't have to stress about it, so I can just enjoy my movies and games."
+  },
+  "n7": {
+   "text": "6 October, 2022 Nate recommended 'Little Women' as a good movie.",
+   "origin": "current",
+   "source": "D22:7",
+   "turn": 7,
+   "span": "Taking breaks and reducing stress is pretty nice! Have you watched any good movies recently? I could use some recommendations!",
+   "evidence": "6 October, 2022\n6 Nate| Yes! Finally, I don't have to stress about it, so I can just enjoy my movies and games.\n7 Joanna| Taking breaks and reducing stress is pretty nice! Have you watched any good movies recently? I could use some recommendations!"
+  },
+  "n8": {
+   "text": "6 October, 2022 Joanna watched 'Little Women' and appreciated its themes of sisterhood, love, and chasing dreams.",
+   "origin": "current",
+   "source": "D22:8",
+   "turn": 8,
+   "span": "I watched \"Little Women\" recently, and it was great! The acting was awesome and the story was so captivating. Definitely a good one!",
+   "evidence": "6 October, 2022\n7 Joanna| Taking breaks and reducing stress is pretty nice! Have you watched any good movies recently? I could use some recommendations!\n8 Nate| I watched \"Little Women\" recently, and it was great! The acting was awesome and the story was so captivating. Definitely a good one!"
+  },
+  "n9": {
+   "text": "6 October, 2022 Joanna finished her book writing last week after many late nights and edits.",
+   "origin": "current",
+   "source": "D22:9",
+   "turn": 9,
+   "span": "I'm so glad you enjoyed it! I recommended it to you a while back. I watched it too and it really spoke to me. Themes like sisterhood, love, and chasing dreams were explored so well. By the way, I finished up my writing for my book last week. Put in a ton of late nights and edits but finally got it done. I'm so proud of it! Can't wait to see what happens next.",
+   "evidence": "6 October, 2022\n8 Nate| I watched \"Little Women\" recently, and it was great! The acting was awesome and the story was so captivating. Definitely a good one!\n9 Joanna| I'm so glad you enjoyed it! I recommended it to you a while back. I watched it too and it really spoke to me. Themes like sisterhood, love, and chasing dreams were explored so well. By the way, I finished up my writing for my book last week. Put in a ton of late nights and edits but finally got it done. I'm so proud of it! Can't wait to see what happens next."
+  },
+  "n10": {
+   "text": "6 October, 2022 Nate congratulated Joanna on finishing her book and praised her dedication.",
+   "origin": "current",
+   "source": "D22:10",
+   "turn": 10,
+   "span": "Way to go! We both know it took some effort, but I'm sure it'll be great. Congrats on finishing it up!",
+   "evidence": "6 October, 2022\n9 Joanna| I'm so glad you enjoyed it! I recommended it to you a while back. I watched it too and it really spoke to me. Themes like sisterhood, love, and chasing dreams were explored so well. By the way, I finished up my writing for my book last week. Put in a ton of late nights and edits but finally got it done. I'm so proud of it! Can't wait to see what happens next.\n10 Nate| Way to go! We both know it took some effort, but I'm sure it'll be great. Congrats on finishing it up!"
+  },
+  "n11": {
+   "text": "6 October, 2022 Joanna expressed appreciation for Nate's support and encouragement.",
+   "origin": "current",
+   "source": "D22:11",
+   "turn": 11,
+   "span": "Thanks Nate! Your words mean a lot. Dedication and late nights got me here, but it was worth it. Just like you with your recent tournament - hard work pays off. I appreciate your support throughout!",
+   "evidence": "6 October, 2022\n10 Nate| Way to go! We both know it took some effort, but I'm sure it'll be great. Congrats on finishing it up!\n11 Joanna| Thanks Nate! Your words mean a lot. Dedication and late nights got me here, but it was worth it. Just like you with your recent tournament - hard work pays off. I appreciate your support throughout!"
+  },
+  "n12": {
+   "text": "6 October, 2022 Nate said he made a gift for Joanna as encouragement.",
+   "origin": "current",
+   "source": "D22:12",
+   "turn": 12,
+   "span": "I'm always here for you, Joanna! You've worked so hard and accomplished a lot – I'm proud. Keep on going!",
+   "evidence": "6 October, 2022\n11 Joanna| Thanks Nate! Your words mean a lot. Dedication and late nights got me here, but it was worth it. Just like you with your recent tournament - hard work pays off. I appreciate your support throughout!\n12 Nate| I'm always here for you, Joanna! You've worked so hard and accomplished a lot – I'm proud. Keep on going!"
+  },
+  "n13": {
+   "text": "6 October, 2022 Nate stated that Joanna's life path inspires him.",
+   "origin": "current",
+   "source": "D22:13",
+   "turn": 13,
+   "span": "Thanks, Nate! I won't give up on my goals as long as your here to support me.",
+   "evidence": "6 October, 2022\n12 Nate| I'm always here for you, Joanna! You've worked so hard and accomplished a lot – I'm proud. Keep on going!\n13 Joanna| Thanks, Nate! I won't give up on my goals as long as your here to support me."
+  },
+  "n14": {
+   "text": "6 October, 2022 Nate believes encouragement is key to his gaming success and shared it with Joanna.",
+   "origin": "current",
+   "source": "D22:14",
+   "turn": 14,
+   "span": "You can always count on me! I even made this for you!",
+   "evidence": "6 October, 2022\n13 Joanna| Thanks, Nate! I won't give up on my goals as long as your here to support me.\n14 Nate| You can always count on me! I even made this for you!"
+  },
+  "n15": {
+   "text": "6 October, 2022 Joanna made a DIY bookmark for a member of her writing club.",
+   "origin": "current",
+   "source": "D22:15",
+   "turn": 15,
+   "span": "Wow, Nate, that looks awesome! What inspired you?",
+   "evidence": "6 October, 2022\n14 Nate| You can always count on me! I even made this for you!\n15 Joanna| Wow, Nate, that looks awesome! What inspired you?"
+  },
+  "n16": {
+   "text": "6 October, 2022 Nate praised the bookmark and said the member will love it.",
+   "origin": "current",
+   "source": "D22:16",
+   "turn": 16,
+   "span": "I figured you could always look back on this whenever you need encouragement, and that was all the inspiration I needed. And I would also say that your life path can be quite inspirational!",
+   "evidence": "6 October, 2022\n15 Joanna| Wow, Nate, that looks awesome! What inspired you?\n16 Nate| I figured you could always look back on this whenever you need encouragement, and that was all the inspiration I needed. And I would also say that your life path can be quite inspirational!"
+  },
+  "n17": {
+   "text": "6 October, 2022 Joanna enjoys DIY projects and shared this with Nate.",
+   "origin": "current",
+   "source": "D22:17",
+   "turn": 17,
+   "span": "Wow, Nate! That's sweet of you! I'll make sure to remember this when I need the encouragement the most.",
+   "evidence": "6 October, 2022\n16 Nate| I figured you could always look back on this whenever you need encouragement, and that was all the inspiration I needed. And I would also say that your life path can be quite inspirational!\n17 Joanna| Wow, Nate! That's sweet of you! I'll make sure to remember this when I need the encouragement the most."
+  },
+  "n18": {
+   "text": "6 October, 2022 Joanna said she will cherish the gift and encouragement from Nate.",
+   "origin": "current",
+   "source": "D22:18",
+   "turn": 18,
+   "span": "Awesome! I know encouragement is what got me so far in my gameing career, so I figured why not share the love.",
+   "evidence": "6 October, 2022\n17 Joanna| Wow, Nate! That's sweet of you! I'll make sure to remember this when I need the encouragement the most.\n18 Nate| Awesome! I know encouragement is what got me so far in my gameing career, so I figured why not share the love."
+  }
+ },
+ "pool": {
+  "h1": {
+   "text": "21 January, 2022 Nate greeted Joanna with a friendly hello.",
+   "claimed": [
+    "h1"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "964f6c6ff6f9ecfc4d9f3981e393bcf442a843e7a882375a6abf32b38b1b925b"
+  },
+  "h2": {
+   "text": "21 January, 2022 Joanna mentioned she has been working on a project.",
+   "claimed": [
+    "h2"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "faa9c92369ceed85e743b070ce1d9948c18118918fa577598752f78191c41ba7"
+  },
+  "h3": {
+   "text": "21 January, 2022 Nate won his first video game tournament last week.",
+   "claimed": [
+    "h3"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "e2dd42cbb37863b0a79376ae47f4af6c5711e831590f56271751ca799d222d16"
+  },
+  "h4": {
+   "text": "21 January, 2022 Joanna expressed surprise at Nate's win.",
+   "claimed": [
+    "h4"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "573dfa08d8d9172607eac4401f76ec81a1abfc3a75fa355f3f4d9bcd47813f5c"
+  },
+  "h5": {
+   "text": "21 January, 2022 Nate described the game as a team shooter.",
+   "claimed": [
+    "h5"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "d4d3f1e0b36f22b01bbe95caf748113cebde2716278a2b1f6baa4be5fc7ed253"
+  },
+  "h6": {
+   "text": "21 January, 2022 Joanna acknowledged Nate's achievement.",
+   "claimed": [
+    "h6"
+   ],
+   "stage": 0,
+   "cost": 15,
+   "hash": "aa763367b7d1c679583e64a4d539782d1a5974823b8c572757f42cbd385b8263"
+  },
+  "h7": {
+   "text": "21 January, 2022 Joanna noted she is not into games.",
+   "claimed": [
+    "h7"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "a1737304fd84df9af9da8adecd18a06bbd3993e54f621a7ecebbc7122ec17d19"
+  },
+  "h8": {
+   "text": "21 January, 2022 Joanna asked Nate about his hobbies.",
+   "claimed": [
+    "h8"
+   ],
+   "stage": 0,
+   "cost": 16,
+   "hash": "83018593f9481b8f6693763a48cdb6a03725c9029db783d356f403f45a5a219c"
+  },
+  "h9": {
+   "text": "21 January, 2022 Joanna noted shared interests with Nate.",
+   "claimed": [
+    "h9"
+   ],
+   "stage": 0,
+   "cost": 16,
+   "hash": "7626e6bb88468acef5587e91fc27e9e89c1e216bfb2bbe3c4f0b098dfbc130d2"
+  },
+  "h10": {
+   "text": "21 January, 2022 Nate asked for movie recommendations.",
+   "claimed": [
+    "h10"
+   ],
+   "stage": 0,
+   "cost": 15,
+   "hash": "bd3b7bf79c6af4e48944e56caa432a3cac54f348690a8bc380ad74d988fae63f"
+  },
+  "h11": {
+   "text": "21 January, 2022 Joanna recommended a romantic drama about memory and relationships.",
+   "claimed": [
+    "h11"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "aefb7924b83e3f14340ce629457c42e70a6fa3a13fb2d2c0907af14828a9801c"
+  },
+  "h12": {
+   "text": "21 January, 2022 Nate expressed interest in watching the movie.",
+   "claimed": [
+    "h12"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "ab745dff3fafa5397201d1633e77e80c8f87d64c9a5fc28cd8dde4c45dacdf4e"
+  },
+  "h13": {
+   "text": "21 January, 2022 Joanna mentioned she bought a physical copy of the movie.",
+   "claimed": [
+    "h13"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "901157c5c9afd4d75e85f90f84f3ebb00e9c7c8413a29db0bb93ebfda4afcf42"
+  },
+  "h14": {
+   "text": "21 January, 2022 Nate said he will check out the movie.",
+   "claimed": [
+    "h14"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "236efb77734d15d4c16f8193869d8831d6094ee2937e338bc451aacb1b4258a4"
+  },
+  "h15": {
+   "text": "21 January, 2022 Joanna offered to hear Nate's opinion on the movie.",
+   "claimed": [
+    "h15"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "bfe08b231ebf2b1ddc66a4239b455237cd5405b1fcaadb2b866072b9a6da162b"
+  },
+  "h16": {
+   "text": "23 January, 2022 Nate recommends having pets like turtles during stressful times.",
+   "claimed": [
+    "h16"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "cfa9b937da40584824237e3db7262757d4034c6fdaeab30a39a57ff742fc964f"
+  },
+  "h17": {
+   "text": "23 January, 2022 Nate describes some tournament participants as more competitive than others.",
+   "claimed": [
+    "h17"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "59d214b6e4cc2b96b773980681a4d4f0577dd238eca8158557d11f7c16b3de5f"
+  },
+  "h18": {
+   "text": "23 January, 2022 Nate sticks with more chill people at the tournament.",
+   "claimed": [
+    "h18"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "8ff75fc0fe6c7890ba99a6b36e901f00a8c04c027177664a162035fba0779ca0"
+  },
+  "h19": {
+   "text": "23 January, 2022 Nate asks about Joanna's pet allergies.",
+   "claimed": [
+    "h19"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "02f31c1e16fb730f2e665535b93b7c0c38de00561a5b9d5bab888a303cb5ba09"
+  },
+  "h20": {
+   "text": "23 January, 2022 Joanna finds other ways to be happy despite her allergies.",
+   "claimed": [
+    "h20"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "de95b47fd84529006fb57cea705a6d373e0fb360d022136ad0dbf668adc787f5"
+  },
+  "h21": {
+   "text": "23 January, 2022 Nate expresses appreciation for Joanna's writing and social activities.",
+   "claimed": [
+    "h21"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "30a29b43f9cbb8e7b9739c241e5d88d6992cbdcd6f8a183f94ce6b1946554dab"
+  },
+  "h22": {
+   "text": "7 February, 2022 Nate appreciates Joanna's movie recommendations.",
+   "claimed": [
+    "h22"
+   ],
+   "stage": 0,
+   "cost": 16,
+   "hash": "3102064dc3740e33f478ffc6510f39bbc31c2e3078f74ee2ac533e2d279691a9"
+  },
+  "h23": {
+   "text": "7 February, 2022 Joanna ends the conversation by wishing Nate well.",
+   "claimed": [
+    "h23"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "1dbda367eab80e1cf7fd6f01261dc26edc5787e5521480a84eee1c2a16a4ea46"
+  },
+  "h24": {
+   "text": "25 February, 2022 Joanna is keen to try Nate's dairy-free recipe.",
+   "claimed": [
+    "h24"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "711b67234b20f451df2ff0088e76d29f1f0a5fd9a9b0e730f58fe7357264c8c3"
+  },
+  "h25": {
+   "text": "25 February, 2022 Joanna expresses appreciation for Nate's desserts.",
+   "claimed": [
+    "h25"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "be95e346dc73e1164bbf111c09e43b02da5f11f66d1a49faecac749fef87055c"
+  },
+  "h26": {
+   "text": "21 April, 2022 Joanna enjoys emotionally-driven films and dramas.",
+   "claimed": [
+    "h26"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "2d3d75e5faa78cc2137c2d255a228d6c673688808f8af21cb41e99d816cd75f7"
+  },
+  "h27": {
+   "text": "12 May, 2022 Joanna believes she is now an expert hiker.",
+   "claimed": [
+    "h27"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "513e6993a646edf325b2724ab4405eab71acb53695358480b0bef52bd8e4cde2"
+  },
+  "h28": {
+   "text": "12 May, 2022 Nate suggests writing a screenplay inspired by hiking.",
+   "claimed": [
+    "h28"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "cfaca1525c4e0858e21431c2f8b283024e987e2108accaae7f38790167840424"
+  },
+  "h29": {
+   "text": "12 May, 2022 Nate notes that hiking inspires creative thoughts in Joanna.",
+   "claimed": [
+    "h29"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "ea755494ab55ec7e01822637463d5f25f165dd48ae5cb7054d7d892a90d4e706"
+  },
+  "h30": {
+   "text": "12 May, 2022 Joanna agrees to join Nate on a hike.",
+   "claimed": [
+    "h30"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "c0198d9bbdeafe0e5e7c5eb0b5192dc81dc1bfb179ce8a64b3f2a182166fc0d3"
+  },
+  "h31": {
+   "text": "12 May, 2022 Nate accepts the invitation to hike with Joanna.",
+   "claimed": [
+    "h31"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "f684afbc184263706b1f56ed82c880ee277eee9bc948db61c7a18d25d7a41e7e"
+  },
+  "h32": {
+   "text": "12 May, 2022 Joanna took photos during her hike at Whispering Falls.",
+   "claimed": [
+    "h32"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "a81fb21fe38bfdf615014f5604cfcf7c545c6842b9b0d0e51550f7e01fc04ffb"
+  },
+  "h33": {
+   "text": "12 May, 2022 Nate proposes and agrees to go hiking with Joanna.",
+   "claimed": [
+    "h33"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "eda3fc9188a3fbedc3a7f6cd9ab975e7948e176b1b75fbaa8fe705b8f2003c04"
+  },
+  "h34": {
+   "text": "25 May, 2022 Joanna finds connecting with pet owners uplifting and rewarding.",
+   "claimed": [
+    "h34"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "1390e160428e73da195bdc21ea2e51c5161dca7b434e724f8e79a131ed1ce558"
+  },
+  "h35": {
+   "text": "3 June, 2022 Joanna appreciates Nate's kind words and encouragement.",
+   "claimed": [
+    "h35"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "33c2dd3c60f2bcfc1fddc3893c80be2daf20c5ef1db1a74a4d71bd6fb77584bf"
+  },
+  "h36": {
+   "text": "3 June, 2022 Nate asks about the reason for the rejection from the company.",
+   "claimed": [
+    "h36"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "8d5858b3b1abb63aa3a5245e10525d9e5999b6cb08bb1f8197927bf1bb6c1e9d"
+  },
+  "h37": {
+   "text": "3 June, 2022 Joanna receives a generic rejection letter with no feedback.",
+   "claimed": [
+    "h37"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "c5e200d8e30ae011223fca4269f9d8251d6ed563c4bac8cea9bb2164dcf879fa"
+  },
+  "h38": {
+   "text": "3 June, 2022 Joanna resolves not to let the rejection bring her down.",
+   "claimed": [
+    "h38"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "b480dc0d8a7200e33c39ac913f13b329db075506b9e53163abbb4e9b18c22b34"
+  },
+  "h39": {
+   "text": "3 June, 2022 Nate acknowledges it has been a while since his first tournament.",
+   "claimed": [
+    "h39"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "1a30c944cf253e815bcd44c7a7f3544d42bb2934496a9f89987d7e9345e0a165"
+  },
+  "h40": {
+   "text": "3 June, 2022 Joanna reaffirms her support for Nate.",
+   "claimed": [
+    "h40"
+   ],
+   "stage": 0,
+   "cost": 16,
+   "hash": "161f0e47087bae50b93d04ac4123fcb1577523d31176933630b4972e9075b4b3"
+  },
+  "h41": {
+   "text": "3 June, 2022 Joanna finds the idea of custom decorations sweet and exciting.",
+   "claimed": [
+    "h41"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "d73ff58905d040e0c745c7a362f79d23f148ff7b47bc208dcdcfe26607f761b5"
+  },
+  "h42": {
+   "text": "3 June, 2022 Nate advises Joanna to take lots of photos during her hike.",
+   "claimed": [
+    "h42"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "75679d82d4365516d70cb33d6f81fd6ee6b374343d5d85042a2f0ba21a24e226"
+  },
+  "h43": {
+   "text": "5 June, 2022 Nate expresses interest in creating his own cork board.",
+   "claimed": [
+    "h43"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "8937c805198d7fa94027dc5c0a212f1f17555379918f35ca9d40a5786d0a6882"
+  },
+  "h44": {
+   "text": "24 June, 2022 Joanna submitted her recent screenplay to a film contest.",
+   "claimed": [
+    "h44"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "0ee3ebe40e01ae2fb4c5dcd5fe79ecaebe382de845ac7b35aa79f56a3c112b74"
+  },
+  "h45": {
+   "text": "24 June, 2022 Joanna's family enjoys new recipes made by her.",
+   "claimed": [
+    "h45"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "e06a9cbecd3b77b4b87751d11b55467d9d21cd15a85d3cc10a31135fa3891972"
+  },
+  "h46": {
+   "text": "22 August, 2022 Joanna expresses interest in reading the recommended fantasy series.",
+   "claimed": [
+    "h46"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "6d3f055a60b646de423534ea97069774d4e932bd285119b9edb437f59b3e66b7"
+  },
+  "h47": {
+   "text": "22 August, 2022 Joanna values taking breaks for mental health and inspiration.",
+   "claimed": [
+    "h47"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "d1287eda5c179c2e35f05ea41b0d3c48fdc923d9c4d6ce9ceec6ed7c83155c2d"
+  },
+  "h48": {
+   "text": "5 September, 2022 Nate invites Joanna to join him in cooking or baking.",
+   "claimed": [
+    "h48"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "99ff9109a4766056fad9e13f40feaa26ab0c838bd3a117ad2aef2f5349e4b78e"
+  },
+  "h49": {
+   "text": "5 September, 2022 Joanna asks Nate for more tips on dairy-free baking.",
+   "claimed": [
+    "h49"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "e54b2f5b652dc781b6f32f1ac0c6ec167fdb314fc6469b3f32d4aea2380c8ed0"
+  },
+  "h50": {
+   "text": "5 September, 2022 Nate offers to help with any future baking questions.",
+   "claimed": [
+    "h50"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "77089b704772c78abd9e42d0049af31836ca474542ae2a8fb75f9987a8104b23"
+  },
+  "h51": {
+   "text": "5 September, 2022 Joanna confirms she will see Nate soon.",
+   "claimed": [
+    "h51"
+   ],
+   "stage": 0,
+   "cost": 16,
+   "hash": "7c63b37a4298c50cb239ede3f4be7aba46a306d890e01179a954711ed5820d2c"
+  },
+  "h52": {
+   "text": "5 September, 2022 Nate signs off with well wishes.",
+   "claimed": [
+    "h52"
+   ],
+   "stage": 0,
+   "cost": 15,
+   "hash": "69de7f10410c2dff720678dadeae7d37f49c71428c620e4961406d02eaf240e9"
+  },
+  "h53": {
+   "text": "14 September, 2022 Joanna lost all her work due to a laptop crash last week.",
+   "claimed": [
+    "h53"
+   ],
+   "stage": 0,
+   "cost": 22,
+   "hash": "4fee20f2097f6d196a52213abc686696116ab0522dfd5ded0adf553e370ccc3b"
+  },
+  "h54": {
+   "text": "14 September, 2022 Joanna now uses an external drive for backups.",
+   "claimed": [
+    "h54"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "b46821c1a35f655e1a6af9cfc426a416fc3d72897067237b982ed40fd4844117"
+  },
+  "n1": {
+   "text": "6 October, 2022 Joanna tried her newest dairy-free recipe and it was a winner with her family.",
+   "claimed": [
+    "n1"
+   ],
+   "stage": 1,
+   "cost": 24,
+   "hash": "ad29e4d079ec51814fc1622cb650882a2bc99625f78ceacd6042e2ac4e1fc8e3"
+  },
+  "n2": {
+   "text": "6 October, 2022 Nate won a really big video game tournament last week and earned cash.",
+   "claimed": [
+    "n2"
+   ],
+   "stage": 1,
+   "cost": 22,
+   "hash": "4bda531893008cea45d8c3a322b92a209be29ca7d3d2ce2d53aedd926f9c6754"
+  },
+  "n3": {
+   "text": "6 October, 2022 Nate saved some of the tournament winnings but has no specific plans for it.",
+   "claimed": [
+    "n3"
+   ],
+   "stage": 1,
+   "cost": 23,
+   "hash": "34b1b6d9390c45fabbcb98e8062b4f40f6f66d9857efd0b6caecbbceabc2a2b1"
+  },
+  "n4": {
+   "text": "6 October, 2022 Nate feels content and does not stress about his finances.",
+   "claimed": [
+    "n4"
+   ],
+   "stage": 1,
+   "cost": 19,
+   "hash": "6a41c95da58b57169d99bc8eda63902ddd239915e3d31c3969d1ef47fe437a91"
+  },
+  "n5": {
+   "text": "6 October, 2022 Nate enjoys movies and games without financial pressure.",
+   "claimed": [
+    "n5"
+   ],
+   "stage": 1,
+   "cost": 17,
+   "hash": "2e7850dfa4e273ded0be32d465d90e14a2e4fb84a0f8f8512d067a519dc02706"
+  },
+  "n6": {
+   "text": "6 October, 2022 Joanna asked Nate for movie recommendations.",
+   "claimed": [
+    "n6"
+   ],
+   "stage": 1,
+   "cost": 15,
+   "hash": "3a0c79e4be57e9cc4754146237e3a95dd7960ba8986f5b13ce3d82513eac4c9a"
+  },
+  "n7": {
+   "text": "6 October, 2022 Nate recommended 'Little Women' as a good movie.",
+   "claimed": [
+    "n7"
+   ],
+   "stage": 1,
+   "cost": 19,
+   "hash": "4931a2167dd1372449400d773b17dcc40e25da806018cdc40aa2f1ffcdee4029"
+  },
+  "n8": {
+   "text": "6 October, 2022 Joanna watched 'Little Women' and appreciated its themes of sisterhood, love, and chasing dreams.",
+   "claimed": [
+    "n8"
+   ],
+   "stage": 1,
+   "cost": 28,
+   "hash": "c6cb9847d4003f00887b76b31bba77024aeed49d79cacfcfc3d287d2817ffae3"
+  },
+  "n9": {
+   "text": "6 October, 2022 Joanna finished her book writing last week after many late nights and edits.",
+   "claimed": [
+    "n9"
+   ],
+   "stage": 1,
+   "cost": 22,
+   "hash": "7dd8e520635c9c529ff7aa85ebdb1fa0e50cb0a8359adc9dae79659f0e4413bd"
+  },
+  "n10": {
+   "text": "6 October, 2022 Nate congratulated Joanna on finishing her book and praised her dedication.",
+   "claimed": [
+    "n10"
+   ],
+   "stage": 1,
+   "cost": 21,
+   "hash": "2e6e846d3dc8f0b9a449ac474e147cc79152c4e12cba9ed91f1edf16dc5c23b9"
+  },
+  "n11": {
+   "text": "6 October, 2022 Joanna expressed appreciation for Nate's support and encouragement.",
+   "claimed": [
+    "n11"
+   ],
+   "stage": 1,
+   "cost": 18,
+   "hash": "3ea776e52e549740c2ea22093e81a9525ba64fd32c6b174014c47a23d69da71c"
+  },
+  "n12": {
+   "text": "6 October, 2022 Nate said he made a gift for Joanna as encouragement.",
+   "claimed": [
+    "n12"
+   ],
+   "stage": 1,
+   "cost": 19,
+   "hash": "7d22d3c1a6081a81ae3a44cfe8621b9f06c380d916780852cf9315da8150b53b"
+  },
+  "n13": {
+   "text": "6 October, 2022 Nate stated that Joanna's life path inspires him.",
+   "claimed": [
+    "n13"
+   ],
+   "stage": 1,
+   "cost": 18,
+   "hash": "b40abf43dde61a399872e022b67293ded2a2db68db9e505e1ebb149c720d8b3a"
+  },
+  "n14": {
+   "text": "6 October, 2022 Nate believes encouragement is key to his gaming success and shared it with Joanna.",
+   "claimed": [
+    "n14"
+   ],
+   "stage": 1,
+   "cost": 23,
+   "hash": "10b06298793d9607b5afd415ab2f155087c5c3cf4bcdff98841d689716fa8cca"
+  },
+  "n15": {
+   "text": "6 October, 2022 Joanna made a DIY bookmark for a member of her writing club.",
+   "claimed": [
+    "n15"
+   ],
+   "stage": 1,
+   "cost": 21,
+   "hash": "afb6856c18b2448e33bed07178e16acaaa0721a3047ba0c54d090629f6e55ff1"
+  },
+  "n16": {
+   "text": "6 October, 2022 Nate praised the bookmark and said the member will love it.",
+   "claimed": [
+    "n16"
+   ],
+   "stage": 1,
+   "cost": 20,
+   "hash": "0a5feed883ca98df1deafdd093dfbd32357537547ddfaa41db927c8e44c55c10"
+  },
+  "n17": {
+   "text": "6 October, 2022 Joanna enjoys DIY projects and shared this with Nate.",
+   "claimed": [
+    "n17"
+   ],
+   "stage": 1,
+   "cost": 18,
+   "hash": "030b78fbf48f3741ce6d8ff78f73e092478b7be1ec00049cab9bb98798809775"
+  },
+  "n18": {
+   "text": "6 October, 2022 Joanna said she will cherish the gift and encouragement from Nate.",
+   "claimed": [
+    "n18"
+   ],
+   "stage": 1,
+   "cost": 20,
+   "hash": "bab55bcb8fe6a1b7c7c6621dcac3d16502ca2e8d39ee951bef958b0f1e80e0f4"
+  },
+  "c1": {
+   "text": "6 October, 2022 Joanna tried her newest dairy-free recipe and it was a winner with her family, and asked Nate for movie recommendations.",
+   "claimed": [
+    "n1",
+    "n6"
+   ],
+   "stage": 1,
+   "cost": 31,
+   "hash": "083e342d7f477903d8d5af911b916da0b0ef966cf51e96906704840bec25ce7f",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "unknown",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "joanna",
+        "nate"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "tri",
+       "arguments": [
+        "newest",
+        "dairy",
+        "free",
+        "recip",
+        "winner",
+        "family",
+        "ask",
+        "movi",
+        "recommendation"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "joanna"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "tri",
+       "arguments": [
+        "newest",
+        "dairy",
+        "free",
+        "recip",
+        "winner",
+        "family"
+       ]
+      },
+      {
+       "names": [
+        "joanna",
+        "nate"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "ask",
+       "arguments": [
+        "movi",
+        "recommendation"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "match",
+       "conflicts": [],
+       "unknown": [],
+       "argument_recall": 1.0,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown"
+       ],
+       "argument_recall": 1.0,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "c2": {
+   "text": "6 October, 2022 Joanna finished her book after many late nights and edits, and expressed appreciation for Nate's support and encouragement.",
+   "claimed": [
+    "n9",
+    "n11"
+   ],
+   "stage": 1,
+   "cost": 29,
+   "hash": "8b55806a6a504fe13bded4bfac4f51d1483a3f281a3174298889e24a429aa64f",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "joanna",
+        "nate"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [
+        "after"
+       ],
+       "mode": [],
+       "negative": false,
+       "predicate": "finish",
+       "arguments": [
+        "book",
+        "many",
+        "late",
+        "night",
+        "edit",
+        "express",
+        "appreciation",
+        "support",
+        "encouragement"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "joanna"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [
+        "last",
+        "after"
+       ],
+       "mode": [],
+       "negative": false,
+       "predicate": "finish",
+       "arguments": [
+        "book",
+        "writ",
+        "week",
+        "many",
+        "late",
+        "night",
+        "edit"
+       ]
+      },
+      {
+       "names": [
+        "joanna",
+        "nate"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "express",
+       "arguments": [
+        "appreciation",
+        "support",
+        "encouragement"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "conflict",
+       "conflicts": [
+        "relative_time"
+       ],
+       "unknown": [
+        "arguments_missing"
+       ],
+       "argument_recall": 0.7142857142857143,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown"
+       ],
+       "argument_recall": 1.0,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "c3": {
+   "text": "6 October, 2022 Nate made a gift for Joanna as encouragement, stating that her life path inspires him.",
+   "claimed": [
+    "n12",
+    "n13"
+   ],
+   "stage": 1,
+   "cost": 25,
+   "hash": "cc28d74d84b755e6e2fec9a31f874b5bb2ff71fd22ca0690773b95bd702281c3",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "unknown",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "nate",
+        "joanna"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "made",
+       "arguments": [
+        "gift",
+        "encouragement",
+        "stat",
+        "life",
+        "path",
+        "inspir"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "nate",
+        "joanna"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "made",
+       "arguments": [
+        "gift",
+        "encouragement"
+       ]
+      },
+      {
+       "names": [
+        "nate",
+        "joanna"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "stat",
+       "arguments": [
+        "life",
+        "path",
+        "inspir"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "match",
+       "conflicts": [],
+       "unknown": [],
+       "argument_recall": 1.0,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown"
+       ],
+       "argument_recall": 1.0,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "c4": {
+   "text": "6 October, 2022 Joanna made a DIY bookmark for a member of her writing club, and enjoys DIY projects.",
+   "claimed": [
+    "n15",
+    "n17"
+   ],
+   "stage": 1,
+   "cost": 26,
+   "hash": "1cc69907c0cb8035fd81e3574d45f41f5c41b000f593c354995b9acc4d718b19",
+   "signature": {
+    "flat": false,
+    "structured": false,
+    "details": {
+     "status": "unknown",
+     "flat_recall": 0.8333333333333334,
+     "flat_missing": [
+      "nate"
+     ],
+     "candidate": [
+      {
+       "names": [
+        "joanna",
+        "diy",
+        "diy"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "made",
+       "arguments": [
+        "bookmark",
+        "member",
+        "writ",
+        "club",
+        "enjoy",
+        "project"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "joanna",
+        "diy"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "made",
+       "arguments": [
+        "bookmark",
+        "member",
+        "writ",
+        "club"
+       ]
+      },
+      {
+       "names": [
+        "joanna",
+        "diy",
+        "nate"
+       ],
+       "numbers": [
+        "6",
+        "2022"
+       ],
+       "calendar": [
+        "oct"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "enjoy",
+       "arguments": [
+        "project"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "match",
+       "conflicts": [],
+       "unknown": [],
+       "argument_recall": 1.0,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "object_or_role",
+        "relation_unknown"
+       ],
+       "argument_recall": 1.0,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  }
+ },
+ "signature_seconds": 0.0008018000007723458,
+ "provisional": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "h21": [
+    "h21"
+   ],
+   "h22": [
+    "h22"
+   ],
+   "h23": [
+    "h23"
+   ],
+   "h24": [
+    "h24"
+   ],
+   "h25": [
+    "h25"
+   ],
+   "h26": [
+    "h26"
+   ],
+   "h27": [
+    "h27"
+   ],
+   "h28": [
+    "h28"
+   ],
+   "h29": [
+    "h29"
+   ],
+   "h30": [
+    "h30"
+   ],
+   "h31": [
+    "h31"
+   ],
+   "h32": [
+    "h32"
+   ],
+   "h33": [
+    "h33"
+   ],
+   "h34": [
+    "h34"
+   ],
+   "h35": [
+    "h35"
+   ],
+   "h36": [
+    "h36"
+   ],
+   "h37": [
+    "h37"
+   ],
+   "h38": [
+    "h38"
+   ],
+   "h39": [
+    "h39"
+   ],
+   "h40": [
+    "h40"
+   ],
+   "h41": [
+    "h41"
+   ],
+   "h42": [
+    "h42"
+   ],
+   "h43": [
+    "h43"
+   ],
+   "h44": [
+    "h44"
+   ],
+   "h45": [
+    "h45"
+   ],
+   "h46": [
+    "h46"
+   ],
+   "h47": [
+    "h47"
+   ],
+   "h48": [
+    "h48"
+   ],
+   "h49": [
+    "h49"
+   ],
+   "h50": [
+    "h50"
+   ],
+   "h51": [
+    "h51"
+   ],
+   "h52": [
+    "h52"
+   ],
+   "h53": [
+    "h53"
+   ],
+   "h54": [
+    "h54"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "n17": [
+    "n17"
+   ],
+   "n18": [
+    "n18"
+   ],
+   "c1": [
+    "n1",
+    "n6"
+   ],
+   "c3": [
+    "n12",
+    "n13"
+   ],
+   "c4": [
+    "n15",
+    "n17"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "greedy",
+    "seconds": 0.0025794000011956086
+   },
+   {
+    "budget": 1000,
+    "status": "greedy",
+    "seconds": 0.002113300000928575
+   }
+  ],
+  "prices": null,
+  "mode": "JG",
+  "full_tokens": 1328,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "h18",
+   "h19",
+   "h20",
+   "h22",
+   "h23",
+   "h25",
+   "h26",
+   "h27",
+   "h28",
+   "h29",
+   "h30",
+   "h31",
+   "h33",
+   "h34",
+   "h35",
+   "h37",
+   "h38",
+   "h40",
+   "h41",
+   "h43",
+   "h44",
+   "h45",
+   "h46",
+   "h47",
+   "h48",
+   "h49",
+   "h50",
+   "h51",
+   "h52",
+   "h54",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n11",
+   "c3",
+   "c4"
+  ],
+  "omitted": [
+   "h21",
+   "h24",
+   "h32",
+   "h36",
+   "h39",
+   "h42",
+   "h53",
+   "n1",
+   "n10",
+   "n14",
+   "n16",
+   "n18",
+   "n2",
+   "n3",
+   "n8",
+   "n9"
+  ],
+  "tokens": 983,
+  "seconds": 0.013133500000549247
+ },
+ "audit_ids": [
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n11",
+  "c3",
+  "c4",
+  "n1",
+  "n10",
+  "n14",
+  "n16"
+ ],
+ "judgments": {
+  "n4": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n5": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n6": [
+   "Y",
+   "Y",
+   "N"
+  ],
+  "n7": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n11": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c3": [
+   "Y",
+   "YY",
+   "YY"
+  ],
+  "c4": [
+   "Y",
+   "YY",
+   "YY"
+  ],
+  "n1": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n10": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n14": [
+   "N",
+   "Y",
+   "N"
+  ],
+  "n16": [
+   "N",
+   "Y",
+   "N"
+  ]
+ },
+ "target_errors": [],
+ "final": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "h21": [
+    "h21"
+   ],
+   "h22": [
+    "h22"
+   ],
+   "h23": [
+    "h23"
+   ],
+   "h24": [
+    "h24"
+   ],
+   "h25": [
+    "h25"
+   ],
+   "h26": [
+    "h26"
+   ],
+   "h27": [
+    "h27"
+   ],
+   "h28": [
+    "h28"
+   ],
+   "h29": [
+    "h29"
+   ],
+   "h30": [
+    "h30"
+   ],
+   "h31": [
+    "h31"
+   ],
+   "h32": [
+    "h32"
+   ],
+   "h33": [
+    "h33"
+   ],
+   "h34": [
+    "h34"
+   ],
+   "h35": [
+    "h35"
+   ],
+   "h36": [
+    "h36"
+   ],
+   "h37": [
+    "h37"
+   ],
+   "h38": [
+    "h38"
+   ],
+   "h39": [
+    "h39"
+   ],
+   "h40": [
+    "h40"
+   ],
+   "h41": [
+    "h41"
+   ],
+   "h42": [
+    "h42"
+   ],
+   "h43": [
+    "h43"
+   ],
+   "h44": [
+    "h44"
+   ],
+   "h45": [
+    "h45"
+   ],
+   "h46": [
+    "h46"
+   ],
+   "h47": [
+    "h47"
+   ],
+   "h48": [
+    "h48"
+   ],
+   "h49": [
+    "h49"
+   ],
+   "h50": [
+    "h50"
+   ],
+   "h51": [
+    "h51"
+   ],
+   "h52": [
+    "h52"
+   ],
+   "h53": [
+    "h53"
+   ],
+   "h54": [
+    "h54"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "c3": [
+    "n12",
+    "n13"
+   ],
+   "c4": [
+    "n15",
+    "n17"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "greedy",
+    "seconds": 0.0022997000014584046
+   },
+   {
+    "budget": 1000,
+    "status": "greedy",
+    "seconds": 0.0024135999992722645
+   }
+  ],
+  "prices": null,
+  "mode": "JG",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "h18",
+   "h19",
+   "h20",
+   "h21",
+   "h22",
+   "h23",
+   "h24",
+   "h25",
+   "h26",
+   "h27",
+   "h28",
+   "h29",
+   "h30",
+   "h31",
+   "h32",
+   "h33",
+   "h34",
+   "h35",
+   "h37",
+   "h38",
+   "h40",
+   "h41",
+   "h43",
+   "h44",
+   "h45",
+   "h46",
+   "h47",
+   "h48",
+   "h49",
+   "h50",
+   "h51",
+   "h52",
+   "h54",
+   "n4",
+   "n11",
+   "c3",
+   "c4"
+  ],
+  "omitted": [
+   "h36",
+   "h39",
+   "h42",
+   "h53",
+   "n1",
+   "n10",
+   "n14",
+   "n16",
+   "n18",
+   "n2",
+   "n3",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9"
+  ],
+  "tokens": 992,
+  "seconds": 0.012248600000020815
+ },
+ "lossy": true,
+ "memory": "21 January, 2022 Nate greeted Joanna with a friendly hello.\n21 January, 2022 Joanna mentioned she has been working on a project.\n21 January, 2022 Nate won his first video game tournament last week.\n21 January, 2022 Joanna expressed surprise at Nate's win.\n21 January, 2022 Nate described the game as a team shooter.\n21 January, 2022 Joanna acknowledged Nate's achievement.\n21 January, 2022 Joanna noted she is not into games.\n21 January, 2022 Joanna asked Nate about his hobbies.\n21 January, 2022 Joanna noted shared interests with Nate.\n21 January, 2022 Nate asked for movie recommendations.\n21 January, 2022 Joanna recommended a romantic drama about memory and relationships.\n21 January, 2022 Nate expressed interest in watching the movie.\n21 January, 2022 Joanna mentioned she bought a physical copy of the movie.\n21 January, 2022 Nate said he will check out the movie.\n21 January, 2022 Joanna offered to hear Nate's opinion on the movie.\n23 January, 2022 Nate recommends having pets like turtles during stressful times.\n23 January, 2022 Nate describes some tournament participants as more competitive than others.\n23 January, 2022 Nate sticks with more chill people at the tournament.\n23 January, 2022 Nate asks about Joanna's pet allergies.\n23 January, 2022 Joanna finds other ways to be happy despite her allergies.\n23 January, 2022 Nate expresses appreciation for Joanna's writing and social activities.\n7 February, 2022 Nate appreciates Joanna's movie recommendations.\n7 February, 2022 Joanna ends the conversation by wishing Nate well.\n25 February, 2022 Joanna is keen to try Nate's dairy-free recipe.\n25 February, 2022 Joanna expresses appreciation for Nate's desserts.\n21 April, 2022 Joanna enjoys emotionally-driven films and dramas.\n12 May, 2022 Joanna believes she is now an expert hiker.\n12 May, 2022 Nate suggests writing a screenplay inspired by hiking.\n12 May, 2022 Nate notes that hiking inspires creative thoughts in Joanna.\n12 May, 2022 Joanna agrees to join Nate on a hike.\n12 May, 2022 Nate accepts the invitation to hike with Joanna.\n12 May, 2022 Joanna took photos during her hike at Whispering Falls.\n12 May, 2022 Nate proposes and agrees to go hiking with Joanna.\n25 May, 2022 Joanna finds connecting with pet owners uplifting and rewarding.\n3 June, 2022 Joanna appreciates Nate's kind words and encouragement.\n3 June, 2022 Joanna receives a generic rejection letter with no feedback.\n3 June, 2022 Joanna resolves not to let the rejection bring her down.\n3 June, 2022 Joanna reaffirms her support for Nate.\n3 June, 2022 Joanna finds the idea of custom decorations sweet and exciting.\n5 June, 2022 Nate expresses interest in creating his own cork board.\n24 June, 2022 Joanna submitted her recent screenplay to a film contest.\n24 June, 2022 Joanna's family enjoys new recipes made by her.\n22 August, 2022 Joanna expresses interest in reading the recommended fantasy series.\n22 August, 2022 Joanna values taking breaks for mental health and inspiration.\n5 September, 2022 Nate invites Joanna to join him in cooking or baking.\n5 September, 2022 Joanna asks Nate for more tips on dairy-free baking.\n5 September, 2022 Nate offers to help with any future baking questions.\n5 September, 2022 Joanna confirms she will see Nate soon.\n5 September, 2022 Nate signs off with well wishes.\n14 September, 2022 Joanna now uses an external drive for backups.\n6 October, 2022 Nate feels content and does not stress about his finances.\n6 October, 2022 Joanna expressed appreciation for Nate's support and encouragement.\n6 October, 2022 Nate made a gift for Joanna as encouragement, stating that her life path inspires him.\n6 October, 2022 Joanna made a DIY bookmark for a member of her writing club, and enjoys DIY projects.\n",
+ "tokens": 992,
+ "bytes": 3732,
+ "text_tokens": 992,
+ "records": 54,
+ "memory_hash": "2b0b020fc6b77bf4775ab35cae58760308d31408c08bf107535ce7a4d09e7eb6",
+ "seconds": 65.97893008799838,
+ "started": 1797127682.179741,
+ "ended": 1797127748.158799,
+ "conv": "conv-42"
+}

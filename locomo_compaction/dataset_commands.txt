@@ -1,0 +1,35 @@
+Executed from /home/seokjoo/locomo_compaction
+
+# Source identification and historical exposure, relevant read-only commands
+cat ../MEMORY_RESEARCH/.local/downloads.txt
+cat ../MEMORY_RESEARCH/.local/tools/locomo-evaluation.py
+cat ../MEMORY_RESEARCH/.local/tools/locomo-license | head -45
+cat ../MEMORY_RESEARCH/docs/revisions.json | head -25
+sha256sum ../MEMORY_RESEARCH/.local/tools/locomo-*
+git hash-object ../MEMORY_RESEARCH/.local/{tools/locomo-evaluation.py,sources/locomo/locomo10.json,tools/locomo-license}
+sha256sum ../MEMORY_RESEARCH/.local/development/locomo.jsonl ../MEMORY_RESEARCH_PHASE2/.local/development/locomo.jsonl ../smk/research/semantic-memory-knapsack/{dependency-retrieval/REGISTRATION.md,locomo-strong-agent-poc/conditioned-ingestion/PROTOCOL.md}
+# GitHub connector returned the same three blob hashes as local git hash-object
+# github_fetch_file(repository_full_name="snap-research/locomo",ref="3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376",path=p,start_line=1,end_line=1)
+# p in ["task_eval/evaluation.py", "data/locomo10.json", "LICENSE.txt"]
+
+# Superseded dry data inventory. Tokenizer was switched before the study began and the old report was retained.
+../MEMORY_RESEARCH/.venv/bin/python prepare.py | tee prepare.log
+mkdir -p superseded_preflight; mv data_manifest.json prepare.log superseded_preflight/; sed -i 's/qwen35.json/tokenizer.json/g;s/5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42/aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4/g' prepare.py
+
+# Authoritative preparation. This step is sufficient with current code and tokenizer.
+.venv/bin/python prepare.py | tee prepare.log
+
+# Initial 5 checks passed with a Python invalid escape warning in one test literal. Warning fixed and tests repeated.
+.venv/bin/python -m unittest -v test_data > data_tests.log 2>&1
+mv data_tests.log superseded_preflight/
+.venv/bin/python -m unittest -v test_data > data_tests.log 2>&1
+sha256sum prepare.py scorer.py qa.py test_data.py
+.venv/bin/python -c 'from qa import P6,digest;print(digest(P6))'
+.venv/bin/python -m unittest -v test_data test_qa_batch > data_batch_tests.log 2>&1
+sha256sum qa.py qa_batch.py qa_summary.py scorer.py prepare.py test_data.py test_qa_batch.py > qa_code.sha256
+
+# Secondary pilot QA eligibility preparation. No inference at this step.
+./run_local.sh early_eligibility.py | tee early_eligibility.log
+./run_local.sh -m py_compile early_qa.py early_eligibility.py
+./run_local.sh -c 'import early_qa,collections; print(collections.Counter(q["category"] for q in early_qa.load_panel().values()))'
+sha256sum early_qa.py early_eligibility.py offline/conv-41-s03-eligibility.json

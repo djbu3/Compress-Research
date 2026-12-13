@@ -1,0 +1,874 @@
+{
+ "src": "dev/conv-26/JS_B/003.json",
+ "calls": [
+  {
+   "kind": "V0",
+   "prompt_sha256": "5703040806c0dcd8cc89591bae4198aad3029f5b88efddc5cfe647f52343a42f",
+   "max_tokens": 384,
+   "in_tokens": 1834,
+   "out_tokens": 38,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"Y/YY/YN\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/N\",\"N/N/N\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1834,
+    "total_tokens": 1872,
+    "completion_tokens": 38,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 2.4934830969996256,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"9 June, 2023\\n19 Caroline| Looks like you had a great day! How was it? You all look so happy!\\n20 Melanie| It so fun! We played games, ate good food, and just hung out together. Family moments make life awesome.\"],[\"9 June, 2023 Melanie and her family have a strong bond, with time together being a source of joy and emotional fulfillment.\"],\"9 June, 2023 Melanie and her family have a strong bond, with time together being a source of joy and emotional fulfillment.\"],[[\"9 June, 2023\\n4 Melanie| Wow, Caroline, you're doing an awesome job of inspiring others with your journey. It's great to be part of it and see how you're positively affecting so many. Talking about inclusivity and acceptance is crucial, and you're so brave to speak up for the trans community. Keep up the great work!\\n5 Caroline| Thanks Mel! Your kind words mean a lot. Sharing our experiences isn't always easy, but I feel it's important to help promote understanding and acceptance. I've been blessed with loads of love and support throughout this journey, and I want to pass it on to others. By sharing our stories, we can build a strong, supportive community of hope.\",\"9 June, 2023\\n5 Caroline| Thanks Mel! Your kind words mean a lot. Sharing our experiences isn't always easy, but I feel it's important to help promote understanding and acceptance. I've been blessed with loads of love and support throughout this journey, and I want to pass it on to others. By sharing our stories, we can build a strong, supportive community of hope.\\n6 Melanie| Yeah, Caroline! It takes courage to talk about our own stories. But it's in these vulnerable moments that we bond and understand each other. We all have our different paths, but if we share them, we show people that they're not alone. Our stories can be so inspiring and encouraging to others who are facing the same challenges. Thank you for using your voice to create love, acceptance, and hope. You're doing amazing!\"],[\"9 June, 2023 Melanie affirmed that vulnerable storytelling fosters connection and mutual understanding among individuals.\",\"9 June, 2023 Caroline values her friends, family, and mentors as key sources of motivation and strength.\"],\"9 June, 2023 Melanie affirmed that vulnerable storytelling fosters connection, and Caroline values her friends, family, and mentors as key sources of motivation.\"],[[\"9 June, 2023\\n2 Melanie| Hey Caroline! Great to hear from you. Sounds like your event was amazing! I'm so proud of you for spreading awareness and getting others involved in the LGBTQ community. You've come a long way since your transition - keep on inspiring people with your strength and courage!\\n3 Caroline| Thanks, Mel! Your backing really means a lot. I felt super powerful giving my talk. I shared my own journey, the struggles I had and how much I've developed since coming out. It was wonderful to see how the audience related to what I said and how it inspired them to be better allies. Conversations about gender identity and inclusion are so necessary and I'm thankful for being able to give a voice to the trans community.\"],[\"9 June, 2023 Caroline shared her personal struggles and growth since coming out, emphasizing how her audience connected with her story.\"],\"9 June, 2023 Caroline shared her personal struggles and growth since coming out, emphasizing how her audience connected with her story.\"],[[\"9 June, 2023\\n1 Caroline| Hey Melanie! How's it going? I wanted to tell you about my school event last week. It was awesome! I talked about my transgender journey and encouraged students to get involved in the LGBTQ community. It was great to see their reactions. It made me reflect on how far I've come since I started transitioning three years ago.\\n2 Melanie| Hey Caroline! Great to hear from you. Sounds like your event was amazing! I'm so proud of you for spreading awareness and getting others involved in the LGBTQ community. You've come a long way since your transition - keep on inspiring people with your strength and courage!\"],[\"9 June, 2023 Melanie expressed pride in Caroline's talk and acknowledged her progress since transitioning three years ago.\"],\"9 June, 2023 Melanie expressed pride in Caroline's talk and acknowledged her progress since transitioning three years ago.\"],[[\"9 June, 2023\\n12 Melanie| Wow, that photo is great! How long have you had such a great support system?\\n13 Caroline| Yeah, I'm really lucky to have them. They've been there through everything, I've known these friends for 4 years, since I moved from my home country. Their love and help have been so important especially after that tough breakup. I'm super thankful. Who supports you, Mel?\"],[\"9 June, 2023 Caroline agrees that time spent with loved ones brings significant happiness and gratitude.\"],\"9 June, 2023 Caroline agrees that time spent with loved ones brings significant happiness and gratitude.\"],[[\"9 June, 2023\\n10 Melanie| Yes, Caroline! We can do it. Your courage is inspiring. I want to be couragous for my family- they motivate me and give me love. What motivates you?\\n11 Caroline| Thanks, Mel! My friends, family and mentors are my rocks – they motivate me and give me the strength to push on. Here's a pic from when we met up last week!\"],[\"9 June, 2023 Melanie described her wedding day as joyful, involving games, good food, and family time.\"],\"9 June, 2023 Melanie described her wedding day as joyful, involving games, good food, and family time.\"],[[\"9 June, 2023\\n7 Caroline| Your words mean a lot to me. I'm grateful for the chance to share my story and give others hope. We all have unique paths, and by working together we can build a more inclusive and understanding world. I'm going to keep using my voice to make a change and lift others up. And you're part of that!\\n8 Melanie| Thanks, Caroline, for letting me join your journey. I'm so proud to be part of the difference you're making. Let's keep motivating and helping each other out as we journey through life. We can make a real impact together!\"],[\"9 June, 2023 Caroline attributes her resilience after a breakup to the support of her friends.\"],\"9 June, 2023 Caroline attributes her resilience after a breakup to the support of her friends.\"],[[\"9 June, 2023\\n18 Melanie| Thanks, Caroline! Appreciate your kind words. Looking forward to more happy years. Our family and moments make it all worth it.\\n19 Caroline| Looks like you had a great day! How was it? You all look so happy!\"],[\"9 June, 2023 Caroline values family as 'everything' and sees shared moments as foundational to her happiness.\"],\"9 June, 2023 Caroline values family as 'everything' and sees shared moments as foundational to her happiness.\"]]"
+  },
+  {
+   "kind": "V0",
+   "prompt_sha256": "a9adcab4d5783feabcc310f7664322dbef9e284e6194f2fce76c4355b0aebec1",
+   "max_tokens": 384,
+   "in_tokens": 1822,
+   "out_tokens": 39,
+   "error": null,
+   "text": "[\"Y/YY/YY\",\"Y/Y/Y\",\"Y/YY/YN\",\"Y/Y/Y\",\"N/N/N\",\"N/N/N\",\"N/N/N\",\"Y/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1822,
+    "total_tokens": 1861,
+    "completion_tokens": 39,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 2.95668049500091,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"9 June, 2023\\n8 Melanie| Thanks, Caroline, for letting me join your journey. I'm so proud to be part of the difference you're making. Let's keep motivating and helping each other out as we journey through life. We can make a real impact together!\\n9 Caroline| Yeah Mel, let's spread love and understanding! Thanks for the support and encouragement. We can tackle life's challenges together! We got this!\",\"9 June, 2023\\n9 Caroline| Yeah Mel, let's spread love and understanding! Thanks for the support and encouragement. We can tackle life's challenges together! We got this!\\n10 Melanie| Yes, Caroline! We can do it. Your courage is inspiring. I want to be couragous for my family- they motivate me and give me love. What motivates you?\"],[\"9 June, 2023 Melanie is motivated by her husband and children.\",\"9 June, 2023 Melanie has been married for five years.\"],\"9 June, 2023 Melanie is motivated by her husband and children, who have been part of her life for five years.\"],[[\"9 June, 2023\\n4 Melanie| Wow, Caroline, you're doing an awesome job of inspiring others with your journey. It's great to be part of it and see how you're positively affecting so many. Talking about inclusivity and acceptance is crucial, and you're so brave to speak up for the trans community. Keep up the great work!\\n5 Caroline| Thanks Mel! Your kind words mean a lot. Sharing our experiences isn't always easy, but I feel it's important to help promote understanding and acceptance. I've been blessed with loads of love and support throughout this journey, and I want to pass it on to others. By sharing our stories, we can build a strong, supportive community of hope.\"],[\"9 June, 2023 Melanie affirmed that vulnerable storytelling fosters connection and mutual understanding among individuals.\"],\"9 June, 2023 Melanie affirmed that vulnerable storytelling fosters connection and mutual understanding among individuals.\"],[[\"9 June, 2023\\n1 Caroline| Hey Melanie! How's it going? I wanted to tell you about my school event last week. It was awesome! I talked about my transgender journey and encouraged students to get involved in the LGBTQ community. It was great to see their reactions. It made me reflect on how far I've come since I started transitioning three years ago.\",\"9 June, 2023\\n1 Caroline| Hey Melanie! How's it going? I wanted to tell you about my school event last week. It was awesome! I talked about my transgender journey and encouraged students to get involved in the LGBTQ community. It was great to see their reactions. It made me reflect on how far I've come since I started transitioning three years ago.\\n2 Melanie| Hey Caroline! Great to hear from you. Sounds like your event was amazing! I'm so proud of you for spreading awareness and getting others involved in the LGBTQ community. You've come a long way since your transition - keep on inspiring people with your strength and courage!\"],[\"9 June, 2023 Caroline gave a talk about her transgender journey at a school event last week.\",\"9 June, 2023 Melanie expressed pride in Caroline's talk and acknowledged her progress since transitioning three years ago.\"],\"9 June, 2023 Caroline gave a talk about her transgender journey at a school event last week, and Melanie expressed pride in her progress since transitioning three years ago.\"],[[\"9 June, 2023\\n6 Melanie| Yeah, Caroline! It takes courage to talk about our own stories. But it's in these vulnerable moments that we bond and understand each other. We all have our different paths, but if we share them, we show people that they're not alone. Our stories can be so inspiring and encouraging to others who are facing the same challenges. Thank you for using your voice to create love, acceptance, and hope. You're doing amazing!\\n7 Caroline| Your words mean a lot to me. I'm grateful for the chance to share my story and give others hope. We all have unique paths, and by working together we can build a more inclusive and understanding world. I'm going to keep using my voice to make a change and lift others up. And you're part of that!\"],[\"9 June, 2023 Caroline has known her current support network for four years, since moving from her home country.\"],\"9 June, 2023 Caroline has known her current support network for four years, since moving from her home country.\"],[[\"9 June, 2023\\n15 Caroline| Wow, what an amazing family pic! How long have you been married?\\n16 Melanie| 5 years already! Time flies- feels like just yesterday I put this dress on! Thanks, Caroline!\"],[\"9 June, 2023 Melanie sees Caroline's adoption journey as meaningful and positive.\"],\"9 June, 2023 Melanie sees Caroline's adoption journey as meaningful and positive.\"],[[\"9 June, 2023\\n1 Caroline| Hey Melanie! How's it going? I wanted to tell you about my school event last week. It was awesome! I talked about my transgender journey and encouraged students to get involved in the LGBTQ community. It was great to see their reactions. It made me reflect on how far I've come since I started transitioning three years ago.\"],[\"9 June, 2023 Caroline gave a talk about her transgender journey at a school event last week.\"],\"9 June, 2023 Caroline gave a talk about her transgender journey at a school event last week.\"],[[\"9 June, 2023\\n14 Melanie| I'm lucky to have my husband and kids; they keep me motivated.\\n15 Caroline| Wow, what an amazing family pic! How long have you been married?\"],[\"9 June, 2023 Caroline intends to continue using her voice to promote inclusion, acceptance, and hope in the community.\"],\"9 June, 2023 Caroline intends to continue using her voice to promote inclusion, acceptance, and hope in the community.\"],[[\"9 June, 2023\\n3 Caroline| Thanks, Mel! Your backing really means a lot. I felt super powerful giving my talk. I shared my own journey, the struggles I had and how much I've developed since coming out. It was wonderful to see how the audience related to what I said and how it inspired them to be better allies. Conversations about gender identity and inclusion are so necessary and I'm thankful for being able to give a voice to the trans community.\\n4 Melanie| Wow, Caroline, you're doing an awesome job of inspiring others with your journey. It's great to be part of it and see how you're positively affecting so many. Talking about inclusivity and acceptance is crucial, and you're so brave to speak up for the trans community. Keep up the great work!\"],[\"9 June, 2023 Caroline believes sharing stories promotes understanding and acceptance within the LGBTQ community.\"],\"9 June, 2023 Caroline believes sharing stories promotes understanding and acceptance within the LGBTQ community.\"]]"
+  },
+  {
+   "kind": "V0",
+   "prompt_sha256": "0dc450a9609d321c76154c469a2a6c91ad88bc5622189a5a439599f2fa68168f",
+   "max_tokens": 384,
+   "in_tokens": 1700,
+   "out_tokens": 38,
+   "error": null,
+   "text": "[\"N/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/YY/YN\",\"Y/Y/Y\",\"Y/Y/Y\",\"N/Y/Y\",\"N/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 1700,
+    "total_tokens": 1738,
+    "completion_tokens": 38,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 1.9634619950011256,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"9 June, 2023\\n8 Melanie| Thanks, Caroline, for letting me join your journey. I'm so proud to be part of the difference you're making. Let's keep motivating and helping each other out as we journey through life. We can make a real impact together!\\n9 Caroline| Yeah Mel, let's spread love and understanding! Thanks for the support and encouragement. We can tackle life's challenges together! We got this!\"],[\"9 June, 2023 Melanie is motivated by her husband and children.\"],\"9 June, 2023 Melanie is motivated by her husband and children.\"],[[\"9 June, 2023\\n17 Caroline| Congrats, Melanie! You both looked so great on your wedding day! Wishing you many happy years together!\\n18 Melanie| Thanks, Caroline! Appreciate your kind words. Looking forward to more happy years. Our family and moments make it all worth it.\"],[\"9 June, 2023 Melanie expressed that family moments make life awesome and are central to her well-being.\"],\"9 June, 2023 Melanie expressed that family moments make life awesome and are central to her well-being.\"],[[\"9 June, 2023\\n5 Caroline| Thanks Mel! Your kind words mean a lot. Sharing our experiences isn't always easy, but I feel it's important to help promote understanding and acceptance. I've been blessed with loads of love and support throughout this journey, and I want to pass it on to others. By sharing our stories, we can build a strong, supportive community of hope.\\n6 Melanie| Yeah, Caroline! It takes courage to talk about our own stories. But it's in these vulnerable moments that we bond and understand each other. We all have our different paths, but if we share them, we show people that they're not alone. Our stories can be so inspiring and encouraging to others who are facing the same challenges. Thank you for using your voice to create love, acceptance, and hope. You're doing amazing!\"],[\"9 June, 2023 Caroline values her friends, family, and mentors as key sources of motivation and strength.\"],\"9 June, 2023 Caroline values her friends, family, and mentors as key sources of motivation and strength.\"],[[\"9 June, 2023\\n2 Melanie| Hey Caroline! Great to hear from you. Sounds like your event was amazing! I'm so proud of you for spreading awareness and getting others involved in the LGBTQ community. You've come a long way since your transition - keep on inspiring people with your strength and courage!\\n3 Caroline| Thanks, Mel! Your backing really means a lot. I felt super powerful giving my talk. I shared my own journey, the struggles I had and how much I've developed since coming out. It was wonderful to see how the audience related to what I said and how it inspired them to be better allies. Conversations about gender identity and inclusion are so necessary and I'm thankful for being able to give a voice to the trans community.\",\"9 June, 2023\\n3 Caroline| Thanks, Mel! Your backing really means a lot. I felt super powerful giving my talk. I shared my own journey, the struggles I had and how much I've developed since coming out. It was wonderful to see how the audience related to what I said and how it inspired them to be better allies. Conversations about gender identity and inclusion are so necessary and I'm thankful for being able to give a voice to the trans community.\\n4 Melanie| Wow, Caroline, you're doing an awesome job of inspiring others with your journey. It's great to be part of it and see how you're positively affecting so many. Talking about inclusivity and acceptance is crucial, and you're so brave to speak up for the trans community. Keep up the great work!\"],[\"9 June, 2023 Caroline shared her personal struggles and growth since coming out, emphasizing how her audience connected with her story.\",\"9 June, 2023 Caroline believes sharing stories promotes understanding and acceptance within the LGBTQ community.\"],\"9 June, 2023 Caroline shared her personal struggles and growth since coming out, emphasizing that storytelling promotes understanding and acceptance in the LGBTQ community.\"],[[\"9 June, 2023\\n11 Caroline| Thanks, Mel! My friends, family and mentors are my rocks – they motivate me and give me the strength to push on. Here's a pic from when we met up last week!\\n12 Melanie| Wow, that photo is great! How long have you had such a great support system?\"],[\"9 June, 2023 Melanie cherishes family moments as essential to her happiness and sense of being alive.\"],\"9 June, 2023 Melanie cherishes family moments as essential to her happiness and sense of being alive.\"],[[\"9 June, 2023\\n9 Caroline| Yeah Mel, let's spread love and understanding! Thanks for the support and encouragement. We can tackle life's challenges together! We got this!\\n10 Melanie| Yes, Caroline! We can do it. Your courage is inspiring. I want to be couragous for my family- they motivate me and give me love. What motivates you?\"],[\"9 June, 2023 Melanie has been married for five years.\"],\"9 June, 2023 Melanie has been married for five years.\"],[[\"9 June, 2023\\n13 Caroline| Yeah, I'm really lucky to have them. They've been there through everything, I've known these friends for 4 years, since I moved from my home country. Their love and help have been so important especially after that tough breakup. I'm super thankful. Who supports you, Mel?\\n14 Melanie| I'm lucky to have my husband and kids; they keep me motivated.\"],[\"9 June, 2023 Caroline and Melanie both express mutual admiration and support for each other's journeys.\"],\"9 June, 2023 Caroline and Melanie both express mutual admiration and support for each other's journeys.\"],[[\"9 June, 2023\\n16 Melanie| 5 years already! Time flies- feels like just yesterday I put this dress on! Thanks, Caroline!\\n17 Caroline| Congrats, Melanie! You both looked so great on your wedding day! Wishing you many happy years together!\"],[\"9 June, 2023 Caroline believes she can provide a safe and loving home for children as a single parent.\"],\"9 June, 2023 Caroline believes she can provide a safe and loving home for children as a single parent.\"]]"
+  }
+ ],
+ "errors": [],
+ "reference": {
+  "n20": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c3": [
+   "Y",
+   "YY",
+   "YN"
+  ],
+  "n3": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n2": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n13": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n11": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n8": [
+   "Y",
+   "Y",
+   "N"
+  ],
+  "n19": [
+   "N",
+   "N",
+   "N"
+  ],
+  "c4": [
+   "Y",
+   "YY",
+   "YY"
+  ],
+  "n5": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c1": [
+   "Y",
+   "YY",
+   "YN"
+  ],
+  "n7": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n16": [
+   "N",
+   "N",
+   "N"
+  ],
+  "n1": [
+   "N",
+   "N",
+   "N"
+  ],
+  "n15": [
+   "N",
+   "N",
+   "N"
+  ],
+  "n4": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n9": [
+   "N",
+   "Y",
+   "Y"
+  ],
+  "n18": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n6": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c2": [
+   "Y",
+   "YY",
+   "YN"
+  ],
+  "n12": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n10": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n14": [
+   "N",
+   "Y",
+   "Y"
+  ],
+  "n17": [
+   "N",
+   "Y",
+   "Y"
+  ]
+ },
+ "reference_seconds": 7.413625587001661,
+ "V3": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "n17": [
+    "n17"
+   ],
+   "n18": [
+    "n18"
+   ],
+   "n19": [
+    "n19"
+   ],
+   "n20": [
+    "n20"
+   ],
+   "c4": [
+    "n9"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.004763400000229012
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -27430.0,
+    "bound": -27430.0,
+    "gap": 0.0,
+    "seconds": 0.0021409999990282813
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "n1",
+   "n2",
+   "n3",
+   "n5",
+   "n6",
+   "n9",
+   "n16",
+   "n17",
+   "n18",
+   "n19",
+   "n20"
+  ],
+  "omitted": [
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "n15",
+   "n4",
+   "n7",
+   "n8"
+  ],
+  "tokens": 598,
+  "seconds": 0.010206400000242866
+ },
+ "V0": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n18": [
+    "n18"
+   ],
+   "n20": [
+    "n20"
+   ],
+   "c1": [
+    "n1"
+   ],
+   "c2": [
+    "n3"
+   ],
+   "c3": [
+    "n5"
+   ],
+   "c4": [
+    "n9",
+    "n10"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.0013646999996126397
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -30359.0,
+    "bound": -30359.0,
+    "gap": 0.0,
+    "seconds": 0.002399400000285823
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n11",
+   "n12",
+   "n13",
+   "n18",
+   "n20",
+   "c1",
+   "c4"
+  ],
+  "omitted": [
+   "n14",
+   "n15",
+   "n16",
+   "n17",
+   "n19",
+   "n8"
+  ],
+  "tokens": 672,
+  "seconds": 0.007834000000002561
+ },
+ "signature_seconds": 0.0026031000015791506,
+ "V1": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "n17": [
+    "n17"
+   ],
+   "n18": [
+    "n18"
+   ],
+   "n19": [
+    "n19"
+   ],
+   "n20": [
+    "n20"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ],
+   "c2": [
+    "n3",
+    "n4"
+   ],
+   "c3": [
+    "n5",
+    "n6"
+   ],
+   "c4": [
+    "n9",
+    "n10"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": 756.0,
+    "bound": 756.0,
+    "gap": 0.0,
+    "seconds": 0.008762200001001474
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": 756,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "n7",
+   "n8",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "n15",
+   "n16",
+   "n17",
+   "n18",
+   "n19",
+   "n20",
+   "c1",
+   "c2",
+   "c3",
+   "c4"
+  ],
+  "omitted": [],
+  "tokens": 756,
+  "seconds": 0.012867100000221399
+ },
+ "V2": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "n17": [
+    "n17"
+   ],
+   "n18": [
+    "n18"
+   ],
+   "n19": [
+    "n19"
+   ],
+   "n20": [
+    "n20"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "code": 2,
+    "objective": null,
+    "bound": null,
+    "gap": null,
+    "seconds": 0.0012740999991365243
+   },
+   {
+    "budget": 1000,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "code": 0,
+    "objective": -35254.0,
+    "bound": -35254.0,
+    "gap": 0.0,
+    "seconds": 0.0017516999996587401
+   }
+  ],
+  "prices": null,
+  "mode": "MIP",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h17",
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n15",
+   "n16",
+   "n17",
+   "n18",
+   "n19",
+   "n20"
+  ],
+  "omitted": [
+   "n14"
+  ],
+  "tokens": 782,
+  "seconds": 0.007467399998859037
+ }
+}

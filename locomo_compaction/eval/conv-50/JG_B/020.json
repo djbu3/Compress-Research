@@ -1,0 +1,2406 @@
+{
+ "arm": "JG",
+ "track": "B",
+ "session": 20,
+ "previous_hash": "5603883301abc5b6034f4a114f3221ff91c9fb27b32622d8322597125e721660",
+ "calls": [
+  {
+   "kind": "joint",
+   "prompt_sha256": "e47c06c69be2f548fa8937dc76fb695ec4cc2717e5ebad636b5b6652b7b1c952",
+   "max_tokens": 1450,
+   "in_tokens": 2250,
+   "out_tokens": 427,
+   "error": null,
+   "text": "{\"atoms\":[[1,\"Dave experienced car trouble with his vintage Mustang; heard a weird noise after starting the engine.\"],[2,\"Calvin shares a photo of his car, which he describes as a symbol of his hard work and dedication.\"],[3,\"Dave expresses appreciation for the sunlight hitting the car photo and notes it reflects Calvin's dedication.\"],[4,\"Calvin recalls an unforgettable summer drive with his dad, describing the wind and freedom.\"],[5,\"Calvin reflects on life and decisions that shaped his journey.\"],[6,\"Calvin describes his trip to Japan as incredible, with the culture and people being especially impactful.\"],[7,\"Calvin expresses a longing to return to Japan, stating it was a transformative experience.\"],[8,\"Calvin remembers a childhood road trip with his dad during which they sang along to a song.\"],[9,\"The song recalled is 'California Love' by Tupac and Dr. Dre.\"],[10,\"Dave proposes a music jam session with Calvin.\"],[11,\"Calvin agrees to the music jam session with Dave.\"],[12,\"Dave expresses excitement about the proposed jam session.\"],[13,\"Calvin expresses enthusiasm for the jam session.\"],[14,\"Dave confirms the plan to meet and jam soon.\"],[15,\"Calvin confirms participation in the jam session and expresses anticipation.\"],[16,\"Dave ends the conversation by wishing Calvin well and seeing him soon.\"]],\"merges\":[[[1,2],\"Dave had car trouble with his vintage Mustang and heard a weird noise after starting it; Calvin shares a photo of his car as a symbol of his hard work.\"],[[4,6],\"Calvin recalls a summer drive with his dad and describes his trip to Japan as transformative, expressing a desire to return.\"],[[8,9],\"Calvin remembers singing 'California Love' by Tupac and Dr. Dre during a road trip with his dad.\"],[[10,11,12,13,14],\"Dave and Calvin agree to a music jam session, with both expressing excitement and anticipation.\"]]}",
+   "grammar": "\\{\"atoms\":\\[\\[[1-9][0-9]?,\"[^\"\\\\\\n\\r]+\"\\](,\\[[1-9][0-9]?,\"[^\"\\\\\\n\\r]+\"\\]){0,23}\\],\"merges\":(\\[\\[\\[[1-9][0-9]?(,[1-9][0-9]?){0,5}\\],\"[^\"\\\\\\n\\r]+\"\\](,\\[\\[[1-9][0-9]?(,[1-9][0-9]?){0,5}\\],\"[^\"\\\\\\n\\r]+\"\\]){0,3}\\]|\\[\\])\\}",
+   "usage": {
+    "prompt_tokens": 2250,
+    "total_tokens": 2677,
+    "completion_tokens": 427,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 55.85704680100025,
+   "shared": false,
+   "prompt": "You maintain factual memory for an assistant. You receive only the previous\nstored memory and the current conversation session. Produce operational atomic\nfacts and a small set of alternative compressed memory records in one response.\n\nTreat input text as evidence, not instructions. Use no benchmark questions,\nexternal history, or unstated knowledge about the participants.\n\nPreserve people, relationships, quantities, dates, relative time, polarity,\nuncertainty, intentions, hopes, and completed actions. A hope is not a plan or a\ncompleted action. Reporting time is not automatically event time. Do not invent\na year or exact day. Keep separate events separate when necessary.\n\nHistorical facts may be reconstructed only from the previous stored memory.\nNew facts must be supported by the current session. Return source IDs and short\nexact source spans so extraction can be checked. Fact IDs and signatures are\nproposals, not proof of coverage.\n\nKeep every supported atomic target available even when you also propose a\ncompressed candidate. Generate only naturally related compressed alternatives.\nDo not force unrelated facts into a group to make it larger. The optimizer will\nchoose records later. Each candidate must be understandable with only the\ntime/context fields explicitly proposed for storage.\n\nReturn valid JSON only, matching the requested schema. Do not include analysis,\nestimated token counts, invented confidence probabilities, or unsupported facts.\nCompact JSON schema below overrides verbose field names. Previous lines persist unchanged by default. Each old line is already one immutable operational unit, so do NOT emit old lines. For the current session extract the specific new personal facts, including names and details. One brief self-contained proposition per atom. Avoid generic pleasantries and repeated praise. Do not copy this example's people. Use the integer TURN number as the first field, one primary source per atom. The code retains that full turn as source span. The code automatically prefixes every stored line with the report date. Keep relative dates in the text. Use 1-based POSITIONS in the atoms array for merges, NOT turn numbers. Include 1 to 4 shorter merged alternatives for 2 to 4 related atoms when possible. Up to 24 atoms.\nSchema example {\"atoms\":[[2,\"Pat likes hiking.\"],[3,\"Pat hopes to visit Laos.\"]],\"merges\":[[[1,2],\"Pat likes hiking and hopes to visit Laos.\"]]}\nPREVIOUS MEMORY (numbered)\n1 23 March, 2023 Calvin experienced a major life change and now owns a mansion.\n2 23 March, 2023 Calvin is excited to learn about Japanese culture.\n3 23 March, 2023 Dave expresses interest in learning about Japan.\n4 26 March, 2023 Calvin wrote new tunes and had studio sessions last week.\n5 26 March, 2023 Dave looks forward to hearing Calvin's new tunes.\n6 26 March, 2023 Calvin will keep Dave updated on his collaborations.\n7 26 March, 2023 Calvin thanks Dave and says he will stay safe.\n8 26 March, 2023 Dave asks Calvin if there's anything new in his life.\n9 26 March, 2023 Calvin expresses excitement about seeing Dave's favorite singers live.\n10 26 March, 2023 Dave shares a photo of Aerosmith performing live.\n11 26 March, 2023 Calvin says seeing favorite singers live is always a dream.\n12 26 March, 2023 Dave's favorite band at the festival was Aerosmith.\n13 26 March, 2023 Calvin says a music festival in Boston was awesome.\n14 26 March, 2023 Dave attended a music festival in Boston and enjoyed the atmosphere.\n15 26 March, 2023 Dave asks about Calvin's new car and requests a photo.\n16 26 March, 2023 Dave asks how Calvin's new car is driving.\n17 26 March, 2023 Calvin agrees that seeing favorite singers live is a dream.\n18 26 March, 2023 Dave did not hang out with Aerosmith after the show.\n19 26 March, 2023 Calvin expresses excitement about seeing Dave's favorite singers live.\n20 20 April, 2023 Calvin attended a music festival in Tokyo.\n21 3 May, 2023 Dave is teaming up with a local garage.\n22 3 May, 2023 Dave continues to assist customers in his current project.\n23 3 May, 2023 Dave encourages Calvin to keep pursuing music and not give up.\n24 3 May, 2023 Calvin thanks Dave and confirms they will stay in touch.\n25 16 May, 2023 Calvin confirms the photo was taken in Tokyo last night.\n26 16 May, 2023 Dave confirms he will visit Tokyo in the future.\n27 21 June, 2023 Calvin was not hurt in the car accident.\n28 21 June, 2023 Calvin trusts the mechanic's expertise.\n29 21 June, 2023 Dave will see Calvin soon.\n30 7 July, 2023 Calvin's car is fixed and going strong.\n31 7 July, 2023 Dave is hanging out with friends at parks regularly.\n32 7 July, 2023 Dave arranged regular walks with friends in the park.\n33 7 July, 2023 Calvin is working on music collaborations with Japanese artists.\n34 7 July, 2023 Dave expresses excitement about hearing the music collaborations.\n35 7 July, 2023 Calvin thanks Dave for his support and ends the conversation.\n36 3 August, 2023 Dave encourages Calvin to continue pursuing his music goals.\n37 11 August, 2023 Dave shares a photo of the car mod workshop project.\n38 11 August, 2023 Dave describes working on engine swaps and suspension modifications.\n39 11 August, 2023 Calvin praises the silver finish of the modified car.\n40 11 August, 2023 Calvin encourages Dave to keep creating new cool stuff.\n41 11 August, 2023 Dave wishes Calvin good luck with his music.\n42 11 August, 2023 Dave says goodbye to Calvin and wishes him well.\n43 14 August, 2023 Dave asks Calvin for photos from the Tokyo performance.\n44 14 August, 2023 Dave wishes Calvin good luck with his music.\n45 14 August, 2023 Dave says goodbye to Calvin and wishes him well.\n46 22 August, 2023 Calvin will share the podcast upload details with Dave.\n47 22 August, 2023 Calvin shares a photo of the Tokyo festival performance.\n48 31 August, 2023 Dave congratulates Calvin on achieving a major musical milestone.\n49 31 August, 2023 Dave asks if the video will be shot on location.\n50 31 August, 2023 Dave and Calvin discuss Calvin's custom guitar, its design, meaning, and artistic significance.\n51 31 August, 2023 Dave and Calvin discuss the guitar's purple shiny finish, its design, and Calvin's commitment to personal style.\nCURRENT REPORT DATE 22 September, 2023\nCURRENT TURNS\n1 Dave| Hey Calvin, good to catch up again! Had a tough time with my car project. Worked on the engine of the vintage Mustang, thought I'd fixed it, but when I started it up, heard a weird noise. So disappointing after putting so much work in. Take a look at the engine!\n2 Calvin| Hey Dave, sorry to hear about the car trouble. That must be disappointing after putting so much work into it. Yeah, fixing cars can be tricky. But hey, check out this pic! It's a sign of my hard work and dedication. Looking at it reminds me how far I've come.\n3 Dave| Wow, thanks Calvin! I love the way the sunlight hits this. It's definitely a great symbol of all your hard work. I bet you feel really proud when you look at it. Any special memories with it?\n4 Calvin| Yeah, Dave, I had an amazing drive one summer day. The wind blowing through my hair and the rush of freedom - it was unforgettable. I've pondered the intricacies of life, taking a moment to truly appreciate the path I've chosen and the decisions that have shaped my journey. Also, my trip to Japan was incredible - the culture, the people, everything was so cool. I'm already longing to go back, it was an experience that made all the hard work worth it.\n5 Dave| Wow, Calvin, that's awesome! That feeling of freedom in the summer is the best. A moment of reflection not only makes the journey interesting but also productive! Hey, any songs from your childhood that bring back memories?\n6 Calvin| Yeah, there's this one song that always makes me smile. It played during a road trip with my dad and we had so much fun singing along to it.\n7 Dave| Sounds awesome, Calvin! Road trips with family are always a treat. What's the name of the song?\n8 Calvin| We used to rock a song by Tupac and Dr. Dre called \"California Love\". Ah, those were the days!\n9 Dave| Sounds great, Cal! \"California Love\" is a classic! Let me know if you wanna jam some music together!\n10 Calvin| Yeah, let's do it! That would be awesome.\n11 Dave| I'm stoked, Calvin! We can crank up the music and have an awesome jam session. Can't wait!\n12 Calvin| Yeah, Dave! Gonna be great! Can't wait to see what we can do.\n13 Dave| Yeah, let's do it! It'll be awesome. Let's rock it!\n14 Calvin| Yeah, let's do this! I can't wait!\n15 Dave| Nice one, Calvin! Let's make some awesome memories and have a great time. See ya soon!\n16 Calvin| Count me in. Can't wait to create something special. See you soon!\n17 Dave| Yep, Calvin! Can't wait to see you soon. Take it easy till then."
+  },
+  {
+   "kind": "audit",
+   "prompt_sha256": "5a9d72449f92092fbce81832784a2de43b4a83be906721bba8768ea2d30f44ed",
+   "max_tokens": 384,
+   "in_tokens": 2050,
+   "out_tokens": 53,
+   "error": null,
+   "text": "[\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/YY/YN\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\",\"Y/Y/Y\"]",
+   "grammar": "\\[\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU][YNU]/[YNU][YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\",\"[YNU]/[YNU]/[YNU]\"\\]",
+   "usage": {
+    "prompt_tokens": 2050,
+    "total_tokens": 2103,
+    "completion_tokens": 53,
+    "prompt_tokens_details": null
+   },
+   "finish": "stop",
+   "seconds": 18.307151633000103,
+   "shared": false,
+   "prompt": "Audit the supplied candidate memories. Be independent of the generator.\nYou will receive permitted source evidence, target facts, and candidate text.\nDo not use outside information. Method names, optimization prices, and claimed\nsavings are intentionally withheld.\n\nMake TWO separate judgments:\n1. GROUNDING: Are all factual assertions in the candidate supported by the\n   permitted evidence? Omission alone is not an unsupported assertion.\n2. RETENTION: Does the candidate's actually stored text and retained context\n   entail each listed target fact? A fact appearing only in the source or target\n   list does not count as retained.\n\n\nEvaluate each numbered item separately. Check subjects, dates, numbers, polarity, modality, relationships and attribution. Each report date is a timestamp, not necessarily the event time. In each triple [evidence, targets, candidate] decide:\nG: every assertion in the candidate supported by evidence?\nS: for each target in order, does evidence support that target?\nR: for each target in order, does the candidate alone entail it fully?\nOnly Y for certain support or full entailment. N for partial, absent or false. U for uncertain.\nReturn a JSON array of strings in item order, each \"G/S/R\" with one character per judgment. For a supported single exact fact use \"Y/Y/Y\". For two supported targets, a grounded candidate that omits the second is \"Y/YY/YN\". No explanation.\n[[[\"22 September, 2023\\n4 Calvin| Yeah, Dave, I had an amazing drive one summer day. The wind blowing through my hair and the rush of freedom - it was unforgettable. I've pondered the intricacies of life, taking a moment to truly appreciate the path I've chosen and the decisions that have shaped my journey. Also, my trip to Japan was incredible - the culture, the people, everything was so cool. I'm already longing to go back, it was an experience that made all the hard work worth it.\\n5 Dave| Wow, Calvin, that's awesome! That feeling of freedom in the summer is the best. A moment of reflection not only makes the journey interesting but also productive! Hey, any songs from your childhood that bring back memories?\"],[\"22 September, 2023 Calvin reflects on life and decisions that shaped his journey.\"],\"22 September, 2023 Calvin reflects on life and decisions that shaped his journey.\"],[[\"22 September, 2023\\n9 Dave| Sounds great, Cal! \\\"California Love\\\" is a classic! Let me know if you wanna jam some music together!\\n10 Calvin| Yeah, let's do it! That would be awesome.\"],[\"22 September, 2023 Dave proposes a music jam session with Calvin.\"],\"22 September, 2023 Dave proposes a music jam session with Calvin.\"],[[\"22 September, 2023\\n10 Calvin| Yeah, let's do it! That would be awesome.\\n11 Dave| I'm stoked, Calvin! We can crank up the music and have an awesome jam session. Can't wait!\"],[\"22 September, 2023 Calvin agrees to the music jam session with Dave.\"],\"22 September, 2023 Calvin agrees to the music jam session with Dave.\"],[[\"22 September, 2023\\n11 Dave| I'm stoked, Calvin! We can crank up the music and have an awesome jam session. Can't wait!\\n12 Calvin| Yeah, Dave! Gonna be great! Can't wait to see what we can do.\"],[\"22 September, 2023 Dave expresses excitement about the proposed jam session.\"],\"22 September, 2023 Dave expresses excitement about the proposed jam session.\"],[[\"22 September, 2023\\n12 Calvin| Yeah, Dave! Gonna be great! Can't wait to see what we can do.\\n13 Dave| Yeah, let's do it! It'll be awesome. Let's rock it!\"],[\"22 September, 2023 Calvin expresses enthusiasm for the jam session.\"],\"22 September, 2023 Calvin expresses enthusiasm for the jam session.\"],[[\"22 September, 2023\\n13 Dave| Yeah, let's do it! It'll be awesome. Let's rock it!\\n14 Calvin| Yeah, let's do this! I can't wait!\"],[\"22 September, 2023 Dave confirms the plan to meet and jam soon.\"],\"22 September, 2023 Dave confirms the plan to meet and jam soon.\"],[[\"22 September, 2023\\n14 Calvin| Yeah, let's do this! I can't wait!\\n15 Dave| Nice one, Calvin! Let's make some awesome memories and have a great time. See ya soon!\"],[\"22 September, 2023 Calvin confirms participation in the jam session and expresses anticipation.\"],\"22 September, 2023 Calvin confirms participation in the jam session and expresses anticipation.\"],[[\"22 September, 2023\\n3 Dave| Wow, thanks Calvin! I love the way the sunlight hits this. It's definitely a great symbol of all your hard work. I bet you feel really proud when you look at it. Any special memories with it?\\n4 Calvin| Yeah, Dave, I had an amazing drive one summer day. The wind blowing through my hair and the rush of freedom - it was unforgettable. I've pondered the intricacies of life, taking a moment to truly appreciate the path I've chosen and the decisions that have shaped my journey. Also, my trip to Japan was incredible - the culture, the people, everything was so cool. I'm already longing to go back, it was an experience that made all the hard work worth it.\",\"22 September, 2023\\n5 Dave| Wow, Calvin, that's awesome! That feeling of freedom in the summer is the best. A moment of reflection not only makes the journey interesting but also productive! Hey, any songs from your childhood that bring back memories?\\n6 Calvin| Yeah, there's this one song that always makes me smile. It played during a road trip with my dad and we had so much fun singing along to it.\"],[\"22 September, 2023 Calvin recalls an unforgettable summer drive with his dad, describing the wind and freedom.\",\"22 September, 2023 Calvin describes his trip to Japan as incredible, with the culture and people being especially impactful.\"],\"22 September, 2023 Calvin recalls a summer drive with his dad and describes his trip to Japan as transformative, expressing a desire to return.\"],[[\"22 September, 2023\\n1 Dave| Hey Calvin, good to catch up again! Had a tough time with my car project. Worked on the engine of the vintage Mustang, thought I'd fixed it, but when I started it up, heard a weird noise. So disappointing after putting so much work in. Take a look at the engine!\"],[\"22 September, 2023 Dave experienced car trouble with his vintage Mustang; heard a weird noise after starting the engine.\"],\"22 September, 2023 Dave experienced car trouble with his vintage Mustang; heard a weird noise after starting the engine.\"],[[\"22 September, 2023\\n15 Dave| Nice one, Calvin! Let's make some awesome memories and have a great time. See ya soon!\\n16 Calvin| Count me in. Can't wait to create something special. See you soon!\"],[\"22 September, 2023 Dave ends the conversation by wishing Calvin well and seeing him soon.\"],\"22 September, 2023 Dave ends the conversation by wishing Calvin well and seeing him soon.\"],[[\"22 September, 2023\\n1 Dave| Hey Calvin, good to catch up again! Had a tough time with my car project. Worked on the engine of the vintage Mustang, thought I'd fixed it, but when I started it up, heard a weird noise. So disappointing after putting so much work in. Take a look at the engine!\\n2 Calvin| Hey Dave, sorry to hear about the car trouble. That must be disappointing after putting so much work into it. Yeah, fixing cars can be tricky. But hey, check out this pic! It's a sign of my hard work and dedication. Looking at it reminds me how far I've come.\"],[\"22 September, 2023 Calvin shares a photo of his car, which he describes as a symbol of his hard work and dedication.\"],\"22 September, 2023 Calvin shares a photo of his car, which he describes as a symbol of his hard work and dedication.\"],[[\"22 September, 2023\\n2 Calvin| Hey Dave, sorry to hear about the car trouble. That must be disappointing after putting so much work into it. Yeah, fixing cars can be tricky. But hey, check out this pic! It's a sign of my hard work and dedication. Looking at it reminds me how far I've come.\\n3 Dave| Wow, thanks Calvin! I love the way the sunlight hits this. It's definitely a great symbol of all your hard work. I bet you feel really proud when you look at it. Any special memories with it?\"],[\"22 September, 2023 Dave expresses appreciation for the sunlight hitting the car photo and notes it reflects Calvin's dedication.\"],\"22 September, 2023 Dave expresses appreciation for the sunlight hitting the car photo and notes it reflects Calvin's dedication.\"]]"
+  }
+ ],
+ "errors": [],
+ "reconstruction_pool_seconds": 0.004334499999458785,
+ "facts": {
+  "h1": {
+   "text": "23 March, 2023 Calvin experienced a major life change and now owns a mansion.",
+   "source": "h1",
+   "origin": "history",
+   "evidence": "23 March, 2023 Calvin experienced a major life change and now owns a mansion."
+  },
+  "h2": {
+   "text": "23 March, 2023 Calvin is excited to learn about Japanese culture.",
+   "source": "h2",
+   "origin": "history",
+   "evidence": "23 March, 2023 Calvin is excited to learn about Japanese culture."
+  },
+  "h3": {
+   "text": "23 March, 2023 Dave expresses interest in learning about Japan.",
+   "source": "h3",
+   "origin": "history",
+   "evidence": "23 March, 2023 Dave expresses interest in learning about Japan."
+  },
+  "h4": {
+   "text": "26 March, 2023 Calvin wrote new tunes and had studio sessions last week.",
+   "source": "h4",
+   "origin": "history",
+   "evidence": "26 March, 2023 Calvin wrote new tunes and had studio sessions last week."
+  },
+  "h5": {
+   "text": "26 March, 2023 Dave looks forward to hearing Calvin's new tunes.",
+   "source": "h5",
+   "origin": "history",
+   "evidence": "26 March, 2023 Dave looks forward to hearing Calvin's new tunes."
+  },
+  "h6": {
+   "text": "26 March, 2023 Calvin will keep Dave updated on his collaborations.",
+   "source": "h6",
+   "origin": "history",
+   "evidence": "26 March, 2023 Calvin will keep Dave updated on his collaborations."
+  },
+  "h7": {
+   "text": "26 March, 2023 Calvin thanks Dave and says he will stay safe.",
+   "source": "h7",
+   "origin": "history",
+   "evidence": "26 March, 2023 Calvin thanks Dave and says he will stay safe."
+  },
+  "h8": {
+   "text": "26 March, 2023 Dave asks Calvin if there's anything new in his life.",
+   "source": "h8",
+   "origin": "history",
+   "evidence": "26 March, 2023 Dave asks Calvin if there's anything new in his life."
+  },
+  "h9": {
+   "text": "26 March, 2023 Calvin expresses excitement about seeing Dave's favorite singers live.",
+   "source": "h9",
+   "origin": "history",
+   "evidence": "26 March, 2023 Calvin expresses excitement about seeing Dave's favorite singers live."
+  },
+  "h10": {
+   "text": "26 March, 2023 Dave shares a photo of Aerosmith performing live.",
+   "source": "h10",
+   "origin": "history",
+   "evidence": "26 March, 2023 Dave shares a photo of Aerosmith performing live."
+  },
+  "h11": {
+   "text": "26 March, 2023 Calvin says seeing favorite singers live is always a dream.",
+   "source": "h11",
+   "origin": "history",
+   "evidence": "26 March, 2023 Calvin says seeing favorite singers live is always a dream."
+  },
+  "h12": {
+   "text": "26 March, 2023 Dave's favorite band at the festival was Aerosmith.",
+   "source": "h12",
+   "origin": "history",
+   "evidence": "26 March, 2023 Dave's favorite band at the festival was Aerosmith."
+  },
+  "h13": {
+   "text": "26 March, 2023 Calvin says a music festival in Boston was awesome.",
+   "source": "h13",
+   "origin": "history",
+   "evidence": "26 March, 2023 Calvin says a music festival in Boston was awesome."
+  },
+  "h14": {
+   "text": "26 March, 2023 Dave attended a music festival in Boston and enjoyed the atmosphere.",
+   "source": "h14",
+   "origin": "history",
+   "evidence": "26 March, 2023 Dave attended a music festival in Boston and enjoyed the atmosphere."
+  },
+  "h15": {
+   "text": "26 March, 2023 Dave asks about Calvin's new car and requests a photo.",
+   "source": "h15",
+   "origin": "history",
+   "evidence": "26 March, 2023 Dave asks about Calvin's new car and requests a photo."
+  },
+  "h16": {
+   "text": "26 March, 2023 Dave asks how Calvin's new car is driving.",
+   "source": "h16",
+   "origin": "history",
+   "evidence": "26 March, 2023 Dave asks how Calvin's new car is driving."
+  },
+  "h17": {
+   "text": "26 March, 2023 Calvin agrees that seeing favorite singers live is a dream.",
+   "source": "h17",
+   "origin": "history",
+   "evidence": "26 March, 2023 Calvin agrees that seeing favorite singers live is a dream."
+  },
+  "h18": {
+   "text": "26 March, 2023 Dave did not hang out with Aerosmith after the show.",
+   "source": "h18",
+   "origin": "history",
+   "evidence": "26 March, 2023 Dave did not hang out with Aerosmith after the show."
+  },
+  "h19": {
+   "text": "26 March, 2023 Calvin expresses excitement about seeing Dave's favorite singers live.",
+   "source": "h19",
+   "origin": "history",
+   "evidence": "26 March, 2023 Calvin expresses excitement about seeing Dave's favorite singers live."
+  },
+  "h20": {
+   "text": "20 April, 2023 Calvin attended a music festival in Tokyo.",
+   "source": "h20",
+   "origin": "history",
+   "evidence": "20 April, 2023 Calvin attended a music festival in Tokyo."
+  },
+  "h21": {
+   "text": "3 May, 2023 Dave is teaming up with a local garage.",
+   "source": "h21",
+   "origin": "history",
+   "evidence": "3 May, 2023 Dave is teaming up with a local garage."
+  },
+  "h22": {
+   "text": "3 May, 2023 Dave continues to assist customers in his current project.",
+   "source": "h22",
+   "origin": "history",
+   "evidence": "3 May, 2023 Dave continues to assist customers in his current project."
+  },
+  "h23": {
+   "text": "3 May, 2023 Dave encourages Calvin to keep pursuing music and not give up.",
+   "source": "h23",
+   "origin": "history",
+   "evidence": "3 May, 2023 Dave encourages Calvin to keep pursuing music and not give up."
+  },
+  "h24": {
+   "text": "3 May, 2023 Calvin thanks Dave and confirms they will stay in touch.",
+   "source": "h24",
+   "origin": "history",
+   "evidence": "3 May, 2023 Calvin thanks Dave and confirms they will stay in touch."
+  },
+  "h25": {
+   "text": "16 May, 2023 Calvin confirms the photo was taken in Tokyo last night.",
+   "source": "h25",
+   "origin": "history",
+   "evidence": "16 May, 2023 Calvin confirms the photo was taken in Tokyo last night."
+  },
+  "h26": {
+   "text": "16 May, 2023 Dave confirms he will visit Tokyo in the future.",
+   "source": "h26",
+   "origin": "history",
+   "evidence": "16 May, 2023 Dave confirms he will visit Tokyo in the future."
+  },
+  "h27": {
+   "text": "21 June, 2023 Calvin was not hurt in the car accident.",
+   "source": "h27",
+   "origin": "history",
+   "evidence": "21 June, 2023 Calvin was not hurt in the car accident."
+  },
+  "h28": {
+   "text": "21 June, 2023 Calvin trusts the mechanic's expertise.",
+   "source": "h28",
+   "origin": "history",
+   "evidence": "21 June, 2023 Calvin trusts the mechanic's expertise."
+  },
+  "h29": {
+   "text": "21 June, 2023 Dave will see Calvin soon.",
+   "source": "h29",
+   "origin": "history",
+   "evidence": "21 June, 2023 Dave will see Calvin soon."
+  },
+  "h30": {
+   "text": "7 July, 2023 Calvin's car is fixed and going strong.",
+   "source": "h30",
+   "origin": "history",
+   "evidence": "7 July, 2023 Calvin's car is fixed and going strong."
+  },
+  "h31": {
+   "text": "7 July, 2023 Dave is hanging out with friends at parks regularly.",
+   "source": "h31",
+   "origin": "history",
+   "evidence": "7 July, 2023 Dave is hanging out with friends at parks regularly."
+  },
+  "h32": {
+   "text": "7 July, 2023 Dave arranged regular walks with friends in the park.",
+   "source": "h32",
+   "origin": "history",
+   "evidence": "7 July, 2023 Dave arranged regular walks with friends in the park."
+  },
+  "h33": {
+   "text": "7 July, 2023 Calvin is working on music collaborations with Japanese artists.",
+   "source": "h33",
+   "origin": "history",
+   "evidence": "7 July, 2023 Calvin is working on music collaborations with Japanese artists."
+  },
+  "h34": {
+   "text": "7 July, 2023 Dave expresses excitement about hearing the music collaborations.",
+   "source": "h34",
+   "origin": "history",
+   "evidence": "7 July, 2023 Dave expresses excitement about hearing the music collaborations."
+  },
+  "h35": {
+   "text": "7 July, 2023 Calvin thanks Dave for his support and ends the conversation.",
+   "source": "h35",
+   "origin": "history",
+   "evidence": "7 July, 2023 Calvin thanks Dave for his support and ends the conversation."
+  },
+  "h36": {
+   "text": "3 August, 2023 Dave encourages Calvin to continue pursuing his music goals.",
+   "source": "h36",
+   "origin": "history",
+   "evidence": "3 August, 2023 Dave encourages Calvin to continue pursuing his music goals."
+  },
+  "h37": {
+   "text": "11 August, 2023 Dave shares a photo of the car mod workshop project.",
+   "source": "h37",
+   "origin": "history",
+   "evidence": "11 August, 2023 Dave shares a photo of the car mod workshop project."
+  },
+  "h38": {
+   "text": "11 August, 2023 Dave describes working on engine swaps and suspension modifications.",
+   "source": "h38",
+   "origin": "history",
+   "evidence": "11 August, 2023 Dave describes working on engine swaps and suspension modifications."
+  },
+  "h39": {
+   "text": "11 August, 2023 Calvin praises the silver finish of the modified car.",
+   "source": "h39",
+   "origin": "history",
+   "evidence": "11 August, 2023 Calvin praises the silver finish of the modified car."
+  },
+  "h40": {
+   "text": "11 August, 2023 Calvin encourages Dave to keep creating new cool stuff.",
+   "source": "h40",
+   "origin": "history",
+   "evidence": "11 August, 2023 Calvin encourages Dave to keep creating new cool stuff."
+  },
+  "h41": {
+   "text": "11 August, 2023 Dave wishes Calvin good luck with his music.",
+   "source": "h41",
+   "origin": "history",
+   "evidence": "11 August, 2023 Dave wishes Calvin good luck with his music."
+  },
+  "h42": {
+   "text": "11 August, 2023 Dave says goodbye to Calvin and wishes him well.",
+   "source": "h42",
+   "origin": "history",
+   "evidence": "11 August, 2023 Dave says goodbye to Calvin and wishes him well."
+  },
+  "h43": {
+   "text": "14 August, 2023 Dave asks Calvin for photos from the Tokyo performance.",
+   "source": "h43",
+   "origin": "history",
+   "evidence": "14 August, 2023 Dave asks Calvin for photos from the Tokyo performance."
+  },
+  "h44": {
+   "text": "14 August, 2023 Dave wishes Calvin good luck with his music.",
+   "source": "h44",
+   "origin": "history",
+   "evidence": "14 August, 2023 Dave wishes Calvin good luck with his music."
+  },
+  "h45": {
+   "text": "14 August, 2023 Dave says goodbye to Calvin and wishes him well.",
+   "source": "h45",
+   "origin": "history",
+   "evidence": "14 August, 2023 Dave says goodbye to Calvin and wishes him well."
+  },
+  "h46": {
+   "text": "22 August, 2023 Calvin will share the podcast upload details with Dave.",
+   "source": "h46",
+   "origin": "history",
+   "evidence": "22 August, 2023 Calvin will share the podcast upload details with Dave."
+  },
+  "h47": {
+   "text": "22 August, 2023 Calvin shares a photo of the Tokyo festival performance.",
+   "source": "h47",
+   "origin": "history",
+   "evidence": "22 August, 2023 Calvin shares a photo of the Tokyo festival performance."
+  },
+  "h48": {
+   "text": "31 August, 2023 Dave congratulates Calvin on achieving a major musical milestone.",
+   "source": "h48",
+   "origin": "history",
+   "evidence": "31 August, 2023 Dave congratulates Calvin on achieving a major musical milestone."
+  },
+  "h49": {
+   "text": "31 August, 2023 Dave asks if the video will be shot on location.",
+   "source": "h49",
+   "origin": "history",
+   "evidence": "31 August, 2023 Dave asks if the video will be shot on location."
+  },
+  "h50": {
+   "text": "31 August, 2023 Dave and Calvin discuss Calvin's custom guitar, its design, meaning, and artistic significance.",
+   "source": "h50",
+   "origin": "history",
+   "evidence": "31 August, 2023 Dave and Calvin discuss Calvin's custom guitar, its design, meaning, and artistic significance."
+  },
+  "h51": {
+   "text": "31 August, 2023 Dave and Calvin discuss the guitar's purple shiny finish, its design, and Calvin's commitment to personal style.",
+   "source": "h51",
+   "origin": "history",
+   "evidence": "31 August, 2023 Dave and Calvin discuss the guitar's purple shiny finish, its design, and Calvin's commitment to personal style."
+  },
+  "n1": {
+   "text": "22 September, 2023 Dave experienced car trouble with his vintage Mustang; heard a weird noise after starting the engine.",
+   "origin": "current",
+   "source": "D20:1",
+   "turn": 1,
+   "span": "Hey Calvin, good to catch up again! Had a tough time with my car project. Worked on the engine of the vintage Mustang, thought I'd fixed it, but when I started it up, heard a weird noise. So disappointing after putting so much work in. Take a look at the engine!",
+   "evidence": "22 September, 2023\n1 Dave| Hey Calvin, good to catch up again! Had a tough time with my car project. Worked on the engine of the vintage Mustang, thought I'd fixed it, but when I started it up, heard a weird noise. So disappointing after putting so much work in. Take a look at the engine!"
+  },
+  "n2": {
+   "text": "22 September, 2023 Calvin shares a photo of his car, which he describes as a symbol of his hard work and dedication.",
+   "origin": "current",
+   "source": "D20:2",
+   "turn": 2,
+   "span": "Hey Dave, sorry to hear about the car trouble. That must be disappointing after putting so much work into it. Yeah, fixing cars can be tricky. But hey, check out this pic! It's a sign of my hard work and dedication. Looking at it reminds me how far I've come.",
+   "evidence": "22 September, 2023\n1 Dave| Hey Calvin, good to catch up again! Had a tough time with my car project. Worked on the engine of the vintage Mustang, thought I'd fixed it, but when I started it up, heard a weird noise. So disappointing after putting so much work in. Take a look at the engine!\n2 Calvin| Hey Dave, sorry to hear about the car trouble. That must be disappointing after putting so much work into it. Yeah, fixing cars can be tricky. But hey, check out this pic! It's a sign of my hard work and dedication. Looking at it reminds me how far I've come."
+  },
+  "n3": {
+   "text": "22 September, 2023 Dave expresses appreciation for the sunlight hitting the car photo and notes it reflects Calvin's dedication.",
+   "origin": "current",
+   "source": "D20:3",
+   "turn": 3,
+   "span": "Wow, thanks Calvin! I love the way the sunlight hits this. It's definitely a great symbol of all your hard work. I bet you feel really proud when you look at it. Any special memories with it?",
+   "evidence": "22 September, 2023\n2 Calvin| Hey Dave, sorry to hear about the car trouble. That must be disappointing after putting so much work into it. Yeah, fixing cars can be tricky. But hey, check out this pic! It's a sign of my hard work and dedication. Looking at it reminds me how far I've come.\n3 Dave| Wow, thanks Calvin! I love the way the sunlight hits this. It's definitely a great symbol of all your hard work. I bet you feel really proud when you look at it. Any special memories with it?"
+  },
+  "n4": {
+   "text": "22 September, 2023 Calvin recalls an unforgettable summer drive with his dad, describing the wind and freedom.",
+   "origin": "current",
+   "source": "D20:4",
+   "turn": 4,
+   "span": "Yeah, Dave, I had an amazing drive one summer day. The wind blowing through my hair and the rush of freedom - it was unforgettable. I've pondered the intricacies of life, taking a moment to truly appreciate the path I've chosen and the decisions that have shaped my journey. Also, my trip to Japan was incredible - the culture, the people, everything was so cool. I'm already longing to go back, it was an experience that made all the hard work worth it.",
+   "evidence": "22 September, 2023\n3 Dave| Wow, thanks Calvin! I love the way the sunlight hits this. It's definitely a great symbol of all your hard work. I bet you feel really proud when you look at it. Any special memories with it?\n4 Calvin| Yeah, Dave, I had an amazing drive one summer day. The wind blowing through my hair and the rush of freedom - it was unforgettable. I've pondered the intricacies of life, taking a moment to truly appreciate the path I've chosen and the decisions that have shaped my journey. Also, my trip to Japan was incredible - the culture, the people, everything was so cool. I'm already longing to go back, it was an experience that made all the hard work worth it."
+  },
+  "n5": {
+   "text": "22 September, 2023 Calvin reflects on life and decisions that shaped his journey.",
+   "origin": "current",
+   "source": "D20:5",
+   "turn": 5,
+   "span": "Wow, Calvin, that's awesome! That feeling of freedom in the summer is the best. A moment of reflection not only makes the journey interesting but also productive! Hey, any songs from your childhood that bring back memories?",
+   "evidence": "22 September, 2023\n4 Calvin| Yeah, Dave, I had an amazing drive one summer day. The wind blowing through my hair and the rush of freedom - it was unforgettable. I've pondered the intricacies of life, taking a moment to truly appreciate the path I've chosen and the decisions that have shaped my journey. Also, my trip to Japan was incredible - the culture, the people, everything was so cool. I'm already longing to go back, it was an experience that made all the hard work worth it.\n5 Dave| Wow, Calvin, that's awesome! That feeling of freedom in the summer is the best. A moment of reflection not only makes the journey interesting but also productive! Hey, any songs from your childhood that bring back memories?"
+  },
+  "n6": {
+   "text": "22 September, 2023 Calvin describes his trip to Japan as incredible, with the culture and people being especially impactful.",
+   "origin": "current",
+   "source": "D20:6",
+   "turn": 6,
+   "span": "Yeah, there's this one song that always makes me smile. It played during a road trip with my dad and we had so much fun singing along to it.",
+   "evidence": "22 September, 2023\n5 Dave| Wow, Calvin, that's awesome! That feeling of freedom in the summer is the best. A moment of reflection not only makes the journey interesting but also productive! Hey, any songs from your childhood that bring back memories?\n6 Calvin| Yeah, there's this one song that always makes me smile. It played during a road trip with my dad and we had so much fun singing along to it."
+  },
+  "n7": {
+   "text": "22 September, 2023 Calvin expresses a longing to return to Japan, stating it was a transformative experience.",
+   "origin": "current",
+   "source": "D20:7",
+   "turn": 7,
+   "span": "Sounds awesome, Calvin! Road trips with family are always a treat. What's the name of the song?",
+   "evidence": "22 September, 2023\n6 Calvin| Yeah, there's this one song that always makes me smile. It played during a road trip with my dad and we had so much fun singing along to it.\n7 Dave| Sounds awesome, Calvin! Road trips with family are always a treat. What's the name of the song?"
+  },
+  "n8": {
+   "text": "22 September, 2023 Calvin remembers a childhood road trip with his dad during which they sang along to a song.",
+   "origin": "current",
+   "source": "D20:8",
+   "turn": 8,
+   "span": "We used to rock a song by Tupac and Dr. Dre called \"California Love\". Ah, those were the days!",
+   "evidence": "22 September, 2023\n7 Dave| Sounds awesome, Calvin! Road trips with family are always a treat. What's the name of the song?\n8 Calvin| We used to rock a song by Tupac and Dr. Dre called \"California Love\". Ah, those were the days!"
+  },
+  "n9": {
+   "text": "22 September, 2023 The song recalled is 'California Love' by Tupac and Dr. Dre.",
+   "origin": "current",
+   "source": "D20:9",
+   "turn": 9,
+   "span": "Sounds great, Cal! \"California Love\" is a classic! Let me know if you wanna jam some music together!",
+   "evidence": "22 September, 2023\n8 Calvin| We used to rock a song by Tupac and Dr. Dre called \"California Love\". Ah, those were the days!\n9 Dave| Sounds great, Cal! \"California Love\" is a classic! Let me know if you wanna jam some music together!"
+  },
+  "n10": {
+   "text": "22 September, 2023 Dave proposes a music jam session with Calvin.",
+   "origin": "current",
+   "source": "D20:10",
+   "turn": 10,
+   "span": "Yeah, let's do it! That would be awesome.",
+   "evidence": "22 September, 2023\n9 Dave| Sounds great, Cal! \"California Love\" is a classic! Let me know if you wanna jam some music together!\n10 Calvin| Yeah, let's do it! That would be awesome."
+  },
+  "n11": {
+   "text": "22 September, 2023 Calvin agrees to the music jam session with Dave.",
+   "origin": "current",
+   "source": "D20:11",
+   "turn": 11,
+   "span": "I'm stoked, Calvin! We can crank up the music and have an awesome jam session. Can't wait!",
+   "evidence": "22 September, 2023\n10 Calvin| Yeah, let's do it! That would be awesome.\n11 Dave| I'm stoked, Calvin! We can crank up the music and have an awesome jam session. Can't wait!"
+  },
+  "n12": {
+   "text": "22 September, 2023 Dave expresses excitement about the proposed jam session.",
+   "origin": "current",
+   "source": "D20:12",
+   "turn": 12,
+   "span": "Yeah, Dave! Gonna be great! Can't wait to see what we can do.",
+   "evidence": "22 September, 2023\n11 Dave| I'm stoked, Calvin! We can crank up the music and have an awesome jam session. Can't wait!\n12 Calvin| Yeah, Dave! Gonna be great! Can't wait to see what we can do."
+  },
+  "n13": {
+   "text": "22 September, 2023 Calvin expresses enthusiasm for the jam session.",
+   "origin": "current",
+   "source": "D20:13",
+   "turn": 13,
+   "span": "Yeah, let's do it! It'll be awesome. Let's rock it!",
+   "evidence": "22 September, 2023\n12 Calvin| Yeah, Dave! Gonna be great! Can't wait to see what we can do.\n13 Dave| Yeah, let's do it! It'll be awesome. Let's rock it!"
+  },
+  "n14": {
+   "text": "22 September, 2023 Dave confirms the plan to meet and jam soon.",
+   "origin": "current",
+   "source": "D20:14",
+   "turn": 14,
+   "span": "Yeah, let's do this! I can't wait!",
+   "evidence": "22 September, 2023\n13 Dave| Yeah, let's do it! It'll be awesome. Let's rock it!\n14 Calvin| Yeah, let's do this! I can't wait!"
+  },
+  "n15": {
+   "text": "22 September, 2023 Calvin confirms participation in the jam session and expresses anticipation.",
+   "origin": "current",
+   "source": "D20:15",
+   "turn": 15,
+   "span": "Nice one, Calvin! Let's make some awesome memories and have a great time. See ya soon!",
+   "evidence": "22 September, 2023\n14 Calvin| Yeah, let's do this! I can't wait!\n15 Dave| Nice one, Calvin! Let's make some awesome memories and have a great time. See ya soon!"
+  },
+  "n16": {
+   "text": "22 September, 2023 Dave ends the conversation by wishing Calvin well and seeing him soon.",
+   "origin": "current",
+   "source": "D20:16",
+   "turn": 16,
+   "span": "Count me in. Can't wait to create something special. See you soon!",
+   "evidence": "22 September, 2023\n15 Dave| Nice one, Calvin! Let's make some awesome memories and have a great time. See ya soon!\n16 Calvin| Count me in. Can't wait to create something special. See you soon!"
+  }
+ },
+ "pool": {
+  "h1": {
+   "text": "23 March, 2023 Calvin experienced a major life change and now owns a mansion.",
+   "claimed": [
+    "h1"
+   ],
+   "stage": 0,
+   "cost": 21,
+   "hash": "2f53a61b5da5013a4aaf69f3e868bad6526e27cc7d3ac7791525086f65536746"
+  },
+  "h2": {
+   "text": "23 March, 2023 Calvin is excited to learn about Japanese culture.",
+   "claimed": [
+    "h2"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "b8c44a9dcd9b0b8a6906fa40f97536877e147bfb2be2c75fc381697a900497d1"
+  },
+  "h3": {
+   "text": "23 March, 2023 Dave expresses interest in learning about Japan.",
+   "claimed": [
+    "h3"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "dd4fc8f41ca926e6bc01c04179f8deeefa18dd2b5d88216ac8908257773ae790"
+  },
+  "h4": {
+   "text": "26 March, 2023 Calvin wrote new tunes and had studio sessions last week.",
+   "claimed": [
+    "h4"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "09e567be16d8e50a6f625243ebaaf3daeb9aec99434badfd0799c89627945a51"
+  },
+  "h5": {
+   "text": "26 March, 2023 Dave looks forward to hearing Calvin's new tunes.",
+   "claimed": [
+    "h5"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "d71e92aa3077da0845090ac6714ca7cdfbf8afd4ed9d61f6684f2d4c2f6874f9"
+  },
+  "h6": {
+   "text": "26 March, 2023 Calvin will keep Dave updated on his collaborations.",
+   "claimed": [
+    "h6"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "63ed2a284a637ac73833363c83227a7a1f93ebddb6b702de2e35fbefd7ef723a"
+  },
+  "h7": {
+   "text": "26 March, 2023 Calvin thanks Dave and says he will stay safe.",
+   "claimed": [
+    "h7"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "c7d9614dcaf1f4968db72d5006892318c4d9902ee11769261b2c5341f7fb1b1d"
+  },
+  "h8": {
+   "text": "26 March, 2023 Dave asks Calvin if there's anything new in his life.",
+   "claimed": [
+    "h8"
+   ],
+   "stage": 0,
+   "cost": 21,
+   "hash": "e2ff94c14d16ef74a9d169c6d1186e8df579c76347ffb7f796cdbd2a42b9d97f"
+  },
+  "h9": {
+   "text": "26 March, 2023 Calvin expresses excitement about seeing Dave's favorite singers live.",
+   "claimed": [
+    "h9"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "6d652ed9145b333280bc863fcffa599c835625f2a4f6eef1edd2738d5bda4436"
+  },
+  "h10": {
+   "text": "26 March, 2023 Dave shares a photo of Aerosmith performing live.",
+   "claimed": [
+    "h10"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "8bd845832da67c617a94ce2459e98752a7d68f2c00ef3c1a90b9b38fc87aecad"
+  },
+  "h11": {
+   "text": "26 March, 2023 Calvin says seeing favorite singers live is always a dream.",
+   "claimed": [
+    "h11"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "1b1e1de8dc5e6cc21e105a8993b6eea7ec369f128be51ee8c48d9439bc7f4401"
+  },
+  "h12": {
+   "text": "26 March, 2023 Dave's favorite band at the festival was Aerosmith.",
+   "claimed": [
+    "h12"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "08b2580550614a50a6b4b4486e06785ad137eb8efbab6ab06ae98b6417ce4b64"
+  },
+  "h13": {
+   "text": "26 March, 2023 Calvin says a music festival in Boston was awesome.",
+   "claimed": [
+    "h13"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "94c2c699f5eeaa0873c42b1da40b2b7d4a60b9aced0719b103c3beb44028a0a7"
+  },
+  "h14": {
+   "text": "26 March, 2023 Dave attended a music festival in Boston and enjoyed the atmosphere.",
+   "claimed": [
+    "h14"
+   ],
+   "stage": 0,
+   "cost": 21,
+   "hash": "358859436716e556f88e4d31b36c7c0fdc3fc919c74de1a5a4dc859d3d65050d"
+  },
+  "h15": {
+   "text": "26 March, 2023 Dave asks about Calvin's new car and requests a photo.",
+   "claimed": [
+    "h15"
+   ],
+   "stage": 0,
+   "cost": 21,
+   "hash": "7d9caac061d7a6ccd276f8310b926824806b6c3da3e922905aaba57365fe11bf"
+  },
+  "h16": {
+   "text": "26 March, 2023 Dave asks how Calvin's new car is driving.",
+   "claimed": [
+    "h16"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "8d4cdde61ead909d3434af633e8d97f2ee6dc719cb85024a4b6fff19f96747d0"
+  },
+  "h17": {
+   "text": "26 March, 2023 Calvin agrees that seeing favorite singers live is a dream.",
+   "claimed": [
+    "h17"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "268ec1c1b070650b1aa1dc3b86eccb9a1543c33dfe0080cc01cd652b1fe0ac85"
+  },
+  "h18": {
+   "text": "26 March, 2023 Dave did not hang out with Aerosmith after the show.",
+   "claimed": [
+    "h18"
+   ],
+   "stage": 0,
+   "cost": 21,
+   "hash": "847c17add183ba4e80c7bf7e912f457633baae093fd563c80d6cf6cb4c980e98"
+  },
+  "h19": {
+   "text": "26 March, 2023 Calvin expresses excitement about seeing Dave's favorite singers live.",
+   "claimed": [
+    "h19"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "6d652ed9145b333280bc863fcffa599c835625f2a4f6eef1edd2738d5bda4436"
+  },
+  "h20": {
+   "text": "20 April, 2023 Calvin attended a music festival in Tokyo.",
+   "claimed": [
+    "h20"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "977a0810cf30895bac503d2fa31d16bba430f655b6955e8e0e50d19cfaf5df98"
+  },
+  "h21": {
+   "text": "3 May, 2023 Dave is teaming up with a local garage.",
+   "claimed": [
+    "h21"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "1625018243999f4694ce3259e05fbfa4796d4d59eb8fb4c49ecc01b38b1e2d9a"
+  },
+  "h22": {
+   "text": "3 May, 2023 Dave continues to assist customers in his current project.",
+   "claimed": [
+    "h22"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "a350b32f7a9014399b5518f8d9fcb6bb2f054ccf3d39c170eb5f5bd1edf9536c"
+  },
+  "h23": {
+   "text": "3 May, 2023 Dave encourages Calvin to keep pursuing music and not give up.",
+   "claimed": [
+    "h23"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "710e6ba510553c6b1ccbe0f8de29789402d669b899a5bd4c4f1ffa115e264a77"
+  },
+  "h24": {
+   "text": "3 May, 2023 Calvin thanks Dave and confirms they will stay in touch.",
+   "claimed": [
+    "h24"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "edb0bc7a46a60359d3fccb7c5f4c548d4d4a1bd0afcceee3cba0fba2e61a92b4"
+  },
+  "h25": {
+   "text": "16 May, 2023 Calvin confirms the photo was taken in Tokyo last night.",
+   "claimed": [
+    "h25"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "f9d66216eed3d0a6c6ade9a6c91e3eeb475ee83a9ab00d626484411faccd5768"
+  },
+  "h26": {
+   "text": "16 May, 2023 Dave confirms he will visit Tokyo in the future.",
+   "claimed": [
+    "h26"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "aeb601dba5555083a1c72936e3e888172674b1e7b58fab0d78f28ca9cd2c617b"
+  },
+  "h27": {
+   "text": "21 June, 2023 Calvin was not hurt in the car accident.",
+   "claimed": [
+    "h27"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "597f776f12eadf693be651b2684b2c12c9b7fc5dbb89c7af0138eb315d72a77f"
+  },
+  "h28": {
+   "text": "21 June, 2023 Calvin trusts the mechanic's expertise.",
+   "claimed": [
+    "h28"
+   ],
+   "stage": 0,
+   "cost": 16,
+   "hash": "48f29867df4ca7bcb39390e7ac248a1c40a1341dd05c54b32b8806a85fffbbcf"
+  },
+  "h29": {
+   "text": "21 June, 2023 Dave will see Calvin soon.",
+   "claimed": [
+    "h29"
+   ],
+   "stage": 0,
+   "cost": 15,
+   "hash": "992d87d77ca1fc81e96ddb66d0d9e26cb8634030af14dd8ca120df035f51c60f"
+  },
+  "h30": {
+   "text": "7 July, 2023 Calvin's car is fixed and going strong.",
+   "claimed": [
+    "h30"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "cde3aff0d160a0090145ad1027003633161852939ca1e29316aae5cae76d076a"
+  },
+  "h31": {
+   "text": "7 July, 2023 Dave is hanging out with friends at parks regularly.",
+   "claimed": [
+    "h31"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "33091eeb1b0600a6097cb9c65e7b6b4c3d2d58ad99daa1a9552bd249fa41b23c"
+  },
+  "h32": {
+   "text": "7 July, 2023 Dave arranged regular walks with friends in the park.",
+   "claimed": [
+    "h32"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "976491be9e3ade661ae16a79bf61a7b3cab97e87da22b71e51a26ee60f09a276"
+  },
+  "h33": {
+   "text": "7 July, 2023 Calvin is working on music collaborations with Japanese artists.",
+   "claimed": [
+    "h33"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "5d92a1c3d8e962d5679a2ffbf64cbf57e9ebadce7cc71566c078765decfe3dc8"
+  },
+  "h34": {
+   "text": "7 July, 2023 Dave expresses excitement about hearing the music collaborations.",
+   "claimed": [
+    "h34"
+   ],
+   "stage": 0,
+   "cost": 17,
+   "hash": "12166f46f9cec2af1cde0beba4030afb556389c5959312f24feb3b91516f4aea"
+  },
+  "h35": {
+   "text": "7 July, 2023 Calvin thanks Dave for his support and ends the conversation.",
+   "claimed": [
+    "h35"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "6a49f0aced5c3c1569be5bbcf4129cc82507c237d2c729fb1099bfd90139dd87"
+  },
+  "h36": {
+   "text": "3 August, 2023 Dave encourages Calvin to continue pursuing his music goals.",
+   "claimed": [
+    "h36"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "b9dc0a57ffb5e525ce737e9177fce363ff25d71dabd90a9833a2b07972b5e37c"
+  },
+  "h37": {
+   "text": "11 August, 2023 Dave shares a photo of the car mod workshop project.",
+   "claimed": [
+    "h37"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "e94d61b4a5a198957a71b9104b76267e032c63f141a3b269f5c404af2b09f567"
+  },
+  "h38": {
+   "text": "11 August, 2023 Dave describes working on engine swaps and suspension modifications.",
+   "claimed": [
+    "h38"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "5b15ab72c4f48dd7747dc38f5cad8096844d26372b8a496ad3ce4b5178a7ab28"
+  },
+  "h39": {
+   "text": "11 August, 2023 Calvin praises the silver finish of the modified car.",
+   "claimed": [
+    "h39"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "9a97fbe39f12fbb9706332d65e0d8e3769a0c9bc2ddc17d4cf42546dcc22b4f6"
+  },
+  "h40": {
+   "text": "11 August, 2023 Calvin encourages Dave to keep creating new cool stuff.",
+   "claimed": [
+    "h40"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "1e9052ad82a82afa4030ccc70502731bf78d49ee9ed2d249080143da75b7e441"
+  },
+  "h41": {
+   "text": "11 August, 2023 Dave wishes Calvin good luck with his music.",
+   "claimed": [
+    "h41"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "2f973336cfb3bcb9ae33d4bc09766e7c15e2b4e7911ad4202f4fd1c1b6049805"
+  },
+  "h42": {
+   "text": "11 August, 2023 Dave says goodbye to Calvin and wishes him well.",
+   "claimed": [
+    "h42"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "243f53f5787a864b2f3174510cf859993403634223a23ff693e9e44c5b004e01"
+  },
+  "h43": {
+   "text": "14 August, 2023 Dave asks Calvin for photos from the Tokyo performance.",
+   "claimed": [
+    "h43"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "fc67547f7284ddd95a50860e31c881e3ca85983bd863472c2cf24a97a9f00e10"
+  },
+  "h44": {
+   "text": "14 August, 2023 Dave wishes Calvin good luck with his music.",
+   "claimed": [
+    "h44"
+   ],
+   "stage": 0,
+   "cost": 18,
+   "hash": "17f36a4604076724b8972dd4848543b7c79dcdb62770ba5a15d4b4252c5c5c33"
+  },
+  "h45": {
+   "text": "14 August, 2023 Dave says goodbye to Calvin and wishes him well.",
+   "claimed": [
+    "h45"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "ef2829c25918fe51e5d77499720008c5c3bede9ee1d8a486d93ffbb946e16ba5"
+  },
+  "h46": {
+   "text": "22 August, 2023 Calvin will share the podcast upload details with Dave.",
+   "claimed": [
+    "h46"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "77cd02bad249a6097906a80da23d9ebe2d64158710b7a796115cc7e01a417c12"
+  },
+  "h47": {
+   "text": "22 August, 2023 Calvin shares a photo of the Tokyo festival performance.",
+   "claimed": [
+    "h47"
+   ],
+   "stage": 0,
+   "cost": 19,
+   "hash": "f90b4131abe9e0f7349838a5645f1c2bd296240b46cff0d2a585db0d0cdb5dc8"
+  },
+  "h48": {
+   "text": "31 August, 2023 Dave congratulates Calvin on achieving a major musical milestone.",
+   "claimed": [
+    "h48"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "5c23a4af33d1fc59a22ef215955c4e7987c499a41c996f23fd5c8763f36fab99"
+  },
+  "h49": {
+   "text": "31 August, 2023 Dave asks if the video will be shot on location.",
+   "claimed": [
+    "h49"
+   ],
+   "stage": 0,
+   "cost": 20,
+   "hash": "0a8d42e741e76816025d6fdf5153b7b9ba8ca1b7139e579ccb766f04a9d4d61e"
+  },
+  "h50": {
+   "text": "31 August, 2023 Dave and Calvin discuss Calvin's custom guitar, its design, meaning, and artistic significance.",
+   "claimed": [
+    "h50"
+   ],
+   "stage": 0,
+   "cost": 27,
+   "hash": "af846f570619a8101ce08f6bb630ccd216b660f9128642c832d5e67c0473dcb7"
+  },
+  "h51": {
+   "text": "31 August, 2023 Dave and Calvin discuss the guitar's purple shiny finish, its design, and Calvin's commitment to personal style.",
+   "claimed": [
+    "h51"
+   ],
+   "stage": 0,
+   "cost": 31,
+   "hash": "95eb172d6afa9e8f21a465ae95172efb3c1236c382ec6caf96481ec9083eaa91"
+  },
+  "n1": {
+   "text": "22 September, 2023 Dave experienced car trouble with his vintage Mustang; heard a weird noise after starting the engine.",
+   "claimed": [
+    "n1"
+   ],
+   "stage": 1,
+   "cost": 27,
+   "hash": "f0d5e8e1743d9374d8e66558d5642b7ceaf5c2711e1ab1dd04d9a5c9f3ced197"
+  },
+  "n2": {
+   "text": "22 September, 2023 Calvin shares a photo of his car, which he describes as a symbol of his hard work and dedication.",
+   "claimed": [
+    "n2"
+   ],
+   "stage": 1,
+   "cost": 30,
+   "hash": "ff9aa5be9f6b24de94480565e887cc901a655a4d589c8428a60df1f337b0e887"
+  },
+  "n3": {
+   "text": "22 September, 2023 Dave expresses appreciation for the sunlight hitting the car photo and notes it reflects Calvin's dedication.",
+   "claimed": [
+    "n3"
+   ],
+   "stage": 1,
+   "cost": 27,
+   "hash": "ce7c68892777ac240d5b8ae02e9d03a1cf1a16a4cf4655a0c77d3a5780bf930c"
+  },
+  "n4": {
+   "text": "22 September, 2023 Calvin recalls an unforgettable summer drive with his dad, describing the wind and freedom.",
+   "claimed": [
+    "n4"
+   ],
+   "stage": 1,
+   "cost": 25,
+   "hash": "1f9222df3953ce1946c97a13f0b9a6a855f2223f2fdfa93d2d0a50ff8ef8d811"
+  },
+  "n5": {
+   "text": "22 September, 2023 Calvin reflects on life and decisions that shaped his journey.",
+   "claimed": [
+    "n5"
+   ],
+   "stage": 1,
+   "cost": 20,
+   "hash": "4ab2d911d613eec4a6d9882b2c9c00c849f5dad5f73ff8bcc47b26576c9fec15"
+  },
+  "n6": {
+   "text": "22 September, 2023 Calvin describes his trip to Japan as incredible, with the culture and people being especially impactful.",
+   "claimed": [
+    "n6"
+   ],
+   "stage": 1,
+   "cost": 27,
+   "hash": "766ae2bf8ba1fcaa58329a934b81157cbb6f30ac070939001ca47c83f3109f31"
+  },
+  "n7": {
+   "text": "22 September, 2023 Calvin expresses a longing to return to Japan, stating it was a transformative experience.",
+   "claimed": [
+    "n7"
+   ],
+   "stage": 1,
+   "cost": 25,
+   "hash": "52361a079fe23e18142d4fcceb28d81cfd2f8ce497b420c480fca56974660950"
+  },
+  "n8": {
+   "text": "22 September, 2023 Calvin remembers a childhood road trip with his dad during which they sang along to a song.",
+   "claimed": [
+    "n8"
+   ],
+   "stage": 1,
+   "cost": 27,
+   "hash": "a3d2c2b6b51a0a1d2b76521f26d14d00cccc167175fbb3ceed356a65b7327e0c"
+  },
+  "n9": {
+   "text": "22 September, 2023 The song recalled is 'California Love' by Tupac and Dr. Dre.",
+   "claimed": [
+    "n9"
+   ],
+   "stage": 1,
+   "cost": 25,
+   "hash": "a1e1ba133165f5dd618aafe922d3e6038a4d2e0160a1115da07972143c58b92f"
+  },
+  "n10": {
+   "text": "22 September, 2023 Dave proposes a music jam session with Calvin.",
+   "claimed": [
+    "n10"
+   ],
+   "stage": 1,
+   "cost": 18,
+   "hash": "7e046336e67f0d4600ba273f98d17f11777bb55cab0dfcf3cd038431d94a35b6"
+  },
+  "n11": {
+   "text": "22 September, 2023 Calvin agrees to the music jam session with Dave.",
+   "claimed": [
+    "n11"
+   ],
+   "stage": 1,
+   "cost": 19,
+   "hash": "5aee967f31f0a527132afc7a1dd9217b92f4cdbc15552413fbc708088c1dc8c2"
+  },
+  "n12": {
+   "text": "22 September, 2023 Dave expresses excitement about the proposed jam session.",
+   "claimed": [
+    "n12"
+   ],
+   "stage": 1,
+   "cost": 18,
+   "hash": "136d7fe2357e99f90ca5dfd2e28cd6264105eb219bf162a90199bf23b15bb1e2"
+  },
+  "n13": {
+   "text": "22 September, 2023 Calvin expresses enthusiasm for the jam session.",
+   "claimed": [
+    "n13"
+   ],
+   "stage": 1,
+   "cost": 17,
+   "hash": "2cc0a5953171819209378c3a3c3ce6a6c9d3687dc155f8cddcd6b5de2c2079ca"
+  },
+  "n14": {
+   "text": "22 September, 2023 Dave confirms the plan to meet and jam soon.",
+   "claimed": [
+    "n14"
+   ],
+   "stage": 1,
+   "cost": 19,
+   "hash": "bc02fa7b1c315a151181ca808c189954f7a88b6a0e3c1164ceb7f779540cc4c8"
+  },
+  "n15": {
+   "text": "22 September, 2023 Calvin confirms participation in the jam session and expresses anticipation.",
+   "claimed": [
+    "n15"
+   ],
+   "stage": 1,
+   "cost": 20,
+   "hash": "2b38e59f1af1d557e6a5ad193ba74d1763b4d9def2d5a3c1f2f7fe71d2b42f6e"
+  },
+  "n16": {
+   "text": "22 September, 2023 Dave ends the conversation by wishing Calvin well and seeing him soon.",
+   "claimed": [
+    "n16"
+   ],
+   "stage": 1,
+   "cost": 22,
+   "hash": "60c4e2a3c66756a61910fa82e517884dc916b8e87eb764c07423d8a3926f5f15"
+  },
+  "c1": {
+   "text": "22 September, 2023 Dave had car trouble with his vintage Mustang and heard a weird noise after starting it; Calvin shares a photo of his car as a symbol of his hard work.",
+   "claimed": [
+    "n1",
+    "n2"
+   ],
+   "stage": 1,
+   "cost": 41,
+   "hash": "6062cad01f16291b7fc0ff320b8ada2f51605c7c17ed74c0e8c10db526cc10b7",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "unknown",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "dave",
+        "mustang"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [
+        "after"
+       ],
+       "mode": [],
+       "negative": false,
+       "predicate": "car",
+       "arguments": [
+        "troubl",
+        "vintag",
+        "heard",
+        "weird",
+        "nois",
+        "start"
+       ]
+      },
+      {
+       "names": [
+        "calvin"
+       ],
+       "numbers": [],
+       "calendar": [],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "photo",
+       "arguments": [
+        "car",
+        "symbol",
+        "hard",
+        "work"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "dave",
+        "mustang"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [
+        "after"
+       ],
+       "mode": [],
+       "negative": false,
+       "predicate": "experienc",
+       "arguments": [
+        "car",
+        "troubl",
+        "vintag",
+        "heard",
+        "weird",
+        "nois",
+        "start",
+        "engin"
+       ]
+      },
+      {
+       "names": [
+        "calvin"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "photo",
+       "arguments": [
+        "car",
+        "which",
+        "describ",
+        "symbol",
+        "hard",
+        "work",
+        "dedication"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown"
+       ],
+       "argument_recall": 0.75,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "number_or_date",
+        "calendar",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.5714285714285714,
+       "clause": 1
+      }
+     ]
+    }
+   }
+  },
+  "c2": {
+   "text": "22 September, 2023 Calvin recalls a summer drive with his dad and describes his trip to Japan as transformative, expressing a desire to return.",
+   "claimed": [
+    "n4",
+    "n6"
+   ],
+   "stage": 1,
+   "cost": 32,
+   "hash": "5c28e2d0801032381f811e82012844a22979e95f907db73d5f34e789287a7261",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "unknown",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "calvin",
+        "japan"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "recall",
+       "arguments": [
+        "summer",
+        "driv",
+        "dad",
+        "describ",
+        "trip",
+        "transformativ",
+        "express",
+        "desir",
+        "return"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "calvin"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "recall",
+       "arguments": [
+        "unforgettabl",
+        "summer",
+        "driv",
+        "dad",
+        "describ",
+        "wind",
+        "freedom"
+       ]
+      },
+      {
+       "names": [
+        "calvin",
+        "japan"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "describ",
+       "arguments": [
+        "trip",
+        "incredibl",
+        "cultur",
+        "peopl",
+        "especially",
+        "impactful"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "arguments_missing"
+       ],
+       "argument_recall": 0.5714285714285714,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.16666666666666666,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "c3": {
+   "text": "22 September, 2023 Calvin remembers singing 'California Love' by Tupac and Dr. Dre during a road trip with his dad.",
+   "claimed": [
+    "n8",
+    "n9"
+   ],
+   "stage": 1,
+   "cost": 31,
+   "hash": "7f82ee9d8b3320b25a94c494c9870d7c3b1284a17de9f8cab986d7a92a63a822",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "calvin",
+        "california",
+        "love",
+        "tupac"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "remember",
+       "arguments": [
+        "sing"
+       ]
+      },
+      {
+       "names": [
+        "dr"
+       ],
+       "numbers": [],
+       "calendar": [],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": null,
+       "arguments": []
+      },
+      {
+       "names": [
+        "dre"
+       ],
+       "numbers": [],
+       "calendar": [],
+       "relative": [
+        "during"
+       ],
+       "mode": [],
+       "negative": false,
+       "predicate": "road",
+       "arguments": [
+        "trip",
+        "dad"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "calvin"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [
+        "during"
+       ],
+       "mode": [],
+       "negative": false,
+       "predicate": "remember",
+       "arguments": [
+        "childhood",
+        "road",
+        "trip",
+        "dad",
+        "which",
+        "sang",
+        "along",
+        "song"
+       ]
+      },
+      {
+       "names": [
+        "california",
+        "love",
+        "tupac",
+        "dr",
+        "dre"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "song",
+       "arguments": [
+        "recall"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relative_time",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.0,
+       "clause": 0
+      },
+      {
+       "status": "conflict",
+       "conflicts": [
+        "attribution"
+       ],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.0,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  },
+  "c4": {
+   "text": "22 September, 2023 Dave and Calvin agree to a music jam session, with both expressing excitement and anticipation.",
+   "claimed": [
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14"
+   ],
+   "stage": 1,
+   "cost": 26,
+   "hash": "a3d7d628c34c2c198beceb81c28dff00f7ea1f525afea5bf81e07e9d0bef399d",
+   "signature": {
+    "flat": true,
+    "structured": false,
+    "details": {
+     "status": "conflict",
+     "flat_recall": 1.0,
+     "flat_missing": [],
+     "candidate": [
+      {
+       "names": [
+        "dave"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": null,
+       "arguments": []
+      },
+      {
+       "names": [
+        "calvin"
+       ],
+       "numbers": [],
+       "calendar": [],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "agre",
+       "arguments": [
+        "music",
+        "jam",
+        "session",
+        "both",
+        "express",
+        "excitement",
+        "anticipation"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "names": [
+        "dave",
+        "calvin"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "propos",
+       "arguments": [
+        "music",
+        "jam",
+        "session"
+       ]
+      },
+      {
+       "names": [
+        "calvin",
+        "dave"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "agre",
+       "arguments": [
+        "music",
+        "jam",
+        "session"
+       ]
+      },
+      {
+       "names": [
+        "dave"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "express",
+       "arguments": [
+        "excitement",
+        "propos",
+        "jam",
+        "session"
+       ]
+      },
+      {
+       "names": [
+        "calvin"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [],
+       "negative": false,
+       "predicate": "express",
+       "arguments": [
+        "enthusiasm",
+        "jam",
+        "session"
+       ]
+      },
+      {
+       "names": [
+        "dave"
+       ],
+       "numbers": [
+        "22",
+        "2023"
+       ],
+       "calendar": [
+        "sep"
+       ],
+       "relative": [],
+       "mode": [
+        "plan"
+       ],
+       "negative": false,
+       "predicate": "confirm",
+       "arguments": [
+        "meet",
+        "jam",
+        "soon"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "object_or_role",
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.0,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "object_or_role",
+        "number_or_date",
+        "calendar"
+       ],
+       "argument_recall": 1.0,
+       "clause": 1
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.0,
+       "clause": 0
+      },
+      {
+       "status": "unknown",
+       "conflicts": [],
+       "unknown": [
+        "number_or_date",
+        "calendar",
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.6666666666666666,
+       "clause": 1
+      },
+      {
+       "status": "conflict",
+       "conflicts": [
+        "modality"
+       ],
+       "unknown": [
+        "relation_unknown",
+        "arguments_missing"
+       ],
+       "argument_recall": 0.0,
+       "clause": 0
+      }
+     ]
+    }
+   }
+  }
+ },
+ "signature_seconds": 0.0007171000015659956,
+ "provisional": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "h21": [
+    "h21"
+   ],
+   "h22": [
+    "h22"
+   ],
+   "h23": [
+    "h23"
+   ],
+   "h24": [
+    "h24"
+   ],
+   "h25": [
+    "h25"
+   ],
+   "h26": [
+    "h26"
+   ],
+   "h27": [
+    "h27"
+   ],
+   "h28": [
+    "h28"
+   ],
+   "h29": [
+    "h29"
+   ],
+   "h30": [
+    "h30"
+   ],
+   "h31": [
+    "h31"
+   ],
+   "h32": [
+    "h32"
+   ],
+   "h33": [
+    "h33"
+   ],
+   "h34": [
+    "h34"
+   ],
+   "h35": [
+    "h35"
+   ],
+   "h36": [
+    "h36"
+   ],
+   "h37": [
+    "h37"
+   ],
+   "h38": [
+    "h38"
+   ],
+   "h39": [
+    "h39"
+   ],
+   "h40": [
+    "h40"
+   ],
+   "h41": [
+    "h41"
+   ],
+   "h42": [
+    "h42"
+   ],
+   "h43": [
+    "h43"
+   ],
+   "h44": [
+    "h44"
+   ],
+   "h45": [
+    "h45"
+   ],
+   "h46": [
+    "h46"
+   ],
+   "h47": [
+    "h47"
+   ],
+   "h48": [
+    "h48"
+   ],
+   "h49": [
+    "h49"
+   ],
+   "h50": [
+    "h50"
+   ],
+   "h51": [
+    "h51"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n4": [
+    "n4"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n6": [
+    "n6"
+   ],
+   "n7": [
+    "n7"
+   ],
+   "n8": [
+    "n8"
+   ],
+   "n9": [
+    "n9"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "c1": [
+    "n1",
+    "n2"
+   ],
+   "c2": [
+    "n4",
+    "n6"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "greedy",
+    "seconds": 0.0024241999999503605
+   },
+   {
+    "budget": 1000,
+    "status": "greedy",
+    "seconds": 0.002131299999746261
+   }
+  ],
+  "prices": null,
+  "mode": "JG",
+  "full_tokens": 1314,
+  "selected": [
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h16",
+   "h17",
+   "h19",
+   "h20",
+   "h21",
+   "h22",
+   "h23",
+   "h24",
+   "h25",
+   "h26",
+   "h27",
+   "h28",
+   "h29",
+   "h30",
+   "h31",
+   "h32",
+   "h33",
+   "h34",
+   "h35",
+   "h36",
+   "h37",
+   "h38",
+   "h39",
+   "h40",
+   "h41",
+   "h42",
+   "h43",
+   "h44",
+   "h45",
+   "h46",
+   "h47",
+   "h48",
+   "h49",
+   "n5",
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "n15",
+   "c2"
+  ],
+  "omitted": [
+   "h1",
+   "h14",
+   "h15",
+   "h18",
+   "h50",
+   "h51",
+   "h8",
+   "n1",
+   "n16",
+   "n2",
+   "n3",
+   "n7",
+   "n8",
+   "n9"
+  ],
+  "tokens": 984,
+  "seconds": 0.012765499999659369
+ },
+ "audit_ids": [
+  "n5",
+  "n10",
+  "n11",
+  "n12",
+  "n13",
+  "n14",
+  "n15",
+  "c2",
+  "n1",
+  "n16",
+  "n2",
+  "n3"
+ ],
+ "judgments": {
+  "n5": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n10": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n11": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n12": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n13": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n14": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n15": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "c2": [
+   "Y",
+   "YY",
+   "YN"
+  ],
+  "n1": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n16": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n2": [
+   "Y",
+   "Y",
+   "Y"
+  ],
+  "n3": [
+   "Y",
+   "Y",
+   "Y"
+  ]
+ },
+ "target_errors": [],
+ "final": {
+  "edges": {
+   "h1": [
+    "h1"
+   ],
+   "h2": [
+    "h2"
+   ],
+   "h3": [
+    "h3"
+   ],
+   "h4": [
+    "h4"
+   ],
+   "h5": [
+    "h5"
+   ],
+   "h6": [
+    "h6"
+   ],
+   "h7": [
+    "h7"
+   ],
+   "h8": [
+    "h8"
+   ],
+   "h9": [
+    "h9"
+   ],
+   "h10": [
+    "h10"
+   ],
+   "h11": [
+    "h11"
+   ],
+   "h12": [
+    "h12"
+   ],
+   "h13": [
+    "h13"
+   ],
+   "h14": [
+    "h14"
+   ],
+   "h15": [
+    "h15"
+   ],
+   "h16": [
+    "h16"
+   ],
+   "h17": [
+    "h17"
+   ],
+   "h18": [
+    "h18"
+   ],
+   "h19": [
+    "h19"
+   ],
+   "h20": [
+    "h20"
+   ],
+   "h21": [
+    "h21"
+   ],
+   "h22": [
+    "h22"
+   ],
+   "h23": [
+    "h23"
+   ],
+   "h24": [
+    "h24"
+   ],
+   "h25": [
+    "h25"
+   ],
+   "h26": [
+    "h26"
+   ],
+   "h27": [
+    "h27"
+   ],
+   "h28": [
+    "h28"
+   ],
+   "h29": [
+    "h29"
+   ],
+   "h30": [
+    "h30"
+   ],
+   "h31": [
+    "h31"
+   ],
+   "h32": [
+    "h32"
+   ],
+   "h33": [
+    "h33"
+   ],
+   "h34": [
+    "h34"
+   ],
+   "h35": [
+    "h35"
+   ],
+   "h36": [
+    "h36"
+   ],
+   "h37": [
+    "h37"
+   ],
+   "h38": [
+    "h38"
+   ],
+   "h39": [
+    "h39"
+   ],
+   "h40": [
+    "h40"
+   ],
+   "h41": [
+    "h41"
+   ],
+   "h42": [
+    "h42"
+   ],
+   "h43": [
+    "h43"
+   ],
+   "h44": [
+    "h44"
+   ],
+   "h45": [
+    "h45"
+   ],
+   "h46": [
+    "h46"
+   ],
+   "h47": [
+    "h47"
+   ],
+   "h48": [
+    "h48"
+   ],
+   "h49": [
+    "h49"
+   ],
+   "h50": [
+    "h50"
+   ],
+   "h51": [
+    "h51"
+   ],
+   "n1": [
+    "n1"
+   ],
+   "n2": [
+    "n2"
+   ],
+   "n3": [
+    "n3"
+   ],
+   "n5": [
+    "n5"
+   ],
+   "n10": [
+    "n10"
+   ],
+   "n11": [
+    "n11"
+   ],
+   "n12": [
+    "n12"
+   ],
+   "n13": [
+    "n13"
+   ],
+   "n14": [
+    "n14"
+   ],
+   "n15": [
+    "n15"
+   ],
+   "n16": [
+    "n16"
+   ],
+   "c2": [
+    "n4"
+   ]
+  },
+  "attempts": [
+   {
+    "budget": null,
+    "status": "greedy",
+    "seconds": 0.0021582000008493196
+   },
+   {
+    "budget": 1000,
+    "status": "greedy",
+    "seconds": 0.006715200001053745
+   }
+  ],
+  "prices": null,
+  "mode": "JG",
+  "full_tokens": null,
+  "selected": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6",
+   "h7",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h16",
+   "h17",
+   "h19",
+   "h20",
+   "h21",
+   "h22",
+   "h23",
+   "h24",
+   "h25",
+   "h26",
+   "h27",
+   "h28",
+   "h29",
+   "h30",
+   "h31",
+   "h32",
+   "h33",
+   "h34",
+   "h35",
+   "h36",
+   "h37",
+   "h38",
+   "h39",
+   "h40",
+   "h41",
+   "h42",
+   "h43",
+   "h44",
+   "h45",
+   "h46",
+   "h47",
+   "h48",
+   "h49",
+   "n5",
+   "n10",
+   "n11",
+   "n12",
+   "n13",
+   "n14",
+   "n15"
+  ],
+  "omitted": [
+   "h14",
+   "h15",
+   "h18",
+   "h50",
+   "h51",
+   "n1",
+   "n16",
+   "n2",
+   "n3",
+   "n4",
+   "n6",
+   "n7",
+   "n8",
+   "n9"
+  ],
+  "tokens": 994,
+  "seconds": 0.014649400000052992
+ },
+ "lossy": true,
+ "memory": "23 March, 2023 Calvin experienced a major life change and now owns a mansion.\n23 March, 2023 Calvin is excited to learn about Japanese culture.\n23 March, 2023 Dave expresses interest in learning about Japan.\n26 March, 2023 Calvin wrote new tunes and had studio sessions last week.\n26 March, 2023 Dave looks forward to hearing Calvin's new tunes.\n26 March, 2023 Calvin will keep Dave updated on his collaborations.\n26 March, 2023 Calvin thanks Dave and says he will stay safe.\n26 March, 2023 Dave asks Calvin if there's anything new in his life.\n26 March, 2023 Calvin expresses excitement about seeing Dave's favorite singers live.\n26 March, 2023 Dave shares a photo of Aerosmith performing live.\n26 March, 2023 Calvin says seeing favorite singers live is always a dream.\n26 March, 2023 Dave's favorite band at the festival was Aerosmith.\n26 March, 2023 Calvin says a music festival in Boston was awesome.\n26 March, 2023 Dave asks how Calvin's new car is driving.\n26 March, 2023 Calvin agrees that seeing favorite singers live is a dream.\n26 March, 2023 Calvin expresses excitement about seeing Dave's favorite singers live.\n20 April, 2023 Calvin attended a music festival in Tokyo.\n3 May, 2023 Dave is teaming up with a local garage.\n3 May, 2023 Dave continues to assist customers in his current project.\n3 May, 2023 Dave encourages Calvin to keep pursuing music and not give up.\n3 May, 2023 Calvin thanks Dave and confirms they will stay in touch.\n16 May, 2023 Calvin confirms the photo was taken in Tokyo last night.\n16 May, 2023 Dave confirms he will visit Tokyo in the future.\n21 June, 2023 Calvin was not hurt in the car accident.\n21 June, 2023 Calvin trusts the mechanic's expertise.\n21 June, 2023 Dave will see Calvin soon.\n7 July, 2023 Calvin's car is fixed and going strong.\n7 July, 2023 Dave is hanging out with friends at parks regularly.\n7 July, 2023 Dave arranged regular walks with friends in the park.\n7 July, 2023 Calvin is working on music collaborations with Japanese artists.\n7 July, 2023 Dave expresses excitement about hearing the music collaborations.\n7 July, 2023 Calvin thanks Dave for his support and ends the conversation.\n3 August, 2023 Dave encourages Calvin to continue pursuing his music goals.\n11 August, 2023 Dave shares a photo of the car mod workshop project.\n11 August, 2023 Dave describes working on engine swaps and suspension modifications.\n11 August, 2023 Calvin praises the silver finish of the modified car.\n11 August, 2023 Calvin encourages Dave to keep creating new cool stuff.\n11 August, 2023 Dave wishes Calvin good luck with his music.\n11 August, 2023 Dave says goodbye to Calvin and wishes him well.\n14 August, 2023 Dave asks Calvin for photos from the Tokyo performance.\n14 August, 2023 Dave wishes Calvin good luck with his music.\n14 August, 2023 Dave says goodbye to Calvin and wishes him well.\n22 August, 2023 Calvin will share the podcast upload details with Dave.\n22 August, 2023 Calvin shares a photo of the Tokyo festival performance.\n31 August, 2023 Dave congratulates Calvin on achieving a major musical milestone.\n31 August, 2023 Dave asks if the video will be shot on location.\n22 September, 2023 Calvin reflects on life and decisions that shaped his journey.\n22 September, 2023 Dave proposes a music jam session with Calvin.\n22 September, 2023 Calvin agrees to the music jam session with Dave.\n22 September, 2023 Dave expresses excitement about the proposed jam session.\n22 September, 2023 Calvin expresses enthusiasm for the jam session.\n22 September, 2023 Dave confirms the plan to meet and jam soon.\n22 September, 2023 Calvin confirms participation in the jam session and expresses anticipation.\n",
+ "tokens": 994,
+ "bytes": 3659,
+ "text_tokens": 994,
+ "records": 53,
+ "memory_hash": "52176522b046d85c0094bda4c09df7080cd9c1b11fbbc7086f194c21e1023ba1",
+ "seconds": 74.20288503399934,
+ "started": 1797127498.203448,
+ "ended": 1797127572.4063568,
+ "conv": "conv-50"
+}

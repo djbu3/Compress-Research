@@ -1,0 +1,32 @@
+# /home/seokjoo/locomo_compaction. For reassembly, use a fresh copy with original packet and blank labels.
+date -Iseconds
+ls blind/devjoint/labels
+python3 blind.py show blind/devjoint conv-26 targets
+python3 - <<'PY'
+import json
+for c in [26,30]:
+ d=json.load(open('blind/devjoint/public/conv-%s/states.json'%c))
+ print(c,[(k,v['n'],len(v['memory'].splitlines())) for k,v in d.items()])
+PY
+python3 blind/show_union.py blind/devjoint 26
+python3 blind/show_union.py blind/devjoint 26 | sed -n '128,292p'
+python3 blind.py show blind/devjoint conv-26 s07
+python3 blind.py show blind/devjoint conv-30 targets
+python3 blind/show_union.py blind/devjoint 30 | sed -n '1,155p'
+python3 blind/show_union.py blind/devjoint 30 | sed -n '156,302p'
+python3 blind/show_union.py blind/devjoint 30 | sed -n '303,420p'
+python3 blind/devjoint/annotate.py
+sha256sum blind/devjoint/labels/retention-*.json
+date -Iseconds
+python3 blind.py show blind/devjoint conv-26 claims
+python3 blind.py show blind/devjoint conv-30 claims
+python3 blind.py sources blind/devjoint conv-26 'necklace|passion|pottery project|Patterson|resilien|quality time|invaluable|optimist|running|counsel|comfort|kids who|parent|piano|self-expression|therapy|emotions|special to me|connect.*young|^D1:(1[4-8]) |^D11:[1-4] |^D18:2[0-4] '
+python3 blind.py sources blind/devjoint conv-30 '^D19:1[0-4] |whiteboard|^D9:(3|6) |^D2:1[0-7] |bank account|^D5:2[0-3] |festival|^D14:1[1-9] |^D1:[1-9] |^D15:[1-7] |^D16:1[0-9] |^D12:3 |^D8:2[0-6] '
+python3 blind.py sources blind/devjoint conv-30 '^D1:1[0-2] |^D12:10 |^D16:[1-9] '
+python3 blind.py sources blind/devjoint conv-26 '^D5:[1-2] |^D4:1[7-8] '
+python3 blind/devjoint/claims.py
+python3 blind.py check blind/devjoint conv-26
+python3 blind.py check blind/devjoint conv-30
+sha256sum blind/devjoint/labels/conv-*.json
+python3 blind.py score blind/devjoint
+date -Iseconds
