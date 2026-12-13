@@ -15,3 +15,9 @@ New Taskmaster-1 fragments, independently authored follow-ups and genuine source
 ## Decision
 
 A practical gain must survive a fair raw and simple reduction comparison on separately authored evidence with actual storage savings. Report paired history differences and failures. No paid services. Local cumulative experiment budget 1,800 CPU seconds excluding packaging and audits. Existing personal Spark, at most 900 worker seconds, no training, no public uploads. Target five seconds per inexpensive screening job. Larger prepaid startup, bootstrap, aggregate and pretrained runs are accounted separately. Late additions after observing any panel are exploratory. No blind final claim for in-session iteration.
+
+### Pre-inference lock
+
+Run all writers once, withholding subsequent speaker turns completely. Use one fixed reader on all full decoded memories. Baselines include recency, longest and high-cue half-turn extracts plus four Qwen prompts. Secondary second follow-up appends the first utterance verbatim. No resolved value supplied. For each original prefix remove one turn at a time, separately remove the last numeric expression or change cue where present. Primary scores on blind, clear and agreeing interpretations, with full-panel strict sensitivity. Judge answers as prior values, abstention is a miss on a positive. Short strings need additional support checks. Compare deletion sensitivity of correct readings to length, position, surface cues, middle and final MiniLM hidden-state signals. Rank within prefix. Do not train on outcomes.
+
+Synthetic development 12 seeds per condition. Evaluation 48 new seeds per condition, at least two different change processes, with deliberate mismatches and repeated edits. Retain all results regardless of direction. Include chronological, unordered, current-only, marginal, pair and single-field change storage. Charge serialized metadata. Compare exact offline to streaming in a separate witness test.
