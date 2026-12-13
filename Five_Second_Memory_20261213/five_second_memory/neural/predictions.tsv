@@ -1,0 +1,21 @@
+id	method	baseline	expected_pp	factor	hypothesis	next
+N01	nn	bm25	20	memory of training examples	An anonymized nearest-query lookup can recover the hidden query program from a training example.	Can a much smaller readout retain the same behavior?
+N02	linear	nn	3	discriminative readout	Linear slot classification pools evidence better than copying a whole nearby query.	Do shared slots help unseen compositions?
+N03	linear	joint	4	program factorization	Separate action heads need fewer examples than one class per complete program.	Which unseen combinations cause joint classification failure?
+N04	hidden	linear	3	nonlinear features	A shared tanh layer captures interactions needed to order nominations.	Is phrase order sufficient without a learned interaction?
+N05	phrase	linear	4	local word order	Adjacent bigrams distinguish ordered roles with otherwise identical words.	Does a nonlinear classifier add another gain?
+N06	deep	phrase	3	nonlinear phrase composition	Combining phrases in a shared hidden layer resolves nonlocal order.	Does this survive a second training rate?
+N07	side	linear	3	anchor-relative positions	Separate vocabulary before and after a person's mention helps distinguish possessive direction.	Are order-sensitive effects restricted to rephrasings?
+N08	linear	binary	3	repetition information	Unclipped word counts indicate repeated application of the same role.	Are same-role chains the primary source of improvement?
+N09	linear	names	3	name invariance	Replacing each observed anchor with one shared symbol reduces incidental identity correlations.	Do unseen names amplify this gap?
+N10	linear	digits	3	date invariance	Replacing date numbers by a common feature removes incidental associations with entity and calendar.	Do explicit calendar filters recover missing context?
+N11	linear	sorted	3	order supervision	Supervising role order outperforms a fixed alphabetical ordering of identical actions.	What fraction of cases even distinguish two permutations?
+N12	hard	linear	3	error curriculum	A mid-training switch to error-weighted learning improves unresolved program choices at equal update count.	Does it sacrifice already solved items?
+N13	linear	plain	5	wording diversity	Alternating two query wordings improves robustness beyond repeating ordinary examples.	How dependent is transfer on exposure to the second wording?
+N14	rare	linear	3	inverse frequency loss	Upweighting rare programs corrects frequency bias toward common endpoints.	Does the effect reverse on single-hop items?
+N15	linear	shuffle	20	label dependence	Scrambling the program targets destroys retrieval beyond the structural shortcuts.	Can an untrained search use the same anchors?
+N16	linear	local	10	directed execution	Following predicted nominations restores cross-person terminal reports unavailable to anchor-only execution.	Does following the wrong direction negate the gain?
+N17	linear	backward	10	directed graph orientation	Reverse traversal of otherwise identical predicted roles loses evidence on directed chains.	Where can reciprocation compensate?
+N18	linear	nodate	3	date constraint	Conditioning on the explicit requested dates avoids substituting a different state from the same person.	What information is lost on temporal items?
+N19	linear	nopolarity	2	uncertainty constraint	Insisting on the predicted modality improves retrieval over using relation alone.	Does a wider delivery budget hide polarity errors?
+N20	marginal	linear	3	belief aggregation	Scoring each report by marginal inclusion over complete programs rescues uncertain transitions more often than selecting one best program.	Can hedging consume space needed for a complete set?

@@ -1,0 +1,18 @@
+route:morph	stem	multi	Bridge from a morphologically aligned seed through an unmentioned name.	Do longer multi-hop paths still fail?
+route:punct	route:morph	multi	Ignoring calendar fragments in link search avoids spurious date bridges.	Are dates useful only as terminal clues?
+route:source	route:morph	multi	Restrict seeds to records that start with a mentioned name.	Does this require regular subject order?
+route:local	route:source	multi	Local IDF favors words that distinguish relations among the anchor's records.	Does this erase the anchor itself?
+route:hops	route:source	multi	At each step start the next search from the last named object in a seed.	Do chains terminate too early?
+route:whole	route:hops	multi	An item covering the remaining query should end the search rather than emitting another bridge.	Are relation words ambiguous?
+route:role	route:hops	multi	A role clue close to the anchor should determine the first transition.	Does the advantage survive reversal of possessive syntax?
+route:balance	route:hops	multi	Allow all second-hop candidate names equal chances despite degree differences.	Is direction essential on hub graphs?
+route:reuse	route:hops	multi	Allow a repeated relation word to discharge one step at a time.	How does a repeated-word query differ from distinct words?
+route:early	route:hops	b80	Abstain when the best seed is not itself a bridge.	How often are expansion losses avoided?
+route:ordered	route:role	multi	Match the order of two descriptors to the textual direction of the named chain.	Do short noun phrases identify the second edge reliably?
+route:clock	route:hops	time	Treat the explicit time stamp as a terminal requirement in the local neighborhood.	What is lost on queries with only one date?
+route:defer	route:clock	time	Suppress dates in choosing the initial anchor if an outgoing edge is named.	What kind of later event loses its place?
+route:redundancy	route:hops	b80	Demote repetitions with identical non-calendar words.	Can merging lexical duplicates suppress genuine temporal distinctions?
+route:onehop	route:hops	multi-	Stopping after one link loses support on repeated relational steps.	How often can the fallback recover the suffix?
+route:swap	route:hops	multi-	Reversing inferred subject and object orientation should destroy useful continuation.	Does form alone route evidence?
+route:backoff	route:hops	b80	With no novel clue, fall back to the untouched lexical prefix.	Do ambiguous names require confidence calibration?
+route:diverse	route:hops	b80	Prefer different source subjects among residual ties.	Does diversity prevent recovering related dates?

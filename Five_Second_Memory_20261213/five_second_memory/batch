@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+name=$1
+for stage in tiny dev; do
+  echo "$(date -u +%FT%TZ) $(git rev-parse --short HEAD) ./run search.py $name $stage" >>logs/commands
+  /usr/bin/time -o "logs/$name-$stage.time" -f 'exit=%x wall=%e user=%U system=%S maxrss_KB=%M' ./run search.py "$name" "$stage" >"logs/$name-$stage.log" 2>&1
+done

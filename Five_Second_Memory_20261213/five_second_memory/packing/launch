@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p packing/logs
+stage="$1"
+case "$stage" in
+ smoke) jobs='smoke';;
+ dev|rep0|rep1|rep2) shift; jobs="${*:-$(awk 'NR>1{print $1}' packing/plan.tsv)}";;
+ *) exit 1;;
+esac
+tail -6 LOG.md
+for job in $jobs; do
+ tag="packing/logs/${stage}_$job"
+ if test "$job" != smoke && test -s "packing/$stage/$job.gz"; then continue; fi
+ echo "$(date -u +%FT%TZ) $(git rev-parse --short HEAD) $stage $job" >>packing/logs/commands
+ /usr/bin/time -f 'wall=%e cpu=%U sys=%S peak_KiB=%M status=%x' -a -o "$tag.time" timeout -k 1 7 ./run packing/runpack.py "$stage" "$job" > "$tag.log" 2>&1 || { cat "$tag.log";exit 1; }
+ tail -1 "$tag.log"
+done
+tag="packing/logs/${stage}_report"
+echo "$(date -u +%FT%TZ) $(git rev-parse --short HEAD) report $stage" >>packing/logs/commands
+/usr/bin/time -f 'wall=%e cpu=%U sys=%S peak_KiB=%M status=%x' -a -o "$tag.time" timeout -k 1 7 ./run packing/report.py "$stage" > "$tag.log" 2>&1 || { cat "$tag.log";exit 1; }
+cat "$tag.log"

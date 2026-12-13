@@ -1,0 +1,20 @@
+bridge:similar	content	multi	Connecting the first record to its closest TF-IDF neighbor finds the intermediate.	Is the link just the anchor name?
+bridge:outside	bridge:similar	multi	Excluding query tokens from graph edges routes through implicit entities.	Is a second query clue present?
+bridge:capital	bridge:outside	multi	Restricting links to non-query names reduces date and verb hubs.	Do relevant names actually have outgoing witnesses?
+bridge:unmasked	bridge:capital	multi-	Restoring explicit query entities to name links attracts redundant people.	Does an exact clue gate avoid this?
+bridge:residual	bridge:capital	multi	Give the new endpoint credit for exactly those query words missing at the first.	Does the second hop cover anything?
+bridge:gated	bridge:residual	b80	Decline expansion if the new passage adds no novel query term.	What residuals survive paraphrasing?
+bridge:relaxed	bridge:gated	multi	Check the first three seeds before declining a bridge.	Does this displace a correct initial seed?
+bridge:conserve	bridge:relaxed	b80	Retain initial rank through the first eligible seed to minimize displacement.	How far can a key premise be pushed?
+bridge:two	bridge:gated	time	Fetch two distinct continuation records to recover state transitions.	Does this crowd out the first hop?
+bridge:chain	bridge:gated	multi	Allow a second link from the first continuation to complete long chains.	Does the hypothesis require role order?
+bridge:fan	bridge:gated	multi	Search across seeds for the pair with most joint query coverage.	Can rare words dominate the root?
+bridge:weakest	bridge:fan	multi	Select pairs by the weaker member's new query mass.	Does balanced support protect conjunctions?
+bridge:cheap	bridge:fan	b80	Normalize pair value by summed token cost.	Do equal-length ties dominate?
+bridge:penalty	bridge:gated	b80	Charge the score of the displaced lexical record against expansion.	Is the relevant baseline gap represented?
+bridge:sentinel	bridge:gated	multi-	Shuffle destination identities while preserving the link degree distribution.	Is performance sensitive to endpoint assignment?
+bridge:random	bridge:capital	multi-	A random same-degree target will erase the name-graph benefit.	Does the number of candidate slots explain success?
+bridge:mutual	bridge:gated	multi	Require agreement between the two directed nearest-neighbor choices.	Is asymmetric evidence being filtered?
+bridge:unique	bridge:gated	multi	Ignore links appearing in only two documents to remove coincidental pairs.	Do rare bridges dominate natural text?
+bridge:token	bridge:gated	multi	Unrestricted non-query content bridges recover lower-case intermediate terms.	How much noise comes from dates and verbs?
+bridge:oriented	bridge:gated	multi	Follow a non-query entity only toward records where it is the first name.	Does detecting field direction suffice?

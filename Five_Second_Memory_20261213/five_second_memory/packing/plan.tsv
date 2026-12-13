@@ -1,0 +1,19 @@
+id	ref	method	metric	target	hypothesis	next
+P01	sentences	allrows	tokens	-10	Field tuples remove controlled wording and keep quotation multiplicity.	Does compact text also save compressed bytes?
+P02	allrows	table	utf8	-4	Stable deduplication of exact dated quotations lowers uncompressed bytes.	Does retaining independent confirmations change the savings?
+P03	table	runs	tokens	-20	Consecutive dates often repeat, allowing a carry from the prior row.	Would interleaved late arrivals break this advantage?
+P04	table	status	tokens	-2	An implicit confirmed default can elide common statuses without losing polarity.	How sensitive are savings to denial frequency?
+P05	table	ord	tokens	-15	Absolute Gregorian ordinals use fewer tokens than ISO timestamps.	Can a reader expand the dates reliably?
+P06	ord	delta	tokens	-3	Signed day changes shorten ordinal representation even under out-of-order quotations.	How does this affect random-access cost?
+P07	table	dict	tokens	-15	A per-history date dictionary pays for itself after repeated use.	Where is the crossover in the update trace?
+P08	table	column	bytes	-5	Transposing typed columns increases local recurrence inside a fixed byte compressor.	Does this depend on the compression window?
+P09	runs	runstatus	bytes	-1	Adding default-status omission to carried dates still lowers compressed bytes.	Can a byte compressor already exploit that redundancy?
+P10	table	minbyte	bytes	-6	Choosing per prefix among lossless formats beats a fixed row format despite a paid selector.	Is its compute justified over the best fixed code?
+P11	table	typed	b80	2	Readable typed delivery buys additional complete routes under identical atomic rank.	Does this require reliable interpretation of the schema?
+P12	typed	typedday	b80	2	Replacing printed dates by ordinals buys complete routes at the same atomic rank.	How much is recovered on temporal demands alone?
+P13	table	event	oracle	-2	Indivisible same-actor day bundles reduce the attainable token ceiling.	Do temporal or indirect demands suffer most?
+P14	event	split	b80	2	Splitting each event after selection recovers delivery under fixed expanded record order.	How often does a boundary intersect a needed row?
+P15	event	eventbm	b80	-2	Scoring concatenated events rather than using the best member hurts due to length normalization.	Which term matches change under grouped indexing?
+P16	table	timeline	time	2	Packaging each actor and relation together favors two-date retrieval despite added context.	Does it damage one-hop retrieval?
+P17	timeline	timepacked	oracle	2	Factoring actor and relation inside delivered timelines restores their feasibility.	Does this also improve actual delivery?
+P18	table	slab	oracle	-10	Packing adjacent triples without semantic selection damages exact complete-delivery feasibility.	What fraction of the loss is forced spill?

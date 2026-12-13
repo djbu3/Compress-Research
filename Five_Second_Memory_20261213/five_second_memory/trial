@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+name=$1; shift
+echo "$(date -u +%FT%TZ) $(git rev-parse --short HEAD 2>/dev/null || echo init) ./trial $name $*" >>logs/commands
+exec /usr/bin/time -o "logs/$name.time" -f 'exit=%x wall=%e user=%U system=%S maxrss_KB=%M' timeout -k 1 7 ./run "$@" >"logs/$name.log" 2>&1

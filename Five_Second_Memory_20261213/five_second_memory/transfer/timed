@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+name=$1; shift
+mkdir -p logs
+printf '%s\t' "$(date -u +%FT%TZ)" >>logs/commands.tsv
+printf '%q ' ./timed "$name" "$@" >>logs/commands.tsv
+echo >>logs/commands.tsv
+duration=7
+if [[ " $* " == *" --final "* ]]; then duration=180; fi
+exec /usr/bin/time -a -o "logs/$name.time" -f 'exit=%x wall=%e user=%U sys=%S peak_kib=%M' timeout -k 0.2s "${duration}s" ./run "$@" >"logs/$name.log" 2>&1
