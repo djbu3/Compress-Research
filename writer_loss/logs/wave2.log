@@ -1,0 +1,153 @@
+INFO 12-13 11:41:05 [api_utils.py:273] non-default args: {'seed': 17, 'max_model_len': 4096, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.25, 'kv_cache_memory_bytes': 6442450944, 'max_num_batched_tokens': 8192, 'max_num_seqs': 48, 'disable_log_stats': True, 'generation_config': 'vllm', 'model': '/model'}
+INFO 12-13 11:41:14 [model.py:679] Resolved architecture: Qwen3ForCausalLM
+INFO 12-13 11:41:14 [model.py:1966] Using max model len 4096
+INFO 12-13 11:41:17 [scheduler.py:242] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 12-13 11:41:17 [kernel.py:310] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-13 11:41:17 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+WARNING 12-13 11:41:19 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(EngineCore pid=92) INFO 12-13 11:41:29 [core.py:121] Initializing a V1 LLM engine (v0.1.dev19754+g3a0914114) with config: model='/model', speculative_config=None, tokenizer='/model', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=fp8, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=17, served_model_name=/model, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'none', '+quant_fp8'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 96, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=92) INFO 12-13 11:41:29 [parallel_state.py:1638] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_d9ccad361f4e491caac94c53cf4c4df8 backend=nccl
+(EngineCore pid=92) INFO 12-13 11:41:29 [parallel_state.py:1982] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=92) INFO 12-13 11:41:29 [gpu_worker.py:386] Using V2 Model Runner
+[rank0]:[W1213 11:41:29.460172065 ProcessGroupGloo.cpp:524] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore pid=92) INFO 12-13 11:41:30 [model_runner.py:334] Loading model from scratch...
+(EngineCore pid=92) INFO 12-13 11:41:30 [__init__.py:666] Selected CutlassFp8BlockScaledMMKernel for Fp8LinearMethod
+(EngineCore pid=92) INFO 12-13 11:41:30 [cuda.py:482] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=92) INFO 12-13 11:41:30 [flash_attn.py:825] Using FlashAttention version 2
+(EngineCore pid=92) INFO 12-13 11:41:30 [weight_utils.py:858] Filesystem type for checkpoints: EXT4. Checkpoint size: 4.83 GiB. Available RAM: 54.34 GiB.
+(EngineCore pid=92) INFO 12-13 11:41:30 [weight_utils.py:881] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=92) Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(EngineCore pid=92) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:20<00:00, 20.48s/it]
+(EngineCore pid=92) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:20<00:00, 20.48s/it]
+(EngineCore pid=92) 
+(EngineCore pid=92) INFO 12-13 11:41:51 [default_loader.py:430] Loading weights took 20.63 seconds
+(EngineCore pid=92) INFO 12-13 11:41:51 [model_runner.py:355] Model loading took 4.26 GiB and 21.764740 seconds
+(EngineCore pid=92) INFO 12-13 11:41:51 [topk_topp_sampler.py:62] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=92) INFO 12-13 11:41:58 [backends.py:1094] Using cache directory: /tmp/.cache/vllm/torch_compile_cache/af1accbb2f/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=92) INFO 12-13 11:41:58 [backends.py:1155] Dynamo bytecode transform time: 5.85 s
+(EngineCore pid=92) INFO 12-13 11:42:08 [backends.py:393] Compiling a graph for compile range (1, 8192) takes 9.94 s
+(EngineCore pid=92) INFO 12-13 11:42:12 [backends.py:920] collected artifacts: 37 entries, 3 artifacts, 4698000 bytes total
+(EngineCore pid=92) INFO 12-13 11:42:12 [decorators.py:708] saved AOT compiled function to /tmp/.cache/vllm/torch_compile_cache/torch_aot_compile/eb368d87b99653426786a2a3f5eb66baaf5d1227445b1ad138f94fe307397eed/rank_0_0/model
+(EngineCore pid=92) INFO 12-13 11:42:12 [monitor.py:53] torch.compile took 19.92 s in total
+(EngineCore pid=92) INFO 12-13 11:42:12 [monitor.py:81] Initial profiling/warmup run took 0.03 s
+(EngineCore pid=92) INFO 12-13 11:42:13 [gpu_worker.py:492] Initial free memory 58.52 GiB, reserved 6.0 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=92) INFO 12-13 11:42:13 [kv_cache_utils.py:1882] GPU KV cache size: 43,680 tokens, Maximum concurrency for 4,096 tokens per request: 10.66x
+(EngineCore pid=92) INFO 12-13 11:42:14 [kernel_warmup.py:281] Using FlashInfer autotune cache file: /tmp/.cache/vllm/flashinfer_autotune_cache/0.6.17/121a/d005a5b9c463d12a54cf310731530e30d1a6d2a77f135fbb08ac19d111e42592/autotune_configs.json
+(EngineCore pid=92) INFO 12-13 11:42:14 [kernel_warmup.py:238] Running FlashInfer autotune with 8192 tokens.
+(EngineCore pid=92) 2026-12-13 11:42:14,446 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=92) 2026-12-13 11:42:32,778 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=92) 2026-12-13 11:42:32,786 - INFO - autotuner.py:2269 - flashinfer.jit: [Autotuner]: Saved 0 configs to /tmp/.cache/vllm/flashinfer_autotune_cache/0.6.17/121a/d005a5b9c463d12a54cf310731530e30d1a6d2a77f135fbb08ac19d111e42592/autotune_configs.json (0 new, 0 from previous config)
+(EngineCore pid=92) Capturing CUDA graphs (PIECEWISE):   0%|          | 0/15 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  20%|██        | 3/15 [00:00<00:00, 24.27it/s]Capturing CUDA graphs (PIECEWISE):  40%|████      | 6/15 [00:00<00:00, 25.02it/s]Capturing CUDA graphs (PIECEWISE):  40%|████      | 6/15 [00:14<00:00, 25.02it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 7/15 [00:15<00:26,  3.34s/it]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 11/15 [00:15<00:06,  1.50s/it]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 15/15 [00:15<00:00,  1.18it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 15/15 [00:15<00:00,  1.04s/it]
+(EngineCore pid=92) Capturing CUDA graphs (FULL):   0%|          | 0/9 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  44%|████▍     | 4/9 [00:00<00:00, 35.22it/s]Capturing CUDA graphs (FULL):  44%|████▍     | 4/9 [00:11<00:00, 35.22it/s]Capturing CUDA graphs (FULL):  67%|██████▋   | 6/9 [00:29<00:18,  6.10s/it](EngineCore pid=92) INFO 12-13 11:43:18 [model_runner.py:830] Graph capturing finished in 46 secs, took 0.38 GiB
+Capturing CUDA graphs (FULL): 100%|██████████| 9/9 [00:29<00:00,  3.27s/it]
+(EngineCore pid=92) INFO 12-13 11:43:20 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=92) WARNING 12-13 11:43:21 [torch_utils.py:250] OMP_NUM_THREADS=2 is set; leaving Torch threads at 2 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=92) INFO 12-13 11:43:21 [core.py:344] init engine (profile, create kv cache, warmup model) took 89.04 s (compilation: 19.92 s)
+(EngineCore pid=92) INFO 12-13 11:43:21 [kernel.py:310] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore pid=92) INFO 12-13 11:43:21 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+INFO 12-13 11:43:21 [hf.py:540] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+{"init": 145.2927143929992, "torch": "2.13.0+cu130", "vllm": "0.1.dev19754+g3a0914114", "rss_kib": 1694672}
+{"block": "event:adaptive", "pos": 0, "n": 48, "outputs": 8697, "elapsed": 12.693354478105903, "rss_kib": 1694672}
+{"block": "event:adaptive", "pos": 48, "n": 6, "outputs": 909, "elapsed": 4.375589207978919, "rss_kib": 1694672}
+{"wall": 162.36870091594756}
+INFO 12-13 11:43:38 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=92) INFO 12-13 11:43:38 [core.py:1326] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=92) INFO 12-13 11:43:38 [core.py:1462] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=92) INFO 12-13 11:43:38 [core.py:1493] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=92) INFO 12-13 11:43:38 [core.py:1339] [shutdown] EngineCore: exiting busy loop
+INFO 12-13 11:43:52 [api_utils.py:273] non-default args: {'seed': 17, 'max_model_len': 4096, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.28, 'kv_cache_memory_bytes': 6442450944, 'max_num_batched_tokens': 8192, 'max_num_seqs': 128, 'disable_log_stats': True, 'enforce_eager': True, 'generation_config': 'vllm', 'model': '/judge'}
+INFO 12-13 11:44:00 [model.py:679] Resolved architecture: Qwen3ForCausalLM
+INFO 12-13 11:44:00 [model.py:1966] Using max model len 4096
+INFO 12-13 11:44:03 [scheduler.py:242] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 12-13 11:44:03 [vllm.py:1240] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-13 11:44:03 [vllm.py:1297] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-13 11:44:03 [kernel.py:310] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+INFO 12-13 11:44:03 [vllm.py:1476] Cudagraph is disabled under eager mode
+INFO 12-13 11:44:03 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+WARNING 12-13 11:44:05 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(EngineCore pid=90) INFO 12-13 11:44:15 [core.py:121] Initializing a V1 LLM engine (v0.1.dev19754+g3a0914114) with config: model='/judge', speculative_config=None, tokenizer='/judge', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=fp8, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=17, served_model_name=/judge, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'all', '+quant_fp8'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=90) INFO 12-13 11:44:15 [parallel_state.py:1638] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_010a3362dc5e468190cc34f5a99f2466 backend=nccl
+[rank0]:[W1213 11:44:15.533047875 ProcessGroupGloo.cpp:524] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore pid=90) INFO 12-13 11:44:15 [parallel_state.py:1982] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=90) INFO 12-13 11:44:15 [gpu_worker.py:386] Using V2 Model Runner
+(EngineCore pid=90) INFO 12-13 11:44:16 [model_runner.py:334] Loading model from scratch...
+(EngineCore pid=90) INFO 12-13 11:44:16 [__init__.py:666] Selected CutlassFp8BlockScaledMMKernel for Fp8LinearMethod
+(EngineCore pid=90) INFO 12-13 11:44:16 [cuda.py:482] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=90) INFO 12-13 11:44:16 [flash_attn.py:825] Using FlashAttention version 2
+(EngineCore pid=90) INFO 12-13 11:44:17 [weight_utils.py:858] Filesystem type for checkpoints: EXT4. Checkpoint size: 8.79 GiB. Available RAM: 49.59 GiB.
+(EngineCore pid=90) INFO 12-13 11:44:17 [weight_utils.py:881] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=90) Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(EngineCore pid=90) Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:32<00:32, 32.34s/it]
+(EngineCore pid=90) Loading safetensors checkpoint shards: 100% Completed | 2/2 [01:05<00:00, 32.62s/it]
+(EngineCore pid=90) Loading safetensors checkpoint shards: 100% Completed | 2/2 [01:05<00:00, 32.58s/it]
+(EngineCore pid=90) 
+(EngineCore pid=90) INFO 12-13 11:45:22 [default_loader.py:430] Loading weights took 65.34 seconds
+(EngineCore pid=90) INFO 12-13 11:45:22 [model_runner.py:355] Model loading took 8.8 GiB and 66.521675 seconds
+(EngineCore pid=90) INFO 12-13 11:45:22 [topk_topp_sampler.py:62] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=90) INFO 12-13 11:45:26 [gpu_worker.py:492] Initial free memory 58.6 GiB, reserved 6.0 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=90) INFO 12-13 11:45:26 [kv_cache_utils.py:1882] GPU KV cache size: 43,680 tokens, Maximum concurrency for 4,096 tokens per request: 10.66x
+(EngineCore pid=90) INFO 12-13 11:45:27 [kernel_warmup.py:281] Using FlashInfer autotune cache file: /tmp/.cache/vllm/flashinfer_autotune_cache/0.6.17/121a/cd012134e0561efb1d6b6424674039c718b800db65d5042deb0dfd73316560a0/autotune_configs.json
+(EngineCore pid=90) INFO 12-13 11:45:27 [kernel_warmup.py:238] Running FlashInfer autotune with 8192 tokens.
+(EngineCore pid=90) 2026-12-13 11:45:27,274 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=90) 2026-12-13 11:45:45,604 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=90) 2026-12-13 11:45:45,611 - INFO - autotuner.py:2269 - flashinfer.jit: [Autotuner]: Saved 0 configs to /tmp/.cache/vllm/flashinfer_autotune_cache/0.6.17/121a/cd012134e0561efb1d6b6424674039c718b800db65d5042deb0dfd73316560a0/autotune_configs.json (0 new, 0 from previous config)
+(EngineCore pid=90) INFO 12-13 11:46:05 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=90) WARNING 12-13 11:46:06 [torch_utils.py:250] OMP_NUM_THREADS=2 is set; leaving Torch threads at 2 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=90) INFO 12-13 11:46:06 [core.py:351] init engine (profile, create kv cache, warmup model) took 43.34 s
+(EngineCore pid=90) WARNING 12-13 11:46:06 [vllm.py:1240] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore pid=90) WARNING 12-13 11:46:06 [vllm.py:1297] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=90) INFO 12-13 11:46:06 [kernel.py:310] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(EngineCore pid=90) INFO 12-13 11:46:06 [vllm.py:1476] Cudagraph is disabled under eager mode
+(EngineCore pid=90) INFO 12-13 11:46:06 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+INFO 12-13 11:46:06 [hf.py:540] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+INIT 2.13.0+cu130 0.1.dev19754+g3a0914114 134.92051195097156
+(EngineCore pid=90) WARNING 12-13 11:46:07 [jit_monitor.py:135] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=90) WARNING 12-13 11:46:07 [jit_monitor.py:135] Triton kernel JIT compilation during inference: _topk_log_softmax_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+CHECK adaptive fact MEEM MEEM 888
+BATCH adaptive fact 425 7.55
+LABELS fact {'E': 375, 'M': 50}
+BATCH adaptive fact 848 12.97
+LABELS fact {'E': 734, 'M': 114}
+DONE adaptive fact 848 401819 362832 12.972375768935308 1717544
+CHECK real atom EMNMEN EENMEN 2339
+BATCH real atom 452 8.3
+LABELS atom {'M': 408, 'N': 41, 'E': 3}
+BATCH real atom 902 18.35
+LABELS atom {'M': 839, 'N': 60, 'E': 3}
+BATCH real atom 1326 27.78
+LABELS atom {'M': 1224, 'N': 99, 'E': 3}
+BATCH real atom 1773 42.64
+LABELS atom {'M': 1645, 'N': 124, 'E': 4}
+BATCH real atom 2206 50.51
+LABELS atom {'M': 2047, 'N': 153, 'E': 6}
+BATCH real atom 2640 63.7
+LABELS atom {'M': 2451, 'N': 182, 'E': 7}
+BATCH real atom 3070 72.45
+LABELS atom {'M': 2843, 'N': 220, 'E': 7}
+BATCH real atom 3510 84.54
+LABELS atom {'M': 3246, 'N': 256, 'E': 8}
+BATCH real atom 3961 98.57
+LABELS atom {'M': 3641, 'N': 309, 'E': 11}
+BATCH real atom 4388 107.31
+LABELS atom {'M': 4048, 'N': 329, 'E': 11}
+BATCH real atom 4844 117.37
+LABELS atom {'M': 4475, 'N': 356, 'E': 13}
+BATCH real atom 5281 126.45
+LABELS atom {'M': 4836, 'N': 428, 'E': 17}
+BATCH real atom 5704 134.8
+LABELS atom {'M': 5233, 'N': 453, 'E': 18}
+BATCH real atom 6127 143.63
+LABELS atom {'M': 5583, 'N': 524, 'E': 20}
+BATCH real atom 6556 161.92
+LABELS atom {'M': 5986, 'N': 549, 'E': 21}
+BATCH real atom 7016 168.57
+LABELS atom {'M': 6421, 'N': 573, 'E': 22}
+BATCH real atom 7315 174.14
+LABELS atom {'M': 6708, 'N': 585, 'E': 22}
+DONE real atom 7315 10228722 9785264 174.14146683597937 1717544
+WALL 322.6135423928499
+INFO 12-13 11:49:14 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=90) INFO 12-13 11:49:14 [core.py:1326] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=90) INFO 12-13 11:49:14 [core.py:1462] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=90) INFO 12-13 11:49:14 [core.py:1493] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=90) INFO 12-13 11:49:14 [core.py:1339] [shutdown] EngineCore: exiting busy loop
