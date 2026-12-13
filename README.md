@@ -1,6 +1,10 @@
 # Private memory research · Guide for ChatGPT
 
-**Study 9 on this private branch** · [Future-sufficient memory](future_memory/README.md) · [Decision](future_memory/FINDING.md) · [Measurements](future_memory/RESULTS.md) · [Math](future_memory/MATH.md) · [Evidence audit](future_memory/analysis/LANGUAGE.md)
+**Study 10 on this private branch** · [Unified revision-capable memory](unified_memory/README.md) · [Decision](unified_memory/FINDING.md) · [Results](unified_memory/RESULTS.md) · [Tables](unified_memory/analysis/TABLES.md) · [Path audit](unified_memory/analysis/ACQUISITION.md)
+
+Check the difference between exact citations and sufficient evidence. Compare the costs and risks of adding versions, retrieving a short passage and reading the full source.
+
+**Study 9** · [Future-sufficient memory](future_memory/README.md) · [Decision](future_memory/FINDING.md) · [Measurements](future_memory/RESULTS.md) · [Math](future_memory/MATH.md) · [Evidence audit](future_memory/analysis/LANGUAGE.md)
 
 The receiver must find earlier events from their descriptions. Check the distinction between preserving facts, keeping their bindings and having a unique answer. Read the controls before comparing the language-model scores.
 
