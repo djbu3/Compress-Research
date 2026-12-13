@@ -1,0 +1,15 @@
+id	policy	reference	endpoint	delta_pp	hypothesis	next
+A01	cfwrite	cnn	extract	2	Intervening on the direction of a reported link in a minimally edited utterance should disambiguate roles.	Is there more headroom on unfamiliar language?
+A02	cfask	cnn	exact	3	Reversing a two-role query on the same training graph teaches order.	Does both-directions accuracy increase?
+A03	cfboth	cfask	exact	3	The two interventions compound when an extracted path needs every edge.	Which component mediates the gain?
+A04	unpaired	cfboth	exact	-3	Breaking co-occurrence in a batch discards the advantage of paired views.	Are labels alone sufficient?
+A05	margin	cfboth	pair	5	A logit margin between paired counterfactuals makes both directions executable.	Does the auxiliary loss trade away storage?
+A06	modepair	cnn	mode	1	Paired status edits reduce uncertainty collapse.	Does this help order?
+A07	residual	cnn	exact	3	Reweighting examples with high prediction loss midway through training recovers harder paths.	Is the gain as large as factorizing order?
+A08	shortest	cnn	exact	3	Training writers on shortest sufficient witnesses teaches retention more efficiently than equal supervision on paraphrases.	Is this explained by removal of anaphora?
+A09	longest	shortest	extract	2	Training on more complicated alternative witnesses gives a better binding signal.	How many examples actually had alternatives?
+A10	orient	cnn	exact	3	Supervise the order of traversal separately from relations in utterance order to generalize composition.	Does the same capacity suffice on new synonyms?
+A11	straight	orient	exact	-5	Holding orientation output constant removes the benefit on nested queries.	Is the gain directional?
+A12	orientcf	orient	exact	3	Combining structural factorization with reversal training helps the hardest cases.	Does this survive new seeds?
+A13	orientnoise	orient	exact	-3	Permuting only direction labels removes the benefit.	Does the rest of the supervision encode direction?
+A14	orientationcontrol	cnn	exact	3	Extra orientation supervision alone can teach ordinary direct path prediction.	Does the decoder require the factorization?
