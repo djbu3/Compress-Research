@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+export MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+if [[ -z "${BASE:-}" && -f frozen/assets/tokenizer.json ]]; then export BASE="$PWD/frozen"; fi
+export PYTHONPATH="$PWD/src"
+exec "${PYTHON_BIN:-../MEMORY_RESEARCH/.venv/bin/python}" -Bu "$@"

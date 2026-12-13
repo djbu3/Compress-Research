@@ -1,0 +1,47 @@
+2026-12-13T08:02:32Z	./run.sh prepare prepare.py 
+2026-12-13T08:02:51Z	./run.sh schema schema.py 
+2026-12-13T08:03:16Z	./run.sh inspect inspect_cases.py --limit 520 
+2026-12-13T08:03:21Z	./run.sh inspect2 inspect_cases.py 262 155 --limit 5000 
+2026-12-13T08:03:21Z	./run.sh inspect3 inspect_cases.py 274 413 --limit 340 --context 10 
+2026-12-13T08:05:45Z	./run.sh test test_generalization.py -v 
+2026-12-13T08:05:56Z	./run.sh pilot experiment.py dev 
+2026-12-13T08:06:56Z	./run.sh scorepilot score.py dev 
+2026-12-13T08:07:20Z	./run.sh tests_frozen test_generalization.py -v 
+2026-12-13T08:07:21Z	./run.sh pilot_frozen experiment.py dev --suffix _frozen 
+2026-12-13T08:07:45Z	./run.sh scorepilot_frozen score.py dev --suffix _frozen 
+2026-12-13T08:07:45Z	./run.sh test_all experiment.py test 
+2026-12-13T08:17:53Z	./run.sh scoretest score.py test 
+2026-12-13T08:18:06Z	./run.sh packet semantic.py generate 
+2026-12-13T08:18:07Z	./run.sh read1 semantic.py read 1 15 
+2026-12-13T08:18:14Z	./run.sh read2 semantic.py read 16 30 
+2026-12-13T08:18:22Z	./run.sh read3 semantic.py read 31 45 
+2026-12-13T08:18:28Z	./run.sh read4 semantic.py read 46 65 
+2026-12-13T08:18:37Z	./run.sh semantic semantic.py score 
+2026-12-13T08:18:38Z	./run.sh verify verify.py 
+2026-12-13T08:18:49Z	./run.sh compare compare.py 
+2026-12-13T08:19:00Z	./run.sh tables report_tables.py 
+2026-12-13T08:19:00Z	./run.sh schema_check schema.py 
+2026-12-13T08:19:34Z	./run.sh diagnostic diagnostics.py 
+2026-12-13T08:19:40Z	./run.sh caveat inspect_cases.py 483 --limit 600 
+2026-12-13T08:19:55Z	./run.sh tests_final test_generalization.py -v 
+2026-12-13T08:22:16Z	./run.sh ce_prepare ce_prepare.py 
+2026-12-13T08:28:06Z	./run.sh ce_tests ce_test.py -v 
+2026-12-13T08:29:24Z	./run.sh ce_export ce_policies.py 
+2026-12-13T08:31:06Z	./run.sh ce_apply ce_apply.py 
+2026-12-13T08:32:36Z	./run.sh ce_mask ce_audit.py generate 
+2026-12-13T08:32:37Z	./run.sh ce_score score.py test --suffix _ce 
+2026-12-13T08:32:49Z	./run.sh ce_read1 ce_audit.py read 1 16 
+2026-12-13T08:33:00Z	./run.sh ce_more ce_stats.py 
+2026-12-13T08:33:01Z	./run.sh ce_read2 ce_audit.py read 17 32 
+2026-12-13T08:33:11Z	./run.sh ce_read3 ce_audit.py read 33 48 
+2026-12-13T08:33:19Z	./run.sh ce_read4 ce_audit.py read 49 64 
+2026-12-13T08:33:30Z	./run.sh ce_audit ce_audit.py score 
+2026-12-13T08:34:40Z	./run.sh ce_verify ce_diagnostics.py 
+2026-12-13T08:35:00Z	./run.sh ce_tables ce_tables.py 
+2026-12-13T08:37:56Z	./run.sh ce_missing ce_missing.py 
+2026-12-13T08:38:28Z	./run.sh ep_recover endpoint_recover.py 
+2026-12-13T08:38:33Z	./run.sh ep_scope -c import\ json\,collections\;\ a=\[len\(set\(x\[\"cells\"\]\[str\(g\[0\]\)\]\[1\]\[0\]\ for\ g\ in\ x\[\"pair\"\]\)\)\ for\ x\ in\ map\(json.loads\,open\(\"ce_transfer/candidates.jsonl\"\)\)\]\;print\(collections.Counter\(a\)\,min\(a\)\) 
+2026-12-13T08:39:28Z	./run.sh ep_apply endpoints.py 
+2026-12-13T08:41:02Z	./run.sh ep_tables endpoint_tables.py 
+2026-12-13T08:41:02Z	./run.sh ep_check endpoint_check.py 
+2026-12-13T08:42:42Z	./run.sh ep_half endpoint_half.py 
