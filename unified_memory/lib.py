@@ -5,8 +5,9 @@ import numpy as np
 from functools import lru_cache
 now=time.perf_counter
 def read(p):
-    return json.loads((gzip.open(p,'rt') if str(p).endswith('.gz') else open(p)).read())
-def rows(p):return list(csv.DictReader(open(p)))
+    with (gzip.open(p,'rt') if str(p).endswith('.gz') else open(p)) as f:return json.load(f)
+def rows(p):
+    with open(p) as f:return list(csv.DictReader(f))
 def enc(x):return json.dumps(x,separators=(',',':'),ensure_ascii=False).encode()
 def dump(p,x):
     data=enc(x)
