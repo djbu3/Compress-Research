@@ -1,0 +1,5 @@
+# Follow-up after seeing the main results
+
+The observed 14 final losses from an extra row are compatible with zero next-step losses. Test whether this reversal can occur without differences in row lengths or tie-breaking. Use three observed binary pairs 00, 01, 10 followed by 11 then 10, padding by two constant fields for the existing implementation. At width one check that the unique minimum is strictly cheaper with the extra row at the next update and strictly more expensive one step later. Exhaustively enumerate all three-row permutations and two subsequent arrivals from the two-bit alphabet. Count how often this strict reversal occurs with unique minimizers. This is a mechanism check, separate from the stochastic estimates.
+
+As a descriptive robustness diagnostic on the stochastic screen, resample the 24 seed indices with replacement, preserving each seed's three widths and three families. Report paired percentile intervals for savings versus matched skip, with 5,000 bootstrap replicates and random seed 9102. These intervals do not describe uncertainty about transfer to new domains or the designed case.

@@ -1,6 +1,10 @@
 # Private memory research · Guide for ChatGPT
 
-**Study 8 on this private branch** · [Uncertainty-aware construction](uncertain_memory/README.md) · [Decision](uncertain_memory/FINDING.md) · [Results](uncertain_memory/RESULTS.md) · [Mathematics](uncertain_memory/MATH.md) · [Audit](uncertain_memory/analysis/LANGUAGE_AUDIT.md)
+**Study 9 on this private branch** · [Future-sufficient memory](future_memory/README.md) · [Decision](future_memory/FINDING.md) · [Measurements](future_memory/RESULTS.md) · [Math](future_memory/MATH.md) · [Evidence audit](future_memory/analysis/LANGUAGE.md)
+
+The receiver must find earlier events from their descriptions. Check the distinction between preserving facts, keeping their bindings and having a unique answer. Read the controls before comparing the language-model scores.
+
+**Study 8** · [Uncertainty-aware construction](uncertain_memory/README.md) · [Decision](uncertain_memory/FINDING.md) · [Results](uncertain_memory/RESULTS.md) · [Mathematics](uncertain_memory/MATH.md) · [Audit](uncertain_memory/analysis/LANGUAGE_AUDIT.md)
 
 Study 8 tests what an early record must keep to interpret a later correction. Check the distinction between the artificial reference channel and the small natural validation before generalizing the result.
 

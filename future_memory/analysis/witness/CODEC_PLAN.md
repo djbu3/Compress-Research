@@ -1,0 +1,3 @@
+# Follow-up after JSON results
+
+A second comparison controls for literal repetition of the same field strings in JSON. Use one byte for operation mode, self-contained variable-length dictionaries for each field with current values first and no persistent index. Compare a mixed-radix ordered log, a combinatorial code for all distinct rows, the same code on the JSON-optimal streaming subset, and a direct code for projected sets updated without access to the underlying rows. Prediction. The loss from repeated JSON strings exaggerates the benefit of eliminating versions. In diverse histories an explicit collection of projections may even cost more than the entire ordered log. No optimality claim for this code.

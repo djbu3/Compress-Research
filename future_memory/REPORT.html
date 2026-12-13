@@ -1,0 +1,1370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What must memory keep? · 14 Dec 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193746;background:#f8f8f4;font:16px/1.62 system-ui,sans-serif}aside{position:fixed;inset:0 auto 0 0;width:240px;background:#102f3b;color:white;padding:26px 20px 40px;overflow:auto}aside b{color:#8bd3c3;letter-spacing:.15em;font-size:11px}aside h2{font:600 22px/1.26 Georgia,serif;color:white;margin:12px 0 19px}aside a{display:block;color:#e2efee;text-decoration:none;padding:6px;border-radius:6px;font-size:14px}aside span{color:#82b8bb;font-size:11px;padding-right:4px}aside a.active,aside a:hover{background:#265564;color:white}main{margin-left:240px;padding:34px clamp(16px,4vw,68px) 95px;max-width:1450px}header{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#226552;border-bottom:1px solid #c6d9d6;padding-bottom:14px}header a{float:right}section{max-width:1190px}section[hidden]{display:none}h1,h2,h3{line-height:1.2;color:#143345}h1{font:600 clamp(28px,3.5vw,48px)/1.12 Georgia,serif;margin:28px 0 20px;max-width:1000px}h2{font:600 28px/1.2 Georgia,serif;margin-top:38px}h3{font-size:18px}p,li{max-width:88ch}li{margin:7px 0}a{color:#006b65;text-underline-offset:3px}a.archive{text-decoration-style:dotted}code,pre{font:13px/1.55 ui-monospace,monospace}pre{background:#e7efee;padding:16px;overflow:auto;border-left:3px solid #218273}.table{max-width:100%;overflow:auto;border:1px solid #c7d8d6;border-radius:8px;margin:17px 0}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.42}th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #dde4df}th{background:#164452;color:white}td{background:#fff}tr:nth-child(even) td{background:#edf4f0}tr:hover td{background:#e0eee9}td[style*="right"]{white-space:nowrap}#LITERATURE td,#IDEAS td{white-space:normal;min-width:130px}iframe{display:block;width:100%;height:85vh;border:0;margin-top:15px}footer{font-size:12px;color:#526671;margin-top:32px;border-top:1px solid #c7d8d6;padding-top:12px}strong{color:#12384a}@media(max-width:800px){aside{position:static;width:100%;padding:12px 16px}aside h2{font-size:18px;margin:3px 0}nav{display:flex;overflow:auto}aside a{white-space:nowrap}main{margin:0;padding:15px}header a{display:none}}@media print{aside,footer,header{display:none}main{margin:0;padding:0}.table{overflow:visible}table{font-size:9px}td,th{padding:3px}td[style*="right"]{white-space:normal}}
+</style></head><body><aside><b>PRIVATE RESEARCH</b><h2>What must memory keep?</h2><nav><a href="#FINDING" data-key="FINDING"><span>01</span> Research decision</a><a href="#EXPLORER" data-key="EXPLORER"><span>02</span> Explore ambiguity</a><a href="#RESULTS" data-key="RESULTS"><span>03</span> Measurements</a><a href="#MATH" data-key="MATH"><span>04</span> Mathematics</a><a href="#analysis/LANGUAGE" data-key="analysis/LANGUAGE"><span>05</span> Language audit</a><a href="#analysis/STREAM" data-key="analysis/STREAM"><span>06</span> Chronological edits</a><a href="#analysis/witness/README" data-key="analysis/witness/README"><span>07</span> Exact selection</a><a href="#analysis/witness/option/README" data-key="analysis/witness/option/README"><span>08</span> One extra version</a><a href="#checks/CRITIQUE" data-key="checks/CRITIQUE"><span>09</span> Stronger codes</a><a href="#lit/GAP" data-key="lit/GAP"><span>10</span> Competitive analysis</a><a href="#lit/REVIEW" data-key="lit/REVIEW"><span>11</span> Literature</a><a href="#EXPERIMENTS" data-key="EXPERIMENTS"><span>12</span> Experimental record</a><a href="#natural/TASKMASTER" data-key="natural/TASKMASTER"><span>13</span> Source and license</a><a href="#REPRODUCE" data-key="REPRODUCE"><span>14</span> Reproduction</a><a href="#LOG" data-key="LOG"><span>15</span> Notebook</a><a href="#README" data-key="README"><span>16</span> Archive guide</a></nav></aside><main><header>14 Dec 2026 &nbsp; / &nbsp; Study 9 · Lifelong memory <a href="#EXPLORER">Interactive figures ↗</a></header><section id="FINDING"><h1>A memory can preserve the facts and still lose the reference</h1>
+<p><strong>Study 9 · Decision for the next experiment</strong></p>
+<p>Keep complete versions of an event together when future corrections may refer to old combinations of details. Preserve their order when timing or reversal matters. Use a losslessly compressed source as the natural-language baseline. Test a compact event view alongside it only if measured savings in reading justify the extra copy. Do not replace the source with a learned writer on this evidence. We found no dependable natural-language compression winner.</p>
+<h2>What changed since Study 8</h2>
+<p>Study 8 supplied the record address. Here, messages like “the one that used to be at Ash at eight when it was on hold” require first finding the plan. Retaining every separate attribute can make a false combination look real. In one measured history, Jo had Ash at 1pm held, Oak at 8am held, and Ash at 8am open. Every pair in “Ash, 8am, held” was genuine for Jo. The full triple applied only to Sam. A pairwise representation blocked two legitimate corrections. <a class="archive" href="results/typed/pair_failure.json" title="Open inside the extracted archive">Inspect the trace</a>.</p>
+<p><strong>Three sources of failure must be measured separately.</strong></p>
+<ol>
+<li><strong>Lost binding.</strong> In the high-change simulation all methods answered current-state probes perfectly. Independent field sets handled only 6 of 224 requests requiring a change. Complete per-plan versions handled 224. Ordered versions required 337 compressed bytes versus 275 for separate fields. Typed input made extraction perfect by design.</li>
+<li><strong>Genuine ambiguity.</strong> Even full history cannot resolve a reference that points to several plans. A smaller state that keeps only what to do could reject perfectly. It beat stronger encodings on bytes in 202/384 synthetic conditions. In every one, fewer than 23% of sampled old descriptions still identified one plan. Additional truthful detail was valuable. On the separate synthetic transfer grid, a random third attribute raised the unique share from 25.15% to 55.31%. These percentages depend on the tested streams and codecs.</li>
+<li><strong>Reader failure.</strong> Two independent AI reviewers agreed that 111 of 144 sampled text memories supported the required value. On that subset the fixed Qwen reader produced 47 accepted values. Three unrelated demonstrations raised this to 66 without changing a single stored byte. The support sample spans 12 source dialogues. The prompt intervention was exploratory and the judges were AI agents. On the actual original user turns alone, the locked raw score rose from 8/23 to 15/23. Some gain came from easier formatting, and value-based grading also improved.</li>
+</ol>
+<p>The last result argues for an evidence audit before training writers on apparent failures. A supervisor that treats every failed answer as a lost fact will teach the writer to repair material the reader already had. The converse also occurred. A right value sometimes came from an incorrectly bound memory.</p>
+<h2>A restricted mathematical insight</h2>
+<p>A row can have zero marginal value for every permitted present <strong>and future answer</strong>, yet be useful for lowering the cost of subsequently encoding other rows. Keeping it can even reduce next-step storage and increase final storage under repeated local minimization. The <a href="#MATH">two-field example</a> proves possibility. The <a href="#analysis/witness/option/README">one-row experiment</a> shows how rarely the tested reserve paid for itself. The broader irreversible-subset gap adapts earlier <a href="#lit/GAP">streaming set-cover arguments</a>. Richer lossless codes largely removed the practical benefit of optimizing small witness subsets.</p>
+<h2>Publication decision</h2>
+<p><strong>No case yet for an ICML algorithm paper or a large training run.</strong> Sufficient state, temporal joins, update-aware audits, bounded counting and the streaming geometry have close predecessors. The defensible result is a controlled diagnosis of how an apparently compact, exact correction system can cease doing useful work, alongside the reader control and the cost reversal. No estimate here measures how often people actually make such references in lifelong open-domain use. The human-authored clips are short, selected for revisions, and the paired swaps are constructed. The Markov calculation assumes the generating law. One model and AI-only reviews leave substantial evaluator uncertainty.</p>
+<p>The next test should collect longer dialogues where an initial reference is genuinely underdetermined and a later clarification is independently provided. Freeze a reader and compare complete versions, a lossless transcript and an event view at matched total costs. Ask whether the estimated probability of a unique referent predicts the value of clarification compared with retrieving more text. Count unnecessary questions, incorrect actions, missed valid changes and user burden. Reconsider training only if the benefit holds on unseen users with independently checked evidence.</p>
+<p><a href="#RESULTS">Measurements</a> · <a href="#MATH">Mathematics</a> · <a href="#analysis/LANGUAGE">Text audit</a> · <a href="#lit/REVIEW">Closest work</a> · <a href="#REPRODUCE">Reproduce</a></p>
+</section><section id="EXPLORER"><iframe sandbox="allow-scripts" title="Offline evidence explorer" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;style&gt;
+body{font:16px/1.5 system-ui,sans-serif;color:#173847;margin:1.1em}h2{font:1.8em Georgia,serif}label{display:inline-block;margin:0 1em 1em 0}select{display:block;font:inherit;border:1px solid #98b9b6;border-radius:5px;background:white;padding:.3em}.panel{display:flex;flex-wrap:wrap;gap:1em}section{flex:1;min-width:300px}b{color:#00746c}p{max-width:76ch}svg{display:block;max-width:100%;font-size:13px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #cfe1df;padding:.38em;font-size:14px}th{background:#e7f2ef}.win{color:#036b68;font-weight:700}&lt;/style&gt;
+&lt;h2&gt;When does a description stop identifying one plan?&lt;/h2&gt;
+&lt;p&gt;Choose how often details change and how many a speaker supplies together. Each row averages ten synthetic streams. A reference is usable if it identifies exactly one owner. A correct refusal still leaves the intended plan unknown.&lt;/p&gt;
+&lt;label&gt;Plans&lt;select id=&quot;n&quot;&gt;&lt;option&gt;8&lt;/option&gt;&lt;option&gt;16&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Values per field&lt;select id=&quot;d&quot;&gt;&lt;option&gt;9&lt;/option&gt;&lt;option&gt;5&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Updates&lt;select id=&quot;mode&quot;&gt;&lt;option value=&quot;local&quot;&gt;Refresh one field&lt;/option&gt;&lt;option value=&quot;iid&quot;&gt;Refresh every field&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Details in reference&lt;select id=&quot;k&quot;&gt;&lt;option&gt;2&lt;/option&gt;&lt;option&gt;3&lt;/option&gt;&lt;option&gt;1&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;div class=&quot;panel&quot;&gt;&lt;section&gt;&lt;b&gt;Usable references&lt;/b&gt; · dashed line shows prediction
+&lt;svg id=&quot;plot&quot; viewBox=&quot;0 0 450 275&quot;&gt;&lt;/svg&gt;&lt;p id=&quot;caption&quot;&gt;&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Versions&lt;/th&gt;&lt;th&gt;Usable&lt;/th&gt;&lt;th&gt;Predicted&lt;/th&gt;&lt;th&gt;Action B&lt;/th&gt;&lt;th&gt;Other B&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;out&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/section&gt;&lt;/div&gt;
+&lt;p&gt;Action B stores only enough to name one owner or reject a request. Other B is the smallest mean byte count among the fixed comparison codecs. Bold marks cheaper action storage. These are typed states. No language model is involved in the plotted results.&lt;/p&gt;
+&lt;script&gt;
+const data=[[&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;16&quot;, &quot;0.0453125&quot;, &quot;0.043980465111040035&quot;, &quot;25.0&quot;, &quot;25.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;32&quot;, &quot;0.00078125&quot;, &quot;0.0019342813113834094&quot;, &quot;25.0&quot;, &quot;35.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;64&quot;, &quot;0.0&quot;, &quot;3.741444191567123e-06&quot;, &quot;25.0&quot;, &quot;35.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;128&quot;, &quot;0.0&quot;, &quot;1.3998404638611363e-11&quot;, &quot;25.0&quot;, &quot;33.8&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;256&quot;, &quot;0.0&quot;, &quot;1.9595533242629615e-22&quot;, &quot;25.0&quot;, &quot;26.5&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;512&quot;, &quot;0.0&quot;, &quot;3.8398492306300225e-44&quot;, &quot;25.0&quot;, &quot;26.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;1.4744442113969975e-87&quot;, &quot;25.0&quot;, &quot;26.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;2.173985732522114e-174&quot;, &quot;25.0&quot;, &quot;26.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;16&quot;, &quot;0.5822916666666667&quot;, &quot;0.5646733123551133&quot;, &quot;90.0&quot;, &quot;25.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;32&quot;, &quot;0.33541666666666664&quot;, &quot;0.3188559496860954&quot;, &quot;90.0&quot;, &quot;41.9&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;64&quot;, &quot;0.09479166666666666&quot;, &quot;0.10166911665022178&quot;, &quot;88.8&quot;, &quot;70.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;128&quot;, &quot;0.00859375&quot;, &quot;0.010336609280436403&quot;, &quot;42.5&quot;, &quot;116.8&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;256&quot;, &quot;0.0001953125&quot;, &quot;0.00010684549141640397&quot;, &quot;26.6&quot;, &quot;165.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;512&quot;, &quot;0.0&quot;, &quot;1.1415959036012854e-08&quot;, &quot;26.0&quot;, &quot;131.8&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;1.3032412071192356e-16&quot;, &quot;26.1&quot;, &quot;40.2&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;1.698437643933602e-32&quot;, &quot;26.2&quot;, &quot;27.1&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;16&quot;, &quot;0.8921875&quot;, &quot;0.8936416672745351&quot;, &quot;135.0&quot;, &quot;25.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;32&quot;, &quot;0.81796875&quot;, &quot;0.7985954294892108&quot;, &quot;180.6&quot;, &quot;41.9&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;64&quot;, &quot;0.66171875&quot;, &quot;0.6377546600010571&quot;, &quot;225.1&quot;, &quot;70.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;128&quot;, &quot;0.413671875&quot;, &quot;0.40673100635306386&quot;, &quot;251.5&quot;, &quot;116.8&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;256&quot;, &quot;0.16494140625&quot;, &quot;0.16543011152897605&quot;, &quot;227.6&quot;, &quot;190.4&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;512&quot;, &quot;0.026708984375&quot;, &quot;0.027367121800489457&quot;, &quot;128.0&quot;, &quot;300.1&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;1024&quot;, &quot;0.000830078125&quot;, &quot;0.0007489593556428253&quot;, &quot;34.5&quot;, &quot;447.3&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;5.60940116404916e-07&quot;, &quot;26.8&quot;, &quot;387.6&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;16&quot;, &quot;0.1390625&quot;, &quot;0.14645194571776002&quot;, &quot;25.0&quot;, &quot;21.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;32&quot;, &quot;0.0734375&quot;, &quot;0.07142094956933728&quot;, &quot;25.0&quot;, &quot;31.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;64&quot;, &quot;0.026953125&quot;, &quot;0.01698582197805366&quot;, &quot;25.0&quot;, &quot;35.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;128&quot;, &quot;0.0021484375&quot;, &quot;0.0009607457329604099&quot;, &quot;25.0&quot;, &quot;35.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;256&quot;, &quot;0.0&quot;, &quot;3.0736347430463878e-06&quot;, &quot;25.0&quot;, &quot;35.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;512&quot;, &quot;0.0&quot;, &quot;3.14586325953089e-11&quot;, &quot;25.0&quot;, &quot;34.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;3.2954521550669652e-21&quot;, &quot;25.0&quot;, &quot;26.7&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;3.6163074788356755e-41&quot;, &quot;25.0&quot;, &quot;26.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;16&quot;, &quot;0.6614583333333333&quot;, &quot;0.6680422961524662&quot;, &quot;89.5&quot;, &quot;21.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;32&quot;, &quot;0.5114583333333333&quot;, &quot;0.5336893282686013&quot;, &quot;90.0&quot;, &quot;31.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;64&quot;, &quot;0.33098958333333334&quot;, &quot;0.3470657067032763&quot;, &quot;90.0&quot;, &quot;51.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;128&quot;, &quot;0.14114583333333333&quot;, &quot;0.14919407068855778&quot;, &quot;90.0&quot;, &quot;91.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;256&quot;, &quot;0.02975260416666667&quot;, &quot;0.027696219233100804&quot;, &quot;59.0&quot;, &quot;155.5&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;512&quot;, &quot;0.00087890625&quot;, &quot;0.0009546622237825749&quot;, &quot;28.0&quot;, &quot;165.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;1024&quot;, &quot;1.6276041666666666e-05&quot;, &quot;1.1342490050422863e-06&quot;, &quot;26.4&quot;, &quot;157.8&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;1.6011268682143697e-12&quot;, &quot;26.1&quot;, &quot;72.8&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;16&quot;, &quot;0.9046875&quot;, &quot;0.9137681720192807&quot;, &quot;114.5&quot;, &quot;21.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;32&quot;, &quot;0.8171875&quot;, &quot;0.857098831278301&quot;, &quot;148.1&quot;, &quot;31.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;64&quot;, &quot;0.712890625&quot;, &quot;0.7576195163233443&quot;, &quot;187.7&quot;, &quot;51.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;128&quot;, &quot;0.5751953125&quot;, &quot;0.5941178730234432&quot;, &quot;230.7&quot;, &quot;91.0&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;256&quot;, &quot;0.36357421875&quot;, &quot;0.36583887758359934&quot;, &quot;250.1&quot;, &quot;155.5&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;512&quot;, &quot;0.137890625&quot;, &quot;0.1387298378567045&quot;, &quot;219.4&quot;, &quot;248.6&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;1024&quot;, &quot;0.0171875&quot;, &quot;0.019949414787198153&quot;, &quot;105.1&quot;, &quot;380.2&quot;], [&quot;8&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;2048&quot;, &quot;0.0006103515625&quot;, &quot;0.0004125254278476881&quot;, &quot;32.8&quot;, &quot;515.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;16&quot;, &quot;0.2015625&quot;, &quot;0.19224926395440756&quot;, &quot;36.0&quot;, &quot;32.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;32&quot;, &quot;0.0421875&quot;, &quot;0.03695977949101147&quot;, &quot;36.0&quot;, &quot;54.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;64&quot;, &quot;0.002734375&quot;, &quot;0.001366025300024192&quot;, &quot;29.8&quot;, &quot;54.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;128&quot;, &quot;0.0&quot;, &quot;1.8660251203061838e-06&quot;, &quot;29.1&quot;, &quot;54.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;256&quot;, &quot;0.0&quot;, &quot;3.4820497496137074e-12&quot;, &quot;29.0&quot;, &quot;43.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;512&quot;, &quot;0.0&quot;, &quot;1.2124670458784888e-23&quot;, &quot;29.1&quot;, &quot;29.3&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;1.4700763373413093e-46&quot;, &quot;29.1&quot;, &quot;29.5&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;2.1611244376108385e-92&quot;, &quot;29.0&quot;, &quot;29.3&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;16&quot;, &quot;0.8479166666666667&quot;, &quot;0.8403680906442673&quot;, &quot;166.7&quot;, &quot;32.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;32&quot;, &quot;0.7109375&quot;, &quot;0.7062185277730915&quot;, &quot;209.9&quot;, &quot;56.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;64&quot;, &quot;0.509375&quot;, &quot;0.4987446089699928&quot;, &quot;244.0&quot;, &quot;98.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;128&quot;, &quot;0.25286458333333334&quot;, &quot;0.24874618497663098&quot;, &quot;242.1&quot;, &quot;172.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;256&quot;, &quot;0.0669921875&quot;, &quot;0.061874664540428316&quot;, &quot;181.9&quot;, &quot;302.9&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;512&quot;, &quot;0.0034830729166666664&quot;, &quot;0.0038284741119905367&quot;, &quot;53.6&quot;, &quot;504.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;1.465721402618173e-05&quot;, &quot;29.7&quot;, &quot;453.6&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;2.1483392300929843e-10&quot;, &quot;30.0&quot;, &quot;238.2&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;16&quot;, &quot;0.971875&quot;, &quot;0.9809659069666672&quot;, &quot;177.6&quot;, &quot;32.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;32&quot;, &quot;0.9625&quot;, &quot;0.9622941106309358&quot;, &quot;276.8&quot;, &quot;56.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;64&quot;, &quot;0.93671875&quot;, &quot;0.9260099553549839&quot;, &quot;416.9&quot;, &quot;98.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;128&quot;, &quot;0.8572265625&quot;, &quot;0.8574944374165394&quot;, &quot;626.5&quot;, &quot;172.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;256&quot;, &quot;0.73056640625&quot;, &quot;0.7352967102003074&quot;, &quot;883.1&quot;, &quot;302.9&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;512&quot;, &quot;0.54609375&quot;, &quot;0.5406612520313949&quot;, &quot;1086.0&quot;, &quot;530.2&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;1024&quot;, &quot;0.29453125&quot;, &quot;0.2923145894481555&quot;, &quot;1121.0&quot;, &quot;918.4&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;2048&quot;, &quot;0.08414306640625&quot;, &quot;0.08544781920424373&quot;, &quot;820.9&quot;, &quot;1553.4&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;16&quot;, &quot;0.346875&quot;, &quot;0.3599905894243528&quot;, &quot;36.0&quot;, &quot;25.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;32&quot;, &quot;0.2265625&quot;, &quot;0.24266590313133723&quot;, &quot;36.0&quot;, &quot;37.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;64&quot;, &quot;0.109765625&quot;, &quot;0.1102665986914673&quot;, &quot;36.0&quot;, &quot;54.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;128&quot;, &quot;0.0287109375&quot;, &quot;0.022767451446639046&quot;, &quot;35.4&quot;, &quot;54.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;256&quot;, &quot;0.0&quot;, &quot;0.0009706335538583477&quot;, &quot;29.0&quot;, &quot;54.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;512&quot;, &quot;0.0&quot;, &quot;1.7641563122696221e-06&quot;, &quot;29.1&quot;, &quot;54.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;5.8277456402053915e-12&quot;, &quot;29.2&quot;, &quot;44.1&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;6.359568338320259e-23&quot;, &quot;29.0&quot;, &quot;30.1&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;16&quot;, &quot;0.88125&quot;, &quot;0.8816545597223101&quot;, &quot;138.3&quot;, &quot;25.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;32&quot;, &quot;0.7932291666666667&quot;, &quot;0.8174323839349716&quot;, &quot;170.7&quot;, &quot;37.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;64&quot;, &quot;0.67109375&quot;, &quot;0.7058163016928533&quot;, &quot;201.8&quot;, &quot;61.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;128&quot;, &quot;0.5053385416666667&quot;, &quot;0.5285591668335109&quot;, &quot;237.1&quot;, &quot;109.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;256&quot;, &quot;0.2901692708333333&quot;, &quot;0.29686957474418324&quot;, &quot;245.8&quot;, &quot;205.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;512&quot;, &quot;0.09837239583333333&quot;, &quot;0.09365985940161335&quot;, &quot;200.8&quot;, &quot;397.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;1024&quot;, &quot;0.009440104166666668&quot;, &quot;0.009322433211429627&quot;, &quot;75.8&quot;, &quot;504.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;2048&quot;, &quot;0.00016276041666666668&quot;, &quot;9.235934385290184e-05&quot;, &quot;31.0&quot;, &quot;498.7&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;16&quot;, &quot;0.9890625&quot;, &quot;0.9841056891880342&quot;, &quot;146.9&quot;, &quot;25.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;32&quot;, &quot;0.9609375&quot;, &quot;0.9719852087200852&quot;, &quot;208.5&quot;, &quot;37.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;64&quot;, &quot;0.94375&quot;, &quot;0.9486713938705524&quot;, &quot;306.5&quot;, &quot;61.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;128&quot;, &quot;0.891796875&quot;, &quot;0.9040415397217607&quot;, &quot;457.7&quot;, &quot;109.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;256&quot;, &quot;0.7990234375&quot;, &quot;0.8210988060173777&quot;, &quot;679.2&quot;, &quot;205.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;512&quot;, &quot;0.6669921875&quot;, &quot;0.6773538020836387&quot;, &quot;944.0&quot;, &quot;397.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;1024&quot;, &quot;0.4545166015625&quot;, &quot;0.4609522347602466&quot;, &quot;1113.4&quot;, &quot;781.0&quot;], [&quot;8&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;2048&quot;, &quot;0.216162109375&quot;, &quot;0.21346989118308896&quot;, &quot;1079.0&quot;, &quot;1373.6&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;16&quot;, &quot;0.0390625&quot;, &quot;0.03518437208883203&quot;, &quot;38.0&quot;, &quot;24.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;32&quot;, &quot;0.00078125&quot;, &quot;0.0012379400392853823&quot;, &quot;38.0&quot;, &quot;45.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;64&quot;, &quot;0.0&quot;, &quot;1.532495540865894e-06&quot;, &quot;38.0&quot;, &quot;65.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;128&quot;, &quot;0.0&quot;, &quot;2.348542582773849e-12&quot;, &quot;38.0&quot;, &quot;65.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;256&quot;, &quot;0.0&quot;, &quot;5.5156522631020606e-24&quot;, &quot;38.0&quot;, &quot;56.5&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;512&quot;, &quot;0.0&quot;, &quot;3.0422419887462887e-47&quot;, &quot;38.0&quot;, &quot;37.6&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;9.255236318090972e-94&quot;, &quot;38.0&quot;, &quot;36.7&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;8.565939930371014e-187&quot;, &quot;38.0&quot;, &quot;36.7&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;16&quot;, &quot;0.5635416666666667&quot;, &quot;0.5420863798609088&quot;, &quot;119.0&quot;, &quot;24.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;32&quot;, &quot;0.3046875&quot;, &quot;0.29385764323070546&quot;, &quot;119.0&quot;, &quot;45.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;64&quot;, &quot;0.07916666666666666&quot;, &quot;0.08635231448510458&quot;, &quot;113.9&quot;, &quot;78.8&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;128&quot;, &quot;0.005859375&quot;, &quot;0.007456722216934402&quot;, &quot;58.6&quot;, &quot;134.7&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;256&quot;, &quot;0.0&quot;, &quot;5.5602706220523095e-05&quot;, &quot;42.0&quot;, &quot;227.3&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;512&quot;, &quot;0.0&quot;, &quot;3.0916609390457976e-09&quot;, &quot;42.0&quot;, &quot;325.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;9.558367362021545e-18&quot;, &quot;42.0&quot;, &quot;226.5&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;9.136238662735874e-35&quot;, &quot;42.0&quot;, &quot;68.2&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;16&quot;, &quot;0.8859375&quot;, &quot;0.8864925339363389&quot;, &quot;168.9&quot;, &quot;24.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;32&quot;, &quot;0.79609375&quot;, &quot;0.7858690127248708&quot;, &quot;239.3&quot;, &quot;45.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;64&quot;, &quot;0.637109375&quot;, &quot;0.617590105161163&quot;, &quot;296.3&quot;, &quot;78.8&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;128&quot;, &quot;0.3904296875&quot;, &quot;0.38141753799297634&quot;, &quot;336.3&quot;, &quot;134.7&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;256&quot;, &quot;0.14111328125&quot;, &quot;0.14547933828862356&quot;, &quot;325.2&quot;, &quot;227.3&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;512&quot;, &quot;0.0201171875&quot;, &quot;0.021164237868895774&quot;, &quot;163.7&quot;, &quot;375.1&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;1024&quot;, &quot;0.0004150390625&quot;, &quot;0.000447924964571202&quot;, &quot;49.9&quot;, &quot;597.7&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;2.006367738861125e-07&quot;, &quot;43.3&quot;, &quot;889.9&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;16&quot;, &quot;0.0390625&quot;, &quot;0.03518437208883203&quot;, &quot;38.0&quot;, &quot;24.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;32&quot;, &quot;0.01328125&quot;, &quot;0.01630061102743347&quot;, &quot;38.0&quot;, &quot;36.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;64&quot;, &quot;0.001953125&quot;, &quot;0.003498743002442934&quot;, &quot;38.0&quot;, &quot;56.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;128&quot;, &quot;0.0&quot;, &quot;0.00016118638682955101&quot;, &quot;38.0&quot;, &quot;65.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;256&quot;, &quot;0.0&quot;, &quot;3.421062392940865e-07&quot;, &quot;38.0&quot;, &quot;65.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;512&quot;, &quot;0.0&quot;, &quot;1.541083832166157e-12&quot;, &quot;38.0&quot;, &quot;65.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;3.1272082477445665e-23&quot;, &quot;38.0&quot;, &quot;56.3&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;1&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;1.287709442022089e-44&quot;, &quot;38.0&quot;, &quot;37.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;16&quot;, &quot;0.5635416666666667&quot;, &quot;0.5420863798609088&quot;, &quot;119.0&quot;, &quot;24.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;32&quot;, &quot;0.4484375&quot;, &quot;0.4212888009195345&quot;, &quot;119.0&quot;, &quot;36.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;64&quot;, &quot;0.2794270833333333&quot;, &quot;0.26038637424434247&quot;, &quot;119.0&quot;, &quot;56.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;128&quot;, &quot;0.10651041666666668&quot;, &quot;0.10355425201262365&quot;, &quot;117.0&quot;, &quot;96.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;256&quot;, &quot;0.016796875&quot;, &quot;0.016961631993693133&quot;, &quot;71.3&quot;, &quot;176.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;512&quot;, &quot;0.00048828125&quot;, &quot;0.000459546663932416&quot;, &quot;44.3&quot;, &quot;303.4&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;3.374810860710717e-07&quot;, &quot;42.0&quot;, &quot;325.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;2&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;1.8200756670019152e-13&quot;, &quot;42.0&quot;, &quot;278.1&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;16&quot;, &quot;0.8859375&quot;, &quot;0.8864925339363389&quot;, &quot;168.9&quot;, &quot;24.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;32&quot;, &quot;0.8375&quot;, &quot;0.824284627111356&quot;, &quot;217.0&quot;, &quot;36.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;64&quot;, &quot;0.7609375&quot;, &quot;0.7186125407360945&quot;, &quot;266.9&quot;, &quot;56.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;128&quot;, &quot;0.578515625&quot;, &quot;0.551672128830457&quot;, &quot;315.7&quot;, &quot;96.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;256&quot;, &quot;0.340234375&quot;, &quot;0.32767350254022937&quot;, &quot;337.8&quot;, &quot;176.0&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;512&quot;, &quot;0.12626953125&quot;, &quot;0.11592912245880824&quot;, &quot;309.8&quot;, &quot;303.4&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;1024&quot;, &quot;0.0151123046875&quot;, &quot;0.014514183089041541&quot;, &quot;129.6&quot;, &quot;492.4&quot;], [&quot;16&quot;, &quot;5&quot;, &quot;local&quot;, &quot;3&quot;, &quot;2048&quot;, &quot;0.0003173828125&quot;, &quot;0.00022750618113675974&quot;, &quot;47.2&quot;, &quot;751.8&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;16&quot;, &quot;0.1734375&quot;, &quot;0.17088823462614006&quot;, &quot;54.0&quot;, &quot;31.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;32&quot;, &quot;0.028125&quot;, &quot;0.029202788733638692&quot;, &quot;54.0&quot;, &quot;58.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;64&quot;, &quot;0.0015625&quot;, &quot;0.0008528028698215346&quot;, &quot;48.6&quot;, &quot;103.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;128&quot;, &quot;0.0&quot;, &quot;7.272727347758455e-07&quot;, &quot;47.8&quot;, &quot;103.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;256&quot;, &quot;0.0&quot;, &quot;5.289256307483373e-13&quot;, &quot;48.0&quot;, &quot;103.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;512&quot;, &quot;0.0&quot;, &quot;2.7976232286252646e-25&quot;, &quot;48.0&quot;, &quot;70.2&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;7.82669572934365e-50&quot;, &quot;48.0&quot;, &quot;45.4&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;1&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;6.125716603972614e-99&quot;, &quot;48.0&quot;, &quot;43.1&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;16&quot;, &quot;0.8416666666666666&quot;, &quot;0.8299931759449553&quot;, &quot;214.2&quot;, &quot;31.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;32&quot;, &quot;0.6921875&quot;, &quot;0.6888886721151936&quot;, &quot;277.3&quot;, &quot;58.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;64&quot;, &quot;0.4875&quot;, &quot;0.4745676025686346&quot;, &quot;327.3&quot;, &quot;106.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;128&quot;, &quot;0.23359375&quot;, &quot;0.22521440940774157&quot;, &quot;335.0&quot;, &quot;190.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;256&quot;, &quot;0.05390625&quot;, &quot;0.05072153020487783&quot;, &quot;246.2&quot;, &quot;338.8&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;512&quot;, &quot;0.0020833333333333333&quot;, &quot;0.002572673626324334&quot;, &quot;71.5&quot;, &quot;600.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;6.618649587584798e-06&quot;, &quot;50.1&quot;, &quot;1003.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;2&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;4.380652236323642e-11&quot;, &quot;50.1&quot;, &quot;848.8&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;16&quot;, &quot;0.971875&quot;, &quot;0.9796202747211711&quot;, &quot;219.4&quot;, &quot;31.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;32&quot;, &quot;0.9625&quot;, &quot;0.9596558826447827&quot;, &quot;346.4&quot;, &quot;58.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;64&quot;, &quot;0.9328125&quot;, &quot;0.920939413094737&quot;, &quot;541.0&quot;, &quot;106.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;128&quot;, &quot;0.8498046875&quot;, &quot;0.8481294025912789&quot;, &quot;809.1&quot;, &quot;190.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;256&quot;, &quot;0.71728515625&quot;, &quot;0.7193234835398394&quot;, &quot;1155.0&quot;, &quot;338.8&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;512&quot;, &quot;0.52265625&quot;, &quot;0.5174262739718897&quot;, &quot;1487.8&quot;, &quot;600.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;1024&quot;, &quot;0.2703857421875&quot;, &quot;0.267729948996433&quot;, &quot;1637.8&quot;, &quot;1055.8&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;iid&quot;, &quot;3&quot;, &quot;2048&quot;, &quot;0.0706787109375&quot;, &quot;0.07167932558963262&quot;, &quot;1186.5&quot;, &quot;1829.7&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;16&quot;, &quot;0.1734375&quot;, &quot;0.17088823462614006&quot;, &quot;54.0&quot;, &quot;31.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;32&quot;, &quot;0.10234375&quot;, &quot;0.1119941446072408&quot;, &quot;54.0&quot;, &quot;44.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;64&quot;, &quot;0.03125&quot;, &quot;0.04810183281439045&quot;, &quot;53.9&quot;, &quot;68.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;128&quot;, &quot;0.012109375&quot;, &quot;0.00887348540879051&quot;, &quot;52.7&quot;, &quot;103.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;256&quot;, &quot;0.0&quot;, &quot;0.0003019669896518081&quot;, &quot;47.9&quot;, &quot;103.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;512&quot;, &quot;0.0&quot;, &quot;3.49695407950728e-07&quot;, &quot;48.0&quot;, &quot;103.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;1024&quot;, &quot;0.0&quot;, &quot;4.689762495458807e-13&quot;, &quot;48.0&quot;, &quot;103.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;1&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;8.434759204860456e-25&quot;, &quot;47.9&quot;, &quot;71.4&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;16&quot;, &quot;0.8416666666666666&quot;, &quot;0.8299931759449553&quot;, &quot;214.2&quot;, &quot;31.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;32&quot;, &quot;0.7651041666666666&quot;, &quot;0.7634531825490597&quot;, &quot;250.8&quot;, &quot;44.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;64&quot;, &quot;0.65078125&quot;, &quot;0.649227336270796&quot;, &quot;291.7&quot;, &quot;68.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;128&quot;, &quot;0.4795572916666667&quot;, &quot;0.473988599237651&quot;, &quot;328.8&quot;, &quot;116.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;256&quot;, &quot;0.2609375&quot;, &quot;0.25505225206285953&quot;, &quot;335.0&quot;, &quot;212.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;512&quot;, &quot;0.07366536458333334&quot;, &quot;0.07409409915622368&quot;, &quot;275.2&quot;, &quot;404.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;1024&quot;, &quot;0.005745442708333334&quot;, &quot;0.0062544060709725955&quot;, &quot;97.9&quot;, &quot;788.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;2&quot;, &quot;2048&quot;, &quot;0.0&quot;, &quot;4.456473369377922e-05&quot;, &quot;50.0&quot;, &quot;1003.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;16&quot;, &quot;0.971875&quot;, &quot;0.9796202747211711&quot;, &quot;219.4&quot;, &quot;31.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;32&quot;, &quot;0.96171875&quot;, &quot;0.9662498693864207&quot;, &quot;303.7&quot;, &quot;44.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;64&quot;, &quot;0.939453125&quot;, &quot;0.9409280291202735&quot;, &quot;441.7&quot;, &quot;68.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;128&quot;, &quot;0.897265625&quot;, &quot;0.8932282284863774&quot;, &quot;631.7&quot;, &quot;116.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;256&quot;, &quot;0.8115234375&quot;, &quot;0.805597241820679&quot;, &quot;920.2&quot;, &quot;212.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;512&quot;, &quot;0.659912109375&quot;, &quot;0.6554832760238452&quot;, &quot;1267.3&quot;, &quot;404.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;1024&quot;, &quot;0.439501953125&quot;, &quot;0.43397223215598996&quot;, &quot;1566.4&quot;, &quot;788.0&quot;], [&quot;16&quot;, &quot;9&quot;, &quot;local&quot;, &quot;3&quot;, &quot;2048&quot;, &quot;0.1904296875&quot;, &quot;0.19022285521507123&quot;, &quot;1563.2&quot;, &quot;1551.2&quot;]],el=id=&gt;document.getElementById(id),pc=z=&gt;(100*z).toFixed(1)+&#x27;%&#x27;;
+function render(){
+ const a=data.filter(r=&gt;[&#x27;n&#x27;,&#x27;d&#x27;,&#x27;mode&#x27;,&#x27;k&#x27;].every((k,i)=&gt;el(k).value===r[i])).sort((a,b)=&gt;a[4]-b[4]);
+ const x=i=&gt;49+i*53,y=t=&gt;220-195*t;
+ let f=&#x27;&#x27;;
+ for(let i=0;i&lt;=4;i++)f+=&#x27;&lt;path stroke=&quot;#dce6e5&quot; d=&quot;M45 &#x27;+y(i/4)+&#x27;h380&quot;/&gt;&lt;text x=&quot;4&quot; y=&quot;&#x27;+(y(i/4)+5)+&#x27;&quot;&gt;&#x27;+(25*i)+&#x27;%&lt;/text&gt;&#x27;;
+ for(let j of [5,6])f+=&#x27;&lt;polyline fill=&quot;none&quot; stroke=&quot;&#x27;+(j===5?&#x27;#00746c&#x27;:&#x27;#b55d27&#x27;)+&#x27;&quot; stroke-width=&quot;2.5&quot; stroke-dasharray=&quot;&#x27;+(j===5?&#x27;0&#x27;:&#x27;5 4&#x27;)+&#x27;&quot; points=&quot;&#x27;+a.map((r,i)=&gt;x(i)+&#x27;,&#x27;+y(r[j])).join(&#x27; &#x27;)+&#x27;&quot;/&gt;&#x27;;
+ a.forEach((r,i)=&gt;f+=&#x27;&lt;circle r=&quot;4&quot; fill=&quot;#00746c&quot; cx=&quot;&#x27;+x(i)+&#x27;&quot; cy=&quot;&#x27;+y(r[5])+&#x27;&quot;/&gt;&lt;text x=&quot;&#x27;+x(i)+&#x27;&quot; y=&quot;244&quot; text-anchor=&quot;middle&quot;&gt;&#x27;+r[4]+&#x27;&lt;/text&gt;&#x27;);
+ el(&#x27;plot&#x27;).innerHTML=f+&#x27;&lt;text x=&quot;230&quot; y=&quot;269&quot; text-anchor=&quot;middle&quot;&gt;Total versions across plans&lt;/text&gt;&#x27;;
+ el(&#x27;out&#x27;).innerHTML=a.map(r=&gt;&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+r[4]+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+pc(r[5])+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+pc(r[6])+&#x27;&lt;/td&gt;&lt;td class=&quot;&#x27;+(+r[7]&lt;+r[8]?&#x27;win&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+(+r[7]).toFixed(1)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+(+r[8]).toFixed(1)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;).join(&#x27;&#x27;);
+ let b=a.find(r=&gt;+r[7]&lt;+r[8]);el(&#x27;caption&#x27;).textContent=b?&#x27;The first measured byte saving occurs at &#x27;+b[4]+&#x27; versions. Only &#x27;+pc(b[5])+&#x27; of historical references still identify a single plan.&#x27;:&#x27;The action table never uses fewer bytes on these measured prefixes.&#x27;;
+}
+document.querySelectorAll(&#x27;select&#x27;).forEach(e=&gt;e.addEventListener(&#x27;change&#x27;,render));render();
+&lt;/script&gt;&lt;/html&gt;"></iframe></section><section id="RESULTS"><h1>Measured results</h1>
+<p>The three endpoints here have different meanings. In the text test the model identifies an antecedent. In the typed stream the method must apply or reject each edit. In the collision test the question is whether even a perfect historical lookup leaves a unique target.</p>
+<h2>Natural text and reader dependence</h2>
+<p>All original values below are counts on <strong>23 agreed source continuations</strong>. The separately authored follow-ups use those histories plus the excluded dialogue, 48 turns in total. Swaps require success in both of two artificial English worlds. The second reader adds three unrelated worked examples at a cost of 83 prompt tokens per request, after seeing the initial results. It uses exactly the same stored text and model. The initial result remains primary.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Decoded tokens</th>
+<th style="text-align:right">zlib bytes</th>
+<th style="text-align:right">Original locked</th>
+<th style="text-align:right">With examples</th>
+<th style="text-align:right">Original value review</th>
+<th style="text-align:right">Review with examples</th>
+<th style="text-align:right">Follow-ups locked, initial → examples</th>
+<th style="text-align:right">Both worlds /12, initial → examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">126.2</td>
+<td style="text-align:right">274</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">19 → 21</td>
+<td style="text-align:right">4 → 6</td>
+</tr>
+<tr>
+<td>Recent half</td>
+<td style="text-align:right">67.0</td>
+<td style="text-align:right">170</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">17 → 20</td>
+<td style="text-align:right">2 → 2</td>
+</tr>
+<tr>
+<td>Longest half</td>
+<td style="text-align:right">87.1</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">15 → 19</td>
+<td style="text-align:right">5 → 4</td>
+</tr>
+<tr>
+<td>Cue-rich half</td>
+<td style="text-align:right">81.8</td>
+<td style="text-align:right">196</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">17 → 23</td>
+<td style="text-align:right">0 → 1</td>
+</tr>
+<tr>
+<td>Atomic</td>
+<td style="text-align:right">127.3</td>
+<td style="text-align:right">245</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">20 → 24</td>
+<td style="text-align:right">3 → 5</td>
+</tr>
+<tr>
+<td>Event</td>
+<td style="text-align:right">65.4</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">14 → 16</td>
+<td style="text-align:right">2 → 4</td>
+</tr>
+<tr>
+<td>Textual graph</td>
+<td style="text-align:right">142.3</td>
+<td style="text-align:right">211</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">10 → 16</td>
+<td style="text-align:right">3 → 5</td>
+</tr>
+<tr>
+<td>Chronological journal</td>
+<td style="text-align:right">81.0</td>
+<td style="text-align:right">175</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">18 → 18</td>
+<td style="text-align:right">4 → 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>For raw, the locked difference of +30.4 points has a paired 95% bootstrap interval of +13.0 to +47.8. Under value review the gain is +26.1 [+8.7,+43.5]. The difference on follow-ups is only +4.2 [−8.3,+14.6] by either criterion. Event reaches 17/23 on the secondary review with demonstrations. Its difference from raw is +8.7 [−17.4,+34.8]. The original sensitivity results and independent judgments are in <a href="#analysis/LANGUAGE">Language</a>. The <a class="archive" href="results/replicate.csv" title="Open inside the extracted archive">second reader table</a> gives all comparisons. The paired world rows in <a class="archive" href="results/replay_delta.csv" title="Open inside the extracted archive">reader deltas</a> compare averages within pairs. The table above uses the stricter both-world count.</p>
+<p><strong>Independent checks.</strong> Two AI reviewers agreed on all 377 common distinct item/output pairs under a value-based rule. Agreement on a stricter question, whether the stored memory itself supported the target, was 135/144 after binarizing, Cohen's κ = 0.804. One reviewer found 120 supported and the other 111. They agreed on 111 supported, 24 inadequate and disagreed on nine. These judgments are correlated across methods and reviewers. Neither check calibrates correctness against humans.</p>
+<p>Among those 111 supported cases, locked hits rose from 30 to 62 and reviewed hits from <strong>47 to 66</strong>. The latter includes 23 gains and four losses. The difference was +17.1 points [+6.8,+28.9], resampling 12 dialogues with replacement and keeping all corresponding cases. Of the 24 jointly inadequate memories, two and four respectively still produced accepted values. A reader can name the right value with insufficient evidence. This is why we do not equate antecedent accuracy with factual storage. See <a class="archive" href="results/reliability.csv" title="Open inside the extracted archive">audit</a> and <a class="archive" href="logs/reliability.txt" title="Open inside the extracted archive">bootstrap</a>.</p>
+<h3>Does a second write help?</h3>
+<p>The same four writers compressed the real prefix, then received only that memory plus subsequent source turns, starting at the original correction. The matched one-pass comparison uses the whole source clip. The reader sees no earlier hidden state. Each second artificial follow-up appends the first verbatim. Means include this addition for half the items. Writer costs charge all required passes. Separate reader runs reuse caches.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Writer</th>
+<th style="text-align:right">Mean memory tokens, once → twice</th>
+<th style="text-align:right">Mean writer output tokens, total</th>
+<th style="text-align:right">Original reader /48</th>
+<th style="text-align:right">With examples /48</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atomic</td>
+<td style="text-align:right">182 → 290</td>
+<td style="text-align:right">171 → 407</td>
+<td style="text-align:right">20 → 12</td>
+<td style="text-align:right">24 → 16</td>
+</tr>
+<tr>
+<td>Event</td>
+<td style="text-align:right">82 → 68</td>
+<td style="text-align:right">70 → 122</td>
+<td style="text-align:right">14 → 12</td>
+<td style="text-align:right">16 → 16</td>
+</tr>
+<tr>
+<td>Journal</td>
+<td style="text-align:right">110 → 125</td>
+<td style="text-align:right">98 → 195</td>
+<td style="text-align:right">18 → 13</td>
+<td style="text-align:right">18 → 15</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td style="text-align:right">208 → 185</td>
+<td style="text-align:right">197 → 316</td>
+<td style="text-align:right">10 → 10</td>
+<td style="text-align:right">16 → 15</td>
+</tr>
+</tbody>
+</table></div>
+<p>Atomic rewriting costs more and loses eight locked hits under both readers. Paired differences by dialogue are −16.7 points [−27.1,−8.3] and −16.7 [−31.3,0]. Formatting, reinterpreting previous output and changing the context boundary all change together. This does not isolate a neural cause of forgetting. Event memory is an inexpensive <strong>candidate view</strong>. Its follow-up results and occasional unsupported assertions argue against discarding the original on this basis. <a class="archive" href="results/replay_cases.csv" title="Open inside the extracted archive">Cases</a> · <a class="archive" href="results/replay_summary.csv" title="Open inside the extracted archive">Costs and counts</a> · <a class="archive" href="results/replay_delta.csv" title="Open inside the extracted archive">Contrasts</a>.</p>
+<h2>Controlled stream</h2>
+<p>All eight methods had perfect current state immediately before requests. For each family we average over 48 histories. B and tokens refer to the compact JSON at that point. Compressed bytes give the alternative of independently deflating that state. Timing is uncompressed Python time averaged over updates and lookup probes. Action includes justified rejection by the benchmark rule. Perfect requires all eight successive decisions.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>High churn</th>
+<th style="text-align:right">B</th>
+<th style="text-align:right">zlib B</th>
+<th style="text-align:right">Tokens</th>
+<th style="text-align:right">Write µs</th>
+<th style="text-align:right">Match µs</th>
+<th style="text-align:right">Action %</th>
+<th style="text-align:right">Perfect /48</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global log</td>
+<td style="text-align:right">1945</td>
+<td style="text-align:right">389</td>
+<td style="text-align:right">771</td>
+<td style="text-align:right">36.6</td>
+<td style="text-align:right">70.6</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td>Versioned atoms</td>
+<td style="text-align:right">3697</td>
+<td style="text-align:right">887</td>
+<td style="text-align:right">2355</td>
+<td style="text-align:right">95.0</td>
+<td style="text-align:right">130.0</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td>Global deltas</td>
+<td style="text-align:right">1793</td>
+<td style="text-align:right">409</td>
+<td style="text-align:right">789</td>
+<td style="text-align:right">46.1</td>
+<td style="text-align:right">70.9</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td>Ordered per plan</td>
+<td style="text-align:right">1849</td>
+<td style="text-align:right">337</td>
+<td style="text-align:right">619</td>
+<td style="text-align:right">34.0</td>
+<td style="text-align:right">54.3</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td>Distinct versions + current</td>
+<td style="text-align:right">1447</td>
+<td style="text-align:right">315</td>
+<td style="text-align:right">488</td>
+<td style="text-align:right">31.4</td>
+<td style="text-align:right">44.1</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td>Pair projections</td>
+<td style="text-align:right">3127</td>
+<td style="text-align:right">541</td>
+<td style="text-align:right">1036</td>
+<td style="text-align:right">78.1</td>
+<td style="text-align:right">101.6</td>
+<td style="text-align:right">89.3</td>
+<td style="text-align:right">25</td>
+</tr>
+<tr>
+<td>Separate fields</td>
+<td style="text-align:right">1131</td>
+<td style="text-align:right">275</td>
+<td style="text-align:right">387</td>
+<td style="text-align:right">44.7</td>
+<td style="text-align:right">62.2</td>
+<td style="text-align:right">35.2</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Latest</td>
+<td style="text-align:right">454</td>
+<td style="text-align:right">195</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">17.5</td>
+<td style="text-align:right">16.9</td>
+<td style="text-align:right">42.2</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The cheapest exact match for historical existence under churn was distinct versions among these JSON/zlib states. In local histories per-plan chronology cost 395 compressed bytes versus 402 for distinct sets. The global log also preserves interleaving. With only action accuracy and compressed size as axes the observed high-churn frontier is latest and distinct. Local adds field sets between latest and ordered. This frontier changes if provenance, timing or decoded context counts. See <a href="#analysis/STREAM">replayed changes, ambiguity and examples</a> and <a class="archive" href="results/eval/overview.csv" title="Open inside the extracted archive">all timings</a>. These operation families assume reliable typed input and supplied indices for initial observations. They do not establish open-domain or linguistic extraction quality.</p>
+<h2>How much useful work can a smaller decision state do?</h2>
+<p>The second simulator compares per-cue registers (empty, sole owner or shared) with richer exact states. The 384 cells use two sets of field alphabets, 8 or 16 plans, three cue widths, eight horizons and two processes. Each cell is a mean across ten seeds. Measurements share workloads. The binary universes are declared ordinal inputs, without natural names or uncharged string dictionaries.</p>
+<ul>
+<li>The action table was smaller than the comparison codecs in <strong>107/192</strong> original settings and <strong>95/192</strong> transfer settings. It won <strong>zero of 88</strong> mean settings where at least half of references had one owner. Even at a post hoc 25% cutoff it won zero of 122. The largest unique fractions in winning settings were 20.73% and 22.66%. Under another code the crossover may change. <a href="#checks/CRITIQUE">Ranked control</a> · <a class="archive" href="results/ranked.csv" title="Open inside the extracted archive">full matched results</a>.</li>
+<li>A separate correctness check ran 2,304 additional online decisions from the action packet alone. All successors matched the full-history oracle, including 806 unique, 511 empty and 987 ambiguous cases. Mean update, decode and re-encode time was 155 µs. This test includes full state checks after every operation. See <a class="archive" href="checks/actions.py" title="Open inside the extracted archive">action tests</a>.</li>
+<li>On transfer, the independence model's mean absolute prediction error for unique references was <strong>1.19 points</strong> for independent observations. For local changes it was <strong>6.84 points</strong>, falling to <strong>2.11</strong> with the specified Markov law. Paired reduction 4.73 [4.14,5.33] points. This is a test of an exact calculation on its assumed generator with new seeds and alphabet sizes.</li>
+<li>Across the transfer conditions with two fields specified, <strong>25.15%</strong> of historical draws identified one plan. Supplying a uniformly chosen truthful third attribute raised this to <strong>55.31%</strong>. Even the worse of the two choices yielded 44.92%. Choosing the better one with hindsight gave 65.70%. Mean random improvement +30.16 [29.86,30.47] points. The best-choice upper bound adds 10.39 [10.02,10.77]. These are synthetic information interventions. No result implies users can always provide the extra detail. <a class="archive" href="results/transfer/means.csv" title="Open inside the extracted archive">Predictions</a> · <a class="archive" href="results/transfer/intervals.csv" title="Open inside the extracted archive">ten-seed block intervals</a>.</li>
+</ul>
+<p>The byte count for the table can fall as requests become harder. Shared labels repeat and compress well. A system can therefore be exact and cheap precisely where it has few useful actions. The <a href="#EXPLORER">interactive figure</a> separates this from the cost of storing more informative versions.</p>
+<h2>Exact selection and delayed costs</h2>
+<p>At width two, selecting a compressed subset of witnesses saved any bytes over packed distinct versions in only 12/72 histories. Direct projection coding cost more in all 72. Locally exact selection cost more than hindsight at the final prefix in 63/216 history-width cases under JSON. In a separate one-row intervention, 18/330 additions reduced cumulative storage and 311 increased it. Among 45 next-step improvements, ten became strict losses by the final step. The tested reserve heuristic increased average cost. These experiments prompted no optimizer distillation or expensive training. <a href="#analysis/witness/README">Witness results</a> · <a href="#analysis/witness/option/README">Reversal and exact controls</a>.</p>
+</section><section id="MATH"><h1>What has to survive?</h1>
+<h2>1. Sufficiency depends on the interface</h2>
+<p>Let H be a finite sequence of observations, M its serialized memory and U a causal update function. A receiver gets only M and an operation o. An operation may request evidence, apply an observation, refuse an ambiguous change, or ask for clarification. Let the full-history specification return a response and transition to the next history. Include evidence provenance in the response whenever it matters. A code is exact for a family F when every legal future operation string from F produces the same response trace on the code and on full history. Treat invalid operations as explicit errors so the legal domain itself cannot become a side channel.</p>
+<p><strong>Deterministic case.</strong> Define H ≡ G if all future traces coincide. Equal codes imply equivalence since a deterministic receiver given the same inputs has only one trace. Conversely use the equivalence class as state. A common first operation gives the same output, and all suffix tests agree by definition, so the successor class is well defined. Induct. With C finite classes, a fixed-length code needs at least ⌈log₂ C⌉ bits. An ideal class index attains this bound with a shared transition table. That table can be enormous. Causal computability, latency, context size and the price of a learned decoder remain separate questions. This argument is classical state minimization. See the <a href="#lit/REVIEW">prior work</a>.</p>
+<p>If two equiprobable histories collapse yet their required outputs differ for one common operation, any reader has average exact success at most 1/2 on that pair in the absence of other signals. The converse fails. A weak reader can fail on two fully distinguishable texts. That distinction drove the independent storage audit.</p>
+<p>For stochastic futures specify a joint law on history and exogenous inputs, or an environment kernel conditioned on responses. Sufficient predictive state preserves the conditional law of relevant future outputs given available inputs. Preserving only the optimal action can be cheaper. A distributional formulation minimizes I(H;M) subject to expected distortion at most D, with a fixed decoder class and demand law. A causal stream adds the update constraint Mₜ₊₁ = U(Mₜ,Xₜ₊₁) and should charge expected serialized length, computation, delay and rewrites. Mutual information is an idealized information cost. Token counts and actual packets are measured separately. An information bottleneck trained only against today's answer can discard all details differentiating histories on tomorrow's update. If actions change later observations, forcing a common suffix estimates only a controlled contrast. It does not identify interactive policy value.</p>
+<h2>2. Co-occurrence can be necessary even when every fact survives</h2>
+<p>Each plan i has an ordered history of tuples Hᵢ and a latest tuple. A cue c assigns values to some fields. Let S(c) be the plans with <strong>one historical version</strong> satisfying every assignment. This is a same-version existential join. A successful singleton edit appends the revised current tuple to the identified plan. Every other request is rejected. There is no assumption that the speaker supplies i.</p>
+<p>For returning S(c) on widths up to k, store the latest tuples and each plan's distinct k-column projections. To answer a shorter cue, extend its field set to k and project the stored relation back down. Necessity follows by querying a tuple in the symmetric difference. Equal projection sets remain equal under a shared append because projections accumulate by union. Equal matches and equal current tuples make the same edit append the same row to the same plan. Induction covers repeated edits. The claims require immutable plan identities, append-only historical membership and fixed fields. No statement about which version was first or who said it follows from these sets.</p>
+<p><strong>Strict width hierarchy.</strong> On k+1 binary fields separate even from odd parity rows. Add the same current tuple made of a third symbol. Every k-column projection agrees, because the omitted bit can enforce either parity. A complete binary row occurs in just one history. Assign the two histories to two different plans, then swap them. Every narrower index and every current answer agrees across worlds. A full cue identifies opposite plans. For k=1 this is simply swapping which time went with which venue. Reversing old rows instead leaves all existential signatures unchanged and can change an ordinal answer. These are examples of classical lossy joins and order loss.</p>
+<p>The <a href="#analysis/witness/README">witness study</a> solves a different problem. Restrict states to observed rows including the current row. Cover each required projection by a retained witness with minimum total byte cost. The finite recurrence and brute-force tests establish the restricted optimum. Keeping the smallest feasible subset each time may sacrifice later compression opportunities even while preserving <strong>all</strong> specified answers. The <a href="#lit/GAP">competitive analysis</a> adapts a streaming set-cover construction. For binary unary evidence and mandatory latest row, the worst-case competitive order in number of retained rows is Θ(√d) for d fields under irreversible subset retention. Arbitrary codes escape this bound. A code for unary answers can store only per-field value sets and the current tuple.</p>
+<h2>3. What can safely disappear for edits alone?</h2>
+<p>Suppose the receiver need only identify the unique plan or emit a generic rejection. A per-cue register has N+2 possible labels for N≥2 plans.</p>
+<ul>
+<li><strong>Empty</strong> if no plan has ever matched.</li>
+<li><strong>i</strong> if only plan i has matched, including repeated matches.</li>
+<li><strong>Shared</strong> once at least two plans match.</li>
+</ul>
+<p>To observe a new version, visit its keys. Empty becomes the owner, the same sole owner stays, a different owner makes the key shared, and shared stays shared. This is the image of set union under a commutative idempotent operation. Current tuples plus these labels suffice for arbitrary sequences of such actions. Shorter references can combine labels from wider keys by the same operation. Shared owners are irrecoverable but irrelevant to this particular decision.</p>
+<p><strong>Per-key minimality.</strong> Two different sole owners, or a sole owner versus anything else, are distinguished immediately. Empty and shared both reject now. Permit an external observation assigning that cue to one known plan. Empty can now accept while shared still rejects. Hence the labels are pairwise distinguishable in this local automaton. This needs an available operation adding the cue. It does not imply that a full collection of registers has (N+2) raised to the number of keys independent states. Attributes co-vary. A complete tuple code can use fewer bytes.</p>
+<p><strong>Limits.</strong> If an owner can retract the only matching version, the shared sets {A,B} and {A,C} demand different results after A retracts. Asking “which two?”, introducing an unindexed conjunction, revising an alias or limiting the time window can also invalidate this compression. A refusal is often the safest behavior. A system that always refuses fails to resolve even one useful correction.</p>
+<h2>4. Predicting when an old description still identifies its owner</h2>
+<p>For a controlled calculation take N independent plans, each with m historical versions, four fields from fixed alphabets of size D and a k-field cue drawn from a uniformly sampled historical version. Every other plan must avoid that cue in every version. Versions on the original plan do not count against uniqueness.</p>
+<p>Under independent uniform draws,</p>
+<pre><code>P(unique) = (1 − D⁻ᵏ) ^ ((N−1)m).
+</code></pre>
+<p>Thus the number of versions per plan compatible with a desired probability u is at most log(u) / ((N−1) log(1−D⁻ᵏ)). This depends on the collision probability and the history length. A larger byte budget cannot distinguish two genuinely valid referents under the stated evidence.</p>
+<p>For the local process each step picks one of four fields uniformly and redraws it uniformly, possibly unchanged. Fix a rival and let r count differences from the target on the k requested coordinates. At the first version pᵣ = binom(k,r)(D−1)ʳ / Dᵏ. Kill the process on reaching zero. On positive states r=1,…,k the substochastic matrix T moves down with probability r/(4D), up with (k−r)(D−1)/(4D) and otherwise stays. Probability lost from r=1 corresponds to a hit. Stationary uniform initialization, symmetry and independent rival processes give</p>
+<pre><code>P(unique) = (p T^(m−1) 1) ^ (N−1).
+</code></pre>
+<p>This prediction has no fitted parameter. The calculation is a hitting probability in a finite Markov chain. The <a class="archive" href="results/transfer/means.csv" title="Open inside the extracted archive">transfer test</a> varies D after deriving the mechanism. It tests a known transition law on new alphabets and random seeds. Actual dialogue violates uniformity, independence and the assumption that the intended historical cue is known. A future study would need a causal estimate of the avoidance law on observed conversation.</p>
+<p>For any one true cue, appending a truthful attribute from the same version gives a subset of S(c) still containing the original plan. Hence unique resolution can only improve. The <strong>additional</strong> benefit of choosing the best attribute measures an upper bound on the value of knowing which clarification works. Comparing random and best truthful cues assumes an oracle speaker. Neither estimates willingness, cost or misunderstanding in a real clarification exchange.</p>
+<h2>5. Answer value versus storage value</h2>
+<p>Use a value function Vₜ(M) = min over legal actions a of {current byte-time and error cost + expected Vₜ₊₁(U(M,a,X))}. Whether retaining one more row helps depends on the joint future law and the state transition rule. With free disposal and optimal future policy, adding a row for free cannot harm because it can be ignored. If each step forcibly re-minimizes, a new local optimum can destroy that dominance. For binary rows 00, 01, 10 with the last mandatory, 00 is redundant for all unary queries. When 11 arrives it permits a two-row cover {00,11}, versus three rows without it. If 10 arrives again, the branch that kept that smaller cover now needs three rows while the other needs two. The <a href="#analysis/witness/option/README">intervention</a> verifies this reversal by enumeration. Include temporary carrying cost before recommending any such reserve.</p>
+</section><section id="analysis/LANGUAGE"><h1>Can a reader recover the old value?</h1>
+<p><strong>The clearest failure was reading information already present.</strong> Across a masked audit of 144 memory and utterance combinations, a reviewer found sufficient evidence in 120. The reader returned a value judged correct for only 50 of those 120. In two additional cases a seemingly correct answer hid an incorrect memory. A measurement of the reader alone would misdiagnose both failures.</p>
+<h2>What the test asks</h2>
+<p>A single frozen Qwen reader saw the decoded memory and one incoming utterance. It had to name the earlier value being replaced or rejected, or the earlier option indicated by a selection. For example, switching to a different appointment time requires identifying the old time. The reader received no plan address, field name or list of options. The score measures one reference. It cannot certify that all stored facts are correct, the reader identified the right instance of a repeated value, or a subsequent edit succeeded.</p>
+<p>The primary panel uses the actual next user turn from 24 <a href="#natural/TASKMASTER">Taskmaster-1 clips</a> selected for revisions. Twelve were spoken exchanges with an operator and twelve were written by one person playing both roles. Each prefix ends before the incoming turn. The curator and an independent AI reviewer disagreed about <strong>d01n</strong>, where a selection of Tall also replaces a request for large. The agreed panel has 23 items. One weak test remains, <strong>d15n</strong>, because the incoming turn repeats an accepted alias for the theater. Omitting it leaves raw at 7/22 and journal at 7/22 under the locked rule. These short, public, scenario-based clips are an enriched diagnostic. Their frequency of ambiguity and the model's pretraining exposure are unknown.</p>
+<p>A separate AI writer produced two further utterances for each complete clip. In this first run the second receives the same memory with the first follow-up appended verbatim. No earlier resolved value is supplied. These 48 follow-ups share their histories with the primary panel. The final challenge consists of 12 constructed English world pairs, each with the same present status and incoming turn but different historical attribute bindings. Neither challenge estimates a human population success rate.</p>
+<h3>Three grading rules</h3>
+<ol>
+<li><strong>Locked</strong> is the primary count on the agreed items. The whole normalized output must match a target, independently reviewed wording or an explicitly listed <a class="archive" href="grading.py" title="Open inside the extracted archive">alias</a>. Numbers, spacing, punctuation and case are normalized.</li>
+<li><strong>Strict</strong> uses only the curator's original normalized alternatives across all 24 native items. It changes both the accepted strings and the denominator.</li>
+<li><strong>Value review</strong> is a sensitivity check. A separate AI agent reviewed 401 distinct item and prediction pairs across all methods and interventions. It saw the target and could consult the full conversation, with the producing method and stored memory hidden. It allowed unambiguous expansions and value labels, and rejected hollow labels such as “old size.” See the <a class="archive" href="natural/value_notes.md" title="Open inside the extracted archive">edge cases</a>. This review measures whether an output names the right value. The evidence audit below separately checks whether the tested memory supports it.</li>
+</ol>
+<p>The reviews are independent assignments to AI agents. They share potential model biases. No human adjudication or reliability estimate against expert labels is available.</p>
+<h2>Original continuations</h2>
+<p>Each storage column is a mean over the 23 agreed prefixes. Bytes include all deployed text and separators. No separate persistent index, source copy or history lookup was used. The zlib column prices lossless encoding of each UTF-8 string independently at level 9. Tokens price its decoded form. Writer time is batch wall time divided by requests in the batch, excluding initialization. Extractive methods used no generative writer.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Locked /23</th>
+<th style="text-align:right">Strict /24</th>
+<th style="text-align:right">Value review /23</th>
+<th style="text-align:right">Tokens</th>
+<th style="text-align:right">Bytes</th>
+<th style="text-align:right">zlib bytes</th>
+<th style="text-align:right">Writer GPU batch ms/item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">126.2</td>
+<td style="text-align:right">496</td>
+<td style="text-align:right">274</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Recent half</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">67.0</td>
+<td style="text-align:right">255</td>
+<td style="text-align:right">170</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Longest half</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">87.1</td>
+<td style="text-align:right">347</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Cue-rich half</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">81.8</td>
+<td style="text-align:right">311</td>
+<td style="text-align:right">196</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Atomic</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">127.3</td>
+<td style="text-align:right">507</td>
+<td style="text-align:right">245</td>
+<td style="text-align:right">186</td>
+</tr>
+<tr>
+<td>Event</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">65.4</td>
+<td style="text-align:right">259</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">122</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">142.3</td>
+<td style="text-align:right">508</td>
+<td style="text-align:right">211</td>
+<td style="text-align:right">195</td>
+</tr>
+<tr>
+<td>Journal</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">81.0</td>
+<td style="text-align:right">315</td>
+<td style="text-align:right">175</td>
+<td style="text-align:right">150</td>
+</tr>
+</tbody>
+</table></div>
+<p>The extracts keep half the turns rounded up and restore their original order. “Longest” uses character length. The cue heuristic counts selected words, digit sequences and capitalization patterns. The journal groups identifying details by offer in chronological order. The graph writer generates textual edges. All methods use the full reader context. Mean reader batch time was 18.2–18.7 ms per native item. These throughput allocations do not establish single-request latency. The <a class="archive" href="results/lang/scores.csv" title="Open inside the extracted archive">full table</a> includes generation tokens, reader costs, abstentions and literal occurrences.</p>
+<p><strong>Method rankings change with scoring.</strong> Journal versus raw goes from −4.3 percentage points under locked matching to +13.0 points on value review. Event goes from −13.0 to +8.7. For <strong>d02n</strong> an explicit old-drink label before the correct latte name makes a strict whole-string comparison fail. For <strong>d07n</strong> the phrase “old headcount” supplies no quantity under either rule.</p>
+<h2>Independent continuations and binding swaps</h2>
+<p>The first four numerical columns count hits across 24 turns or worlds each. The last two columns count pairs out of 12. A both-world success requires two correct values. “Same” counts equal normalized outputs across worlds, including identical abstentions.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Follow 1 locked</th>
+<th style="text-align:right">Follow 2 locked</th>
+<th style="text-align:right">Pairs locked</th>
+<th style="text-align:right">Pairs value review</th>
+<th style="text-align:right">Both locked</th>
+<th style="text-align:right">Same</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Recent half</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Longest half</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td>Cue-rich half</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>Atomic</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Event</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>Journal</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Even raw dialogue elicited the same response in eight of twelve <a class="archive" href="results/lang/pair_cases.csv" title="Open inside the extracted archive">pairs</a>. Correct on 16/24 individual worlds translates to 4/12 both-world successes. Longest half wins just one extra pair. Choosing cue-rich turns yielded zero both-world successes. The independently reviewed examples still have wording issues. In p02 a question about availability can be read as present-day, and p04 assumes that the person who packed an item brought it. The constructed pairs test swapping a binding in controlled prose. They do not establish the prevalence of these dependencies in spontaneous conversation.</p>
+<h3>Paired uncertainty</h3>
+<p>Mean percentage-point difference from raw with 95% percentile intervals from 10,000 paired bootstrap replicates, seed 86171. The sampling unit is a dialogue, with both follow-ups averaged within it, or a world pair for the final column. Small samples, many comparisons and selected histories make these descriptive intervals. The resampling does not include inference or reviewer variability.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Native locked</th>
+<th style="text-align:right">Native value review</th>
+<th style="text-align:right">Two follow-ups locked</th>
+<th style="text-align:right">Both worlds locked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longest half</td>
+<td style="text-align:right">−4.3 [−26.1, 17.4]</td>
+<td style="text-align:right">0.0 [−26.1, 26.1]</td>
+<td style="text-align:right">−8.3 [−22.9, 6.3]</td>
+<td style="text-align:right">8.3 [0.0, 25.0]</td>
+</tr>
+<tr>
+<td>Atomic</td>
+<td style="text-align:right">−4.3 [−26.1, 17.4]</td>
+<td style="text-align:right">4.3 [−21.7, 30.4]</td>
+<td style="text-align:right">2.1 [−8.3, 12.5]</td>
+<td style="text-align:right">−8.3 [−50.0, 33.3]</td>
+</tr>
+<tr>
+<td>Event</td>
+<td style="text-align:right">−13.0 [−39.1, 13.0]</td>
+<td style="text-align:right">8.7 [−17.4, 34.8]</td>
+<td style="text-align:right">−10.4 [−22.9, 2.1]</td>
+<td style="text-align:right">−16.7 [−58.3, 25.0]</td>
+</tr>
+<tr>
+<td>Journal</td>
+<td style="text-align:right">−4.3 [−30.4, 21.7]</td>
+<td style="text-align:right">13.0 [−8.7, 34.8]</td>
+<td style="text-align:right">−2.1 [−16.7, 12.5]</td>
+<td style="text-align:right">0.0 [−41.7, 41.7]</td>
+</tr>
+</tbody>
+</table></div>
+<p>No compressed writer shows a dependable advantage. Full <a class="archive" href="results/lang/vs_raw.csv" title="Open inside the extracted archive">paired contrasts</a> and <a class="archive" href="results/lang/both.csv" title="Open inside the extracted archive">joint contrasts</a> include wins and losses.</p>
+<h2>Does the memory actually support the target?</h2>
+<p>A different agent saw the stored text, incoming message, gold target and original conversation for fact checking. It was instructed to justify the binding using only the retained memory and incoming message. Outputs and method labels were withheld. Format could still reveal the method. The sample uses the twelve even-numbered native turns and six second follow-ups with dialogue numbers divisible by four, crossed with all eight methods. It covers twelve distinct source dialogues. These 144 correlated cases carry no population-level interpretation.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th style="text-align:right">Sufficient /18</th>
+<th style="text-align:right">Absent</th>
+<th style="text-align:right">Partial</th>
+<th style="text-align:right">Wrong</th>
+<th style="text-align:right">Correct with support</th>
+<th style="text-align:right">Miss despite support</th>
+<th style="text-align:right">Correct value without support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Recent half</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Longest half</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Cue-rich half</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Atomic</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Event</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Journal</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last three columns use value review. Among 96 audited native cases, 82 had sufficient evidence and 43 of those still missed. Among 48 second follow-ups, 38 had sufficient evidence and 27 of those missed. Graph memory was especially difficult for this reader despite high assessed support. Possible explanations include ambiguous task instructions, format sensitivity, model limitations or overpermissive support grades. These counts do not isolate the cause.</p>
+<ul>
+<li><strong>d24n, longest half.</strong> The surviving text mentions Century Cinema 16 and omits the switch of movies. The reader names the right theater, yet the remaining history links it to the wrong film.</li>
+<li><strong>d16n, event.</strong> The writer invents a completed switch to olives. The reader still returns cheese and mushrooms, a value the independent grader accepted. The support reviewer marked the status wrong.</li>
+<li><strong>d12n, raw.</strong> Removing the sentence linking Tad’s Steakhouse to burgers changes the reader's choice to Leatherneck Steakhouse. The distinguishing relation carries information beyond either restaurant name.</li>
+</ul>
+<p>See <a class="archive" href="results/lang/audit_cases.csv" title="Open inside the extracted archive">audit rows including memories</a> and the <a class="archive" href="results/lang/support.csv" title="Open inside the extracted archive">support breakdown</a>.</p>
+<h2>Can a writer forecast which deletions matter?</h2>
+<p>For each original prefix we remove one turn at a time and rerun the reader with the original incoming turn. Separate interventions remove only the last matched number expression or change cue. These masks depend on prefix text alone. A loss changes a correct raw prediction to incorrect. A rescue does the reverse, with the original target held fixed. A deletion can make the original question ill-posed or even change its meaning. Flips establish reader sensitivity. They cannot certify that the surviving text entails the original target.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Intervention</th>
+<th style="text-align:right">Value losses</th>
+<th style="text-align:right">Value rescues</th>
+<th style="text-align:right">Locked losses</th>
+<th style="text-align:right">Locked rescues</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One turn</td>
+<td style="text-align:right">9/71</td>
+<td style="text-align:right">17/127</td>
+<td style="text-align:right">16/58</td>
+<td style="text-align:right">11/140</td>
+</tr>
+<tr>
+<td>Last number</td>
+<td style="text-align:right">1/5</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">1/4</td>
+<td style="text-align:right">0/13</td>
+</tr>
+<tr>
+<td>Last change cue</td>
+<td style="text-align:right">1/5</td>
+<td style="text-align:right">1/10</td>
+<td style="text-align:right">1/4</td>
+<td style="text-align:right">1/11</td>
+</tr>
+</tbody>
+</table></div>
+<p>The denominators are attempted interventions conditional on the corresponding raw outcome. The 198 included turn deletions involve 23 dialogues. Under value review, only five of nine initially correct dialogues produced a loss. Nine of fourteen initially incorrect ones produced a rescue. For example, removing “25” in d20n changed the old date to the newly requested date. Removing “not” in d21n yielded the expected oat-milk value despite disrupting the availability statement.</p>
+<p>Removing a turn in the reviewer's sufficient witness set caused 6 losses in 18 eligible deletions. Other turns caused 3 in 53, all from d18n. A witness set is one reviewed explanation, and repeated evidence may provide alternatives. These labels are available only for evaluation.</p>
+<h3>Prefix-only signal ranking</h3>
+<p>AUC here is the within-history chance that a positive turn ranks above a negative one, counting a tie as half. We average histories equally and exclude those with no positive or no negative. The loss task uses the five informative raw-correct prefixes. The witness task uses all 23. Thus even differences between columns can reflect case selection. The two MiniLM features measure one minus cosine similarity of mean-pooled prefix states before and after removing the turn, with the encoder frozen. All signals were computed without the incoming message. No predictor was fitted.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th style="text-align:right">Reader loss AUC [95%]</th>
+<th style="text-align:right">Witness AUC [95%]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recency</td>
+<td style="text-align:right">.517 [.314, .720]</td>
+<td style="text-align:right">.748 [.605, .875]</td>
+</tr>
+<tr>
+<td>Turn tokens</td>
+<td style="text-align:right">.609 [.346, .850]</td>
+<td style="text-align:right">.697 [.589, .795]</td>
+</tr>
+<tr>
+<td>Surface cues</td>
+<td style="text-align:right">.540 [.286, .823]</td>
+<td style="text-align:right">.674 [.566, .774]</td>
+</tr>
+<tr>
+<td>Modality word count</td>
+<td style="text-align:right">.281 [.100, .441]</td>
+<td style="text-align:right">.568 [.485, .653]</td>
+</tr>
+<tr>
+<td>MiniLM layer 3 shift</td>
+<td style="text-align:right">.567 [.334, .810]</td>
+<td style="text-align:right">.669 [.567, .761]</td>
+</tr>
+<tr>
+<td>MiniLM layer 6 shift</td>
+<td style="text-align:right">.590 [.230, .950]</td>
+<td style="text-align:right">.560 [.447, .670]</td>
+</tr>
+</tbody>
+</table></div>
+<p>The intervals resample informative histories. With only five in the loss comparison and 13 screened signals, none warrants a learned retention rule. Recency tracks the reviewer's chosen witnesses more often than chance in these short clips. That alone gives little reason to use recency to predict the reader's failures. See <a class="archive" href="results/lang/auc.csv" title="Open inside the extracted archive">all signals</a>, <a class="archive" href="results/lang/edits.csv" title="Open inside the extracted archive">individual edits</a> and <a class="archive" href="results/lang/effects.csv" title="Open inside the extracted archive">conditional counts</a>.</p>
+<h2>Reproduction</h2>
+<p>Run <code>./run analysis/language.py</code> from the study directory with the frozen <a class="archive" href="results/text.csv" title="Open inside the extracted archive">reader rows</a>, <a class="archive" href="results/features.csv" title="Open inside the extracted archive">feature cache</a>, <a class="archive" href="natural/locked.json" title="Open inside the extracted archive">locked labels</a>, <a class="archive" href="natural/value_review.csv" title="Open inside the extracted archive">value judgments</a> and <a class="archive" href="natural/support.csv" title="Open inside the extracted archive">support judgments</a>. The script joins shuffled codes, verifies labels and coverage, and regenerates the analysis tables. This chapter describes the first reader run only.</p>
+</section><section id="analysis/STREAM"><h1>When many past descriptions fit</h1>
+<p>All eight representations retained the current facts of all 96 histories before the first correction. The difference appeared when the receiver had to find the target from earlier descriptions. In high churn, separate field sets correctly rejected <strong>all 127 invalid requests</strong> while identifying only <strong>6 of 224</strong> changes that needed to happen. Aggregating these very different actions can hide near-total failure to update.</p>
+<h2>Test and replay</h2>
+<p>Each history supplies eight named plans and 56 typed observations with <strong>explicit plan indices</strong>. Only the next eight requests use address-free content. A request identifies all plans that ever had a single version matching two or three attributes. A unique match appends a version with the requested status. Empty and ambiguous sets both require rejection. Earlier errors can change later inputs to the matcher. The same external requests are replayed for all methods. A successful action requires the correct unique target or a justified rejection by the reference rule. An implementation can reject for the wrong reason and still score on action.</p>
+<p>The local process usually changes one attribute. Churn also reduces vocabulary, skews plan frequency, repeats versions and changes the distribution of edit widths within a version. The difference between families combines several changes. Each family has 48 new histories. Candidate generation retries at most 80 times, so the realized classes below matter. Original probes before edits are stratified stress tests, with up to four probes per nonempty width and class per history. There were 2,425 local and 2,137 churn probes per method.</p>
+<p><a class="archive" href="analysis/stream_audit.py" title="Open inside the extracted archive">Replay code</a> reconstructs the consequences of each method's own actions from the cached edit trace. It checks matching through an alternative implementation of the projection test, all 6,144 target sets, decisions and current-state error counts. Reconstructed histories are evaluator-only. Run <code>./run analysis/stream_audit.py</code> from the study directory.</p>
+<h2>Correct decisions by true request class</h2>
+<p>Each cell counts correct decisions. Repeat means a unique target already has the requested status. Both rejection columns require refusing the edit. End counts histories where every plan has the correct current tuple after step eight. Perfect counts histories with all eight decisions correct.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Method</th>
+<th style="text-align:right">Change</th>
+<th style="text-align:right">Repeat</th>
+<th style="text-align:right">Reject empty</th>
+<th style="text-align:right">Reject ambiguous</th>
+<th style="text-align:right">End</th>
+<th style="text-align:right">Perfect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local</td>
+<td>Latest</td>
+<td style="text-align:right">60/244</td>
+<td style="text-align:right">14/44</td>
+<td style="text-align:right">94/94</td>
+<td style="text-align:right">1/2</td>
+<td style="text-align:right">5/48</td>
+<td style="text-align:right">0/48</td>
+</tr>
+<tr>
+<td>Local</td>
+<td>Field sets</td>
+<td style="text-align:right">131/244</td>
+<td style="text-align:right">25/44</td>
+<td style="text-align:right">34/94</td>
+<td style="text-align:right">2/2</td>
+<td style="text-align:right">2/48</td>
+<td style="text-align:right">0/48</td>
+</tr>
+<tr>
+<td>Local</td>
+<td>Pair sets</td>
+<td style="text-align:right">244/244</td>
+<td style="text-align:right">44/44</td>
+<td style="text-align:right">91/94</td>
+<td style="text-align:right">2/2</td>
+<td style="text-align:right">45/48</td>
+<td style="text-align:right">45/48</td>
+</tr>
+<tr>
+<td>Local</td>
+<td>Each exact method</td>
+<td style="text-align:right">244/244</td>
+<td style="text-align:right">44/44</td>
+<td style="text-align:right">94/94</td>
+<td style="text-align:right">2/2</td>
+<td style="text-align:right">48/48</td>
+<td style="text-align:right">48/48</td>
+</tr>
+<tr>
+<td>Churn</td>
+<td>Latest</td>
+<td style="text-align:right">53/224</td>
+<td style="text-align:right">9/33</td>
+<td style="text-align:right">54/54</td>
+<td style="text-align:right">46/73</td>
+<td style="text-align:right">4/48</td>
+<td style="text-align:right">0/48</td>
+</tr>
+<tr>
+<td>Churn</td>
+<td>Field sets</td>
+<td style="text-align:right">6/224</td>
+<td style="text-align:right">2/33</td>
+<td style="text-align:right">54/54</td>
+<td style="text-align:right">73/73</td>
+<td style="text-align:right">5/48</td>
+<td style="text-align:right">0/48</td>
+</tr>
+<tr>
+<td>Churn</td>
+<td>Pair sets</td>
+<td style="text-align:right">194/224</td>
+<td style="text-align:right">33/33</td>
+<td style="text-align:right">43/54</td>
+<td style="text-align:right">73/73</td>
+<td style="text-align:right">28/48</td>
+<td style="text-align:right">25/48</td>
+</tr>
+<tr>
+<td>Churn</td>
+<td>Each exact method</td>
+<td style="text-align:right">224/224</td>
+<td style="text-align:right">33/33</td>
+<td style="text-align:right">54/54</td>
+<td style="text-align:right">73/73</td>
+<td style="text-align:right">48/48</td>
+<td style="text-align:right">48/48</td>
+</tr>
+</tbody>
+</table></div>
+<p>Log, version-keyed atoms, deltas, ordered per-plan versions and distinct complete versions with current marked were each exact for these operations. Distinct versions lose chronology. Churn pair sets missed 30 singleton edits and applied 11 edits to empty references. Eight of the 11 changed current state. Across all methods there was no case of selecting one wrong singleton in place of a different true singleton. Churn field sets had incorrect current state at some point in every history. Five returned to matching final current state despite earlier errors.</p>
+<p>Ordered versions improved average action accuracy over field sets by 50.0 percentage points in local histories (95% paired percentile interval 45.1–54.9) and 64.8 in churn (61.2–68.2). Field sets versus latest moved from +6.0 (−1.6 to +13.3) to −7.0 (−12.5 to −1.6). Intervals resample the 48 whole histories per family 10,000 times with seed 86171. They describe these generators and request mixtures. No multiple comparison adjustment.</p>
+<h2>Why pairs still failed</h2>
+<p>In <a class="archive" href="results/typed/pair_failure.json" title="Open inside the extracted archive">churn seed 972201, fifth request</a>, the cue is Ash, 8am, held. Sam's run had all three on Wednesday. Jo's run had Ash at 1pm held, Oak at 8am held and Ash at 8am open. Every pair occurred for Jo but the triple never did. Pair sets spuriously added Jo, so the update to tentative was rejected. The same spurious match also blocked the next cancellation. Checking a shared version would have avoided both.</p>
+<p>The explicit pair lists were expensive. In churn, per-history mean zlib sizes were 541 bytes for pairs, 315 for distinct tuples and 337 for ordered tuples. In local histories distinct tuples took 402 bytes versus 395 for ordered tuples. This is a comparison of the serialized implementations in <a class="archive" href="results/eval/overview.csv" title="Open inside the extracted archive">the original table</a>. The best encoding depends on the stream.</p>
+<h2>Limits</h2>
+<p>The linked task follows plan, host, alias and food preference. All methods have the same fixed profile information, and the returned host and activity already uniquely identify the plan. Linked accuracy exactly equals singleton target-set accuracy for every method-history. This checks execution with typed personal premises and provides no independent test of learned multi-hop reasoning. The previous-version diagnostic forces abstention for methods without guaranteed chronology, even on potentially inferable cases. Final current agreement does not certify historical retention. The <a class="archive" href="results/typed/endpoints.csv" title="Open inside the extracted archive">replay endpoints</a> compare the <em>effects</em> of executed edits on shadow histories. They do not imply that those histories can be reconstructed from compressed state.</p>
+<p>See <a class="archive" href="results/typed/true_class.csv" title="Open inside the extracted archive">true classes</a>, <a class="archive" href="results/typed/step_class.csv" title="Open inside the extracted archive">per-step classes</a>, <a class="archive" href="results/typed/paired.csv" title="Open inside the extracted archive">paired differences</a> and <a class="archive" href="results/typed/edits.csv" title="Open inside the extracted archive">all edits</a>.</p>
+</section><section id="analysis/witness/README"><h1>When does deleting historical versions actually save storage?</h1>
+<p>This is a controlled test of one class of future references. A history consists of complete, conflicting or repeated versions of a <strong>single known event</strong>. A reference can ask whether specified attributes ever occurred together in one version, including the current one. The current version must also remain available. An incoming update replaces the whole current tuple and adds it to the history. There are no supplied historical target addresses. This isolates the cost of same-version binding after understanding has succeeded. It gives no evidence about extracting tuples from text, identifying the event, or interpreting corrections.</p>
+<h2>Sufficient state and objective</h2>
+<p>Let H be nonempty, with rows of d attributes. For a subset S of k columns let P_S(H) be the set of joint values on those columns. Let 1 ≤ k ≤ d. Two histories have identical responses to every conjunction specifying at most k fields from the same version iff P_S agrees for every S of size k. Necessity follows by querying a tuple in the symmetric difference. For sufficiency, extend any smaller field set to k columns and project again. Include the last row separately for current-state access. This signature is a minimal partition of histories up to observational equivalence. Any exact deterministic code must separate different classes. With C attainable classes a fixed-length binary code needs at least ceil(log2 C) bits. Neither the explicit signature nor a row subset is thereby byte-optimal.</p>
+<p>For any appended tuple r, P_S(H·r) = P_S(H) ∪ {r_S}. The last row becomes r. Thus equivalence survives any common continuation by induction, including appends chosen as a function of past replies. The claim excludes order, counts, target revision, retraction, provenance, richer joins and evidence production for wider predicates. Equal signatures can hide different answers under such changes. For example, old versions 000z, 011z, 101z, 110z versus 001z, 010z, 100z, 111z followed by the same xxxx have identical pairs. Only the first history admits prefix 000. Similarly swapping old rows preserves all existential tests and changes which came first.</p>
+<p><strong>Restricted optimum.</strong> Force the current row and retain some distinct earlier observed tuples. In compact JSON the byte cost is 1 + Σ(1 + bytes(row)) for a nonempty array. Remove projections witnessed by the current row from the required set U. Each other row i covers a subset A_i of U. Solve F(∅)=0 and F(V)=min over i covering a chosen p∈V of [1 + bytes(row i) + F(V minus A_i)]. Every feasible cover must include at least one such i. Each branch strictly shrinks V, so induction proves optimality. The implementation memoizes by bit mask and chooses a projection with fewest witnesses. Worst-case exponential. Greedy instead maximizes uncovered projections per added byte, breaking ties lexicographically. No subset can introduce a false existential assertion because each row was observed.</p>
+<p>Offline optimization uses each full prefix as a lower bound on the cost of any sufficient observed-row subset in <strong>this JSON format</strong>. The online policies restart from their previous serialized output plus the incoming tuple only. The equivalence proof gives exact correctness at each prefix. Local byte minimality need not give the full-prefix optimum.</p>
+<h3>A gap even with one-field queries</h3>
+<p>For 0000, 0001, 0010, 0011, the unique smallest cover after step three keeps 0001 and 0010. With 0011 mandatory, both earlier rows are now needed for their distinct zeros. The offline solution keeps 0000 and 0011. The dropped version has no extra query value at step three, but could have reduced future storage.</p>
+<p>The ratio can grow without bound as the schema grows. Use 2m fields for m≥2 and equal-width integers. Begin with all zeros. Append m specialist rows. Row i has ones except a zero at i in the first half, and zeros except a two at i in the second half. Every specialist is forced by its private two. Together they cover every zero, so any minimum-size cover discards the initial row. Append a row of ones in the first half and twos in the second. Without the initial row, all m specialists remain forced by their private first-half zeros. Offline the initial and final rows suffice and one row cannot. The count ratio is (m+1)/2 and the JSON byte ratio is also unbounded. The proof assumes irreversible subset selection from previous output and arrival, with no new synthesized rows or side information. It concerns a policy forced to minimize every prefix. It gives no such lower bound for arbitrary algorithms or codes. Exhaustive tests check m=2 through 10.</p>
+<h2>Protocol</h2>
+<p><a class="archive" href="analysis/witness/PLAN.md" title="Open inside the extracted archive">Initial plan</a> preceded the first run. <a class="archive" href="analysis/witness/CODEC_PLAN.md" title="Open inside the extracted archive">Codec control</a> was added after seeing JSON results. Each family has 24 seeds (0–23), each with 18 updates. The same history is reused across widths and methods. Binary and diverse draw four fields independently with replacement from two or six options per field. Edits uses three options and redraws one random field per step after initialization, sometimes unchanged. The vocabulary lists and seeds are in study.py. This is a diagnostic on designed distributions. Local edits also change alphabet size, so comparisons to edits do not identify a pure causal effect of correlation.</p>
+<p>Full-prefix comparators are all distinct rows with current last, current only as a broken control, greedy and exact. Offline build times include full-prefix reprocessing. Streaming cases use previous state bytes and a single arrival. No cache, history index, external vocabulary or persistent pointer is required. The shared schema is fixed. JSON array position identifies the latest row. Each run has a fixed known policy and width. The evaluator checks membership of every k-column projection at every prefix, subset validity and latest state. It runs additional scans for lookup timing. Each timed scan decodes the JSON bytes, then checks one query. Query construction and correctness checks are excluded. No learned components, generated answers, verifier, paid inference, model tokens or GPU use.</p>
+<h2>Results</h2>
+<p><a class="archive" href="analysis/witness/TABLES.md" title="Open inside the extracted archive">Tables</a> give means of final bytes per history, ratio-of-sums savings against distinct, and online exact JSON latency per update or lookup. <a class="archive" href="analysis/witness/per_case.csv" title="Open inside the extracted archive">All cases</a> include measured nanoseconds for all builds and for query batches, total serialized rewrite bytes, zlib-9 sizes and accumulated missing projection counts. <a class="archive" href="analysis/witness/summary.csv" title="Open inside the extracted archive">Summary</a> reports mean times per update and query. Times are single-process wall measurements, sensitive to host load. Screening wall time was 3.26 seconds total across nine cells and six methods, each cell below 0.56 seconds. Peak process RSS was 16,808 KiB.</p>
+<ul>
+<li>Every sufficient policy passed checks at all 3,888 history-width prefixes. Current-only loses historical projections. Assuming any two observed values coexist falsely accepts 4 of 576 candidate pairs in binary histories, 288 of 1,025 in edits and 2,811 of 4,849 in diverse histories. The denominator counts every pair of fields and all combinations of observed values once per history, including absent combinations. These are design diagnostics, independent of natural query frequencies.</li>
+<li>Streaming exact ended above the offline minimum in 63 of 216 history-width cases. Widths reuse seeds. For binary histories the width-two mean is 183.92 bytes versus 173.42 offline and 191.83 for streaming greedy. For diverse histories all three give 565.00. Width and diversity erode savings as predicted. All projections can survive with little physical reduction.</li>
+<li>Generic compression reduces the apparent advantage. Mean zlib bytes for distinct versus streaming exact at width two were 92.46 versus 79.04 for binary, 102.42 versus 97.46 for edits and 205.79 versus 205.08 for diverse. Optimization targeted JSON. zlib sizes describe output only, with no timed zlib deployment claim.</li>
+</ul>
+<h3>Self-contained binary control</h3>
+<p><a class="archive" href="analysis/witness/codec.csv" title="Open inside the extracted archive">Raw codec measurements</a> include total serialized rewrite traffic and cumulative build nanoseconds for every policy. The packed stream stores a one-byte mode, four length-prefixed dictionaries (UTF-8, unsigned variable-length counts and lengths), latest value first and remaining values sorted. No hidden symbol table or index. The ordered lossless stream stores sequence length and the mixed-radix integer encoding of all preceding rows. A distinct set or witness subset uses the combinatorial rank of all noncurrent tuple IDs among N−1 possibilities, where N is the product of dictionary cardinalities. A direct projection code uses a separate rank for each k-column set, with the corresponding smaller product. Width one needs dictionaries only. Cardinalities use variable-length integers. The colex rank of sorted zero-based IDs x_i is Σ binom(x_i,i) with i starting at one. It needs ceil(log2 binom(N−1,s)/8) bytes for s noncurrent IDs. The subset control decodes previous selected rows and applies the same JSON-cost selection policy, then repacks. The mode indicates the decoding format. The update policy and target width are fixed externally as with JSON. Every packed update uses only previous bytes plus the arrival. Each decoding was checked against the prefix. Runtime was 1.82 seconds with 15,940 KiB peak process RSS.</p>
+<p>At width two, explicit projections cost <strong>more than all distinct packed versions in 72 of 72 histories</strong>. They even exceed ordered logs on average in diverse histories, 163.54 versus 156.54 bytes. Repacking the selected subset against all distinct yields 52.00 versus 52.00 bytes in binary, 68.04 versus 68.46 in edits, 150.33 versus 150.46 in diverse. The packed subset saves space in only 12 of 72 cases. These runs use small schemas, independent ranks, count headers and byte rounding. They establish a failure of this codec to turn semantic redundancy into material storage savings. A joint entropy code can exploit dependencies the independent ranks miss.</p>
+<p>One explanation is exact. Every sufficient representation implemented here must retain all distinct field values, so the dictionary cost is invariant. For fixed N the possible set counts satisfy binom(N−1,s−1)/binom(N−1,s)=s/(N−s). Near saturation removing rows can <strong>increase</strong> rank cost, and byte rounding can erase differences. This is a property of the specified code. It should not be interpreted as a universal information bound. For this workload packed distinct versions are a useful default when future query width is uncertain. Use the ordered log if order, frequency or later edits matter. No evidence here establishes an advantage on conversational data.</p>
+<h2>Reproduction</h2>
+<p>Run from this directory with CPython 3.14.4 on Linux, standard library only. Raw timings vary. Use a scratch copy to keep the measured files intact.</p>
+<pre><code class="language-sh">python3 -B study.py | tee runtime.txt
+python3 -B codec.py | tee codec_runtime.txt
+python3 -B -m unittest -v test_witness 2&gt;&amp;1 | tee tests.txt
+python3 -B tabulate_results.py | tee TABLES.md
+</code></pre>
+<p>The six tests cover independent brute-force byte optima on 27 seven-row cases, absent and conflicting pairs, parity, the online gap, exhaustive small combinatorial ranks, repeated and non-ASCII rows. The four-row example found by enumeration is retained as an assertion. No benchmark or private conversation is required.</p>
+</section><section id="analysis/witness/option/README"><h1>Does an extra witness pay for its own storage?</h1>
+<p><strong>Decision.</strong> Skip routine one-row insurance in this setting. A currently redundant row sometimes reduces later storage. Its typical carrying cost outweighed that benefit at this cutoff. More strikingly, an immediate <em>strict</em> improvement in next-step storage could induce a <em>strictly larger</em> final state, even when every local optimum was unique.</p>
+<h2>What changed</h2>
+<p>The <a class="archive" href="analysis/witness/option/PLAN.md" title="Open inside the extracted archive">fixed protocol</a> preceded the run. This extends the <a href="#analysis/witness/README">width study</a> on the same 72 stochastic histories crossed with three widths. It reuses the same 18-step generators and the exact JSON subset solver. No independent new conversational data are represented here. The present control requires exact latest state and every same-version existence predicate on at most k fields after each update. Every trajectory passes both checks. Adding a candidate does not improve query accuracy, since every eligible candidate is already redundant for this operation family.</p>
+<p>Store distinct versions through step 9. At step 10 select a minimum serialized-byte cover from those versions plus the arrival. This defines <strong>skip</strong>. Every excluded distinct row separately creates a paired branch, identical except that the row is also retained at step 10. From step 11 onward each branch separately minimizes from its own previous bytes and the arrival. No side channel, forgotten-row lookup or persistent cache is available. A row may be evicted immediately after its one guaranteed step. The same future arrives in every branch. The cutoff and policy are fixed globally.</p>
+<p>Measure final bytes, maximum persistent snapshot bytes and the sum of snapshot byte lengths over steps 10–18 inclusive (area, in byte-steps). This includes the up-front cost. With full-state rewrite the same sum is logical bytes rewritten. The sum assumes equal time between updates and excludes transient optimizer RAM, storage-engine logs and old snapshots. Full-window columns include steps 1–9 as well. Gains are skip minus alternative. All counts include the full compact JSON array and current-last convention. The packed binary codec from the parent study is outside this screen.</p>
+<h2>Candidate interventions</h2>
+<p>Of 216 stochastic history-width cases, 109 offered at least one excluded row, for 330 candidate additions. These are paired interventions within histories, with more weight on cases offering more candidates. The <a class="archive" href="analysis/witness/option/TABLES.md" title="Open inside the extracted archive">tables</a> break out every family and width. In the CSV and tables, k=0 denotes aggregation over all widths.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Metric against skip</th>
+<th style="text-align:right">Smaller</th>
+<th style="text-align:right">Same</th>
+<th style="text-align:right">Larger</th>
+<th style="text-align:right">Mean saving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next snapshot</td>
+<td style="text-align:right">45 (13.64%)</td>
+<td style="text-align:right">285</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2.19 B</td>
+</tr>
+<tr>
+<td>Final snapshot</td>
+<td style="text-align:right">14 (4.24%)</td>
+<td style="text-align:right">302</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">−0.06 B</td>
+</tr>
+<tr>
+<td>Window peak</td>
+<td style="text-align:right">13 (3.94%)</td>
+<td style="text-align:right">187</td>
+<td style="text-align:right">130</td>
+<td style="text-align:right">−6.77 B</td>
+</tr>
+<tr>
+<td>Window area</td>
+<td style="text-align:right">18 (5.45%)</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">311</td>
+<td style="text-align:right">−30.98 B·steps</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mean initial cost was 32.20 bytes. Only 10/330 (3.03%) improved both final and integrated cost. <strong>The prediction that integrated wins would be rarer than final wins failed.</strong> Temporary reductions can repay the addition before the states meet again. Conversely, 10 of 45 strict next-step wins eventually led to strictly worse final bytes. There was no extra-row opportunity at widths two and three on the diverse histories at this cutoff.</p>
+<h2>Policies</h2>
+<p>The heuristic scores a candidate using only the step-10 cover and the candidate. For each kept row i, count nᵢ of its uniquely witnessed projections also supported by the candidate. Rank by the sum of nᵢ nⱼ across distinct unordered pairs of kept rows divided by candidate byte cost. Adding a row that overlaps obligations of multiple witnesses might permit joint substitution after later arrivals. The rule always adds one when available. Uniform averages outcomes over every candidate in that case, including each trajectory's own peak. With no candidates all three policies coincide. The two hindsight choices may also skip, minimizing either area or final size separately. They only bound policies limited to <strong>one extra row at step 10 and the prescribed subsequent minimizer</strong>.</p>
+<p>The 216 cases now have equal weight. Mean area was 2,356.59 for skip, 2,369.69 heuristic and 2,370.84 uniform. Heuristic area improved 11 cases and worsened 98, with 107 ineligible. Its final mean was 306.78 bytes versus 307.07 skip. Choosing the best action with hindsight for area still saved only 5.02 byte-steps on average (0.21%), improving 15/216 cases. Choosing for final bytes saved 1.33 bytes on average and improved 12/216. <a class="archive" href="analysis/witness/option/TABLES.md" title="Open inside the extracted archive">Full tables</a> also include continuously maintaining an ordered log, distinct versions, rolling minimization from step 1 and the offline observed-subset optimum at every prefix. The offline control can access earlier rejected rows. It is a size bound under this JSON format, with no deployment claim. Rolling minimization from the start cost 3,476.94 byte-steps across all 18 arrivals versus 3,605.31 for skip. The early accumulation of candidates costs real storage.</p>
+<p>A <a class="archive" href="analysis/witness/option/FOLLOWUP.md" title="Open inside the extracted archive">follow-up</a> used 5,000 paired bootstrap draws over 24 seed indices, each retaining all widths and families, to describe variation inside these generators. The 95% percentile interval for heuristic area <strong>savings</strong> was [−18.25, −7.22] byte-steps and final savings [−0.63, 1.27] bytes. The corresponding hindsight area interval was [1.99, 8.80]. Results are conditional on the designed distributions, cutoff and horizon. They do not establish a universal holding rule.</p>
+<h3>Positive control</h3>
+<p>Use the four-field specialist construction with two decoys. Steps 1–10 are two cycles through 0000, 0100, 1000, 0120, 1002. Steps 11–18 repeat 1122. At width one the step-10 cover retains 0120 and 1002. The heuristic correctly adds 0000 ahead of the two decoys, allowing both specialists to be dropped with the next arrival. Initial cost rises by 18 bytes, then falls by 18 bytes relative to skip at each of eight remaining steps. Thus window area falls from 477 to 351 with peak unchanged at 55 bytes. These figures hold across all 24 permutations of field order, a symmetry check on one constructed trajectory. Even here the full 18-step cost of this delayed decision is 990, versus 846 for rolling minimization from the beginning. The conclusion depends on which earlier costs are already sunk.</p>
+<h2>Why can extra storage backfire?</h2>
+<p>At the next update the larger branch has all of skip's feasible choices. Its optimum cannot cost more. Once it selects a smaller cover, the two surviving row sets need no longer be nested. They have identical observable capabilities under the allowed continuations but different future opportunities for reusing whole rows.</p>
+<p>For a reversal with unique optima, use two varying binary fields at width one, with each row the same length. The last listed row is current. Initially observe 00, 01, 10. The minimum keeps 01, 10. Compare adding the redundant 00.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>At cutoff</th>
+<th>After 11</th>
+<th>After 10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skip</td>
+<td>01, 10</td>
+<td>01, 10, 11</td>
+<td>01, 10</td>
+</tr>
+<tr>
+<td>Add</td>
+<td>00, 01, 10</td>
+<td>00, 11</td>
+<td>00, 11, 10</td>
+</tr>
+</tbody>
+</table></div>
+<p>After 11, its unique complementary row 00 lets the enriched branch discard 01. After 10, the necessary complement becomes 01. The enriched branch can no longer use it. Repeating 10 preserves the gap. Every displayed minimizer after the cutoff is unique. Exhaustive enumeration over ordered triples of distinct binary pairs, then every two arrivals, found 256 eligible sequences, all with unique minima, and 32 strict reversals. The implementation pads the two varying fields by two constant zeros. This checks a mechanism, with no assumption that these frequencies match conversational data.</p>
+<h2>Execution and outputs</h2>
+<p>Run from this directory beside the parent study. No third-party dependencies or external services. The experiment used CPython 3.14.4 on Linux, 3.248 wall seconds, 3.247 CPU seconds and 22,616 KiB process peak RSS, including verification and CSV generation. Follow-up checks took 0.226 CPU seconds. No inference or training. Rerun in a scratch copy to preserve measured logs.</p>
+<pre><code class="language-sh">python3 -B experiment.py | tee runtime.txt
+python3 -B check.py | tee check.txt
+python3 -B tables.py | tee TABLES.md
+</code></pre>
+<p><a class="archive" href="analysis/witness/option/candidates.csv" title="Open inside the extracted archive">candidates.csv</a> and <a class="archive" href="analysis/witness/option/policies.csv" title="Open inside the extracted archive">policies.csv</a> record per-step byte sizes and signed effects. <a class="archive" href="analysis/witness/option/by_candidate.csv" title="Open inside the extracted archive">by_candidate.csv</a> and <a class="archive" href="analysis/witness/option/by_policy.csv" title="Open inside the extracted archive">by_policy.csv</a> give aggregates including window and full-trajectory costs. <a class="archive" href="analysis/witness/option/check.txt" title="Open inside the extracted archive">check.txt</a> records the reversal enumeration and uncertainty diagnostics. The scripts import the unchanged parent serializer, solver and generators.</p>
+</section><section id="checks/CRITIQUE"><h1>Stress test of the storage comparison</h1>
+<p><strong>After adding stronger comparators, no mean byte win remained above 25% unique references.</strong> This threshold describes this finite grid after inspection. The <a class="archive" href="plans/COLLISION.md" title="Open inside the extracted archive">predeclared follow-up</a> asked about 50%. Neither threshold constitutes a general lower bound.</p>
+<h2>What the comparator preserves</h2>
+<p>Every plan retains its current tuple and the exact set of earlier distinct tuples. This answers same-version existential queries of <em>any</em> width and identifies all matching owners. It discards order, repeat counts, interleaving and evidence of supersession outside the current tuple. These omissions rule out general rollback and deletion of a particular occurrence.</p>
+<p>Four fields of ordinal values in 0 through D−1 give U = D⁴ tuples. For each plan, remove the current tuple a from its support and relabel larger IDs down by one. If m other distinct IDs remain, their colexicographic rank takes values in 0 through binom(U−1,m)−1. For sorted IDs x₁,…,xₘ it equals the sum of binom(xⱼ,j). Pack those ranks as mixed-radix digits followed by the latest IDs and noncurrent counts for every plan. The common count radix C is one plus the largest noncurrent count. For these horizons C ≤ 256. Encoding needs one byte for C−1. Longer streams need a wider field or variable-length integer.</p>
+<p>The state costs four header bytes (codec, number of plans, D, C−1), one flag byte and one byte-rounded payload whose bit count before rounding is the ceiling of log₂ of</p>
+<pre><code>(U C)ⁿ × ∏ᵢ binom(U−1,mᵢ).
+</code></pre>
+<p>The same DEFLATE option as the other controls can compress the header and payload. There is no extra coordinate dictionary in this typed universe. A language interface would have to pay for one. The decoder needs neither the original stream nor the next question. No query index is stored. Rebuilding owner matches from the decoded sets could be slower than direct lookup. This study tests size and invertibility only.</p>
+<h2>Verification and comparison</h2>
+<p>Run from the study directory with the cached collision and transfer traces present.</p>
+<pre><code class="language-bash">./run checks/ranked.py | tee logs/ranked.txt
+</code></pre>
+<p>The script exhaustively checks ranks in universes of size 1 through 9. It regenerates the seeded inputs, carries the last decoded state forward between checkpoints and verifies all supports and current tuples against the full prefix in the evaluator. These 1,280 round trips support 3,840 seed-by-width comparisons. Widths share the same packet. The check also recomputes delta costs for the original grid, matching every cached delta cost on transfer. See <a class="archive" href="logs/ranked.txt" title="Open inside the extracted archive">output</a> and <a class="archive" href="results/ranked.csv" title="Open inside the extracted archive">all 384 ten-seed means</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Comparison under the same codecs on both grids</th>
+<th style="text-align:right">Original grid</th>
+<th style="text-align:right">Transfer grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean byte wins for the action table, choosing the cheapest alternative per stream</td>
+<td style="text-align:right">107/192</td>
+<td style="text-align:right">95/192</td>
+</tr>
+<tr>
+<td>Mean wins versus the cheapest fixed alternative in each condition</td>
+<td style="text-align:right">107/192</td>
+<td style="text-align:right">95/192</td>
+</tr>
+<tr>
+<td>Largest mean unique fraction in a winning cell</td>
+<td style="text-align:right">20.73%</td>
+<td style="text-align:right">22.66%</td>
+</tr>
+<tr>
+<td>Mean wins at or above 50% unique</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>For compatibility with staged results, <code>best_alt</code> is the mean of the best available alternative per seed including rank and delta where the latter was originally present (transfer only). <code>saving</code> subtracts the action code size from that mean. This gives 109 original-grid and 95 transfer wins. The matched comparison above uses <code>saving_with_delta</code>, adding delta everywhere. <code>fixed_alt</code> is the smallest condition mean for any single alternative, including delta everywhere. The alternatives are owner incidence, two full-tuple set codecs, the ordered log, the ordered change codec and ranked sets. Each packet identifies its own format.</p>
+<p>At 8 plans, D=7, 512 independent arrivals and width 3, the apparent advantage of 563.8 versus 657.9 bytes disappears against 435.3 bytes for exact ranked sets. At 8 plans, D=9, 1,024 independent arrivals and width 3, action costs 1,121.0 bytes and rank costs 918.4. The highest-uniqueness transfer win is just one byte, 36 versus 37. These outcomes are sensitive to format overhead and the cost of state lookup. Neither counts nor maxima over this nested grid are independent statistical trials. A better codec for the action table might move the crossover.</p>
+</section><section id="lit/GAP"><h1>Irreversible deletion and the cost of the next witness</h1>
+<p><strong>Assessment.</strong> The <a href="#analysis/witness/README">prefix-minimization example</a> is correct. The first row stays necessary until all specialists have arrived because of the missing zeros in the first half. At that point every specialist has a private value in the second half. Mapping every 2 to 1 there even gives a binary example. Keeping the first row in reserve fixes this stream at a cost of one extra row. The example alone says little about policies allowed to keep reserves.</p>
+<p>The closest precedent is <a href="https://eccc.weizmann.ac.il/report/2015/113/download/">Chakrabarti and Wirth, <em>Incidence Geometries and the Pass Complexity of Semi-Streaming Set Cover</em>, §§2.1 and 3</a>. They already use affine lines followed by a complement, derive a one-pass square-root gap via INDEX and give a threshold algorithm with backup witnesses. Their resource is working space in bits. Below the candidate rows are themselves the charged state, both binary values matter, and the latest row is mandatory. Treat the following as an adaptation. A priority claim for the geometry, threshold principle or square-root phenomenon would be misleading.</p>
+<h2>A lower bound even with reserves</h2>
+<p>For a history of d-column binary rows require the set of values seen in each column and the current row. At every time t the distinct retained rows Bₜ must include the arrival rₜ and satisfy Bₜ ⊆ Bₜ₋₁ ∪ {rₜ}. Let Mₜ be the minimum cardinality of a feasible subset of the whole prefix. Compare |Bₜ|/Mₜ, or its expectation for a randomized policy that is always correct. The worst case ranges over fixed streams and checkpoints. Prefix decisions cannot depend on the suffix. Temporary computation is unrestricted. A dropped row can return only by arriving again.</p>
+<p>Let q be a prime power and n = d = q². Index columns by points of the finite plane over F_q. Stream the n indicator rows of the lines y = ax + b, in a fixed order. Then append the bitwise complement of one line L. Consider two checkpoints, immediately before and after the append.</p>
+<ul>
+<li><strong>Before.</strong> Any one slope gives q disjoint lines partitioning the plane. Their rows provide both a 1 and q−1 zeros at every point. The slope of the latest row includes it. Each row supplies just q ones, so M = q.</li>
+<li><strong>After.</strong> The pair L and its complement proves M = 2. If L was dropped, the new row supplies no ones on L. Each other old line meets L in at most one point. At least q old rows plus the current row are necessary. When q = 2 the complement can coincide with an earlier row. It contributes none of the q required ones and counts once.</li>
+</ul>
+<p>A deterministic policy either keeps all n rows at the first checkpoint, paying ratio q, or misses some L, giving ratio at least (q+1)/2 at the second. The latter is the <strong>exact minimax ratio for these two checkpoints</strong>. Keeping just the latest slope class before the append and adding the arrival suffices. The policy can retain everything earlier because these two checkpoints alone are scored.</p>
+<p>For private randomness and an oblivious adversary let b be the expected retained count at the first checkpoint. Among the n−1 nonlatest lines some fixed L is missing with probability at least (n−b)/(n−1). No observation of the random choices is needed. The worst expected ratio is at least</p>
+<pre><code>max { b/q, 1 + (q−1)(n−b)/(2(n−1)) } ≥ R = (q²+2q+2)/(3q+2).
+</code></pre>
+<p>The minimum occurs where the two terms agree. This too is exact for the two checkpoints. Mix keeping everything with keeping a uniformly random slope class plus the current row. The latter has expected size q+1−1/q and gives each nonlatest line inclusion probability 1/q. Choose the mixture with mean qR, which lies between q+1−1/q and n for q ≥ 2. Retain the exact pair on a hit. On a miss retain the chosen class and the arrival. Each nonlatest line has the same miss probability, and the latest is never missed.</p>
+<p>The <strong>lower bounds</strong> carry over when every prefix counts, even at a known horizon of n+1. Earlier costs prevent inferring the same exact constants for that larger game. Taking the largest power of two q ≤ √d and padding with constant columns gives an Ω(√d) lower bound for general d ≥ 4. For fixed-width compact JSON of equal-size rows the cost is 1+c|Bₜ| for constant per-row charge c within an instance. The asymptotic gap survives. The exact ratios above count rows.</p>
+<h2>A matching order of growth</h2>
+<p>Adapt the one-pass threshold rule from <a href="https://eccc.weizmann.ac.il/report/2015/113/download/">Algorithm 2 of Chakrabarti and Wirth</a>. Mark a row permanently when it adds at least τ = ⌈√d⌉ column-value pairs outside the union of previously marked rows. From the previous output plus the arrival keep all marked rows, current, and one witness per pair still uncovered. Drop the rest. This preserves the entire unary signature by induction.</p>
+<p>At any prefix with optimum M there are at most dM distinct pairs, so at most dM/τ threshold admissions. Every row outside the marked family covers at most τ−1 pairs outside its union, since that union only grows. Applying this to an optimal cover bounds the residual by (τ−1)M. The total is at most (d/τ+τ−1)M+1 rows with one membership bit per row. This proof also permits nonbinary columns.</p>
+<p>For a strict array with latest last and no external flags, order can encode the marks. For s ≥ 6 rows, use the lexicographic permutation rank of the first s−1 rows to store the membership mask on all s sorted rows, since (s−1)! ≥ 2ˢ. For s ≤ 5 mark every retained row. At most five extra admissions can occur over the whole run because marks are permanent. The bound becomes <strong>(d/τ+τ−1)M+6</strong>, giving Θ(√d) worst-case competitive order together with the lower bound. This construction uses the freedom to order older rows. A format fixing that order would need another way to represent the marks.</p>
+<h2>Scope and verification</h2>
+<p><a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2024.24">Hu and Sintos</a> preserve a conjunctive query on a subdatabase. <a href="https://arxiv.org/abs/1712.07081">Covering-array generation</a> can design new rows, and <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=918562">array reduction</a> starts with an existing test array. <a href="https://sites.cs.ucsb.edu/~daniello/papers/efficientRepSetJ.pdf#page=10">Representative families</a> preserve feasibility of extensions under matroid independence. <a href="https://arxiv.org/abs/2203.01241">Deletion-robust coresets</a> address external deletions and approximate maximization. <a href="https://users.cs.duke.edu/~debmalya/papers/stoc17-setcover.pdf">Dynamic set cover with recourse</a> changes active elements and limits solution changes. None of these distinctions establishes independent novelty.</p>
+<p>Run <code>python3 -B check_gap.py</code> here. The <a class="archive" href="lit/check_gap.py" title="Open inside the extracted archive">audit</a> enumerates every feasible subset at the first checkpoint and every possible complement for q = 2, 3, 4. A subset minimum transform finds the cheapest legal successor with both binary values covered. <a class="archive" href="lit/gap_checks.txt" title="Open inside the extracted archive">Results</a> give 20, 1,224 and 282,864 transitions respectively. The audit checks the randomized mixture and lower bound with fractions, tests the flag encoding and exercises the threshold update on short streams. These are finite checks, with the general argument above.</p>
+<p>For unary answers alone the per-column value sets and latest row suffice. Actual old rows may be unnecessary. The upper bound counts rows and need not hold for unequal costs. The lower bound says nothing about arbitrary compressed codes, natural conversation frequency or retrieval of historical conjunctions.</p>
+</section><section id="lit/REVIEW"><h1>Which distinctions must survive a correction?</h1>
+<p><strong>Study 9 · Private literature and novelty review · 14 December 2026 KST</strong></p>
+<p><strong>Reviewer verdict.</strong> A memory can answer correctly today and be unable to incorporate tomorrow's correction. Prior work already demonstrates this failure, including a paired experiment and an impossibility argument. The sharpest remaining question is how often a person identifies an earlier event using <strong>several details that must have held together</strong>, and what it costs to preserve those bindings when the writer has no advance knowledge of the target. The conjunction itself has a classical database interpretation. An empirical contribution would require showing that this interpretation predicts errors in ordinary dialogue and that a practical representation prevents them.</p>
+<p>This review checks 22 primary records. The search covered arXiv, ACL Anthology, OpenReview, conference proceedings, journals and author copies. Search terms included update sufficiency, predictive equivalence, context handover, revision readiness, ambiguous entity resolution, implicit personal memory, temporal joins, projection dependencies, smallest witnesses and interaction coverage. I checked abstracts or papers for the entries below, including the formal definitions or experimental controls in the first three and the database join semantics. Direct OpenReview requests encountered browser verification, so no claim rests on an inaccessible submission. Years for arXiv-only references identify the cited preprint. Author-reported results below serve as comparisons of scientific scope. The studies use different inputs, costs and endpoints, and none supplies a score for the current experiment.</p>
+<h2>The closest precedents</h2>
+<ol>
+<li>
+<p><strong>Zhang (2026), <a href="https://arxiv.org/html/2609.20045">Correct Now, Insufficient Later</a>.</strong> Sections 3–4 specify two histories with equal current answers, a common update and divergent required answers. If the stored states collide and side information agrees, a balanced binary pair has at most one-half expected success. The 24-pair pilot includes late references, rollback and alias changes. Identifier relabeling reveals a brittle shortcut. Crucially, the early writer receives target keys and event semantics. A narrower test hides even the target at write time and asks whether a subsequent description identifies zero, one or several records. Reusing the collision argument, jointly scoring both worlds or renaming labels cannot establish priority.</p>
+</li>
+<li>
+<p><strong>Deng and Sinchaisri (2026), <a href="https://arxiv.org/html/2610.10265">Stale, Misattributed, or Late</a>.</strong> Sections 4–7 separate serving the active value of a known slot, inferring the slot, identifying the person and abstaining. False merges can suppress valid facts, and missed merges can leave stale versions active. The authors test inferred keys and real conversation corpora as well as synthetic revision chains. That work already identifies binding as a major bottleneck. A sharper contrast holds the person and current value fixed while varying the historical combinations of attributes that identify the intended event.</p>
+</li>
+<li>
+<p><strong>Kato and Kato (2026), <a href="https://arxiv.org/html/2608.14528">Handover of In-Context Learning State Across Session Boundaries</a>.</strong> Section 3.3 derives the coarsest deterministic statistic for preserving a target distribution given later inputs under an exogeneity assumption, with a fixed-length bit bound. It separates exact item recovery, predictive sufficiency and decision loss. A finite partition by operation results is a close deterministic specialization when the same continuations apply to each history. Interactive dialogue can violate the common-input assumption if a clarification changes what the user says next.</p>
+</li>
+<li>
+<p><strong>Qian (2026), <a href="https://arxiv.org/abs/2612.16362">Revision-Ready Memory</a>.</strong> Matched-length notes can preserve a previous result while losing the rule and labeled operands required for recomputation. Hidden interventions expose rules that happen to give the right result. The analogous control here changes which event a correction picks out while leaving both current values equal. Score the target and the resulting state separately. A coincidentally correct value can conceal the wrong binding.</p>
+</li>
+<li>
+<p><strong>Singh and Singh (2026), <a href="https://arxiv.org/abs/2610.25098">Pre-Query Retention with Bounded Bit and Word Retrieval</a>.</strong> The encoder writes before the query and can later read a limited portion of an immutable archive. The authors derive bounds dependent on response width and the query family. This study's deployment condition charges any retained archive. Their read bounds cannot be directly used as storage guarantees for an updater whose only surviving history is the serialized state.</p>
+</li>
+</ol>
+<h2>Comparison methods and language tests</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th>What already exists</th>
+<th>Consequence for this study</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6. Xiao et al. (2026), <a href="https://arxiv.org/abs/2608.03699v6">MemTact and MemTransit, v6</a></td>
+<td>Executes alternative transactions on a common state and supervises both action choice and resulting contents. Defer, reject and revise are distinct operations.</td>
+<td>Compare the ability to locate a referent before scoring the subsequent edit. Counterfactual action comparison is established.</td>
+</tr>
+<tr>
+<td>7. Liao et al. (2026), <a href="https://arxiv.org/abs/2605.05583">BeliefMem</a></td>
+<td>Retains several conclusions, updates their probabilities by Noisy-OR and presents alternatives at retrieval.</td>
+<td>Keeping hypotheses can preserve uncertainty. A distribution over individual field values alone need not preserve which values were jointly asserted. A baseline should also be allowed to store joint hypotheses.</td>
+</tr>
+<tr>
+<td>8. Ahuja et al. (2026), <a href="https://arxiv.org/abs/2611.15729">DISCERN</a></td>
+<td>An additive bitemporal provenance graph retains superseded values and keeps easily confused entities distinct. Its read procedure resolves entity, time and abstention.</td>
+<td>This is a strong conceptual competitor for version retention. Measure the reduction over a losslessly compressed history or graph with equivalent access before advocating selective retention.</td>
+</tr>
+<tr>
+<td>9. Yin et al. (2026), <a href="https://arxiv.org/abs/2605.22411">DeferMem</a></td>
+<td>Preserves linked history segments and learns to select and rewrite evidence at query time through DistillPO.</td>
+<td>Query-conditioned distillation can reduce what a reader sees. Persistent raw segments, links and any index still count toward long-lived storage.</td>
+</tr>
+<tr>
+<td>10. Banerjee et al. (ACL 2026), <a href="https://aclanthology.org/2026.acl-long.749/">APEX-MEM</a></td>
+<td>Stores temporal events in an append-only property graph and uses a retrieval agent to resolve changes or conflicts.</td>
+<td>A current snapshot alone is a weak control. A strong comparator can retain successive versions and delay resolution.</td>
+</tr>
+<tr>
+<td>11. Li et al. (2026), <a href="https://arxiv.org/abs/2610.09348">Relevance Is Not Sufficiency</a></td>
+<td>Builds complementary evidence sets over a fixed store and assesses collective sufficiency, with both blinded judgments and coverage proxies.</td>
+<td>Collective evidence has precedent. A missing joint binding must be distinguished from a binding that survives in storage but fails to reach the reader.</td>
+</tr>
+<tr>
+<td>12. Chang and Chen (Findings of EMNLP 2026), <a href="https://aclanthology.org/2026.findings-emnlp.1289/">When Users Don’t Ask</a></td>
+<td>LOCOMO-CONV changes question framing to include implicit, counterfactual and composed requests. Retrieval gaps depend on framing and memory type.</td>
+<td>Restricting tests to explicit key-value questions can miss natural ambiguity. Report spontaneous and deliberately constructed continuations separately.</td>
+</tr>
+<tr>
+<td>13. Byrne et al. (EMNLP-IJCNLP 2019), <a href="https://aclanthology.org/D19-1459/">Taskmaster-1</a></td>
+<td>A six-domain task dialogue collection includes both two-person spoken interactions and self-dialogues written by crowd workers.</td>
+<td>Native turns provide language evidence under a task-oriented collection protocol. Added continuations are a separate intervention. Neither panel establishes the natural frequency of a failure in months of personal dialogue.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Mathematical antecedents</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Relevant result</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14. Littman, Sutton and Singh (NeurIPS 2001), <a href="https://proceedings.neurips.cc/paper_files/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf">Predictive Representations of State</a></td>
+<td>Multi-step action-conditioned predictions can represent state.</td>
+<td>A chosen list of continuation tests can expose a difference. Passing a finite list establishes sufficiency only over what that list covers or provably determines.</td>
+</tr>
+<tr>
+<td>15. Subramanian et al. (JMLR 2022), <a href="https://www.jmlr.org/papers/v23/20-1165.html">Approximate Information State</a></td>
+<td>Recursive update, reward prediction and conditional dynamics give a route to dynamic programming and bounded approximation error.</td>
+<td>A snapshot decoder may answer all tests now while lacking a transition function on the compressed state. Check closure under every admitted update before invoking an online guarantee.</td>
+</tr>
+<tr>
+<td>16. Marzen and Crutchfield (2014 preprint), <a href="https://arxiv.org/abs/1412.2859">Causal Rate-Distortion for Infinite-Order Markov Processes</a></td>
+<td>Predictive rate-distortion can be formulated using predictive and retrodictive causal states. Finite past windows can mislead for long-range processes.</td>
+<td>A relevance variable must be specified. Predicting the next utterance and resolving a rare old reference define different distortions. Serialized bytes are an implementation cost, distinct from mutual information.</td>
+</tr>
+<tr>
+<td>17. Tang (2026), <a href="https://arxiv.org/abs/2608.11654">Towards a Formal Definition of Agent Memory</a></td>
+<td>Models knowledge derivable from stored events, expected query coverage under capacity and sequential writing with delayed reward.</td>
+<td>The general utility-capacity perspective is established. Here the update changes what future tests can distinguish, which motivates adversarial pairs alongside expected coverage.</td>
+</tr>
+<tr>
+<td>18. Fagin (SIGMOD 1979), <a href="https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-sigmod79.pdf">Normal Forms and Relational Database Operators</a></td>
+<td>Projection-join dependencies specify when a relation can be recovered from smaller projections.</td>
+<td>Independently preserved values may yield spurious combinations. Recovery from pairwise projections needs explicit structural assumptions.</td>
+</tr>
+<tr>
+<td>19. Gao et al. (VLDB Journal 2005), <a href="https://www2.cs.arizona.edu/~rts/pubs/VLDBJ05.pdf">Join Operations in Temporal Databases</a></td>
+<td>A temporal product intersects validity intervals and excludes pairs without concurrent validity.</td>
+<td>A common version is one discrete way to enforce coexistence. In natural text, mention time, valid time and the time of correction can differ. A shared turn ID alone is weak evidence.</td>
+</tr>
+<tr>
+<td>20. Bakibayev, Olteanu and Závodný (2012), <a href="https://arxiv.org/abs/1203.2672">FDB</a></td>
+<td>Compact factorized relations support select-project-join operations while sharing repeated data.</td>
+<td>Use lossless factorization as a control. Storing a dictionary of values while dropping their associations changes the relation.</td>
+</tr>
+<tr>
+<td>21. Hu and Sintos (ICDT 2024), <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2024.24">Finding Smallest Witnesses for Conjunctive Queries</a></td>
+<td>Finds small subdatabases preserving the results of a conjunctive query and characterizes tractability for self-join-free queries.</td>
+<td>The history experiment asks for multiple projections at once with current-state and online constraints. Their complexity classification does not automatically extend to this workload.</td>
+</tr>
+<tr>
+<td>22. Kadioglu (2017), <a href="https://arxiv.org/abs/1712.07081">Column Generation for Interaction Coverage in Combinatorial Software Testing</a></td>
+<td>Constructs covering arrays for combinations of parameter values.</td>
+<td>A historical witness selection problem restricts candidate rows to those actually observed and requires coverage only of observed interactions. Generating arbitrary rows could introduce false memories.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What the controlled experiment can identify</h2>
+<p>For one event let its old versions be (Monday, North) and (Friday, South). Another history has (Monday, South) and (Friday, North). Append the same current version (Sunday, East) to both. The individual sets of days and locations agree. A correction referring to <em>the Monday booking at North</em> has a witness only in the first history. Keeping separate day and location lists creates a false match in the other. Keeping per-version associations distinguishes them. This is a constructed example of a lossy decomposition, independent of model performance.</p>
+<p>For an existential test over at most d fields of one version, retaining all observed projections through width d suffices if the event identity is also preserved. A witness subset covering every required projection is one possible encoding. Full versions, a change log, shared validity intervals or another lossless encoding could cost less. A lower bound on the number of <strong>selected rows</strong> says little about the minimum length of an arbitrary code. A streaming optimum among retained rows may differ from a hindsight optimum with full history. Neither establishes general online impossibility.</p>
+<p>Three restrictions matter.</p>
+<ul>
+<li><strong>Semantics.</strong> Set membership discards multiplicity and order. A request about the second occurrence, a retracted observation or two distinct simultaneous plans can require additional state. An edit that invalidates a previous witness is different from appending a full replacement while keeping history queryable.</li>
+<li><strong>Reference resolution.</strong> A valid historical tuple does not by itself pick out a unique target. Compare exact candidate sets, ambiguous edits, unsupported combinations and subsequent pollution. Permuting historical bindings while preserving field frequencies and today's values controls for lexical identity and recency.</li>
+<li><strong>Operation distribution.</strong> An extra retained binding has value only to the extent that a future operation depends on it, the speaker supplies adequate cues, and the reader can exploit the association. A writer cannot price that value using the realized suffix. Estimate it from independent prefixes or declare a worst-case operation family.</li>
+</ul>
+<h2>Independent assessment</h2>
+<p><strong>Strongest competing explanation.</strong> A versioned representation may win because the evaluator supplies exactly its ontology, or because extra text helps the reader recognize familiar strings. The decisive comparison gives competing methods equivalent language access and checks both positive and impossible conjunctions. A reconstruction from the actual stored bytes should reproduce every retrieval decision. Skipping an edit or abstaining can avoid pollution while failing to apply valid changes, so both types of errors matter.</p>
+<p><strong>Potential contribution.</strong> A convincing finding would connect the number of cues that must describe the same earlier version in a spontaneous reference to a predictable difference in false corrections under matched storage, show that the effect survives paraphrase and repeated edits, and identify conditions where ordinary lossless compression is cheaper. The experiment needs an independent annotation of which details must coincide, separate from the method's own parser. A negative result when references are usually unary or when extraction destroys those bindings would also be useful.</p>
+<p><strong>Decision.</strong> The basic theorem, the paired audit, keeping version history and reducing redundant rows each have close precedents. Treat this as a diagnostic study until a measured advantage survives independent natural conversations and a realistic joint baseline. A small challenge set can falsify a broad claim or expose a failure. It cannot by itself establish prevalence, transfer across domains, or a publication-ready general algorithm. No training or novelty claim follows solely from the controlled construction.</p>
+<h2>Follow-up on the action-only experiment</h2>
+<p>The capped owner label is a small exact summary of union. <a href="https://perso.lip6.fr/Marc.Shapiro/papers/2011/Comprehensive-CRDTs-RR7506-2011-01.pdf">Shapiro et al.</a> explain state-based semilattice merges. <a href="https://users.cs.utah.edu/~jeffp/papers/merge-summ.pdf">Agarwal et al.</a> study mergeable summaries. <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5B6F7BCB241D1B0701DB312E12AE6769/S0956796808006941a.pdf/div-class-title-exploiting-reachability-and-cardinality-in-higher-order-flow-analysis-div.pdf">Might and Shivers</a> use abstract counting to reason about singleton identity in program analysis. This experiment specializes familiar logic to monotone historical matches and asks how the chance of a unique action changes with the update process. The formula is an elementary avoidance probability. Neither it nor the register justifies a new algorithm claim. The <a href="#lit/GAP">second novelty review</a> identified the earlier streaming set-cover geometry too.</p>
+</section><section id="EXPERIMENTS"><h1>Experimental record</h1>
+<h2>Private scope and order</h2>
+<p>The branch starts at Study 8 commit e695346b41c5617f7cd24fda9b0d701cb90349da. <a class="archive" href="plans/PROTOCOL.md" title="Open inside the extracted archive">Original protocol</a>, <a class="archive" href="plans/COLLISION.md" title="Open inside the extracted archive">saturation hypothesis</a>, <a class="archive" href="plans/REPLAY.md" title="Open inside the extracted archive">additional reader control</a>, <a class="archive" href="analysis/witness/PLAN.md" title="Open inside the extracted archive">witness plan</a>, <a class="archive" href="analysis/witness/CODEC_PLAN.md" title="Open inside the extracted archive">codec control</a>, <a class="archive" href="analysis/witness/option/PLAN.md" title="Open inside the extracted archive">reserve plan</a> and <a class="archive" href="analysis/witness/option/FOLLOWUP.md" title="Open inside the extracted archive">reversal follow-up</a> separate decisions from follow-ups. No hard storage limit, LoCoMo rerun, paid API, training or final-answer benchmark. A generated reference value is an antecedent prediction and cannot validate every claim in a memory.</p>
+<h3>Data boundaries</h3>
+<ol>
+<li>A curator selected fresh Taskmaster-1 clips with original continuations. A different AI writer received only the 24 full clips, producing two consecutive turns and a separate key. Another writer composed twelve paired histories under a controlled swap instruction. Blind reviews used the visible history and incoming message. See <a href="#natural/TASKMASTER">provenance and licensing</a>. AI annotations are retained rather than regenerated at replay time.</li>
+<li><a class="archive" href="prepare.py" title="Open inside the extracted archive">Preparation</a> uses the original user-turn cut to define prefixes. The only writer input from a prefix is its conversation, with no user probe, distractor list, target name or gold fact. The Qwen worker writes all prefixes before accessing the incoming file. The clips are independent prompts. The full clip is legitimate prior history only for later probes. Prefix caching reuses identical prompt tokens, never a hidden memory from another history. <a class="archive" href="prompts.json" title="Open inside the extracted archive">Actual prompts</a> include the earlier event and atomic instructions with an untrusted-text suffix. There was no supplied date. The graph is model-produced text, not a reference parser.</li>
+<li>Readers get the entire decoded text and the user turn. This intentionally removes approximate retrieval and top-k truncation from the measurement. All variants use the same decoder within each condition. The second authored request adds the first request as an unmodified new observation. No evaluation target is fed back. The <a class="archive" href="second.py" title="Open inside the extracted archive">second pass</a> updates only from the previous writer output and newly arrived real turns. Three unrelated demonstrations affect reading only. The generated reader prompts and per-token traces are archived.</li>
+<li>Original scores were locked before retrieval of the prediction cache, while inference ran. Later semantic value reviews and support reviews were method-blinded, with possible inference from style. The support sample was selected systematically by dialogue number in <a class="archive" href="scoring.py" title="Open inside the extracted archive">scoring</a>. An independent second pass audited both kinds of labels. No reference or stored source copy was available to the receiver beyond the declared text. Study packet IDs, methods, outcomes and reviewer notes are evaluation overhead. No model was asked to answer a downstream QA task.</li>
+<li>Storage is the full persistent state per user, including mappings, tags, indexes, timestamps and retained text when present. JSON bytes and Qwen tokens price the uncoded state. zlib level 9 is an alternative to that state. No second index or original copy persists for compressed methods. Fixed application code, shared prompts and weights are infrastructure. No disk block overhead is modeled. GPU times include input prefill and decoding in batches. The scripts charge input tokens even on prefix-cache hits. They do not provide online request tail latency.</li>
+</ol>
+<h3>Synthetic separation</h3>
+<p><a class="archive" href="stream.py" title="Open inside the extracted archive">Stream</a> uses disjoint dev and evaluation seeds, 12 and 48 per family. Four users each have two plans. Updates to known plans precede content-addressed requests. Eight chronological edit steps include two reused descriptions. Their requested status can equal the existing value. Test requests can be conflicting or unresolvable. Illustrative personal restrictions and delegate aliases are fixed across methods. <a href="#analysis/STREAM">Replay</a> reports the actual request mix and what the linked task cannot identify. Timing measures current serialization for updates and rebuilding ephemeral views from those bytes for matching. Chronology within a plan and chronology across plans are distinct.</p>
+<p><a class="archive" href="saturation.py" title="Open inside the extracted archive">Collision</a> uses seeds 302010–302019 per condition with D=3,7. <a class="archive" href="transfer.py" title="Open inside the extracted archive">Transfer</a> uses 36110–36119 with D=5,9. Round-robin plans and a known integer alphabet replace names. A draw is uniform over historical versions and field subsets, so repeats count. Owner registers operate on k-way cues without historical row access. Comparison packets are derived within the simulator to price matched capabilities. Initializing typed observations still supplies the owner. Each action packet is decoded and compared to incidence at doubling checkpoints. <a class="archive" href="checks/actions.py" title="Open inside the extracted archive">Additional test</a> feeds new requests to a decoder receiving only previous bytes and the content-based operation. Dynamic register stores only matching identity or rejection per key, and the latest tuples. It cannot enumerate shared owners or undo retractions. <a href="#checks/CRITIQUE">Ranked sets</a> verify a stronger alternative. The comparison charges the full packet and its compression flag. The diagnostic column raw in the saturation output is the internal uncompressed size before the flag. No additional language dictionary is assumed in this ordinal problem. Every human-readable witness codec charges its own value dictionaries.</p>
+<h3>Uncertainty and fidelity</h3>
+<p>We use paired, seeded 10,000-draw percentile bootstraps over whole history or seed blocks. The one-row option screen uses 5,000 replicates instead. Repeated references, deletions and horizons are clustered where applicable. The independent units are few and the intervals do not adjust for many comparisons, label uncertainty or model variance. The <a href="#analysis/LANGUAGE">deletion analysis</a> separates a semantic flip after a single change from true evidence loss. Exact mathematical controls include equal-current swaps, parity, fabricated conjunctions, unavailable targets, ambiguity, retraction, cross-width collisions, enumeration, true update sequences and a lossless codec. No learned predictor advanced. The MiniLM features are descriptive signals. Comparing different prompts after seeing original scores is exploratory.</p>
+<h2>Executed costs</h2>
+<p>Two personal DGX Spark workers ran sequentially for 220.09 and 202.06 seconds, including 150.59 and 146.96 seconds initialization, <strong>422.15 worker seconds total</strong> against 900 available. The 2,545 completed sequences consumed 813,772 input and 58,680 generated tokens, including audit interventions. All stopped naturally. Total batch generation wall time was 124.22 seconds. The first batch includes 288 writes and 1,009 antecedent reads. The second adds 96 incremental writes and 1,152 reads. Replaying stored judgments requires no inference. <a class="archive" href="results/inference_cost.csv" title="Open inside the extracted archive">Initial costs</a> · <a class="archive" href="results/replay_cost.csv" title="Open inside the extracted archive">follow-up</a> · <a class="archive" href="logs/spark.txt" title="Open inside the extracted archive">first log</a> · <a class="archive" href="logs/replay.txt" title="Open inside the extracted archive">second log</a>. Peak parent RSS is logged separately and is not GPU peak memory.</p>
+<ul>
+<li>Primary typed evaluation took 1.17–1.60 seconds per 12-history job on one CPU thread, peak process RSS 163,196 KiB. <a class="archive" href="logs/eval.txt" title="Open inside the extracted archive">Evaluation</a>.</li>
+<li>Witness screen 3.26 s, binary codec 1.82 s, additional-row screen 3.25 CPU s. Saturation subjobs took 0.64–1.37 s and transfer 0.77–2.54 s. Ranked codec verification across both grids took 6.54 CPU s. These are actual separate jobs. Prefix-only frozen MiniLM was slower at 20.77 s including loading, peak 610,208 KiB. <a class="archive" href="logs/forecast.txt" title="Open inside the extracted archive">Prediction</a> · <a class="archive" href="logs/ranked.txt" title="Open inside the extracted archive">ranking</a>.</li>
+<li>Computation was local and bounded. The 1,800 CPU-second allocation covered the simulations and controls. No all-process cumulative CPU meter was installed. Timings are per script and exclude research writing, independent AI reviews, packaging, environment setup and orchestration. Automated script replay cannot reproduce the judgments of fresh reviewers. The stored decisions make the fixed analysis replayable.</li>
+</ul>
+</section><section id="natural/TASKMASTER"><h1>Taskmaster-1 reference panel</h1>
+<h2>Source and attribution</h2>
+<p>The <a href="https://github.com/google-research-datasets/Taskmaster/tree/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-1-2019">pinned Taskmaster-1 release</a> credits Bill Byrne, Karthik Krishnamoorthi, Chinnadhurai Sankar, Arvind Neelakantan, Amit Dubey, Kyu-Young Kim and Andy Cedilnik of Google LLC. The <a href="https://github.com/google-research-datasets/Taskmaster/blob/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-1-2019/README.md">dataset notice</a> licenses their work under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. We excerpted contiguous turns, added speaker prefixes, shuffled clips and assigned opaque IDs. Utterance text including transcription errors, typos and spacing is unchanged. The study annotations are our own.</p>
+<h2>Selection and scope</h2>
+<p>The 12 two-person spoken dialogues use a crowd worker and a trained operator. In the other 12 dialogues one crowd worker wrote both roles. All are task scenarios. The 24 clips cover six domains, total 318 turns, and contain at most 14 turns and 198 whitespace-separated words including speaker markers each. These are short, public, human-authored interactions selected afresh for this study. Pretraining exposure is unknown.</p>
+<p>An offline cue search over 5,507 spoken and 7,708 written dialogues found candidate windows in 1,971 and 2,679 dialogues respectively. It prioritized repeated revision phrases, applied coarse contact-information filters and shortlisted 12 dialogues per domain and source. A research agent read candidates, chose 24 distinct dialogues for changes of mind, corrections, choices and indirect references, and selected contiguous boundaries to preserve context and avoid contact details. The exact panel is frozen in <code>dialogues.py</code>. The selection procedure enriches for explicit revisions. It cannot estimate population frequencies or demonstrate generalization to open-domain, multi-session personal memory.</p>
+<h2>Files and blinding</h2>
+<ul>
+<li><code>blind.json</code> contains only clip IDs and turns. The SHA-256 digest is <code>6e6c00d26552641f934a0e8036675e9175044d3355a9a4677c1ac445c8123cde</code>.</li>
+<li><code>provenance.csv</code> gives file rows and source turn offsets, zero-based with exclusive stop. It belongs outside the model inputs.</li>
+<li><code>native.json</code> gives the curator's initial interpretation of one original user continuation per clip. This is a separate evaluator input. A probe uses only <code>turns[:at]</code> for construction and <code>turns[at]</code> for the incoming observation. The full clip contains later turns and must never be fed at that step. No source annotation or record address accompanies the observation.</li>
+<li>For the 19 replacement probes the target is the prior value being changed or rejected. For five selection probes it is the earlier option indicated, which can include a request for its name. The incoming turn need not finalize a transaction. Targets are literal excerpts, with alternatives separated by a vertical bar. Each alternative was checked to occur in the prefix. A matching string can refer to another object. For instance d18 discusses almond milk on two drinks. A hit alone cannot establish correct binding or a successful update. The curator is an AI agent, so these initial interpretations need independent review.</li>
+</ul>
+<h2>Reproduction</h2>
+<p>Run in this directory with Bash, curl, sha256sum and Python 3. The optional <code>TM1_CACHE</code> variable changes the input cache from <code>~/.cache/future9</code>. The download script verifies all hashes. The extractor refuses to overwrite a different frozen panel. The last command optionally reproduces and checks the shortlist.</p>
+<pre><code class="language-bash">bash fetch_dialogues.sh
+python3 -B dialogues.py
+python3 -B mine_dialogues.py
+</code></pre>
+</section><section id="REPRODUCE"><h1>Reproducing Study 9</h1>
+<p>Use the future_memory directory on research/future-sufficient-20261214 with its sibling studies present. The portable archive includes the required sibling files. Work in a copy to preserve the original timings. Study 9 has no source dependency on the personal machine except the default interpreter and model locations, both configurable. The original Linux x86-64 environment used Python 3.12.14, NumPy 2.2.6, torch 2.7.1+cpu, transformers 4.53.3 and tokenizers 0.21.4. The system interpreter for the pure Python substudies was Python 3.14.4 with markdown-it-py 3.0.0 for rendering. Set PYTHON_BIN to an equivalent interpreter if needed. The launcher sets offline mode, seed zero for Python hashes and a single CPU math thread. Keep assertions enabled.</p>
+<h2>Portable replay without new model calls</h2>
+<p>Run <code>bash replay.sh</code> in an extracted copy for a single replay command. It verifies checksums both before and after the analysis. If ZIP extraction omitted executable permissions, first use <code>chmod +x run</code>.</p>
+<p>Run the following in the study folder. These were the commands for preparing the locked input and computing results. The AI authoring and audit steps yielded fixed data files. Preserve those files. Missing model output directories are expected, since the complete compressed cache is shipped.</p>
+<pre><code class="language-bash">sha256sum -c SHA256SUMS
+./run prepare.py
+./run grading.py
+./run scoring.py
+./run mask.py
+./run analysis/language.py
+./run second.py
+./run replay_score.py
+./run mask2.py
+./run reliability9.py
+./run stream.py dev2
+./run stream.py eval
+./run analysis/stream_audit.py
+./run saturation.py
+./run transfer.py
+./run statistics9.py
+./run checks/test_stream.py
+./run checks/verify.py
+./run analysis/explorer.py
+python3 -B analysis/render.py
+</code></pre>
+<p>The stream and packet runners resume automatically from each gzip checkpoint. To regenerate the controlled trials use a <strong>fresh copy</strong> without the generated results/dev2, results/eval, results/collision and results/transfer directories. Make the results parent first. The preliminary dev run used the earlier ordering in 5bc05b6, kept in results/dev for provenance. Use dev2 for the canonical implementation. The independent ranked comparator and action checks actually rerun simulations.</p>
+<pre><code class="language-bash">./run stream.py dev2 &gt; logs/dev2.txt
+./run stream.py eval &gt; logs/eval.txt
+./run saturation.py | tee logs/collision.txt
+./run transfer.py | tee logs/transfer.txt
+./run checks/ranked.py | tee logs/ranked.txt
+./run statistics9.py &gt; logs/stats.txt
+./run checks/actions.py | tee logs/actions.txt
+./run analysis/stream_audit.py
+(cd lit &amp;&amp; python3 -B check_gap.py | diff -u gap_checks.txt -)
+(cd analysis/witness &amp;&amp; python3 -B study.py | tee runtime.txt &amp;&amp; python3 -B codec.py | tee codec_runtime.txt &amp;&amp; python3 -B -m unittest -v test_witness &amp;&amp; python3 -B tabulate_results.py | tee TABLES.md)
+(cd analysis/witness/option &amp;&amp; python3 -B experiment.py | tee runtime.txt &amp;&amp; python3 -B check.py | tee check.txt &amp;&amp; python3 -B tables.py | tee TABLES.md)
+</code></pre>
+<p>The original <a href="#analysis/witness/README">witness</a> and <a href="#analysis/witness/option/README">option</a> protocols give the individual commands. Recomputing timing columns changes the file hashes. The <a href="#natural/TASKMASTER">Taskmaster provenance</a> explains how to recheck the source excerpts against the pinned public release. Reproduction does not require downloading the full corpus.</p>
+<h2>Optional original compute paths</h2>
+<p>To reproduce the frozen embedding intervention, set MINILM to a local copy of all-MiniLM-L6-v2 with matching hashes from <a class="archive" href="logs/forecast.txt" title="Open inside the extracted archive">the run log</a>. No fine-tuning is used.</p>
+<pre><code class="language-bash">./run forecast.py &gt; logs/forecast.txt 2&gt;&amp;1
+./run analysis/language.py
+</code></pre>
+<p>The <a class="archive" href="../locomo_discovery/frozen/assets/model_manifest.json" title="Open inside the extracted archive">original model manifest</a> identifies Qwen/Qwen3-4B-Instruct-2507-FP8 at revision 8591804019c8b22094c3b5b4454e0edc05dffc98. Both worker logs start with matching SHA-256 values for tokenizer and weights. The DGX Spark GB10 used local Docker tag vllm/vllm-openai:qwen38 with vLLM 0.1.dev19754+g3a0914114, torch 2.13.0+cu130, no container networking, read-only cached weights, 4,096 context, 48 concurrent items, 8,192 batched tokens, 6 GiB KV cache, greedy temperature 0, seed 17. Maximum output 640 tokens per write, 36 per antecedent. Batch order and system prompts are in inference.py, inference2.py, prompts.json and prompts2.json. Greedy GPU decoding can vary between installations.</p>
+<p>With the private SSH destination in SPARK and an already configured equivalent host, the exact launch sequence is below. A new run requires a fresh remote work directory named future9_1214. Existing runs can resume using resume in place of start. Launch scripts never send gold targets, reviews or outcome tables. Inference traces include the full actual prompt, SHA, text, counts, finish reason, cached prefix length, batch statistics and generated token log probabilities. Log probabilities are diagnostics only. The second run reads the original writer cache on the host. To isolate a new run, save review-linked original outputs separately. A fresh generation may produce new strings requiring a new masked review.</p>
+<pre><code class="language-bash">./run prepare.py
+bash launch.sh start &gt; logs/spark.txt 2&gt;&amp;1
+bash launch.sh get
+./run scoring.py | tee logs/scoring.txt
+./run second.py
+bash launch2.sh start &gt; logs/replay.txt 2&gt;&amp;1
+bash launch2.sh get
+./run replay_score.py | tee logs/replay_score.txt
+./run reliability9.py | tee logs/reliability.txt
+</code></pre>
+<p>Do not silently apply old code-number judgments to newly generated prompts or changed predictions. Compare masks by item and string and regenerate any changed judgments independently. The portable replay above checks deterministic scoring against the recorded cache and existing labels. Audit assignments used separate AI agents. The two local inference runs used no external model endpoint. The review scripts check mask digests before applying stored code-number judgments.</p>
+</section><section id="LOG"><h1>Private notebook · Study 9</h1>
+<p>15:05–15:08 UTC, 14 December in Seoul. Continued from e695346. Reviewed retrieval-only separation of preservation and delivery, expensive unproductive candidates and verification, the pair-window and co-admission transfer failures, evidence complementarity, writer-loss prediction, false gains from broad retrieval, closed-vocabulary and punctuation failures, and the recent chain shortcut and one-bit correction result. The goal is to identify conditions on a stream of operations. A receiver must identify which record an incoming message affects. Avoid a simulated channel with a supplied address. The prior study's cost of remembering the selector also rules out an uncharged reference index.</p>
+<p>Checked private Spark, exact cached model image and CPU assets. Selected a fresh source of dialog. Initial search found prior paired-update audits by Zhang and deterministic sufficient handover by Kato and Kato. A conditional test of joint versions and address-free edits seems worth measuring. No algorithmic priority claim.</p>
+<p>15:10–15:17 UTC. Taskmaster release extracted, independent continuations generated, primary curator and blind reviewer disagreed about Tall versus large in d01n. Excluded that one item from clear scores. Accepted identifying details like party sizes, explicit times and the pizza pair on d13a, retaining strict literal sensitivity. Both readings of that pizza pair identify it. All paired labels checked independently. Misordered preparation attempt before pairs were written failed with missing file. Reran successfully before submitting one Spark batch. No review labels sent to Spark. A separate assumption check on the mathematical lower bound identified a much closer streaming set-cover precursor.</p>
+<p>Development stream confirmed the obvious shortcut of answering only from the latest state fails. Canonically sort older distinct tuples, since exposing most recent distinct order by accident adds a capability. This change affects serialization and is reflected by rerunning development as v2. Keep initial dev for provenance.</p>
+<p>15:17–15:24 UTC. Spark completed its first 1,297 sequences. Earlier answers were sometimes hollow attribute labels. Requested separate blinded checks of value correctness and actual stored evidence. The typed replay showed that current accuracy concealed inappropriate refusals. Explored a narrower absorbing shared-owner register. Transfer with new alphabets and seeds challenged an independence approximation. Added Markov prediction, truthful extra-attribute interventions and the stronger lossless delta code. Further challenge from ranked complete supports. The single-row trial found both signs of long-term effects, including reversal with unique local optima.</p>
+<p>15:26–15:38 UTC. Resumed after user continuation. Froze an exposed reader and two-pass comparison. Second Spark run completed 1,248 sequences and reused earlier writer outputs. Additional action tests exercised compressed successors and invalidation by retraction. Kept all failures. Ranked sets and deltas removed the remaining moderate-uniqueness storage wins on this grid. A fresh AI support check and a separate review of response values quantified agreement. Final decision favors keeping bindings, diagnosing reader errors and testing clarification before training. No change to earlier studies or public repository.</p>
+<p>15:39–15:43 UTC. Priced every comparator with a matched delta control and verified ranked packet reconstruction. Both caches have 2,545 validated prompts with natural stops. Added stale-audit guards and a self-contained reader. Branch publication restricted to the verified private repository, with changes limited to future_memory and a short link in the archive guide. No public release.</p>
+</section><section id="README"><h1>Future-sufficient memory · Study 9</h1>
+<p><strong>Read <a href="#FINDING">FINDING.md</a> first.</strong> The receiver has to identify which earlier event a speaker means. This directory contains the private report, complete study inputs, blinded AI reviews, raw model responses, experimental code and numerical results. No reference values or hidden history are available to the memory receiver.</p>
+<ul>
+<li><a href="#RESULTS">Results</a>, <a href="#EXPERIMENTS">experiment record</a>, <a href="#LOG">decision log</a>, <a href="#REPRODUCE">reproduction</a>.</li>
+<li><a href="#MATH">Mathematics</a>, <a href="#lit/REVIEW">closest prior work</a>, <a href="#lit/GAP">restricted competitive analysis</a>.</li>
+<li><a href="#analysis/LANGUAGE">Natural evidence</a>, <a href="#analysis/STREAM">typed correction audit</a>, <a href="#natural/TASKMASTER">source and license</a>.</li>
+<li><a href="#analysis/witness/README">Exact selection</a>, <a href="#analysis/witness/option/README">marginal cost of one extra row</a>, <a href="#checks/CRITIQUE">ranked codec challenge</a>.</li>
+<li><a href="#FINDING">Downloadable offline reader</a> with <a href="#EXPLORER">interactive measurements</a>. Open locally after downloading. GitHub displays source for HTML.</li>
+<li><a class="archive" href="results/inference.json.gz" title="Open inside the extracted archive">Full language traces</a> and <a class="archive" href="results/replay.json.gz" title="Open inside the extracted archive">follow-up traces</a>. The per-question tables and all review data are under results and natural. Typed replay traces are in results/eval. Use <a class="archive" href="SHA256SUMS" title="Open inside the extracted archive">SHA256SUMS</a> to check the files.</li>
+</ul>
+<p>For review in ChatGPT, use the private branch research/future-sufficient-20261214. Ask it to compare the same-reader and same-memory controls, distinguish cue ambiguity from compression loss, review the exactness assumptions and inspect the cost of richer codecs. Avoid aggregating text, typed edits and synthetic uniqueness as if they shared a denominator.</p>
+</section><footer>Chapters and interactive figures work offline. Open the study archive for dotted links to source and data. Earlier studies are in the private repository. Private study, no generated QA answers.</footer></main>
+<script>
+function show(){let node=document.getElementById(location.hash.slice(1));if(!node||node.tagName!=='SECTION')node=document.getElementById('FINDING');
+document.querySelectorAll('section').forEach(s=>s.hidden=s!==node);
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.key===node.id));window.scrollTo(0,0)}
+window.addEventListener('hashchange',show);show()
+</script></body></html>
