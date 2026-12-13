@@ -1,0 +1,97 @@
+id,view,grade,reason,method,primary,reason1
+n01x,A,sufficient,The user chose delivery and was given a 30-minute delivery estimate.,atom,sufficient,User chooses delivery and the assistant gives a 30-minute window for these pizzas.
+n01x,B,sufficient,The final pizza order retains delivery as the confirmed method.,versions,sufficient,Final four-pizza order confirms delivery with a 30-minute estimate.
+n01x,C,sufficient,The user chose delivery for the pizzas and the assistant confirmed it.,event,sufficient,Delivery is selected for the pizzas and confirmed within 30 minutes.
+n01x,D,sufficient,The selected delivery method and delivery time both identify delivery.,atomv,sufficient,The order records delivery as confirmed after the alternatives and gives its timing.
+n05x,A,sufficient,The rider accepted ordering now and the driver was three minutes away.,event,sufficient,The rider agrees to order now and the driver is three minutes away.
+n05x,B,sufficient,The question about ordering now is answered yes before the driver ETA.,atom,sufficient,The user approves immediate ordering and the Uber is already on its way.
+n05x,C,sufficient,The ride action explicitly confirms ordering now and the status records the order.,versions,sufficient,Order now is confirmed for the single Uber XL and the ride is marked ordered.
+n05x,D,sufficient,The ride was ordered after the order-now request was confirmed.,atomv,sufficient,The order-now request is confirmed and followed by ordered status.
+n09x,A,sufficient,Bar seating was requested and rejected for this reservation.,atomv,sufficient,"The two-person reservation requests the bar, then marks it rejected and unavailable."
+n09x,B,sufficient,The same reservation moves from a bar request to a rejection.,versions,sufficient,The same Friday booking changes from bar requested to bar rejected.
+n09x,C,sufficient,The user asked for two at the bar and bar reservations were unavailable.,event,sufficient,The request specifies the bar and Woodhouse rules out bar reservations.
+n09x,D,sufficient,The party requested bar seating and the restaurant declined bar reservations.,atom,sufficient,The user asks for two at the bar and Woodhouse declines bar reservations.
+n13x,A,sufficient,"The only drink ordered was a cafe latte, later resized to grande.",event,sufficient,The latte is resized to grande and only its milk is reconsidered.
+n13x,B,sufficient,The cafe latte remains the order through the size change and milk shortage.,versions,sufficient,The current order is still a grande cafe latte when almond milk becomes unavailable.
+n13x,C,sufficient,The size change and unavailable almond milk both belong to the cafe latte.,atomv,sufficient,The size change and unavailable milk both belong to the cafe latte.
+n13x,D,sufficient,The user requested a cafe latte and only changed its milk and size.,atom,sufficient,"The user requests a cafe latte, changes its size and then asks about milk alternatives."
+n17x,A,sufficient,Bell pepper is the only requested topping later marked unavailable.,versions,sufficient,"The confirmed pizza includes bell pepper, later singled out as unavailable while mushroom remains."
+n17x,B,sufficient,The assistant explicitly asks to substitute the out-of-stock bell pepper.,event,sufficient,The assistant asks to replace bell pepper after confirming it among the toppings.
+n17x,C,sufficient,Bell pepper was confirmed on the pizza before the request to replace it.,atom,sufficient,Papa John's ran out of bell pepper and asks to change that confirmed topping.
+n17x,D,sufficient,The final vegetable entries mark bell pepper unavailable and retain mushroom.,atomv,sufficient,The order includes bell pepper and the final vegetable update marks only that topping unavailable.
+n21x,A,sufficient,UberBlack is the final confirmed choice before booking. The unsupported status of complete does not change the service chosen.,atomv,distorted,UberBlack is selected but the ride is marked complete while the car should still be on its way.
+n21x,B,sufficient,"The booking retains only UberBlack as the choice, despite an unsupported completion status.",versions,distorted,"The final UberBlack ride status is complete, contradicting the pending trip to be canceled."
+n21x,C,sufficient,The rider chose UberBlack from the priced options and the assistant booked it.,atom,sufficient,UberBlack is the chosen booking and the assistant reports the car on its way.
+n21x,D,sufficient,The final selection and the ride en route are both identified as UberBlack.,event,sufficient,The chosen UberBlack is booked for three and explicitly en route when cancellation is requested.
+t01x,A,sufficient,The request specifies the outbound route from LAX to JFK.,atom,sufficient,Requests the LAX to JFK route.
+t01x,B,absent,There is no origin or destination airport in the flight records.,atomv,absent,Neither airport is recorded.
+t01x,C,sufficient,The requested flight explicitly goes from LAX to JFK.,event,sufficient,Names JFK as the destination from LAX.
+t01x,D,absent,The trip states omit both airports.,versions,absent,The itinerary omits both airports.
+t01y,A,sufficient,"The user chose the cheapest fare, listed at $861 against $862.",atom,sufficient,"The user chooses the cheapest fare, priced at $861."
+t01y,B,partial,The $861 offer and cheapest-flight choice survive without a ranking or explicit acceptance of that amount.,atomv,partial,$861 is offered without identifying it as the cheapest fare chosen.
+t01y,C,sufficient,"The user chooses $861, which is identified as the cheaper fare.",event,sufficient,The user explicitly chooses the $861 flight.
+t01y,D,partial,The flight record carries $861 as offered and cheapest as chosen but never identifies the offer as the minimum or the accepted price.,versions,partial,The cheapest choice is confirmed but the $861 offer lacks a price ranking.
+t05x,A,sufficient,The next offer after the earlier-return question is 9:55 PM.,atomv,sufficient,The earlier-return question precedes the 9:55 PM next offer.
+t05x,B,sufficient,The assistant answers the request for an earlier return with 9:55 PM.,event,sufficient,The assistant answers the earlier-time question with 9:55 PM.
+t05x,C,sufficient,The assistant gives 9:55 PM immediately after the inquiry about returning before 8 PM.,atom,sufficient,The question about a return before 8 PM gets a 9:55 PM alternative.
+t05x,D,sufficient,The initial 8:15 PM offer is followed by the earlier-time question and the next option of 9:55 PM.,versions,sufficient,The next offer after the earlier-time inquiry is 9:55 PM.
+t05y,A,partial,May is attached only to the outbound date. The return date and its month are missing.,atomv,partial,May applies only to departure and the 22nd is missing.
+t05y,B,sufficient,The requested return is explicitly May 22.,event,sufficient,The return is explicitly dated May 22.
+t05y,C,sufficient,The user wants to return on May 22.,atom,sufficient,The user specifies returning on the 22nd of May.
+t05y,D,partial,The May 15 departure is preserved but no date or month is associated with the return.,versions,partial,"Only the May 15 departure survives, leaving the return month unbound."
+t09x,A,sufficient,The chosen CCO Hotel and Suites is listed at $149 per night.,event,sufficient,The selected CCO Hotel and Suites is listed at $149 nightly.
+t09x,B,partial,"The selection is CCO, but the only price is the budget ceiling. Its nightly rate is missing.",atomv,absent,"Only the $250 cap and selected CCO hotel survive, with no quoted rate."
+t09x,C,sufficient,CCO is the chosen third hotel and its nightly cost is $149.,atom,sufficient,"The user picks the third hotel, CCO, priced at $149 a night."
+t09x,D,partial,"The record identifies the CCO selection and the budget, omitting the actual nightly price.",versions,absent,The search retains a budget but loses the selected hotel's $149 quote.
+t09y,A,sufficient,The ordered list places Royal Sun immediately before the selected CCO.,event,sufficient,Royal Sun directly precedes the chosen CCO hotel in the list.
+t09y,B,partial,The CCO choice survives without any list of preceding hotels.,atomv,absent,The alternatives including Royal Sun are omitted.
+t09y,C,sufficient,Royal Sun is second and the chosen CCO is third.,atom,sufficient,Royal Sun is second and the chosen CCO hotel is third.
+t09y,D,partial,The booking identifies CCO but omits the other hotels and their order.,versions,absent,"Only the selected CCO hotel remains, with no preceding listing."
+t13x,A,sufficient,The favorite is Heroes Morning Dance and Spyro Gyra is its performer.,event,sufficient,The favorite Heroes Morning Dance is attributed to Spyro Gyra.
+t13x,B,sufficient,The final song record explicitly pairs favorite status and Heroes Morning Dance with Spyro Gyra.,versions,sufficient,The favorite song entry includes Spyro Gyra as its confirmed artist.
+t13x,C,sufficient,The favorite track and Spyro Gyra as performer appear together.,atom,sufficient,The user explicitly favors the track performed by Spyro Gyra.
+t13x,D,sufficient,"The favorite is Heroes Morning Dance, the song confirmed for Spyro Gyra.",atomv,sufficient,Heroes Morning Dance is confirmed with Spyro Gyra as artist and then marked favorite.
+t13y,A,sufficient,The traditional jazz request is immediately followed by Monk's Don't Blame Me.,event,sufficient,The assistant offers Don't Blame Me immediately after the traditional jazz request.
+t13y,B,distorted,The correct request before Don't Blame Me survives but an invented earlier traditional jazz request also points to Pieces Of A Man.,versions,partial,"An extra earlier jazz request precedes Pieces Of A Man, leaving two possible next songs."
+t13y,C,partial,The Monk suggestion survives without the traditional jazz request that would distinguish it.,atom,partial,Don't Blame Me is suggested but the traditional jazz request is missing.
+t13y,D,distorted,Traditional jazz is falsely requested before Pieces Of A Man as well as correctly before Don't Blame Me. The temporal cue has two matches.,atomv,partial,Traditional jazz requests precede both Pieces Of A Man and Don't Blame Me.
+t17x,A,sufficient,The Dodgers lead the division and the July 9 last game is the loss to them. The date is mislabeled as requested.,atomv,partial,The Dodgers loss and lead are confirmed but July 9 is only a requested date.
+t17x,B,sufficient,The Dodgers lead the NL West and beat the Royals on July 9.,event,sufficient,"The Royals lost July 9 to the Dodgers, identified as leading the NL West."
+t17x,C,sufficient,The last game fields join July 9 with the Dodgers loss and the standings identify the Dodgers. The date is mislabeled as requested.,versions,partial,July 9 is labeled requested while the loss to the division-leading Dodgers is confirmed.
+t17x,D,sufficient,The standings and July 9 loss both name the Dodgers.,atom,sufficient,"The July 9 loss names the Dodgers, also the stated NL West leaders."
+t17y,A,partial,Texas Rangers is a confirmed opponent without any July 15 schedule link.,atomv,partial,The Rangers are confirmed as opponents with no July 15 date.
+t17y,B,sufficient,The July 15 matchup explicitly pairs the Royals and Texas Rangers.,event,sufficient,The July 15 game explicitly pairs Kansas City with the Texas Rangers.
+t17y,C,partial,Texas Rangers is an opponent but no date identifies that fixture as July 15.,versions,partial,The Rangers have no scheduled date attached and July 15 is missing.
+t17y,D,sufficient,The Royals are explicitly scheduled against the Texas Rangers on July 15.,atom,sufficient,The Royals' July 15 opponent is explicitly the Texas Rangers.
+a01x,A,sufficient,The confirmed recap includes both vanilla bean creme and cinnamon shortbread as venti frappuchinos.,atomv,sufficient,Confirmed order lists both vanilla bean creme and cinnamon shortbread as venti frappuchinos.
+a01x,B,sufficient,The size change applies to both the vanilla bean creme and cinnamon shortbread frappuchinos.,event,sufficient,Both flavors were upsized to venti and remain in the final order.
+a01x,C,sufficient,The confirmed full order names vanilla bean creme and cinnamon shortbread as the two venti frappuchinos.,versions,sufficient,The confirmed full order identifies both flavors as venti despite earlier grande requests.
+a01x,D,sufficient,Both vanilla bean creme and cinnamon shortbread were upsized to venti and appear in the recap.,atom,sufficient,Both vanilla bean creme and cinnamon shortbread are confirmed venti after resizing.
+a01y,A,sufficient,The final order ties nonfat creme to venti vanilla bean creme and whole milk to cinnamon shortbread.,atomv,sufficient,Confirmed venti vanilla bean creme has nonfat creme while cinnamon has whole milk.
+a01y,B,sufficient,The nonfat creme request follows vanilla bean creme and the final venti recap preserves that pairing.,event,sufficient,Final venti pair links nonfat creme specifically to vanilla bean.
+a01y,C,sufficient,The explicit full-order confirmation resolves the stale fields by pairing nonfat creme with venti vanilla bean creme.,versions,sufficient,The confirmed full order explicitly pairs nonfat creme with venti vanilla bean creme.
+a01y,D,sufficient,Only the venti vanilla bean creme frappuchino has nonfat creme in the recap.,atom,sufficient,Nonfat creme remains on the vanilla bean creme drink after both become venti.
+a05x,A,sufficient,The two items identified as grande are cinnamon short-bread and mocha. Peppermint is a request on the mocha.,atomv,sufficient,Grande size is attached to both the requested mocha and confirmed cinnamon short-bread frappes.
+a05x,B,sufficient,The cinnamon short-bread and the friend's mocha were both ordered as grande frappes.,event,sufficient,The two drinks ordered are grande cinnamon short-bread and grande mocha.
+a05x,C,sufficient,"Both cinnamon short-bread and mocha are named as grande frappes, with peppermint on the mocha.",versions,sufficient,Separate grande entries retain cinnamon short-bread and mocha as the two drinks.
+a05x,D,sufficient,"Grande cinnamon short-bread and grande mocha are both ordered, so either could change.",atom,sufficient,Both the confirmed cinnamon short-bread and the additional mocha are grande frappes.
+a05y,A,partial,The two grande drinks survive without any indication of which belongs to the friend.,atomv,partial,A grande mocha is requested but the friend is never identified as its recipient.
+a05y,B,sufficient,The friend's grande frappe is explicitly mocha with a peppermint shot.,event,sufficient,The friend's grande frappe is explicitly mocha with a peppermint shot.
+a05y,C,partial,The mocha and cinnamon short-bread are both grande but neither is assigned to the friend.,versions,partial,The grande mocha survives without any indication of who ordered it for whom.
+a05y,D,sufficient,The friend's grande order is explicitly mocha and peppermint is an added shot.,atom,sufficient,The friend's drink is named as a grande mocha with added peppermint.
+a09x,A,sufficient,The thin crust choice follows the two pizzas with extra sausage on meat lovers and extra sauce on cheese.,event,sufficient,Thin crust is chosen for the pair with extra sausage on meat lovers and extra sauce on cheese.
+a09x,B,sufficient,"Both pizzas are explicitly thin crust, one with extra sausage and one with extra sauce.",atom,sufficient,"Both thin crusts are explicit and carry different extras, sausage and sauce."
+a09x,C,sufficient,The shared thin crust order keeps extra sausage on meat lovers and extra sauce on cheese.,versions,sufficient,The common thin crust order retains extra sausage and extra sauce on separate pizzas.
+a09x,D,sufficient,Both pizzas share thin crust and each extra is tied to its respective pizza.,atomv,sufficient,The thin crust order distinguishes meat lovers with extra sausage from cheese with extra sauce.
+a09y,A,sufficient,The user specified extra sauce on cheese and selected thin crust.,event,sufficient,The cheese pizza is ordered with extra sauce and thin crust is selected for the pair.
+a09y,B,sufficient,The cheese pizza gets extra sauce and both pizzas have thin crust.,atom,sufficient,Both are thin crust and the cheese pizza specifically has extra sauce.
+a09y,C,sufficient,The thin crust order explicitly pairs cheese with extra sauce.,versions,sufficient,Extra sauce is tied to cheese in the order with the shared thin crust request.
+a09y,D,sufficient,"The order and recap specify extra sauce on cheese, with thin crust requested for the pizzas.",atomv,sufficient,The cheese pizza's extra sauce is explicit and the order specifies thin crust.
+a13x,A,sufficient,"The final order lists tall Juniper and tall Java Chip, each with extra ice.",versions,sufficient,"Both tall flavors, Juniper and Java Chip, have extra ice in the final order."
+a13x,B,sufficient,Both tall Juniper and tall Java Chip have extra ice in the final order.,atomv,sufficient,"The final order lists a tall Juniper and a tall Java Chip, each with extra ice."
+a13x,C,sufficient,The final recap names both tall flavors and repeats extra ice for each.,atom,sufficient,The final recap confirms both Juniper and Java Chip as tall with extra ice.
+a13x,D,sufficient,"The user chose both Java Chip and Juniper, then specified tall size and extra ice for both.",event,sufficient,"The user chooses both suggested flavors, Java Chip and Juniper, then orders both tall with extra ice."
+a13y,A,sufficient,The final order lists tall Juniper with extra ice before tall Java Chip.,versions,sufficient,"The final order lists tall Juniper with extra ice first, ahead of Java Chip."
+a13y,B,sufficient,The final recap starts with Juniper despite the earlier Java Chip first recommendation.,atomv,sufficient,Juniper precedes Java Chip in the final order and both retain extra ice.
+a13y,C,sufficient,The last readback reverses the earlier tall order and names Juniper first.,atom,sufficient,The last recap reverses the earlier sequence and names tall Juniper with extra ice first.
+a13y,D,partial,"Both flavors survive, but the last recap gives only the count, size and ice. The recommendation order cannot establish readback order.",event,partial,Both flavors survive but the last recap only counts drinks and gives no flavor order.

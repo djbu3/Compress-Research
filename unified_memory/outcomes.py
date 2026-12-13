@@ -16,19 +16,26 @@ def evidence(a,i,p):
     if p=='atom':return a[i,'atom']['grade']
     if p=='factor':return a[i,'versions']['grade']
     return 'source'
-def predicted(model):
+def predicted(model,supplement=False):
     # Receiver and edit stage, no evaluator key.
     c=cache(model);Q=read('queries.json');L=read('lookup.json')
     P=read('results/packets.json.gz');X=read('contexts.json')
     assert {k for k in c if k.startswith('read/')}=={'read/'+k for k in X}
+    contexts=rows('results/context.csv')
+    if supplement:
+        assert model=='small'
+        E=read('extra.json');L=read('supplement.json');X.update(E)
+        assert set(E)=={k[6:] for k in c if k.startswith('extra/')}
+        docs=read('analysis/retrieval/contexts.json')
+        contexts=[dict(id=i,method=m,packet='joint',key=k,tokens=cost(docs[i][m].encode())) for i,d in L.items() for m,k in d.items()]
     costs={(r['id'],r['method']):r for r in rows('results/retrieval.csv')}
     storage={(r['id'],r['method']):r for r in rows('results/storage.csv')}
     writes={(r['id'],r['method']):r for r in rows('results/writer.csv')}
     prompt=read('prompts.json')['reader']
     a=[]
-    for row in rows('results/context.csv'):
+    for row in contexts:
         i=row['id'];m=row['method'];k=row['key'];p=row['packet'];j=Q[i]['history']
-        x=X[k];z=c['read/'+k]
+        x=X[k];z=c['read/'+k] if 'read/'+k in c else c['extra/'+k]
         assert k==unique(x)==L[i][m] and prompt in z['prompt'] and x in z['prompt'] and hashlib.sha256(z['prompt'].encode()).hexdigest()==z['sha']
         content=x.removeprefix('Earlier memory\n').rsplit('\nNew request\n',1)[0]
         assert cost(content.encode())==int(row['tokens'])
@@ -45,6 +52,7 @@ def predicted(model):
         w={'joint':'updates','factor':'updates','event':'event','atom':'atom','event_source':'event'}.get(p)
         streams={'raw_ce':['raw'],'event_ce':['event'],'atom_ce':['atom'],'source_recent_ce':['raw'],
                  'route':['raw','versions'],'event_route':['raw','event'],'raw_bm':['raw']}.get(m,[])
+        if supplement:streams=['raw','versions']
         r=[costs[i,s] for s in streams]
         retr_ms=sum(float(u['bm_us'])+(float(u['ce_us']) if m!='raw_bm' else 0) for u in r)/1000
         a.append(dict(model=model,id=i,h=j,method=m,packet=p,key=k,visible=refs(content),response=z['text'],op=o,old=v,new=t,path=path,transaction=status,
@@ -73,7 +81,7 @@ def evaluate(a):
         else:grade=evidence(audit,j,r['packet'])
         storage=grade in ['source','sufficient']
         # Sufficient source path is a conservative transport criterion. A rewritten text may omit its meaning.
-        source_view=r['method'] in ['raw','raw_ce','raw_bm','source_recent_ce','recent','route','event_route','unified']
+        source_view=r['method'] in ['raw','raw_ce','raw_bm','source_recent_ce','recent','route','event_route','unified','current','once','divide','rescale']
         strong=(val and valid and exact and (not edit or r['commit']))
         opok=(mode if amb else strong)
         if amb:failure='deferred' if mode else 'ambiguous edit' if r['commit'] else 'ambiguous other'
