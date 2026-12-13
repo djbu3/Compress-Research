@@ -93,7 +93,7 @@ def summarize():
             for sig in ['conf','disagree','track','pred_err','pred_gain']:
                 x=[1-d[sig] if sig=='conf' else d[sig] for d in b]
                 y=[int(not d['initial']) if target=='error' else int(d['gain']>0) for d in b]
-                cal.append(dict(regime=view,forecast=sig,target=target,**reliability(np.clip(x,0,1),y)))
+                cal.append(dict(regime=view,signal=sig,target=target,**reliability(np.clip(x,0,1),y)))
         for k,z in group(b,'track conf').items():
             cells.append(dict(regime=view,track=k[0],conf=k[1],n=len(z),**means(z,'initial later received gain pred_gain')))
         for k,z in group(b,'cell').items():
