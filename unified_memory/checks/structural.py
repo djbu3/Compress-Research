@@ -40,6 +40,16 @@ class Checks(unittest.TestCase):
         self.assertEqual(replay(s),(state,[([1],'blue','white'),([0],'black','yellow')]))
         for a in ['ASK|–|–|0,1','EDIT|black|red|98','MISS|-|-|-','bad','EDIT|-|red|0']:
             self.assertEqual(commit(s,response(a),'[0] [1]','demo')[0],s)
+    def test_stale(self):
+        b=pack('R',['Utest'])
+        for z in ['EDIT|A|B|0','EDIT|B|C|0']:
+            b,s=commit(b,response(z),'[0]','demo');self.assertEqual(s,'commit')
+        x,s=commit(b,response('EDIT|B|D|0'),'[0]','demo')
+        self.assertEqual(s,'stale');self.assertEqual(x,b)
+        self.assertEqual(replay(x)[1],[([0],'B','C')])
+    def test_large(self):
+        h=['long string '*40000]
+        self.assertEqual(unpack(pack('R',h)),('R',h))
     def test_binding_counterexample(self):
         H=[['Ash','8','open'],['Oak','8','held'],['Ash','1','held']]
         false=['Ash','8','held']

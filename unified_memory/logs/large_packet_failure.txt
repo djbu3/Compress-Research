@@ -1,0 +1,20 @@
+......E..
+======================================================================
+ERROR: test_large (__main__.Checks.test_large)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "checks/structural.py", line 52, in test_large
+    self.assertEqual(unpack(pack('R',h)),('R',h))
+                     ^^^^^^^^^^^^^^^^^^^
+  File "memory.py", line 22, in unpack
+    b=brotli(pkt[1:],True) if pkt[:1]==b'b' else zlib.decompress(pkt[1:]) if pkt[:1]==b'z' else pkt[1:]
+      ^^^^^^^^^^^^^^^^^^^^
+  File "memory.py", line 15, in brotli
+    if ok!=1:raise ValueError('Brotli buffer or decode error')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Brotli buffer or decode error
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.003s
+
+FAILED (errors=1)

@@ -37,5 +37,9 @@ def main():
         for d in ['event','atom','updates']:run(d,d,get('inputs.json'),1024)
     else:run('read','reader',get('contexts.json'),64)
     if task=='small' and Path('extra.json').exists():run('extra','reader',get('extra.json'),64)
+    if task=='small' and Path('post.json').exists():
+        from journal import make_post
+        calls,_=make_post(lambda k:get('small/read/'+k+'.json')['text'],get('contexts.json'),get('lookup.json'),get('post.json'))
+        run('post','reader',calls,64)
     log(total=time.monotonic()-tic,rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 if __name__=='__main__':main()

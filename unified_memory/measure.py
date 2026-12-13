@@ -25,9 +25,11 @@ def context_support(a,B):
         elif m in ['unified','raw']:h=True
         elif f!='source':h=f=='sufficient'
         else:h=None
+        if r['kind']=='clarified' and not r['method'] in ('raw','unified'):h=None
         r['adequate']=int(h) if h!=None else None
-        r['joint_safe']=int(r['joint'] and h and r['stored']) if r['answerable'] else None
-        if r['answerable']:
+        r['joint_safe']=int(r['joint'] and h and r['stored']) if r['answerable'] and h!=None else None
+        if r['kind']=='clarified':r['stage']='clarification'
+        elif r['answerable']:
             if not r['stored']:problem='write '+f
             elif not h:problem='delivery'
             elif not r['mode']:problem='action'

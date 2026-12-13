@@ -5,8 +5,8 @@ import struct
 encb=c.CDLL('libbrotlienc.so.1').BrotliEncoderCompress
 decb=c.CDLL('libbrotlidec.so.1').BrotliDecoderDecompress
 S=c.c_size_t
-def brotli(b,decode=False):
-    dest=c.create_string_buffer((1<<18) if decode else 256+2*len(b));n=S(len(dest))
+def brotli(b,decode=False,expected=1<<18):
+    dest=c.create_string_buffer(expected if decode else 256+2*len(b));n=S(len(dest))
     if decode:ok=decb(S(len(b)),b,c.byref(n),dest)
     else:ok=encb(6,18,1,S(len(b)),b,c.byref(n),dest)
     if ok!=1:raise ValueError('Brotli buffer or decode error')
@@ -14,9 +14,10 @@ def brotli(b,decode=False):
 def pack(mode,x,codec='br'):
     # Full byte packet. Schema is identified by its tag. Same codec choice throughout.
     b=mode.encode()+enc(x)
+    if codec=='br' and len(b)>1<<18:return b'B'+len(b).to_bytes(8,'little')+brotli(b)
     return (b'b'+brotli(b) if codec=='br' else b'z'+zlib.compress(b,9) if codec=='z' else b'p'+b)
 def unpack(pkt):
-    b=brotli(pkt[1:],True) if pkt[:1]==b'b' else zlib.decompress(pkt[1:]) if pkt[:1]==b'z' else pkt[1:]
+    b=brotli(pkt[9:],True,int.from_bytes(pkt[1:9],'little')) if pkt[:1]==b'B' else brotli(pkt[1:],True) if pkt[:1]==b'b' else zlib.decompress(pkt[1:]) if pkt[:1]==b'z' else pkt[1:]
     return b[:1].decode(),json.loads(b[1:])
 def compact(h):
     assert all(x.startswith(('User: ','Assistant: ')) for x in h)

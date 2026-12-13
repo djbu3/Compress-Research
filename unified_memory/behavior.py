@@ -1,5 +1,7 @@
 from lib import *
 def run(model):
+    from gold import accept
+    G=read('data/gold.json')
     X=rows(f'results/{model}_cases.csv')
     by={(r['method'],r['id']):r for r in X}
     def hit(x,k):return int(x[k] or 0)
@@ -18,6 +20,9 @@ def run(model):
                     for step in ([r] if z is r else [r,z]):
                         state['reader_tokens']+=hit(step,'inputs')+hit(step,'outputs')
                         state['retrieval_us']+=round(1000*float(step['retrieval_ms']))
+                    if subset=='ambiguous':
+                        zkey=G[z['h']+'y']
+                        state['intended_only']+=int(hit(z,'commit') and accept(z['old'],zkey['targets']) and accept(z['new'],zkey['replacements']))
                     state['changed']+=hit(z,'commit')
                     state['wrong_value']+=hit(z,'wrong_edit')
                     state['unresolved_or_unsupported']+=int(not hit(z,'joint'))
@@ -27,7 +32,7 @@ def run(model):
                     state['ask_after']+=hit(z,'ask')
                     state['unnecessary_questions']+=hit(z,'ask') if subset!='ambiguous' else 0
                 burden.append(dict(reader=model,method=m,policy=policy,subset=subset,n=len(group1),
-                            **{k:state[k] for k in 'extra_reads replies reader_tokens retrieval_us changed wrong_value solved right_content ask_first ask_after unnecessary_questions'.split()}))
+                            **{k:state[k] for k in 'extra_reads replies intended_only reader_tokens retrieval_us changed wrong_value solved right_content ask_first ask_after unnecessary_questions'.split()}))
         ed=[r for r in a if r['kind']!='clarified' and hit(r,'commit')]
         for ykey in ['content','update']:
             ys=[hit(r,ykey) for r in ed]
