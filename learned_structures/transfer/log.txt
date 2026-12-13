@@ -1,0 +1,32 @@
+2026-12-13T13:31:00Z
+2026-12-13 repository release 278a2315d2138810a379cd8d5718914dc56e2582 from https://api.github.com/repos/thunlp/FewRel/commits/master
+Initial curl returned DNS exit 6. Public fetch succeeded after retry with network approval.
+bash fetch.sh
+train_wiki.json: OK
+val_wiki.json: OK
+pid2name.json: OK
+python3 fewrel.py; python3 fewrel.py --seal --verify
+Before audit seal time 0.78 s elapsed, 157496 KiB process peak. Python system 3.14.
+python3 -B audit.py blind  # then entered judgments.csv before revealing labels
+sha256sum judgments.csv > blind.sha256; python3 -B audit.py check > blind-check.log
+python3 -B coverage.py
+10 histories 5280 turns 73 kinship terms 65 at least two distinct capitalized words
+sha256sum --check preaudit.sha256; sha256sum --check blind.sha256
+PLAN.md: OK
+cue.py: OK
+fewrel.py: OK
+audit.py: OK
+fetch.sh: OK
+source.sha256: OK
+judgments.csv: OK
+cd ..
+/usr/bin/time -f 'exit=%x wall=%e user=%U sys=%S peak_kib=%M' timeout 7 ./run transfer/fewrel.py --verify
+smoke OK 12
+sealed verification passed
+exit=0 wall=0.52 user=0.39 sys=0.12 peak_kib=153396
+/usr/bin/time -f 'exit=%x wall=%e user=%U sys=%S peak_kib=%M' timeout 7 ./run transfer/metrics.py
+6 score controls passed
+exit=0 wall=0.12 user=0.08 sys=0.04 peak_kib=36400
+/usr/bin/time -f 'exit=%x wall=%e user=%U sys=%S peak_kib=%M' timeout 7 ./run transfer/integrity.py
+Source span masking and gold endpoint replay passed 576 texts
+exit=0 wall=1.09 user=0.92 sys=0.17 peak_kib=303804
