@@ -170,8 +170,8 @@ def simulate(family,seed):
 def batch(mode):
     tag=Path('results')/mode
     tag.mkdir(exist_ok=True)
-    N=12 if mode=='dev' else 48
-    S=900 if mode=='dev' else 972100
+    N=12 if mode.startswith('dev') else 48
+    S=900 if mode.startswith('dev') else 972100
     for j,fam in enumerate(['local','churn']):
         for l in range(0,N,12):
             f=tag/f'{fam}_{l:02}.json.gz'
@@ -190,4 +190,4 @@ def batch(mode):
         table(tag/(typ+'.csv'),s)
         if typ=='overview':
             for r in s:print(r['family'],r['method'],*(round(r[k],3) for k in 'bytes zlib tokens linked exact action clean'.split()))
-if __name__=='__main__':assert sys.argv[1] in ['dev','eval'];batch(sys.argv[1])
+if __name__=='__main__':assert sys.argv[1] in ['dev','dev2','eval'];batch(sys.argv[1])
