@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 import os
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -77,6 +78,18 @@ def main():
         check(label['source'],example,label)
     assert len(groups)==6 and set(groups.values())=={12}
     print(len(old_files), 'old trace files, 288 old IDs. All 72 new labels, exact visible tokens, six strata and five exclusion tests passed.')
+    if '--confirm' in sys.argv:
+        groups.clear()
+        for name, expected in json.loads((D/'confirm_overlap.json').read_bytes())['sha256'].items():
+            assert sha(D/name) == expected
+        blind = json.loads((D/'confirm.json').read_bytes())
+        key = json.loads((D/'confirm_key.json').read_bytes())
+        assert len(blind) == len(key) == 48
+        for i,(example,label) in enumerate(zip(blind,key,strict=True),1):
+            assert label['id']==f'c{i:02}'
+            check(label['source'],example,label)
+        assert len(groups)==6 and set(groups.values())=={8}
+        print('All 48 additional rows independently verified. Zero overlap with 288 + 72 by all five criteria.')
 
 
 if __name__=='__main__':

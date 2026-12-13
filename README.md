@@ -1,8 +1,12 @@
 # Private memory research · Guide for ChatGPT
 
-**Study 7 on this private branch** · [Learning memory structures](learned_structures/README.md) · [Decision](learned_structures/FINDING.md) · [Results](learned_structures/RESULTS.md) · [Natural transfer](learned_structures/research/NATURAL.md)
+**Study 8 on this private branch** · [Uncertainty-aware construction](uncertain_memory/README.md) · [Decision](uncertain_memory/FINDING.md) · [Results](uncertain_memory/RESULTS.md) · [Mathematics](uncertain_memory/MATH.md) · [Audit](uncertain_memory/analysis/LANGUAGE_AUDIT.md)
 
-The learner reused novel relationship keys in a fixed grammar. Changing the language exposed severe extraction errors. Start with the study 7 decision for the latest evidence. The index, inventory and checksums below cover the six preceding studies.
+Study 8 tests what an early record must keep to interpret a later correction. Check the distinction between the artificial reference channel and the small natural validation before generalizing the result.
+
+**Study 7** · [Learning memory structures](learned_structures/README.md) · [Decision](learned_structures/FINDING.md) · [Results](learned_structures/RESULTS.md) · [Natural transfer](learned_structures/research/NATURAL.md)
+
+The learner reused novel relationship keys in a fixed grammar. Changing the language exposed severe extraction errors. See Study 7 for the earlier evidence. The index, inventory and checksums below cover the six preceding studies.
 
 **For study 6 see the [decision](Five_Second_Memory_20261213/five_second_memory/FINDING.md) and [natural-language validation](Five_Second_Memory_20261213/five_second_memory/transfer/RESULTS.md).** The strongest new result concerns evaluation. A system can retrieve more complete evidence by sending both interpretations of a question, even when it cannot distinguish the order of two relationships.
 

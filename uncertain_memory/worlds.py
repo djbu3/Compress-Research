@@ -32,6 +32,8 @@ def synthetic(seed,regime='base',chains=8):
         requests.append((people4[0],roles))
         for i,role in enumerate(roles):
             facts.append((people4[i],people4[i+1],role,g.randrange(2),g.randrange(3)))
+    return transmit(g,facts,requests,regime)
+def transmit(g,facts,requests,regime):
     g.shuffle(facts)
     obs=[];pack=[[] for _ in range(4)]
     for idx,(a,b,kind,t,s) in enumerate(facts):

@@ -26,10 +26,21 @@ The default cache is `$HOME/.cache/learned_structures/fewrel`. Set `FEWREL_CACHE
 |---|---|---|---:|---:|
 | P22 father | train_wiki | Head → tail | 12 | 12 |
 | P25 mother | val_wiki | Head → tail | 12 | 12 |
-| P40 child | train_wiki | Tail → head | 12 | 12 |
+| P40 child | val_wiki | Tail → head | 12 | 12 |
 
 ## Isolation and structural checks
 
 Only the text field in blind.json belongs in the model input. The ID is a join key for scoring. Keep key.json separate from the reviewer and the system under test. Its first_child field is 1 for @Nora as child and 0 for @Owen as child. [Overlap counts and output digests](overlap.json) are available for verification. Treat the original sentence as the statistical unit when comparing systems, pairing results by ID and stratifying by source PID and position for a balanced resample.
 
 The independent [structural check](verify_data.py) extracts the 288 previous identifiers from actual archived predictions. It requires one or more old transfer trace files. All 11 old trace files on the original host identified the same 288 sources. The check then re-derives the labels from the original span indices without importing either sampling module. Every new row passed exact sentence reconstruction, label orientation, balancing and the five overlap checks. A second invocation of the sampling command reproduced byte-identical files. No inference was run in either data check.
+
+## Additional confirmation set
+
+After the initial 72 were drawn, [confirm.py](confirm.py) selected an additional 48 original sentences (c01 through c48) from the same public release. It excludes all 360 previous source keys, unordered pairs, original and masked texts, and every marked entity. This uses the same deterministic sampling rules as the first selection, with eight examples per cell and new hash prefixes `uncertain-8-confirm-sample-v1/` and `uncertain-8-confirm-permute-v1/`. See [confirmation digests](confirm_overlap.json). The first sample's key digest is required before selection. The 96 newly marked participants have unique IDs. These examples are fresh within this project and represent a second draw from the same task and domain. The first language panel and its original membership stay fixed.
+
+```bash
+./run natural/confirm.py
+./run natural/verify_data.py --confirm
+```
+
+Only confirm.json text should enter an evaluation model. The separate confirm_key.json holds the reference information for grading. All five disjointness tests, the original-token reconstruction and the six cells passed the source-index check independently of either sampler. Both invocations of the confirmation sampler returned identical file digests. The example count in this supplement is additional to the original 264 predictions in the first language run.
