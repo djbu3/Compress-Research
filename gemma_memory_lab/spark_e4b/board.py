@@ -16,13 +16,14 @@ MODELS = {
 }
 WORKERS = {"fd3f6e66d24d18d4dc77de40f367020025469750196e4f86912f085b3a93dd1b",
            "62eaa2308c31da5fbaeeaa2d9723981399ccee446bf11891708912f3a200da9c"}
+READER = "d4d9aec9b10efb2cedc899200c1ee867c8bf8ddaa804ed0772889c189ce95b01"
 JUDGE = "af1deae61a78f630ee4f54434783086d5660a349d849658abf79e1f09cd330f4"
 
 
 def identity(role, tag):
     meta = get(f"{role}/{tag}.result")["identity"]
     assert meta["model"] == MODELS[role] and meta["version"] == "0.1.dev19754+g3a0914114"
-    assert meta["worker"] in ({JUDGE} if role == "j" else WORKERS)
+    assert meta["worker"] in {"j":{JUDGE}, "r":{READER}, "g":WORKERS}[role]
     if role == "g":
         assert meta["template"] == get(HERE/"receipt.json")["hashes"]["chat_template.jinja"]
     return meta

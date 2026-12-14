@@ -116,6 +116,11 @@ def advanced(view, order, episodes, bank):
         probs["calendar"]=prompt(READ,personal_dates(bank,wi.focus(linked,bank,q)))
     else:
         probs["calendar"]=probs["focus"]
+    from register import framed, prompt as registered
+    probs["frame"]=framed(view,timeline(wi.focus(linked,bank,q),bank))
+    probs["register"]=registered(bank,view,order,event)
+    from ledger import natural
+    probs["ledger"]=framed(view,natural(bank,wi.focus(linked,bank,q),q))
     return probs
 
 

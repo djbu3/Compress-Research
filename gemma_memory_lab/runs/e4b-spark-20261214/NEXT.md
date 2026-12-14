@@ -53,3 +53,25 @@ Only benchmark answers from the model and the question with its records enter th
 python3 preference.py dev a_1 b_1 focus_0
 bash run_training.sh
 ```
+
+The actual adapter is in the private DGX study directory gemma4lab_1214_1411 under the path in [checkpoint.json](checkpoint.json). Its reference, training code and aggregate diagnostics are published here. It should only be used with this parent and the A/B protocol. Preserve the installed tokenizer and output softcap.
+
+```bash
+python "$SRC/audit_briefs.py" > brief_audit.json
+python "$SRC/panels.py" calendar frame register
+python "$SRC/controlled.py" calendar
+python "$SRC/controlled.py" plain --transfer
+python "$SRC/controlled.py" calendar --transfer
+python "$SRC/challenge.py" 568832
+# On the private host, with judge service active or queued
+bash prepare_reader.sh
+bash reader_start.sh r
+bash reader_grade.sh
+bash grade.sh calendar_0 frame_0 register_0
+```
+
+```bash
+python "$SRC/choose_score.py" dev 1cc256003f9168a0b17af5ddb9782315507b0314eae214a33f614fd712a80735 > choice_natural.json
+for m in actor atom ledger; do python "$SRC/controlled.py" "$m"; done
+python "$SRC/panels.py" ledger
+```
