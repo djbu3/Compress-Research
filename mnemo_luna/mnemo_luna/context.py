@@ -1,0 +1,158 @@
+"""Readable evidence with source identity, relation, status, and both clocks."""
+
+from __future__ import annotations
+
+from collections import OrderedDict
+import json
+from typing import Any
+
+
+def _text(value: Any) -> str:
+    """One-line labels cannot introduce a new evidence heading."""
+    return " ".join(str(value).split())
+
+
+def _time_label(event: dict[str, Any] | None) -> str:
+    event = event or {}
+    start, end = event.get("start"), event.get("end")
+    precision = event.get("precision", "unknown")
+    if not start or not end:
+        value = "unknown"
+    elif start == end:
+        value = str(start)
+    else:
+        value = f"{start} to {end}"
+    value += f" (precision: {precision})"
+    if event.get("expression"):
+        value += "; stated: " + json.dumps(event["expression"], ensure_ascii=False)
+    if event.get("ambiguous"):
+        value += "; ambiguous"
+        if event.get("candidates"):
+            value += "; illustrative possibilities, not resolved: " + ", ".join(
+                _text(candidate) for candidate in event["candidates"]
+            )
+    if event.get("note"):
+        value += "; " + _text(event["note"])
+    return value
+
+
+def _ids(ids: list[str]) -> str:
+    return " ".join(f"[{_text(value)}]" for value in dict.fromkeys(ids)) or "none"
+
+
+def render_context(bundle: dict[str, Any], question: str) -> str:
+    """Render related facts first, followed by their original source dialogue.
+
+    Ordering is presentation only. Entity IDs and event IDs are session-scoped;
+    equal names in different sessions do not establish an identity match. No
+    record is rewritten into an automatic current-state or update card.
+    """
+    sources = bundle.get("sources", [])
+    source_map = {source["id"]: source for source in sources}
+    if len(source_map) != len(sources):
+        raise ValueError("Duplicate source IDs in evidence bundle")
+    facts = bundle.get("facts", [])
+    known_fact_ids = {fact["id"] for fact in facts}
+    for fact in facts:
+        required = fact.get("source_ids", [])
+        if not required or not set(required).issubset(source_map):
+            raise ValueError(f"Fact {fact['id']} has missing supporting source dialogue")
+        for link in fact.get("links", []):
+            if (link["target_fact_id"] not in known_fact_ids
+                    or not set(link.get("source_ids", [])).issubset(source_map)):
+                raise ValueError(f"Fact {fact['id']} has an unsupported link in the evidence bundle")
+
+    lines = [
+        "# Retrieved memory evidence",
+        f"Question: {_text(question)}",
+        "This is a selected evidence subset; it is not a complete inventory. "
+        "Record labels are extracted assertions, supported by the quoted dialogue below.",
+        "Reported dates say when information was recorded. Event dates say when it happened. "
+        "Plans and uncertainty do not establish completion; later position alone does not establish a correction.",
+    ]
+    cutoff = bundle.get("trace", {}).get("knowledge_cutoff")
+    if cutoff:
+        lines.append(f"Knowledge cutoff (report date): {cutoff}.")
+
+    if facts:
+        lines.append("\n## Facts by subject and local event")
+        lines.append("Groups use explicit session-scoped identifiers. Similar names across groups are not automatically merged.")
+        groups: OrderedDict[tuple[str, str], list[dict[str, Any]]] = OrderedDict()
+        for fact in facts:
+            subject = fact.get("subject") or f"unresolved-subject:{fact['id']}"
+            event = fact.get("event_id") or "no-local-event"
+            groups.setdefault((subject, event), []).append(fact)
+        for (subject, event), group in groups.items():
+            first = group[0]
+            subject_name = first.get("subject_name") or "Unresolved subject"
+            label = f"### {_text(subject_name)} | session {_text(first.get('session_id', 'unknown'))}"
+            if first.get("subject"):
+                label += f" | entity {_text(subject)}"
+            if event != "no-local-event":
+                label += f" | event {_text(event)}"
+            lines.append(label)
+            # Source position stabilizes same-day ordering. Unknown event dates
+            # remain marked unknown even though report date provides a display key.
+            def order(fact: dict[str, Any]) -> tuple[str, str, int, str]:
+                event_time = fact.get("event_time") or {}
+                report = fact.get("reported_at") or "9999-12-31"
+                position = min((source_map[sid]["position"] for sid in fact["source_ids"]), default=0)
+                return event_time.get("start") or report, report, position, fact["id"]
+
+            for fact in sorted(group, key=order):
+                lines.append(f"- Fact {_text(fact['id'])}: {_text(fact['text'])}")
+                object_name = fact.get("object_name") or fact.get("object_text") or "unspecified"
+                predicate = fact.get("predicate") or "unspecified"
+                lines.append(f"  Relation: {_text(subject_name)} / {_text(predicate)} / {_text(object_name)}.")
+                lines.append(
+                    f"  Kind: {_text(fact.get('kind', 'other'))}; status: {_text(fact.get('status', 'reported'))}; "
+                    f"negated: {'yes' if fact.get('negated') else 'no'}; "
+                    f"reported: {_text(fact.get('reported_at') or 'unknown')}."
+                )
+                lines.append(f"  Event time: {_time_label(fact.get('event_time')).rstrip('.')}.")
+                quantity = fact.get("quantity")
+                if quantity:
+                    lines.append(f"  Quantity: {_text(quantity.get('value'))} {_text(quantity.get('unit', ''))}.")
+                lines.append(f"  Source turns: {_ids(fact['source_ids'])}.")
+                for evidence in fact.get("evidence", []):
+                    lines.append(f"  Source excerpt [{_text(evidence['source_id'])}]: "
+                                 + json.dumps(evidence["quote"], ensure_ascii=False))
+                for link in fact.get("links", []):
+                    lines.append(
+                        f"  Explicit extracted relation: {_text(link['relation'])} "
+                        f"fact {_text(link['target_fact_id'])}; source turns: {_ids(link.get('source_ids', []))}."
+                    )
+                    for evidence in link.get("evidence", []):
+                        lines.append(f"  Relation excerpt [{_text(evidence['source_id'])}]: "
+                                     + json.dumps(evidence["quote"], ensure_ascii=False))
+
+    summaries = bundle.get("summaries", [])
+    if summaries:
+        lines.append("\n## Session summaries (derived retrieval aids)")
+        for summary in summaries:
+            if not set(summary.get("source_ids", [])).issubset(source_map):
+                raise ValueError("Summary has missing supporting dialogue")
+            lines.append(f"- Session {_text(summary['session_id'])}; reported: "
+                         f"{_text(summary.get('reported_at') or 'unknown')}; "
+                         f"source turns: {_ids(summary.get('source_ids', []))}.")
+            lines.append("  " + _text(summary["text"]))
+
+    if sources:
+        lines.append("\n## Original source dialogue")
+        lines.append("Quotes retain the recorded speaker. Nearby turns provide context and are not additional independent events.")
+        session_groups: OrderedDict[str, list[dict[str, Any]]] = OrderedDict()
+        for source in sources:
+            session_groups.setdefault(source["session_id"], []).append(source)
+        for sid, turns in session_groups.items():
+            lines.append(f"### Session {_text(sid)} | reported {_text(turns[0].get('reported_at') or 'unknown')}")
+            for source in sorted(turns, key=lambda row: row["position"]):
+                lines.append(f"[{_text(source['id'])}] {_text(source['speaker'])} "
+                             f"(role: {_text(source['role'])}): "
+                             + json.dumps(source["content"], ensure_ascii=False))
+    if not sources:
+        lines.append("\nNo matching source dialogue was retrieved. Absence from this subset does not establish that an event never happened.")
+    warnings = bundle.get("warnings", [])
+    if warnings:
+        lines.append("\n## Unresolved issues")
+        lines.extend(f"- {_text(warning)}" for warning in dict.fromkeys(warnings))
+    return "\n".join(lines)

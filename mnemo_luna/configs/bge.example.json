@@ -1,0 +1,19 @@
+{
+  "extractor": {"model": "openai/gpt-6-luna"},
+  "distiller": {"model": "openai/gpt-6-luna"},
+  "reader": {"model": "openai/gpt-4o-mini", "temperature": 0.0},
+  "embeddings": {
+    "enabled": true,
+    "model": "bge-m3-ko",
+    "base_url": "https://your-embedding-endpoint.example/v1",
+    "api_key_env": "BGE_API_KEY",
+    "api_key_file_env": "BGE_API_KEY_FILE",
+    "dims": 1024,
+    "batch_size": 64,
+    "trust_env": false,
+    "revision": "replace-with-your-served-encoder-revision"
+  },
+  "retrieval": {"k": 40, "neighbor_turns": 1},
+  "storage": {"path": "./data/mnemo_luna_bge.sqlite3"},
+  "use_distill": true
+}
