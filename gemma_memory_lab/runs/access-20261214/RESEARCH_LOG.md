@@ -87,3 +87,35 @@ were 472 raw, 565 at matched size and 646 linked. Linked vs size control gained
 bootstrap 7.91 to 11.81, just five groups). Raw / control / linked on multi-item
 sets were 32 / 65 / 86 of 240. There were still 122 partial sets and 103 misses.
 No new tuning on these rows. Existing historical exposure rules out fresh validation.
+
+## 5. Cross-panel check, case review and answer controls
+
+The repaired LME dialogue ranker recovered 9 and lost 8 vs raw at 40, and
+recovered 1 and lost 8 vs plain linked after expansion. It hurts the linked
+multi-turn subset, 212/258 vs 217/258. Named speakers alone made no difference
+on that panel. Linked, raw and matched-size coverage, including the status and
+hit counts on each question, reproduced exactly in three dev passes across
+664 + 500 + 20 rows. This is deterministic repeatability. There are no model
+repetitions. The interrupted rerank and the cross-check attempted before its
+replacement file existed were excluded. The final comparison of all files passed.
+
+I reviewed 16 LoCoMo dev questions with retrieval outcomes hidden. For each of
+both complete, linked only, control only and both incomplete, take the first
+four by SHA-256 of the UTF-8 string "marked-source-audit-v1/" plus qid. Mix again
+by the same hash. Compare only the question, reference, marked original turns,
+dates and supplied captions. I found 5 directly supported, 4 missing an explicit
+antecedent or event binding, 3 with incomplete details or inventory scope, 2 with
+time precision or boundary issues, 1 plan vs completion issue, and 1 mismatch
+between the claimed and actual speaker. This is a single reviewer, stratified,
+reference-aware diagnostic. It cannot estimate population rates. Inspecting nearby
+turns afterward showed both helpful reply links and a regression where the relative
+date was in one turn and the event identity arrived two turns later.
+
+I added a source-only event outline and answer review variant. It validates referenced
+occurrences, requires a target for an explicit correction, and retries targeted
+retrieval or abstains after rejection. A model checks its draft against sources with
+the outline hidden. The independent judge remains separate. This is unscored.
+The preflight now distinguishes attempted requests and checks the reported model,
+final content and JSON response. Pairing refuses mismatched readers and question
+sets, and stored answers require historical reader provenance for pairing.
+The five missing endpoint variables still block all live probes.

@@ -37,6 +37,8 @@ def select_questions(questions, split_path=None, partition="all"):
     group_by_qid = {q["qid"]: q.get("group_id") or q["bank_key"] for q in questions}
     if (set(dev_ids) | set(holdout_ids)) - set(group_by_qid):
         raise ValueError("Frozen split includes unknown qids")
+    if set(dev_ids) | set(holdout_ids) != set(group_by_qid):
+        raise ValueError("Frozen split omits planned questions")
     if {group_by_qid[qid] for qid in dev_ids} & {group_by_qid[qid] for qid in holdout_ids}:
         raise ValueError("Development and holdout source groups overlap")
     if split.get("data_sha256") and split["data_sha256"] != digest(sorted(questions, key=lambda q: q["qid"])):
@@ -78,6 +80,17 @@ def read_rows(path):
     return rows
 
 
+def check_stored_reader(manifest):
+    """A CLI --reader value does not identify who wrote a stored answer."""
+    if manifest.get("variant") == "stored_campaign":
+        history = manifest.get("stored_generation") or {}
+        reader = manifest["reader"]["endpoint"]
+        if (history.get("reader_model") != reader["model"]
+                or history.get("reader_revision") != reader["revision"]
+                or not history.get("source_manifest_sha256")):
+            raise ValueError("Pairing stored answers requires the historical reader and source manifest receipt")
+
+
 def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
                    variant, reader_name=None, split_path=None, partition="all",
                    resume=False, baseline_path=None, settings_override=None):
@@ -96,23 +109,32 @@ def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
     embedding_name = config.get("embedder") if mode not in LEXICAL_MODES else None
     if mode not in LEXICAL_MODES and not embedding_name:
         raise ValueError("Dense/RRF retrieval requires an embedding model")
+    for name in {core_name, reader_name, judge_name, embedding_name} - {None}:
+        if endpoint_config(config, name).revision.strip().casefold() == "unverified":
+            raise ValueError(f"Pin {name} before scoring")
     bank_hashes = {}
     for key in sorted({q["bank_key"] for q in questions}):
         bank_hashes[key] = digest(load_bank(banks_dir, key))
     evaluation_targets = {q["qid"]: evaluation_target(q) for q in questions}
     baseline = {}
     baseline_manifest = None
+    reader_identity = model_identity(config, reader_name)
     if baseline_path:
         baseline_path = Path(baseline_path)
         baseline_manifest = json.loads((baseline_path.parent / "manifest.json").read_text())
+        check_stored_reader(baseline_manifest)
         if baseline_manifest.get("judge_protocol_hash") != protocol["hash"] or baseline_manifest.get("judge") != model_identity(config, judge_name):
             raise ValueError("Baseline uses a different judge model or protocol")
+        if baseline_manifest.get("reader") != reader_identity:
+            raise ValueError("Baseline reader condition differs")
+        if baseline_manifest.get("planned_qids") != [q["qid"] for q in questions]:
+            raise ValueError("Baseline planned questions differ")
         for row in read_rows(baseline_path):
             if row["qid"] in baseline:
                 raise ValueError("Duplicate baseline qid")
             baseline[row["qid"]] = row
-        if {q["qid"] for q in questions} - set(baseline):
-            raise ValueError("Baseline does not cover every planned question")
+        if {q["qid"] for q in questions} != set(baseline):
+            raise ValueError("Baseline must cover exactly the planned questions")
         for q in questions:
             base = baseline[q["qid"]]
             if baseline_manifest.get("evaluation_targets", {}).get(q["qid"]) != evaluation_targets[q["qid"]]:
@@ -121,9 +143,12 @@ def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
             if (base.get("status") != "ok" or isinstance(score, bool)
                     or not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 1):
                 raise ValueError("Baseline contains an invalid or incomplete judgment")
+    producer = Path(banks_dir) / "build_manifest.json"
     manifest = {
         "schema_version": 1, "code_hash": code_identity(), "objective": "verified_answer_correctness",
-        "core": model_identity(config, core_name), "reader": model_identity(config, reader_name),
+        "core": model_identity(config, core_name), "reader": reader_identity,
+        "stored_generation": config.get("stored_generation") if variant == "stored_campaign" else None,
+        "bank_build_manifest_sha256": hashlib.sha256(producer.read_bytes()).hexdigest() if producer.exists() else None,
         "judge": model_identity(config, judge_name), "judge_protocol_hash": protocol["hash"],
         "judge_protocol": protocol["name"], "variant": variant, "settings": settings,
         "embedder": model_identity(config, embedding_name) if embedding_name else None,
@@ -160,6 +185,7 @@ def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
                "question_type": q.get("question_type"), "status": "error", "score": None,
                "question": q["question"]}
         stage = "inference"
+        pipeline = None
         try:
             if variant == "stored_campaign":
                 answer = q.get("campaign_answer")
@@ -188,11 +214,13 @@ def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
                     raise ValueError("Baseline question text changed")
                 row["baseline_score"] = base["score"]
         except Exception as exc:
+            if pipeline is not None and hasattr(pipeline, "trace"):
+                row.setdefault("trace", pipeline.trace)
             row["status"] = "judge_error" if stage == "judge" else "error"
             row["score"] = None
             # Exception class is safe; provider error bodies or secrets are not persisted.
             row["error_type"] = type(exc).__name__
-            if isinstance(exc, ValueError):
+            if type(exc) is ValueError:
                 row["error"] = str(exc)[:300]
         row["elapsed_seconds"] = time.time() - started
         return row

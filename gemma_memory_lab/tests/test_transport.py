@@ -83,6 +83,12 @@ class TransportTests(unittest.TestCase):
                 completion("Partial answer", reason="length")
             ])).chat([{"role": "user", "content": "test"}])
 
+    def test_inline_thinking_is_not_a_final_answer(self):
+        for text in ("<think>still working", "<|channel>thought\nreasoning"):
+            with self.assertRaises(IncompleteGenerationError):
+                ChatClient(self.endpoint(), opener=FakeOpener([completion(text)])).chat(
+                    [{"role": "user", "content": "test"}])
+
     def test_invalid_json_does_not_become_empty_success(self):
         opener = FakeOpener([completion("not JSON"), completion("{}")])
         client = ChatClient(self.endpoint(max_retries=2), opener=opener, sleep=lambda _: None)

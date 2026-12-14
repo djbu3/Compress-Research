@@ -35,6 +35,7 @@ class LinkTests(unittest.TestCase):
         bank.append({"id": "card", "memory": "BAD_REPLACEMENT", "metadata": {
             "subtype": "profile_update", "source_item_ids": [bank[0]["id"], bank[2]["id"]]}})
         q = public()
+        q.pop("question_date")  # This mixed fixture has no history-wide cutoff.
         core, reader = ScriptedClient(["two mentions"]), ScriptedClient(["uncertain"])
         result = Pipeline(core, reader, ScriptedRetriever({q["question"]: [7]}), bank,
                           {"remove_profile_updates": True, "expand_dialogue": True}).run(q, "brief")

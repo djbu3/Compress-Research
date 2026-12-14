@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import json
 
-from . import prompts
+from . import prompts, review
+from .dates import wall_time
 from .links import expand_links
 from .semantics import (annotate_item, compute_ledger, remove_profile_updates,
                         validate_ledger)
 from .transport import parse_json
 
-VARIANTS = ("direct", "brief", "q0", "combined", "ledger")
+VARIANTS = ("direct", "brief", "q0", "combined", "ledger", "review")
 
 
 def render_items(items):
@@ -21,6 +22,8 @@ def render_items(items):
                         "session": md.get("session"),
                         "reported_at": md.get("session_date"),
                         "speaker": md.get("speaker"),
+                        "turn_index": md.get("turn_idx"),
+                        "caption_owner": md.get("source_owner"),
                         "source_refs": [{k: ref[k] for k in ("session_id", "turn_id", "field") if k in ref}
                                         for ref in md.get("source_refs", [])],
                         "source_item_ids": md.get("source_item_ids", []),
@@ -49,6 +52,14 @@ class Pipeline:
             raise ValueError("Inference received evaluation-only or unexpected fields")
         question = public_question["question"]
         trace = {"variant": variant, "calls": [], "queries": [question]}
+        self.trace = trace
+        if public_question.get("question_date"):
+            cutoff = wall_time(public_question["question_date"])
+            for it in self.bank:
+                # Refuse an unsafe external bank before even embedding its text.
+                # A summary built with future sessions cannot be fixed by filtering hits.
+                if wall_time(it["metadata"].get("session_date")) > cutoff:
+                    raise ValueError("Post-question bank content requires an as-of rebuild")
 
         def chat(client, system, payload, stage, json_mode=False):
             response = client.chat([
@@ -61,7 +72,7 @@ class Pipeline:
             return parse_json(response["content"]) if json_mode else response["content"]
 
         def materialize(indices):
-            if self.settings.get("expand_dialogue", False):
+            if variant == "review" or self.settings.get("expand_dialogue", False):
                 indices = expand_links(self.bank, indices)
             items = [self.bank[i] for i in dict.fromkeys(indices)]
             if self.settings.get("remove_profile_updates", False):
@@ -91,6 +102,15 @@ class Pipeline:
         if min(initial_k, probe_k, direct_k, brief_k) < 1:
             raise ValueError("Retrieval depths must be positive")
         brief = None
+        if variant == "review":
+            def originals(seeds):
+                # A generated update can point to evidence, but cannot become evidence.
+                items = materialize(seeds)
+                return render_items([it for it in items if it["metadata"].get("subtype")
+                                     in ("turn_raw", "caption_raw")])
+            return review.run(self.core, self.reader, chat, retrieve, originals,
+                              {"question": question, "question_date": public_question.get("question_date")},
+                              trace, direct_k, int(self.settings.get("repair_rounds", 2)))
         if variant in ("brief", "combined"):
             seeds = retrieve(question, brief_k)
             trace["brief_seed_ids"] = [self.bank[i]["id"] for i in seeds]
@@ -144,10 +164,14 @@ class Pipeline:
                 if not isinstance(verdict, dict) or not isinstance(verdict.get("approved"), bool):
                     raise ValueError("Invalid verifier response")
                 trace.setdefault("ledger_attempts", []).append({"ledger": ledger, "verification": verdict})
-                if verdict["approved"]:
+                if verdict["approved"] and not any((verdict.get("issues"), verdict.get("missing_queries"),
+                                                    ledger.get("missing_queries"))):
                     computed = compute_ledger(ledger)
+                    if computed["supported"] and ledger["operation"] in {"count", "sum"} and not computed["selected_rows"]:
+                        computed = {"supported": False, "value": None,
+                                    "reason": "No included rows establish an exact zero"}
                     break
-                pending = verdict.get("missing_queries", [])
+                pending = verdict.get("missing_queries") or ledger.get("missing_queries", [])
                 if not isinstance(pending, list) or not all(isinstance(q, str) for q in pending):
                     raise ValueError("Invalid verifier missing_queries")
                 pending = [q for q in pending if q.strip() and q not in seen_queries]
@@ -176,7 +200,8 @@ class Pipeline:
         if brief is not None:
             payload["derived_brief"] = brief
         if ledger is not None:
-            payload["ledger"] = ledger
+            if computed["supported"]:
+                payload["ledger"] = ledger
             payload["checked_computation"] = computed
             payload["instruction"] = ("Use only supported conclusions. A failed verification means an exact "
                                       "answer remains unresolved; explain supported partial information.")

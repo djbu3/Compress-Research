@@ -128,6 +128,9 @@ class RunnerTests(unittest.TestCase):
         self.assertFalse(summary["evaluation_valid"])
 
     def test_stored_baseline_is_rejudged_with_same_current_protocol(self):
+        self.config["stored_generation"] = {
+            "reader_model": "fixture-gemma-4b", "reader_revision": "fixture-r1",
+            "source_manifest_sha256": "a" * 64}
         baseline_summary, baseline_models = self.run_case("baseline", variant="stored_campaign")
         self.assertTrue(all(c["model"] == "fixture-judge" for c in baseline_models.calls))
         self.assertTrue(baseline_summary["evaluation_valid"])
@@ -136,6 +139,22 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(summary["paired"]["paired_n"], 2)
         self.assertEqual(summary["paired"]["delta"], 0)
         self.assertTrue(all(r["baseline_score"] == 1 for r in self.rows("candidate")))
+
+    def test_historical_reader_not_proven_by_cli_argument(self):
+        self.run_case("baseline", variant="stored_campaign")
+        with self.assertRaisesRegex(ValueError, "historical reader"):
+            self.run_case(baseline_path=self.root / "baseline" / "rows.jsonl")
+
+    def test_reader_drift_is_rejected_before_scoring(self):
+        self.run_case("baseline")
+        self.config["models"]["another"] = dict(self.config["models"]["gemma"], model="new-reader")
+        with self.assertRaisesRegex(ValueError, "reader condition"):
+            self.run_case(reader_name="another", baseline_path=self.root / "baseline" / "rows.jsonl")
+
+    def test_unverified_revision_cannot_be_scored(self):
+        self.config["models"]["gemma"]["revision"] = "unverified"
+        with self.assertRaisesRegex(ValueError, "before scoring"):
+            self.run_case()
 
     def test_baseline_protocol_drift_is_rejected_before_model_calls(self):
         self.run_case("baseline", variant="stored_campaign")

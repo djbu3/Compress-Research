@@ -7,34 +7,49 @@ from pathlib import Path
 import statistics
 import sys
 
-from .config import atomic_json, digest, endpoint_config, load_config, model_identity
+from .config import atomic_json, code_identity, digest, endpoint_config, load_config, model_identity
 
 
 def doctor(args):
-    from .transport import ChatClient, EmbeddingClient
+    from .transport import ChatClient, EmbeddingClient, parse_json
     config = load_config(args.config)
     names = args.models or list(config["models"])
     checks = []
     failed = False
     for name in names:
-        record = {"name": name}
+        record = {"name": name, "request_attempted": False}
         try:
             endpoint = endpoint_config(config, name)
             record["identity"] = model_identity(config, name)
             # Explicitly resolve API key configuration without printing the value.
             _ = endpoint.api_key
             if args.live:
+                record["request_attempted"] = True
                 if name == config.get("embedder"):
                     vectors = EmbeddingClient(endpoint).embed(["memory connection check"])
                     record["embedding_shape"] = list(vectors.shape)
                 else:
                     client = ChatClient(endpoint)
-                    models = client.models()
-                    if endpoint.model_name not in models:
+                    matches = [r for r in client.model_records() if r["id"] == endpoint.model_name]
+                    if len(matches) != 1:
                         raise ValueError("Configured model is absent from the server model listing")
+                    root = matches[0].get("root")
+                    record["served_root_digest"] = digest(root) if root else None
                     response = client.chat([{"role": "user", "content": "Reply with the word READY."}])
                     record["nonempty_content"] = bool(response["content"].strip())
                     record["finish_reason"] = response["finish_reason"]
+                    record["reported_model_matches"] = response["reported_model"] == endpoint.model_name
+                    record["reasoning_present"] = response["reasoning_present"]
+                    if config["models"][name].get("kind") == "gemma4b":
+                        record["ready"] = response["content"].strip() == "READY"
+                        check = client.chat([{"role": "user", "content":
+                            'Return this exact JSON object: {"ready":true}'}], response_json=True)
+                        record["structured_ready"] = parse_json(check["content"]) == {"ready": True}
+                        if (not record["ready"] or not record["reported_model_matches"]
+                                or check["reported_model"] != endpoint.model_name
+                                or not record["structured_ready"] or response["reasoning_present"]
+                                or check["reasoning_present"]):
+                            raise ValueError("Gemma serving behavior requires review")
             record["status"] = "ok"
         except Exception as exc:
             record.update(status="error", error_type=type(exc).__name__)
@@ -43,7 +58,8 @@ def doctor(args):
                 record["error"] = str(exc)
             failed = True
         checks.append(record)
-    print(json.dumps({"live_requests": args.live, "checks": checks,
+    print(json.dumps({"live_requested": args.live,
+                      "live_requests": any(c["request_attempted"] for c in checks), "checks": checks,
                       "note": "Declared identity alone does not verify checkpoint weights."}, indent=2))
     return 2 if failed else 0
 
@@ -140,7 +156,8 @@ def campaign(args):
     if len(ids) != len(set(ids)) or any(not __import__("re").fullmatch(r"[A-Za-z0-9_-]+", x) for x in ids):
         raise ValueError("Experiment IDs must be unique safe names")
     out = Path(args.out)
-    plan = {"config": config, "questions_sha256": __import__("hashlib").sha256(Path(args.questions).read_bytes()).hexdigest(),
+    plan = {"config": config, "code_hash": code_identity(),
+            "questions_sha256": __import__("hashlib").sha256(Path(args.questions).read_bytes()).hexdigest(),
             "split_sha256": __import__("hashlib").sha256(Path(args.split).read_bytes()).hexdigest(),
             "cells": cells, "partition": args.partition, "repeats": args.repeats}
     plan_path = out / "campaign_plan.json"
@@ -164,23 +181,29 @@ def campaign(args):
         records.append({"id": cell["id"], "core": cell["core"],
                         "reader": cell.get("reader", cell["core"]), "variant": cell["variant"],
                         "valid": valid, "repeat_scores": scores, "median": statistics.median(scores)})
-        ranked = sorted((r for r in records if r["valid"]), key=lambda r: -r["median"])
+        ranked = {reader: sorted((r for r in records if r["valid"] and r["reader"] == reader),
+                                 key=lambda r: -r["median"])
+                  for reader in sorted({r["reader"] for r in records})}
+        best = {reader: runs[0]["id"] if runs else None for reader, runs in ranked.items()}
         atomic_json(out / "leaderboard.json", {"objective": "verified_answer_correctness",
-                    "partition": args.partition, "runs": records, "ranked_valid": ranked,
-                    "best_observed": ranked[0]["id"] if ranked else None,
+                    "partition": args.partition, "runs": records, "ranked_by_reader": ranked,
+                    "best_by_reader": best,
                     "scope": "This tested panel and protocol; no global-best or generalization claim"})
-    print(json.dumps({"completed_cells": len(records), "best_observed": ranked[0]["id"] if ranked else None}, indent=2))
+    print(json.dumps({"completed_cells": len(records), "best_by_reader": best}, indent=2))
     return 0 if all(r["valid"] for r in records) else 2
 
 
 def compare(args):
-    from .runner import read_rows
+    from .runner import check_stored_reader, read_rows
     from .metrics import paired_comparison
     candidate, baseline = Path(args.candidate), Path(args.baseline)
     cm = json.loads((candidate / "manifest.json").read_text())
     bm = json.loads((baseline / "manifest.json").read_text())
-    for field in ("judge", "judge_protocol_hash", "questions_hash", "partition", "split_hash"):
-        if cm.get(field) != bm.get(field):
+    check_stored_reader(cm)
+    check_stored_reader(bm)
+    for field in ("reader", "judge", "judge_protocol_hash", "questions_hash", "partition", "split_hash",
+                  "planned_qids", "evaluation_targets"):
+        if field not in cm or field not in bm or cm[field] != bm[field]:
             raise ValueError(f"Cannot pair runs with different {field}")
     def checked_rows(directory, manifest):
         records = read_rows(directory / "rows.jsonl")

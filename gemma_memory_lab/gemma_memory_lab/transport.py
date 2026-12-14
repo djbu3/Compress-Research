@@ -223,13 +223,16 @@ class _Client:
             self._sleep(min(2 ** attempt, 8))
         raise TransportError("Endpoint request failed")  # defensive; loop always exits above
 
-    def models(self) -> list[str]:
+    def model_records(self):
         data = self._request("GET", "models").get("data")
         if not isinstance(data, list) or any(not isinstance(d, dict)
                                              or not isinstance(d.get("id"), str)
                                              or not d["id"].strip() for d in data):
             raise InvalidResponseError("Model listing lacks valid model IDs")
-        return sorted({d["id"] for d in data})
+        return data
+
+    def models(self) -> list[str]:
+        return sorted({d["id"] for d in self.model_records()})
 
 
 class ChatClient(_Client):
@@ -265,6 +268,8 @@ class ChatClient(_Client):
         content = message.get("content")
         if not isinstance(content, str) or not content.strip():
             raise InvalidResponseError("Chat completion is empty; reasoning-only output is not an answer")
+        if re.match(r"^\s*(?:<think>|<\|channel>thought)", content, re.I):
+            raise IncompleteGenerationError("Unexpected reasoning markup in final content")
         if message.get("refusal"):
             raise InvalidResponseError("Endpoint returned a refusal instead of the requested output")
         if response_json:
@@ -274,6 +279,8 @@ class ChatClient(_Client):
             raise InvalidResponseError("Chat usage metadata must be an object")
         return {"content": content.strip(), "usage": usage,
                 "model": data.get("model") or self.endpoint.model_name,
+                "reported_model": data.get("model"),
+                "reasoning_present": bool(message.get("reasoning_content") or message.get("reasoning")),
                 "finish_reason": finish_reason}
 
 
