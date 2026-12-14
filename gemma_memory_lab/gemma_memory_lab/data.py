@@ -173,6 +173,19 @@ def load_bank(bank_dir: str | Path, bank_key: str) -> list[dict[str, Any]]:
     raise FileNotFoundError(f"No bank file found for key {bank_key!r} in {root}")
 
 
+def single_group_development(questions):
+    """Keep a connected history intact. This never creates a holdout."""
+    rows = _validated_questions(questions, emit_warning=False)
+    groups = {q["group_id"]: "dev" for q in rows}
+    if len(groups) != 1:
+        raise DataError("Use a source-group split for multiple groups")
+    manifest = {"data_sha256": hashlib.sha256(_canonical(sorted(rows, key=lambda q: q["qid"]))).hexdigest(),
+                "provenance": "retrospective, all dev", "groups": groups,
+                "dev": sorted(q["qid"] for q in rows), "holdout": []}
+    manifest["manifest_sha256"] = hashlib.sha256(_canonical(manifest)).hexdigest()
+    return manifest
+
+
 def make_split(
     questions: list[dict[str, Any]], seed: int = 42, dev_fraction: float = 0.5,
     provenance: str = "retrospective",

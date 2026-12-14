@@ -98,14 +98,15 @@ def build_bank(args):
 
 
 def split(args):
-    from .data import load_questions, make_split
+    from .data import load_questions, make_split, single_group_development
     if Path(args.out).exists():
         raise ValueError("Split file exists; do not overwrite a frozen split")
-    manifest = make_split(load_questions(args.questions), seed=args.seed,
-                          dev_fraction=args.dev_fraction, provenance=args.provenance)
+    questions = load_questions(args.questions)
+    manifest = single_group_development(questions) if args.dev_only else make_split(
+        questions, seed=args.seed, dev_fraction=args.dev_fraction, provenance=args.provenance)
     atomic_json(args.out, manifest)
     print(json.dumps({"dev": len(manifest["dev"]), "holdout": len(manifest["holdout"]),
-                      "provenance": args.provenance}))
+                      "provenance": manifest["provenance"]}))
     return 0
 
 
@@ -213,6 +214,7 @@ def main(argv=None):
     b.add_argument("--out", required=True); b.set_defaults(func=build_bank)
     s = sub.add_parser("split", help="Freeze a source-group split; retrospective by default")
     s.add_argument("--questions", required=True); s.add_argument("--out", required=True)
+    s.add_argument("--dev-only", action="store_true", help="One connected group, retrospective development only")
     s.add_argument("--seed", type=int, default=42); s.add_argument("--dev-fraction", type=float, default=0.5)
     s.add_argument("--provenance", default="retrospective"); s.set_defaults(func=split)
     for name, fn in (("run", run), ("campaign", campaign)):
