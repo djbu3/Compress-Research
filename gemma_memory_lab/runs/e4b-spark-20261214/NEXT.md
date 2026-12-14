@@ -463,6 +463,7 @@ bash launch_latent.sh
 # Return latent/{manifest.json,artifacts.json,operation.npz,polarity.npz,patch.npz,chrono.npz,recall.npz,apply.npz}
 # On lab host
 python "$SRC/latent_score.py" > latent_semantic.json
+python "$SRC/plot_layers.py" > layers.svg
 python "$SRC/latent_natural.py" > latent_natural.json
 python "$SRC/latent_natural.py" --repeat > latent_repeat.json
 python "$SRC/context_inputs.py"

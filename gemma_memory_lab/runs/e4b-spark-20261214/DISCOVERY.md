@@ -265,6 +265,8 @@ The [three-vote check](intent_repeat.json) had splits on 16/616 distinct inputs.
 
 ## 19. Which information is present at Gemma’s answer position?
 
+![Operand readout stays accurate as the effect of an initial-state change reverses between actions](layers.svg)
+
 Use [the registered sites and targets](MECHANISM.md) on the frozen E4B. Reconstruct every tokenized chat from the earlier vLLM run and verify the token hashes. Take the residual at the last prompt position after each of nine decoder blocks, before any answer token. Fit three linear ridge readouts on 320 locker and lamp prompts. Evaluate on 512 valve and switch prompts, crossing state, action, predicate and interference. The prompts ask just for the final state. I denotes whether the **queried** condition held initially, T whether the action toggled the state. Y denotes whether the condition holds now. These worlds have the known rule Y = I XOR T.
 
 The original vLLM reader answered 477/512. [The new Transformers forward](latent_semantic.json) agreed on 511/512 and scored **478/512**. Its unrestricted top token was always YES or NO and always agreed with the two-row margin. Use those 34 errors for all within-forward analyses. The one implementation difference remains visible. These are controlled truth-table questions.
