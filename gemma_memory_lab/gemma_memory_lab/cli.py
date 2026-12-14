@@ -82,6 +82,11 @@ def build_bank(args):
     if out.exists() and any(out.iterdir()):
         raise ValueError("Bank output exists; choose a fresh directory")
     result = build_memory(sessions, client)
+    if args.link:
+        from .links import build_links
+        result["reports"]["dialogue_links"] = "same-turn-caption-and-adjacent-turns-v1"
+        for key, bank in result["banks"].items():
+            result["banks"][key] = build_links(bank)
     from .data import _BANK_KEY
     for key, bank in result["banks"].items():
         if not _BANK_KEY.fullmatch(key):
@@ -210,6 +215,7 @@ def main(argv=None):
     a.add_argument("--data", required=True); a.add_argument("--out", required=True); a.set_defaults(func=prepare)
     b = sub.add_parser("build-bank", help="Build raw or Gemma-extracted memory from sessions")
     b.add_argument("--config", required=True); b.add_argument("--sessions", required=True)
+    b.add_argument("--link", action="store_true", help="Store local dialogue links and report-time annotations")
     b.add_argument("--model", default="gemma4b_round1"); b.add_argument("--mode", choices=("raw", "extract"), default="extract")
     b.add_argument("--out", required=True); b.set_defaults(func=build_bank)
     s = sub.add_parser("split", help="Freeze a source-group split; retrospective by default")

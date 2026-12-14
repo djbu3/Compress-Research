@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 
 from . import prompts
+from .links import expand_links
 from .semantics import (annotate_item, compute_ledger, remove_profile_updates,
                         validate_ledger)
 from .transport import parse_json
@@ -20,9 +21,13 @@ def render_items(items):
                         "session": md.get("session"),
                         "reported_at": md.get("session_date"),
                         "speaker": md.get("speaker"),
-                        "source_refs": md.get("source_refs", []),
+                        "source_refs": [{k: ref[k] for k in ("session_id", "turn_id", "field") if k in ref}
+                                        for ref in md.get("source_refs", [])],
                         "source_item_ids": md.get("source_item_ids", []),
-                        "claim_fields": md.get("claim_fields", {}),
+                        "claim_fields": {k: v for k, v in md.get("claim_fields", {}).items()
+                                         if k in {"subject", "source_speaker", "fact_type", "status",
+                                                  "entity_id", "event_id", "property", "object",
+                                                  "event_time", "uncertainty"}},
                         "temporal_annotations": md.get("temporal_annotations", []),
                         "derived": md.get("subtype") not in ("turn_raw", "caption_raw")})
     return records
@@ -56,6 +61,8 @@ class Pipeline:
             return parse_json(response["content"]) if json_mode else response["content"]
 
         def materialize(indices):
+            if self.settings.get("expand_dialogue", False):
+                indices = expand_links(self.bank, indices)
             items = [self.bank[i] for i in dict.fromkeys(indices)]
             if self.settings.get("remove_profile_updates", False):
                 items = remove_profile_updates(items)
@@ -85,7 +92,9 @@ class Pipeline:
             raise ValueError("Retrieval depths must be positive")
         brief = None
         if variant in ("brief", "combined"):
-            source_items = materialize(retrieve(question, brief_k))
+            seeds = retrieve(question, brief_k)
+            trace["brief_seed_ids"] = [self.bank[i]["id"] for i in seeds]
+            source_items = materialize(expand(seeds))
             if not source_items:
                 raise ValueError("No evidence available for distillation")
             brief = chat(self.core, prompts.DISTILL_SYSTEM,
@@ -113,6 +122,7 @@ class Pipeline:
             for query in subs:
                 indices.extend(retrieve(query, probe_k))
 
+        trace["seed_ids"] = [self.bank[i]["id"] for i in dict.fromkeys(indices)]
         indices = expand(indices)
         items = materialize(indices)
         if not items:

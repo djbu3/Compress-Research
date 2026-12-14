@@ -35,3 +35,25 @@ is to link a reply and its immediate context without assuming they describe the
 same event. Compare against both unchanged seeds and the same number of ranked rows.
 This is an offline structural diagnostic. Semantic sufficiency and downstream effects
 remain unknown. Commands and input hashes accompany the aggregate results.
+
+## 2. Stored dialogue links
+
+Hypothesis: short replies lose the request that identifies their referent. Preserve
+distinct source occurrences and add links to the same-turn caption and adjacent
+turns in the same session. Expand once, preserving the ranked seeds. Store calendar
+annotations separately. Dropping synthetic cards after expansion keeps their
+linked source items available. This by itself makes no claim that an implied
+update was true. No real legacy cards were present in these raw banks.
+
+At depth 40, raw / same-size lexical control / linked complete sets were
+359 / 426 / 490 of 660 eligible LoCoMo dev cases, 359 / 374 / 386 of 436 LME and
+11 / 11 / 13 of 18 BEAM. The full panels were 664, 500, and 20. Linked versus
+the size control recovered/lost 90/26, 19/7 and 2/0 sets. Against unchanged
+seeds the counts were 131/0, 27/0 and 2/0. Keeping every seed guarantees no
+structural losses in the latter comparison. The reader may still be misled.
+The control included zero-score ties in input order for 12, 6, and 0 queries.
+
+In the 170 remaining LoCoMo dev failures, 166 questions named a marked speaker,
+and 68 had at least one required turn with no exact query token in common.
+Next test speaker attribution at indexing and local dialogue context at ranking
+while retaining the raw and linked arms. No inspected split will be called fresh.

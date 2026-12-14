@@ -149,7 +149,14 @@ def audit(kind, data, split, partition, out, depth, linked=False):
             arms = {"raw": ranking[:depth]}
             if linked:
                 arms["linked"] = expand_links(bank, arms["raw"])
-                arms["same_size"] = ranking[:len(arms["linked"])]
+                # For short positive rankings include zero-score ties in bank
+                # order. The size control then always contains exactly as many
+                # distinct source occurrences as the expanded arm.
+                n = len(arms["linked"])
+                positive = set(ranking)
+                tied = [i for i in range(len(bank)) if i not in positive]
+                arms["same_size"] = (ranking + tied)[:n]
+                totals["queries_needing_zero_ties"] += int(n > len(ranking))
             result = measure(targets[qid], kind, bank, arms)
             rows.append({"qid": qid, "group_id": history["group_id"], **result})
     if Counter(r["qid"] for r in rows) != Counter(q["qid"] for q in selected):
