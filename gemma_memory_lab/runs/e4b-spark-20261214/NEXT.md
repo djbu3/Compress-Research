@@ -44,3 +44,12 @@ python "$SRC/board.py" g dev a_0 b_0 c_0 --raw "$RAW" --save dev_first.json
 ```
 
 Outstanding at the first checkpoint: controls, brief, repeats, fixed reader, supervised intervention and frozen transfer.
+
+## Supervised chooser
+
+Only benchmark answers from the model and the question with its records enter the choice directory. Run on the private host after the repeat finishes. Training uses a separate process with the same local Gemma checkpoint. The judge was idled before training for hardware headroom.
+
+```bash
+python3 preference.py dev a_1 b_1 focus_0
+bash run_training.sh
+```
