@@ -83,3 +83,15 @@ python -m unittest -q test_study
 ```
 
 The first fixed reader startup requested more free device memory than was available during training. A smaller KV allocation then failed the server's required context test. The corrected reader uses the original context size and six GiB KV cache. No failed startup generated any answers.
+
+```bash
+python "$SRC/controlled.py" joined
+python "$SRC/controlled.py" joined --transfer
+python "$SRC/probes.py" plain card event calendar actor atom ledger joined > probes_full.json
+python "$SRC/probes.py" --transfer plain calendar joined > transfer.json
+python "$SRC/select_method.py"
+python "$SRC/effect.py" > contrasts.json
+python "$SRC/panels.py" --repeat 1 wide focus
+# On the host, after staging these jobs
+bash grade.sh focus_1 wide_1
+```
