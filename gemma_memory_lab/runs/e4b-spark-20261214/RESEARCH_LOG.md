@@ -153,3 +153,13 @@ The matched 160-question intervention completed all 640 responses and 616 unique
 ## Internal mechanism study
 
 The new direction was fixed at a654e8a. Re-forward previous Gemma inputs only after token-hash checks. Probe the temporal operation and transplant an initial-state difference between opposite action contexts. The natural test predicts the correctness of the earlier archived answers from the original prompt representations. The new application grades were first inspected after this preregistration. This is an internal diagnostic on existing data. All layer outputs remain private.
+
+## From decodable facts to choice on natural questions
+
+The [semantic test](latent_semantic.json) recovered both input bits at layer 30 on 512/512 transferred prompts. The direct readout of the composed property scored 500, against the same-forward Gemma score of 478. A true matched swap at layer 36 corrected 224 of 240 initially correct factual decisions toward the counterfactual. The other-action vector corrected zero, and every one of its 16 flips went in the opposite direction. [Interpretation and limitations](DISCOVERY.md). This justifies testing output control on the real answer tokens. The paired natural edit was registered at 477dec2.
+
+The [natural probe](latent_natural.json) beat pooled and first-token forecasts across both chronological test sets. The [record removal control](context_scores.json) reduced accuracy of the forecast, but refusal and question type remain plausible contributors. Across two instructions, the probe chose 38/80 on LoCoMo and 37/80 on LongMemEval, versus 35 and 37 for recall. The majority check gave 38 and 37 versus 36 and 37. Neither instruction choice nor source restriction supported replacing the earlier fixed methods. Actual layer tensors and prompts remain on authorized private hosts.
+
+## New test after reassessing the campaign
+
+The earlier local BEAM sample is ineligible. At af8a825 freeze the two instructions, eight new histories, all 160 probes, output criteria and baselines. The [pinned public split](https://huggingface.co/datasets/Mohammadta/BEAM/tree/3205395e897e7318c7b094ef4e6047b9b82dbb03) has 20 histories. Exclude one overlap. Of the candidates, select eight by the frozen rule. The check found zero intersections between 1,122 exchange fingerprints in the selected histories and 186,626 prior fingerprints. Eight distinct seed identifiers. Question overlap was zero. Only schema, size, role and timestamp validity were examined before freezing. The exact loss decomposition was added at 119b993 after the earlier natural tests and before the new answer or feature results.

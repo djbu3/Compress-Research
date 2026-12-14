@@ -304,6 +304,36 @@ The following panels test different question subsets. Some share histories or ex
 
 [Paired aggregates](intent_scores.json)
 
+## Choosing the instruction from the prompt · primary
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| recall | 35/80 | +0 / −0 | 0 | 37/80 | +0 / −0 | 0 |
+| apply | 37/80 | +3 / −1 | 0 | 43/80 | +9 / −3 | 0 |
+| rule | 37/80 | +2 / −0 | 0 | 41/80 | +4 / −0 | 0 |
+| ce | 36/80 | +2 / −1 | 0 | 37/80 | +1 / −1 | 0 |
+| confidence | 36/80 | +2 / −1 | 0 | 40/80 | +5 / −2 | 0 |
+| margin | 37/80 | +3 / −1 | 0 | 40/80 | +5 / −2 | 0 |
+| entropy | 36/80 | +2 / −1 | 0 | 42/80 | +7 / −2 | 0 |
+| geometry | 37/80 | +3 / −1 | 0 | 40/80 | +4 / −1 | 0 |
+| layer30 | 38/80 | +3 / −0 | 0 | 37/80 | +2 / −2 | 0 |
+
+[Paired aggregates](latent_natural.json). CE uses the generated answers. The last five rows use only the prompts.
+
+## Choosing full or single-session records · primary
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| chrono | 37/80 | +0 / −0 | 0 | 36/80 | +0 / −0 | 0 |
+| only | 22/80 | +2 / −17 | 0 | 33/80 | +5 / −8 | 0 |
+| confidence | 33/80 | +1 / −5 | 0 | 35/80 | +2 / −3 | 0 |
+| margin | 34/80 | +1 / −4 | 0 | 34/80 | +2 / −4 | 0 |
+| entropy | 36/80 | +0 / −1 | 0 | 35/80 | +2 / −3 | 0 |
+| geometry | 36/80 | +2 / −3 | 0 | 35/80 | +4 / −5 | 0 |
+| layer30 | 36/80 | +2 / −3 | 0 | 37/80 | +4 / −3 | 0 |
+
+[Paired aggregates](context_scores.json)
+
 ## Natural use of memory · all · majority sensitivity
 
 | Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
@@ -351,3 +381,33 @@ The following panels test different question subsets. Some share histories or ex
 | rank | 19/40 | +0 / −3 | 0 | 14/40 | +2 / −1 | 0 |
 
 [Paired aggregates](intent_repeat.json)
+
+## Choosing the instruction from the prompt · majority sensitivity
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| recall | 36/80 | +0 / −0 | 0 | 37/80 | +0 / −0 | 0 |
+| apply | 36/80 | +3 / −3 | 0 | 43/80 | +8 / −2 | 0 |
+| rule | 39/80 | +3 / −0 | 0 | 41/80 | +4 / −0 | 0 |
+| ce | 35/80 | +2 / −3 | 0 | 37/80 | +1 / −1 | 0 |
+| confidence | 36/80 | +2 / −2 | 0 | 41/80 | +5 / −1 | 0 |
+| margin | 37/80 | +3 / −2 | 0 | 41/80 | +5 / −1 | 0 |
+| entropy | 36/80 | +2 / −2 | 0 | 42/80 | +6 / −1 | 0 |
+| geometry | 36/80 | +3 / −3 | 0 | 40/80 | +3 / −0 | 0 |
+| layer30 | 38/80 | +2 / −0 | 0 | 37/80 | +1 / −1 | 0 |
+
+[Paired aggregates](latent_repeat.json). CE uses the generated answers. The last five rows use only the prompts.
+
+## Choosing full or single-session records · majority sensitivity
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| chrono | 40/80 | +0 / −0 | 0 | 38/80 | +0 / −0 | 0 |
+| only | 25/80 | +3 / −18 | 0 | 34/80 | +4 / −8 | 0 |
+| confidence | 38/80 | +2 / −4 | 0 | 38/80 | +2 / −2 | 0 |
+| margin | 39/80 | +2 / −3 | 0 | 37/80 | +2 / −3 | 0 |
+| entropy | 40/80 | +1 / −1 | 0 | 38/80 | +2 / −2 | 0 |
+| geometry | 40/80 | +2 / −2 | 0 | 36/80 | +3 / −5 | 0 |
+| layer30 | 41/80 | +3 / −2 | 0 | 37/80 | +3 / −4 | 0 |
+
+[Paired aggregates](context_scores.json)

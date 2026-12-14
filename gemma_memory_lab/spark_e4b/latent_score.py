@@ -3,7 +3,8 @@ from pathlib import Path
 import hashlib
 import json
 import numpy as np
-from jobs import get
+from jobs import get,result
+from execute import answer
 from board import MODELS
 from panels import HERE
 from latent_inputs import generate
@@ -119,7 +120,16 @@ def semantic():
     margin=test["metrics"][:,3]
     right=((margin>0)==y[:,2])&(margin!=0)
     correct=y[:,2]
-    out=dict(n=len(y),training=len(training_y),native_binary_correct=int(sum(right)),native_ties=int(sum(margin==0)),
+    # vLLM answers and the separate Transformers pass need not be bitwise identical.
+    _,seq=transfer()
+    g={tuple(v):{"YES":1,"NO":0}.get(answer(r)) for (_,_,v),r in zip(seq,result("g","polarity"),strict=True)}
+    archived=np.asarray([g[tuple(v)] for v,_ in get("latent/polarity.inputs")])
+    top=test["metrics"][:,4]
+    assert not np.any(archived==None)
+    out=dict(archived_correct=int(sum(archived==correct)),changed_vs_archived=int(sum(archived!=(margin>0))),
+             full_logits_correct=int(sum(top==np.where(correct,26915,7018))),
+             full_vs_binary=int(sum(top!=np.where(margin>0,26915,7018))),
+             n=len(y),training=len(training_y),native_binary_correct=int(sum(right)),native_ties=int(sum(margin==0)),
              yes_no_top=int(sum(np.isin(test["metrics"][:,4],[26915,7018]))),
              confidence_auc=discrimination([(int(v),float(s)) for v,s in zip(right,np.abs(margin))]),
              layers={},patch=patch_stats(data["patch"],correct,margin))
@@ -132,7 +142,17 @@ def semantic():
         h=test["state"][:,j].reshape(-1,4,2560)
         # Cosine between same-orientation initial state contrasts before and after the action.
         c=(normalize(h[:,2]-h[:,0])*normalize(h[:,3]-h[:,1])).sum(-1)
-        out["layers"][str(layer)]=dict(initial=int(sum(ok[:,0])),toggle=int(sum(ok[:,1])),
+        def agreement(q):
+            return discrimination([(int(a),float(b)) for a,b in zip(right,np.where(margin>0,q,1-q))])
+        fixed=((p[:,0]>.5)^(p[:,1]>.5))==correct
+        def paired(v):
+            return interval((v.astype(float)-right).reshape(-1,8).mean(1))
+        out["layers"][str(layer)]=dict(
+                final_agreement_auc=agreement(p[:,2]),
+                composition_agreement_auc=agreement(p[:,0]+p[:,1]-2*p[:,0]*p[:,1]),
+                final_vs_native=paired(state),composite_vs_native=paired(fixed),
+                composite_fixes=int(sum(fixed&~right)),composite_losses=int(sum(right&~fixed)),
+                initial=int(sum(ok[:,0])),toggle=int(sum(ok[:,1])),
                 final=int(sum(state)),both=int(sum(both)),both_among_errors=int(sum(both&~right)),
                 final_among_errors=int(sum(state&~right)),native_right_probe_wrong=int(sum(right&~state)),
                 composite=int(sum(((p[:,0]>.5)^(p[:,1]>.5))==correct)),

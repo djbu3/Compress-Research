@@ -109,4 +109,28 @@ if __name__=="__main__":
                     entries.setdefault(k,{})[b]=v
             parts.append(table("Natural use of memory · "+split+" · "+title,entries)+
                    "\n\n[Paired aggregates]("+source+")")
+        forecast="latent_"+("natural" if suffix=="scores" else "repeat")+".json"
+        if Path(forecast).exists():
+            other=get(forecast)
+            entries={}
+            for b in ("locomo","longmemeval"):
+                for k in ("recall","apply","rule","ce"):
+                    entries.setdefault(k,{})[b]=data[b]["all"]["answers"][k]
+                for k in ("confidence","margin","entropy","geometry","layer30"):
+                    entries.setdefault(k,{})[b]=other[b]["selection"][k]["vs_recall"]
+            parts.append(table("Choosing the instruction from the prompt · "+title,entries)+
+                   "\n\n[Paired aggregates]("+forecast+"). CE uses the generated answers. The last five rows use only the prompts.")
+        control="context_scores.json"
+        if Path(control).exists():
+            other=get(control)["primary" if suffix=="scores" else "majority"]
+            original=get("transport_"+suffix+".json")
+            entries={}
+            for b in ("locomo","longmemeval"):
+                for k in ("chrono","only"):
+                    entries.setdefault(k,{})[b]=original[b]["test"]["answers"][k]
+                for k,v in other[b]["restriction"]["policies"].items():
+                    if k!="pooled":
+                        entries.setdefault(k,{})[b]=v["vs_original"]
+            parts.append(table("Choosing full or single-session records · "+title,entries)+
+                         "\n\n[Paired aggregates]("+control+")")
     print("\n\n".join(parts))

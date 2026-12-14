@@ -447,3 +447,70 @@ for panel in transport intent; do
   python "$SRC/preference_audit.py" "$panel" > "preference_${panel}.json"
 done
 ```
+
+## Semantic probes and activation interventions
+
+Use the original private replay directory with all the worker receipts and the pair/ training loader. The original and derived loader are immutable. The [interventions](MECHANISM.md) were frozen before extraction. Stage only the files named below. The Spark mount is isolated and the model directory is read-only. The returned state arrays, outputs, model text and manifests containing input hashes stay private. Each worker reuses the image in runtime.json. Verify any existing output directory first, or use an empty one.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python "$SRC/latent_inputs.py"
+cp "$SRC"/{latent_forward.py,jobs.py} latent/
+cp "$SRC/launch_latent.sh" .
+# Stage launch_latent.sh plus latent/{jobs.py,latent_base.py,latent_forward.py,operation.inputs,polarity.inputs,chrono.inputs,recall.inputs,apply.inputs}
+# On Spark
+bash launch_latent.sh
+# Return latent/{manifest.json,artifacts.json,operation.npz,polarity.npz,patch.npz,chrono.npz,recall.npz,apply.npz}
+# On lab host
+python "$SRC/latent_score.py" > latent_semantic.json
+python "$SRC/latent_natural.py" > latent_natural.json
+python "$SRC/latent_natural.py" --repeat > latent_repeat.json
+python "$SRC/context_inputs.py"
+cp "$SRC"/{latent_forward.py,context_forward.py,jobs.py} context/
+cp latent/latent_base.py context/
+cp "$SRC/launch_context.sh" .
+# Stage launch_context.sh plus context/{jobs.py,latent_base.py,latent_forward.py,context_forward.py,absent.inputs,only.inputs,empty_recall.inputs,empty_apply.inputs}
+# On Spark
+bash launch_context.sh
+# Return context/{context.json,absent.npz,only.npz,empty_recall.npz,empty_apply.npz}
+# On lab host
+python "$SRC/context_score.py" > context_scores.json
+python "$SRC/describe.py" > LEADERBOARD.md
+python "$SRC/divergence_inputs.py"
+cp "$SRC"/{latent_forward.py,divergence_forward.py,fork_tokens.py,jobs.py} divergence/
+cp latent/latent_base.py divergence/
+cp "$SRC/launch_divergence.sh" .
+# Stage launch_divergence.sh plus divergence/{jobs.py,latent_base.py,latent_forward.py,divergence_forward.py,fork_tokens.py,natural.inputs}
+# On Spark
+bash launch_divergence.sh
+# Return divergence/divergence.result after exit
+# On lab host
+python "$SRC/divergence_score.py" > divergence_scores.json
+```
+
+## Prospective transfer to new BEAM conversations
+
+[BEAM](https://huggingface.co/datasets/Mohammadta/BEAM) by Mohammad Tavakoli and collaborators is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This study selects a subset, separates original exchanges, derives private prompt timelines and uses the pinned independent criterion grader. Do not commit any source conversations. Use a private lab host with the same prepared prior data for overlap checks. Keep the full directory blind/ on that host.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+uv pip install --python "$LAB/.venv/bin/python" --only-binary :all: duckdb==1.4.4
+mkdir -p blind
+curl -fLsS https://huggingface.co/datasets/Mohammadta/BEAM/resolve/3205395e897e7318c7b094ef4e6047b9b82dbb03/data/100K-00000-of-00001.parquet -o blind/100k.parquet
+python "$SRC/independent.py"
+# Use only g/external.job with the original guard_start.sh g worker. Return g/external.result
+python "$SRC/external_score.py" --enqueue
+# Stage j/{external,external_vote}.job with the original judge_start.sh j. Return both .result files
+python "$SRC/external_inputs.py"
+cp "$SRC"/{latent_forward.py,external_forward.py,jobs.py} external/
+cp latent/latent_base.py external/
+cp "$SRC/launch_external.sh" .
+# Stage launch_external.sh plus external/{jobs.py,latent_base.py,latent_forward.py,external_forward.py,recall.inputs,apply.inputs,empty_recall.inputs,empty_apply.inputs}
+# On Spark
+bash launch_external.sh
+# Return external/{external.json,recall.npz,apply.npz,empty_recall.npz,empty_apply.npz}
+# On lab host
+python "$SRC/external_score.py" > external_scores.json
+python "$SRC/describe.py" > LEADERBOARD.md
+(cd "$LAB" && python -m unittest -q test_study test_mechanism test_interventions test_transfer test_reliability test_natural test_latent test_response)
+```

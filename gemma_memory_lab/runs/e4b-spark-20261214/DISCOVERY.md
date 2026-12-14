@@ -262,3 +262,96 @@ The [three-vote check](intent_repeat.json) had splits on 16/616 distinct inputs.
 **The proposed mechanism failed its strongest check.** [Offline attribution](intent_opportunities.json) showed just one of nine LongMemEval repairs on a preference question. Among ten preference questions the primary result moved from zero to one. An [independent criterion check](preference_intent.json) gave zero full or partial credit to both methods on all ten. The mismatched-criterion control had one invalid grade for the application arm. Just one of nine gains followed a detected refusal. The measured gain therefore does not establish preference application. Some changes instead concerned recalled facts, temporal inference, summarization and how much of the answer was explicitly stated. A direct source intervention on those individual facts would be needed to distinguish them.
 
 **The proposed selector also failed to transfer.** Without updating either head, score the two responses with records per question. The candidate sets permit at most 38/80 and 46/80 under initial grades. CE scored 36/80 (+2, −1) and 37/80 (+1, −1). Ranking scored 36/80 (+2, −1) and 41/80 (+5, −1). Under majority those scores became 35 and 37 for CE and 35 and 41 for ranking. A promising verifier trained on changes of order could not consistently choose between different uses of memory. This shift is a harder and more informative test than rerunning the original panel.
+
+## 19. Which information is present at Gemma’s answer position?
+
+Use [the registered sites and targets](MECHANISM.md) on the frozen E4B. Reconstruct every tokenized chat from the earlier vLLM run and verify the token hashes. Take the residual at the last prompt position after each of nine decoder blocks, before any answer token. Fit three linear ridge readouts on 320 locker and lamp prompts. Evaluate on 512 valve and switch prompts, crossing state, action, predicate and interference. The prompts ask just for the final state. I denotes whether the **queried** condition held initially, T whether the action toggled the state. Y denotes whether the condition holds now. These worlds have the known rule Y = I XOR T.
+
+The original vLLM reader answered 477/512. [The new Transformers forward](latent_semantic.json) agreed on 511/512 and scored **478/512**. Its unrestricted top token was always YES or NO and always agreed with the two-row margin. Use those 34 errors for all within-forward analyses. The one implementation difference remains visible. These are controlled truth-table questions.
+
+| Decoder layer | I /512 | T /512 | Both /512 | Direct probe of Y /512 | Both on reader errors /34 | Y on reader errors /34 | Mean contrast cosine |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 256 | 256 | 128 | 257 | 25 | 9 | .077 |
+| 6 | 345 | 405 | 272 | 256 | 18 | 9 | .649 |
+| 12 | 358 | 378 | 264 | 255 | 20 | 9 | .673 |
+| 18 | 473 | 464 | 427 | 276 | 30 | 12 | .778 |
+| 24 | 494 | 512 | 494 | 471 | 34 | 23 | .278 |
+| **30** | **512** | **512** | **512** | **500** | **34** | **23** | **−.288** |
+| 36 | 505 | 512 | 505 | 492 | 27 | 17 | −.585 |
+| 40 | 503 | 512 | 503 | 492 | 25 | 17 | −.532 |
+| 42 | 499 | 512 | 499 | 485 | 21 | 11 | −.540 |
+
+**Two separable outcomes.** At the registered layer 30, an explicit XOR of the decoded operands gave 512/512 (+34, −0), a 6.64 point gain [4.69, 8.59] resampling all 64 blocks. A direct linear readout of Y gave 500/512 (+23, −1), a 4.30 point gain [2.54, 6.25]. This demonstrates a working hybrid on this grammar. It ties the earlier method of asking two separate questions and applying XOR. The shared wording and explicit transition rule make this an unusually favorable setting for both.
+
+All 34 errors were compatible with accessible operands. Eleven still lacked a correct prediction from this final-state probe. On the other 23 even that probe was right. That partition describes these readouts. It cannot identify eleven composition failures or 23 output failures at the level of individual circuits. An external decoder can exploit correlations the reader never uses. The concentration of 25/34 correct operand pairs at layer 1 despite chance marginal accuracy illustrates how a conditional error subset alone can mislead.
+
+As a secondary error ranking, use the probability a probe assigns to the reader's chosen sign. Agreement with the direct final-state probe gave AUC .999 versus .867 from absolute YES/NO margin. Using the product formula p(I)+p(T)−2p(I)p(T) gave 1.000. This is a ranking statistic. Independence of the probe probabilities and their calibration are unverified. Neither asks whether this scheme recognizes the operation in free-form dialogue.
+
+### A signed prediction that can fail
+
+Let h(i,t) be the normalized residual conditional on initial bit i and action t. In each quartet define dₜ = h(1,t) − h(0,t). Additive encoding of the input gives parallel contrasts. If the only change is the output of XOR, the contrasts are opposites. More generally set a = (d₀ + d₁)/2 and b = (d₀ − d₁)/2. Then d₀ · d₁ = ‖a‖² − ‖b‖² exactly. The sign compares the energy in the shared change with that in the action-dependent change. It does not identify the represented concept. The same relation holds when reversing the question in a whole quartet.
+
+The cosine was positive for **128/128** quartets at layer 18, **104/128** at 24, **10/128** at 30 and **6/128** at 36. The switch happened while both input bits were still decodable. To test its effect on generation, edit the unnormalized residual of just the last prompt token, using only the 32 single-device blocks. In these blocks changing one initial state leaves the rest of the world fixed. A matched edit substitutes the residual from the opposite initial state with the same action. A transported edit adds that difference measured under the other action. The rotation permutes the coordinates of the latter by 713, preserving its norm.
+
+| Layer and edit | Target margin increased /256 | Mean signed change | Correct counterfactual /256 | Correct flips /240 |
+|---|---:|---:|---:|---:|
+| 12 matched | 132 | +.012 | 16 | 0 |
+| 12 transported | 149 | +.016 | 16 | 0 |
+| 12 rotation | 115 | +.058 | 16 | 0 |
+| 24 matched | 221 | +1.066 | 21 | 5 |
+| 24 transported | 83 | −.486 | 14 | 0 |
+| 24 rotation | 123 | −.054 | 16 | 0 |
+| 36 matched | 256 | +16.833 | 240 | 224 |
+| 36 transported | 8 | −10.264 | 0 | 0 |
+| 36 rotation | 91 | −.653 | 15 | 0 |
+
+Unpatched accuracy was 240/256 with no ties or repacking differences. Because the target inverts, the other 16 already favored the counterfactual. Count only newly correct flips among the 240 originally correct in the last column. At layer 36 the matched advantage over the transported edit was +93.75 points [91.80, 96.09] resampling whole blocks. The transported edit fell 5.86 points below rotation [−7.81, −3.91]. Every one of its 16 flips went **away** from the intended answer. It effectively strengthened the factual answer here. The direct swap transported the donor's whole state, including any already-formed response. Adding a difference can go off distribution. Earlier near-null flips can arise from subsequent layers reading the original prompt again. This establishes conditional influence, with no evidence yet for a portable edit that writes a fact.
+
+## 20. Does the same approach predict failures in conversations?
+
+Fit the precommitted ridge on the 80 calibration questions and predict credit for the actual archived answers. Use no generated text as a feature. Compute one trajectory through depth per prompt, with normalized states and a chord from the first to the last sampled layer. This cannot measure the progression of generated reasoning steps. A successful probability forecast might simply encode the difficulty of the question or the tendency to decline.
+
+Each row has 80 test questions and zero failed grades for the conditions shown. Chronology uses the transport test split. Recall and apply share the new intent questions. The second and third rows within each benchmark are paired. Entries are Brier error, then AUC. **Lower error and higher AUC are better.** The question-only column uses a separately trained layer-30 probe with no records and the same 80 supervision labels. The geometry column has six statistics of displacement and direction. Top probability is for the first unrestricted output token, calibrated on the same fit data.
+
+| Dataset and prompt | Correct | Top probability | Entropy | Question only | Geometry | Layer 30 |
+|---|---:|---:|---:|---:|---:|---:|
+| LoCoMo chronological | 37 | .250 / .613 | .249 / .637 | .238 / .637 | .243 / .659 | **.200 / .713** |
+| LoCoMo recall | 35 | .237 / .688 | .233 / .691 | .227 / .702 | .217 / .702 | **.161 / .852** |
+| LoCoMo apply | 37 | .256 / .644 | .267 / .645 | .234 / .712 | .271 / .635 | **.185 / .796** |
+| LongMemEval chronological | 36 | .239 / .629 | .229 / .661 | .211 / .744 | .201 / .718 | **.136 / .884** |
+| LongMemEval recall | 37 | .214 / .755 | .187 / .810 | .182 / .805 | .191 / .782 | **.158 / .866** |
+| LongMemEval apply | 43 | .229 / .718 | .215 / .754 | .190 / .849 | .162 / .827 | **.140 / .893** |
+
+[Primary forecasts](latent_natural.json) · [Repeated votes](latent_repeat.json) · [Stronger ablations and conditional rankings](context_scores.json). The pooled fit alone gave .256 and .258 Brier on chronological answers. Layer 30 improved on top probability by .050 [ .033, .065 ] on six LoCoMo histories and .103 on LongMemEval. Its advantage over the no-record version was .038 [ .007, .073 ] and .075. LongMemEval has a single connected source group throughout. On LoCoMo, the geometry-only gain over confidence was .007 [−.032, .038] and reversed on application questions. This favors the content of a learned representation over this summary of its path.
+
+The earlier order and restriction warnings had Brier .255 and .253 on LoCoMo, .251 and .251 on LongMemEval. The separately supervised post-answer CE head, which sees the proposed response, had Brier .277 and .170. The chapter 19 probe recovers known semantic bits. The probe here only predicts whether the grader will give credit. A good score does not reveal which events are represented internally.
+
+**A rival survives.** Within categories alone, layer-30 AUC for chronological answers was .629 and .796. Removing replies detected by the fixed refusal screen left 68 and 52 cases, with AUC .602 and .710. The no-record classifier actually ranked these subsets better at .661 and .719. Refusals, broad task difficulty, history-dependent information and the evaluator can all contribute. Using an outcome-dependent slice as a production feature would be invalid.
+
+### Why a good forecast can fail as a memory policy
+
+Choose the alternative when the predicted probability is strictly higher. The two instructions change the requested use of the same records. The session restriction changes the records with the instruction fixed. Each comparison uses the answers that were actually generated. These are additional policies with a shared set of grades.
+
+| Dataset and change | Base /80 | Alternative /80 | Layer 30 /80 | Fixes / losses | Better choice when grades differ | Same policy under majority |
+|---|---:|---:|---:|---:|---:|---:|
+| LoCoMo, use only one session | 37 | 22 | 36 | 2 / 3 | 16/19 | 41 vs 40 |
+| LongMemEval, use only one session | 36 | 33 | 37 | 4 / 3 | 9/13 | 37 vs 38 |
+| LoCoMo, apply instead of recall | 35 | 37 | 38 | 3 / 0 | 4/4 | 38 vs 36 |
+| LongMemEval, apply instead of recall | 37 | 43 | 37 | 2 / 2 | 3/12 | 37 vs 37 |
+
+On LongMemEval the probe selected apply 33 times, fixing just two of nine available misses and losing two of the three answers for which recall alone succeeded. Despite strong AUC on each instruction, its advantage for apply was higher in only 2/27 comparisons of a question favoring apply against one favoring recall. Under majority the analogous fraction was 1/16. The simple entropy policy reached 42/80 and fixed apply reached 43/80. LoCoMo had only four informative questions, and the apparent gain rests on three repairs. A method that always chose all sessions would have picked correctly on 17/19 LoCoMo restriction disagreements.
+
+**Exact accounting.** For a pair of predicted probabilities write m for their mean and d for the second minus the first. Define M,D analogously for binary outcomes. The mean Brier loss across the two answers is exactly
+
+    (m − M)² + (d − D)² / 4.
+
+Only the second term tests the forecast of the change. Giving both predictions their own mean would set d to zero. The gain over that control is (2dD − d²)/4. When both grades coincide, choosing an arm is immaterial and a nonzero d adds error. When the grades differ, the sign of d determines the choice except at a tie. Magnitude still matters for calibration. This identity follows by expanding two squares. It is an evaluation tool.
+
+| Layer 30 gain vs confidence | Total | Question mean | Difference | Difference vs setting d = 0 |
+|---|---:|---:|---:|---:|
+| LoCoMo restriction | .07188 | .06148 | .01040 | .01995 |
+| LongMemEval restriction | .12518 | .12400 | .00118 | −.00326 |
+| LoCoMo instruction | .07333 | .07329 | .00004 | −.00076 |
+| LongMemEval instruction | .07252 | .07392 | −.00140 | −.00515 |
+
+The difference term for LoCoMo restriction beat zero [ .009, .030 ] and replicated in sign under majority [ .018, .035 ]. The instruction difference did not. This is a counterexample to treating all interventions as equally hard to predict. It also means a useful change forecast can still lose to a strong fixed choice. All quantities here were derived after viewing these natural policy scores. The next dataset tests the pattern prospectively.
