@@ -131,3 +131,55 @@ done
 ```
 
 After scoring both natural panels, run `python "$SRC/slices.py" > slices.json` for the post-evaluation breakdown by original question type.
+
+## Speaker history, membership and counterfactual tests
+
+Continue in the same private replay directory. Run source preparation and tests on the lab host. Keep scoring code and targets out of worker mounts. In this campaign g ran with guard_start.sh. For r the earlier natural development trials used reader_start.sh. For the remaining r jobs, prepare the normal reader then run the following on the private compute host. Start each worker with its role queue and stage the jobs in the same order listed below. Separate jobs use independent calls.
+
+```bash
+bash prepare_reader.sh
+python3 prepare_protocol.py
+sha256sum protocol_worker.py
+bash protocol_start.sh r
+```
+
+Generate on the lab host. Probe tasks create identical role-specific inputs without expected answers. Use the original seeds, without regenerating sources from other campaigns.
+
+```bash
+python -m unittest -q test_study test_mechanism
+python "$SRC/sets.py"
+python "$SRC/sets.py" --repeat 1
+python "$SRC/mechanism.py"
+python "$SRC/scope_test.py"
+python "$SRC/setscope.py"
+python "$SRC/natural_counts.py"
+```
+
+Send only g/*.job and r/*.job to the corresponding answer workers. For the speaker history experiment, return the Gemma results and enqueue the following on the host with sets.json and sets_targets.json, then stage the j jobs privately.
+
+```bash
+for rep in 0 1; do
+  for arm in raw wide diary; do
+    python "$SRC/evaluate.py" g "sets_${arm}_${rep}" --panel sets --targets sets_targets --enqueue
+  done
+done
+for role in g r; do python "$SRC/natural_counts.py" --score "$role" --enqueue; done
+```
+
+After the judge completes the natural jobs, return the private results and run these commands. The three artificial experiments use exact evaluation and have no judge dependency. Score Gemma's first experiment before the forecasts because its primary errors determine the fitted probabilities.
+
+```bash
+python "$SRC/board.py" g sets sets_raw_0 sets_wide_0 sets_diary_0 --save sets_first.json
+python "$SRC/board.py" g sets sets_raw_1 sets_wide_1 sets_diary_1 --save sets_repeat.json
+for role in g r; do
+  python "$SRC/mechanism_score.py" "$role" > "mechanism_$role.json"
+  python "$SRC/scope_score.py" "$role" > "scope_$role.json"
+  python "$SRC/setscope_score.py" "$role" > "setscope_$role.json"
+  python "$SRC/warning_rule.py" "$role" > "warning_$role.json"
+  python "$SRC/natural_counts.py" --score "$role" > "counts_$role.json"
+  python "$SRC/warning_rule.py" "$role" --natural > "counts_warning_$role.json"
+done
+python "$SRC/scope_score.py" r --first-test > forecast_r.json
+```
+
+The expected protocol_worker.py digest is `1cc3f25d603ceb9c606e394270b886d1f78da42c8d7b9c45fbe5875d00d9f993`. The worker records invalid-format failures for artificial tasks. Its early failure checks leave all strings accepted by the scoring grammar possible. It does not force a valid answer. A guard never changes a failure to a success.

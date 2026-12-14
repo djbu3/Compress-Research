@@ -35,24 +35,32 @@ def execute(source,replies):
     return output
 
 
-def summarize(role):
+def collect_sets(role):
     identity(role,"setscope")
     cases=generate()
     assert get(f"{role}/setscope.job")=={"inputs":inputs(cases),"seed":17}
     values=defaultdict(dict)
     for (i,m),r in zip(plan(cases),result(role,"setscope"),strict=True):
         values[i][m]=r
+    out=[]
+    for i,c in enumerate(cases):
+        source=c.prompts["state"][1].rsplit("\n",1)[0]
+        predictions=execute(source,values[i])
+        final=frozenset(c.names)-c.moved
+        fail=sum(z["status"]!="ok" for z in values[i].values())
+        correct={m:int(x==(c.moved if m=="action" else final)) for m,x in predictions.items()}
+        out.append((c,predictions,correct,fail))
+    return out
+
+
+def summarize(role):
     groups=defaultdict(lambda:defaultdict(Counter))
     paired=defaultdict(lambda:defaultdict(list))
     conditions=defaultdict(Counter)
     totals=Counter()
     samples=[]
-    for i,c in enumerate(cases):
-        source=c.prompts["state"][1].rsplit("\n",1)[0]
-        predictions=execute(source,values[i])
-        final=frozenset(c.names)-c.moved
-        totals.update(n=1,outputs=5,worker_failures=sum(z["status"]!="ok" for z in values[i].values()))
-        correct={m:int(x==(c.moved if m=="action" else final)) for m,x in predictions.items()}
+    for c,predictions,correct,fail in collect_sets(role):
+        totals.update(n=1,outputs=5,worker_failures=fail)
         y=correct["state"]
         if c.overlap=="near":
             samples.append((c.block,c.axis,1-y))

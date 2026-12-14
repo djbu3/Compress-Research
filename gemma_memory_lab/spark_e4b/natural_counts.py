@@ -69,7 +69,7 @@ def process(arm,row):
     return "invalid",{"status":"incomplete"}
 
 
-def evaluate(role,enqueue):
+def graded(role,enqueue=False):
     ts=get("counts_targets.json")
     panel=get("counts.json")
     assert [digest(t["qid"]) for t in ts]==get(HERE/"count_ids.json")
@@ -96,6 +96,14 @@ def evaluate(role,enqueue):
     assert get(f"j/{judge}.job")=={"seed":17,"inputs":messages}
     grades=result("j",judge)
     scores={k:decode(grades,[i],False) for i,k in enumerate(ids)}
+    return ts,keys,forms,scores
+
+
+def evaluate(role,enqueue):
+    data=graded(role,enqueue)
+    if enqueue:
+        return
+    ts,keys,forms,scores=data
     report={}
     for suite in ("locomo","longmemeval"):
         ix=[i for i,t in enumerate(ts) if t["benchmark"]==suite]
