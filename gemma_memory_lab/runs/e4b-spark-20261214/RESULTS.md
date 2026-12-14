@@ -26,3 +26,7 @@ All options scored in both orders. Each row contains 96 paired interventions. No
 ## Natural answer selection
 
 On the [same 60 benchmark questions](choice_natural.json), both base and supervised choosers scored 13/30 LoCoMo and 14/30 LongMemEval with no failures. The update changed three choices among 47 differing answer strings but changed zero final grades. Relative to simply using the linked repeat, each chooser tied LoCoMo and lost one LongMemEval answer. **Reject the update for deployment.** A two-choice training benefit under matched synthetic templates did not predict natural gains.
+
+## New prospective free-response stories
+
+The [precommitted challenge](challenge.json) used 128 new questions in 64 pairs. All generations were valid. Plain Gemma scored 96/128. Calendar-assisted Gemma scored 128/128 (+32, −0). Every change occurred on the interval family, from 0/32 to 32/32. Both arms were already perfect on the 96 inventory, revision and insufficient-evidence items. Four authored templates cannot establish unrestricted generalization.

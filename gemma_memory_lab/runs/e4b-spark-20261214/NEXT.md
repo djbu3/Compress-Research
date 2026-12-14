@@ -75,3 +75,11 @@ python "$SRC/choose_score.py" dev 1cc256003f9168a0b17af5ddb9782315507b0314eae214
 for m in actor atom ledger; do python "$SRC/controlled.py" "$m"; done
 python "$SRC/panels.py" ledger
 ```
+
+```bash
+python "$SRC/challenge.py" 568832 --score > challenge.json
+python "$SRC/probes.py" plain card event > probes_early.json
+python -m unittest -q test_study
+```
+
+The first fixed reader startup requested more free device memory than was available during training. A smaller KV allocation then failed the server's required context test. The corrected reader uses the original context size and six GiB KV cache. No failed startup generated any answers.
