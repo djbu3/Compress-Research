@@ -98,7 +98,7 @@ def summarize_links(rows):
                 "none": sum(r["hits"][arm] == 0 for r in subset),
                 "marked_retrieved": sum(r["hits"][arm] for r in subset),
                 "marked_total": sum(r["required"] for r in subset)}
-        for base in ("raw", "same_size"):
+        for base in ("raw", "same_size", "linked"):
             if base == arm or base not in valid[0]["hits"]:
                 continue
             paired = paired_comparison([{
@@ -111,9 +111,11 @@ def summarize_links(rows):
     return summary
 
 
-def audit(kind, data, split, partition, out, depth, linked=False):
+def audit(kind, data, split, partition, out, depth, linked=False, rerank=False):
     if out.exists():
         raise ValueError("Preserve existing audits. Use a new output path.")
+    if rerank and not linked:
+        raise ValueError("--rerank also requires --linked")
     if kind == "beam":
         raw = [json.loads((data / f).read_bytes()) for f in ("chat.json", "probes.json")]
         sources, questions, report = adapters.beam(*raw)
@@ -144,6 +146,9 @@ def audit(kind, data, split, partition, out, depth, linked=False):
             from .links import build_links, expand_links
             bank = build_links(bank)
             totals["annotated_items"] += sum(bool(it["metadata"].get("temporal_annotations")) for it in bank)
+            if rerank:
+                attributed = Retriever(bank, mode="speaker")
+                dialogue = Retriever(bank, mode="dialogue")
         for qid, text in requests[key]:
             ranking = retriever.search(text, len(bank))
             arms = {"raw": ranking[:depth]}
@@ -157,6 +162,11 @@ def audit(kind, data, split, partition, out, depth, linked=False):
                 tied = [i for i in range(len(bank)) if i not in positive]
                 arms["same_size"] = (ranking + tied)[:n]
                 totals["queries_needing_zero_ties"] += int(n > len(ranking))
+                if rerank:
+                    arms["speaker"] = attributed.search(text, depth)
+                    arms["dialogue"] = dialogue.search(text, depth)
+                    arms["speaker_linked"] = expand_links(bank, arms["speaker"])
+                    arms["dialogue_linked"] = expand_links(bank, arms["dialogue"])
             result = measure(targets[qid], kind, bank, arms)
             rows.append({"qid": qid, "group_id": history["group_id"], **result})
     if Counter(r["qid"] for r in rows) != Counter(q["qid"] for q in selected):
@@ -164,7 +174,8 @@ def audit(kind, data, split, partition, out, depth, linked=False):
     summary = summarize_links(rows)
     manifest = {"diagnostic": "raw_turn_id_coverage_only", "code": code_identity(),
                 "dataset": kind, "source": source_hash, "split": digest(json.loads(split.read_text())),
-                "partition": partition, "depth": depth, "linked": linked, "preparation": report,
+                "partition": partition, "depth": depth, "linked": linked,
+                "rerank": rerank, "preparation": report,
                 "writer": dict(totals), "rows_sha256": digest(rows)}
     atomic_json(out, {"manifest": manifest, "summary": summary, "rows": rows})
     print(json.dumps({"manifest": manifest, "summary": summary}))
@@ -179,7 +190,8 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--depth", type=int, default=40)
     parser.add_argument("--linked", action="store_true")
+    parser.add_argument("--rerank", action="store_true")
     args = parser.parse_args()
     if args.depth < 1:
         parser.error("depth must be positive")
-    audit(args.format, args.data, args.split, args.partition, args.out, args.depth, args.linked)
+    audit(args.format, args.data, args.split, args.partition, args.out, args.depth, args.linked, args.rerank)

@@ -57,3 +57,23 @@ In the 170 remaining LoCoMo dev failures, 166 questions named a marked speaker,
 and 68 had at least one required turn with no exact query token in common.
 Next test speaker attribution at indexing and local dialogue context at ranking
 while retaining the raw and linked arms. No inspected split will be called fresh.
+
+## 3. Ranking ablations and structural freeze
+
+Indexing each named speaker with their own text changed 359 to 379 complete sets
+on LoCoMo dev at the same 40 seeds (23 recovered, 3 lost). Adding half the largest
+adjacent score produced 425 (74 recovered, 8 lost). With link expansion the speaker
+arm tied 490 (12/12), and the dialogue reranker reached 494 (18/14), but multi-turn
+coverage fell from 53 to 52 in the latter. BEAM's expanded results tied at 13/18.
+On LME the first rerank attempt aborted before producing a result. One entire
+history postdates the question. The fixed reranker accepts an empty bank as no
+evidence. The new run includes all questions. The label audit found 43 questions
+with a post-cutoff marked turn, accounting for all 43 LME source gaps. Nine of 30
+abstention variants still contain positive turn markings. These measure only
+annotation presence, never answerability.
+
+Before opening the reserved LoCoMo partition I selected the unchanged BM25 seeds
+plus one hop for a structural replication. The reranker has mixed gains on
+multi-turn cases. It stays a development ablation. The freeze compares only this
+one method to raw and matched-size controls on the 876 reserved cases. No method
+is selected for live QA. See freeze.json for the exact source file identities.

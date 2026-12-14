@@ -50,3 +50,17 @@ class LinkTests(unittest.TestCase):
             bank[0]["metadata"]["dialogue_links"] = [ref]
             with self.assertRaises(ValueError):
                 expand_links(bank, [0])
+
+    def test_named_speaker_and_linked_reply_are_retrievable_without_mutating_text(self):
+        from gemma_memory_lab.retrieval import Retriever
+        bank = build_links(fixture())
+        self.assertEqual(Retriever(bank, mode="bm25").search("A", 10).count(6), 0)
+        self.assertIn(3, Retriever(bank, mode="speaker").search("A", 10))
+        self.assertEqual(Retriever(bank, mode="bm25").search("violin", 5), [2])
+        result = Retriever(bank, mode="dialogue").search("violin", 5)
+        self.assertEqual(result[0], 2)
+        self.assertEqual(set(result), {1, 2, 3, 4})
+        self.assertEqual(bank[2]["memory"], "Yesterday I bought a violin.")
+        with self.assertRaisesRegex(ValueError, "link"):
+            Retriever(fixture(), mode="dialogue")
+        self.assertEqual(Retriever([], mode="dialogue").search("violin", 5), [])

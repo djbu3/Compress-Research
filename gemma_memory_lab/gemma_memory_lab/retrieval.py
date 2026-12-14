@@ -20,6 +20,8 @@ import numpy as np
 
 from .transport import ConfigurationError, InvalidResponseError
 
+LEXICAL_MODES = {"bm25", "speaker", "dialogue"}
+
 
 class CacheIntegrityError(RuntimeError):
     """A cache failed its input, encoder, shape, or checksum validation."""
@@ -71,8 +73,8 @@ def _order(scores: np.ndarray) -> np.ndarray:
 class Retriever:
     def __init__(self, bank: list[dict[str, Any]], embedder: Any = None,
                  cache_dir: str | Path | None = None, mode: str = "dense"):
-        if mode not in {"dense", "bm25", "rrf"}:
-            raise ConfigurationError("Retrieval mode must be dense, bm25, or rrf")
+        if mode not in LEXICAL_MODES | {"dense", "rrf"}:
+            raise ConfigurationError("Unknown retrieval mode")
         if not isinstance(bank, list):
             raise ConfigurationError("A memory bank must be a list")
         for item in bank:
@@ -95,7 +97,7 @@ class Retriever:
         self._vector_digest: str | None = None
         self._encoder_fingerprint: str | None = None
         self._cache_key: str | None = None
-        if mode != "bm25":
+        if mode not in LEXICAL_MODES:
             if embedder is None or not callable(getattr(embedder, "embed", None)):
                 raise ConfigurationError("Dense and RRF retrieval require an embedder")
             fingerprint = getattr(embedder, "fingerprint", None)
@@ -112,6 +114,21 @@ class Retriever:
             self._encoder_fingerprint = fingerprint
             self._cache_key = _hash(self._cache_identity())
         self._doc_terms = [Counter(_tokens(text)) for text in self.texts]
+        if mode in {"speaker", "dialogue"}:
+            for terms, item in zip(self._doc_terms, bank):
+                md = item.get("metadata", {})
+                owner = md.get("source_owner") or md.get("speaker")
+                if owner and owner not in {"user", "assistant", "unspecified", "derived_summary"}:
+                    terms.update(_tokens(owner))
+        if mode == "dialogue":
+            from .links import expand_links
+            if bank and not any("dialogue_links" in it["metadata"] for it in bank):
+                raise ConfigurationError("Dialogue ranking requires a --link bank")
+            # Validate all links once before scoring. Never follow a second hop.
+            expand_links(bank, range(len(bank)))
+            by_id = {item["id"]: i for i, item in enumerate(bank)}
+            self._neighbors = [[by_id[x] for x in it["metadata"].get("dialogue_links", ())]
+                               for it in bank]
         self._lengths = np.asarray([sum(terms.values()) for terms in self._doc_terms], dtype=np.float64)
         self._average_length = float(self._lengths.mean()) if len(bank) else 0.0
         document_frequencies: Counter[str] = Counter()
@@ -225,8 +242,14 @@ class Retriever:
         if not self.bank or k == 0:
             return []
         k = min(k, len(self.bank))
-        if self.mode == "bm25":
+        if self.mode in LEXICAL_MODES:
             sparse_scores = self._bm25_scores(query)
+            if self.mode == "dialogue":
+                # A reply can be relevant even when only the question before
+                # it names the event. Favor own text over contextual matches.
+                adjacent = np.asarray([max((sparse_scores[j] for j in refs), default=0.0)
+                                       for refs in self._neighbors])
+                sparse_scores = sparse_scores + 0.5 * adjacent
             return [int(i) for i in _order(sparse_scores) if sparse_scores[i] > 0][:k]
         matrix = self._ensure_matrix()
         query_vector = _validate_matrix(self.embedder.embed([query]), 1, matrix.shape[1])

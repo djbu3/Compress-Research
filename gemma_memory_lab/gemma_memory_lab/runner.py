@@ -14,7 +14,7 @@ from .data import load_bank, load_questions, public_question
 from .judging import judge_answer, load_protocol
 from .metrics import summarize
 from .pipeline import Pipeline, VARIANTS
-from .retrieval import Retriever
+from .retrieval import LEXICAL_MODES, Retriever
 from .transport import ChatClient, EmbeddingClient
 
 
@@ -93,8 +93,8 @@ def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
     settings = {**config.get("harness", {}), **(settings_override or {})}
     protocol = load_protocol(config)
     mode = settings.get("retrieval", "dense")
-    embedding_name = config.get("embedder")
-    if mode != "bm25" and not embedding_name:
+    embedding_name = config.get("embedder") if mode not in LEXICAL_MODES else None
+    if mode not in LEXICAL_MODES and not embedding_name:
         raise ValueError("Dense/RRF retrieval requires an embedding model")
     bank_hashes = {}
     for key in sorted({q["bank_key"] for q in questions}):
@@ -170,7 +170,7 @@ def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
             else:
                 bank = load_bank(banks_dir, q["bank_key"])
                 embedder = (EmbeddingClient(endpoint_config(config, embedding_name))
-                            if mode != "bm25" else None)
+                            if mode not in LEXICAL_MODES else None)
                 retriever = Retriever(bank, embedder=embedder, cache_dir=cache_dir, mode=mode)
                 pipeline = Pipeline(ChatClient(endpoint_config(config, core_name)),
                                     ChatClient(endpoint_config(config, reader_name)), retriever, bank, settings)
