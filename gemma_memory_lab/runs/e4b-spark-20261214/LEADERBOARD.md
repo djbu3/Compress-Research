@@ -1,6 +1,6 @@
 # Paired answer leaderboard
 
-Every comparison uses the first row of its table as the control. Failures score zero in the full denominator. Fixes and losses refer only to complete pairs. All scores are independent binary judgements under the same protocol. The linked JSON files include intervals and valid pair counts. Repeats cover the same questions.
+Every comparison uses the first row of its table as the control. Failures score zero in the full denominator. Fixes and losses refer only to complete pairs. LoCoMo and LongMemEval use the same independent binary judgement protocol. The external BEAM panel uses the separate frozen rubric protocol. The linked JSON files include intervals and valid pair counts. Repeats cover the same questions.
 
 ## All E4B · development
 
@@ -69,7 +69,7 @@ Every comparison uses the first row of its table as the control. Failures score 
 
 [Paired aggregates](fixed_reserved.json)
 
-The following panels test different question subsets. Some share histories or examples. Dashes indicate a benchmark outside that test. A failed slot contributes zero and disqualifies a comparison from selection. Each selection panel uses the same chronological baseline and test questions as the preceding session-order panel. In natural use, recall and apply see the same evidence. Empty arms see only the question and date. The wording rule uses apply on cue questions and recall on controls. Selection heads see only the question and one response at a time. CE uses binary cross-entropy and rank uses pairwise training. The short policy picks the shorter proposed answer.
+The following panels test different question subsets. Some share histories or examples. Dashes indicate a benchmark outside that test. A failed slot contributes zero and disqualifies a comparison from selection. Each selection panel uses the same chronological baseline and test questions as the preceding session-order panel. In natural use, recall and apply see the same evidence. Empty arms see only the question and date. The wording rule uses apply on cue questions and recall on controls. Post-answer heads see only the question and one response at a time. The layer and geometry forecasts see the original prompts. CE uses binary cross-entropy and rank uses pairwise training. The short policy picks the shorter proposed answer.
 
 ## LoCoMo enumeration
 
@@ -411,3 +411,35 @@ The following panels test different question subsets. Some share histories or ex
 | layer30 | 41/80 | +3 / −2 | 0 | 37/80 | +3 / −4 | 0 |
 
 [Paired aggregates](context_scores.json)
+
+## BEAM 100K · eight new histories · separate criterion-based outcome
+
+All criteria must receive full credit. The mean first averages criteria within a question. Invalid items contribute zero to both rates. Each table compares against recall. The alternative input for the no-record forecast is blank, while its answer choices use records. Regrading uses a two-of-three vote per criterion, with split or invalid votes retained in the [paired report](external_scores.json).
+
+### Initial grades
+
+| Policy | Strict | Fix / loss | Pairs | Failed | Mean credit |
+|---|---:|---:|---:|---:|---:|
+| recall | 40/160 | +0 / −0 | 159 | 1 | 0.323 |
+| apply | 44/160 | +11 / −6 | 156 | 4 | 0.384 |
+| rule | 39/160 | +2 / −2 | 157 | 3 | 0.330 |
+| confidence | 41/160 | +6 / −4 | 157 | 3 | 0.329 |
+| margin | 42/160 | +6 / −3 | 157 | 3 | 0.339 |
+| entropy | 41/160 | +6 / −4 | 157 | 3 | 0.336 |
+| geometry | 43/160 | +10 / −6 | 156 | 4 | 0.368 |
+| no_records | 42/160 | +7 / −4 | 156 | 4 | 0.374 |
+| layer30 | 43/160 | +8 / −4 | 157 | 3 | 0.365 |
+
+### Majority sensitivity
+
+| Policy | Strict | Fix / loss | Pairs | Failed | Mean credit |
+|---|---:|---:|---:|---:|---:|
+| recall | 39/160 | +0 / −0 | 156 | 4 | 0.311 |
+| apply | 45/160 | +10 / −4 | 152 | 5 | 0.382 |
+| rule | 39/160 | +3 / −1 | 153 | 7 | 0.319 |
+| confidence | 41/160 | +7 / −4 | 154 | 6 | 0.321 |
+| margin | 42/160 | +7 / −3 | 154 | 6 | 0.334 |
+| entropy | 41/160 | +7 / −4 | 153 | 7 | 0.322 |
+| geometry | 44/160 | +9 / −4 | 152 | 5 | 0.367 |
+| no_records | 43/160 | +6 / −3 | 153 | 4 | 0.371 |
+| layer30 | 43/160 | +7 / −3 | 152 | 6 | 0.354 |

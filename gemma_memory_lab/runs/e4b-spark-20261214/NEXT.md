@@ -513,5 +513,5 @@ bash launch_external.sh
 # On lab host
 python "$SRC/external_score.py" > external_scores.json
 python "$SRC/describe.py" > LEADERBOARD.md
-(cd "$LAB" && python -m unittest -q test_study test_mechanism test_interventions test_transfer test_reliability test_natural test_latent test_response)
+(cd "$LAB" && python -m unittest -q test_study test_mechanism test_interventions test_transfer test_reliability test_natural test_latent test_response test_external)
 ```

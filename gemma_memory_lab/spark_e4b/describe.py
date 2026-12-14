@@ -40,7 +40,7 @@ def table(title,results):
 
 if __name__=="__main__":
     parts=["# Paired answer leaderboard",
-        "Every comparison uses the first row of its table as the control. Failures score zero in the full denominator. Fixes and losses refer only to complete pairs. All scores are independent binary judgements under the same protocol. The linked JSON files include intervals and valid pair counts. Repeats cover the same questions."]
+        "Every comparison uses the first row of its table as the control. Failures score zero in the full denominator. Fixes and losses refer only to complete pairs. LoCoMo and LongMemEval use the same independent binary judgement protocol. The external BEAM panel uses the separate frozen rubric protocol. The linked JSON files include intervals and valid pair counts. Repeats cover the same questions."]
     for title,name in [("All E4B · development","screen"),
                        ("All E4B · matched repeat","repeat_panel"),
                        ("All E4B · reserved","confirmation"),
@@ -49,7 +49,7 @@ if __name__=="__main__":
         file=Path(name+".json")
         if file.exists():
             parts.append(table(title,get(file))+"\n\n[Paired aggregates]("+file.name+")")
-    parts.append("The following panels test different question subsets. Some share histories or examples. Dashes indicate a benchmark outside that test. A failed slot contributes zero and disqualifies a comparison from selection. Each selection panel uses the same chronological baseline and test questions as the preceding session-order panel. In natural use, recall and apply see the same evidence. Empty arms see only the question and date. The wording rule uses apply on cue questions and recall on controls. Selection heads see only the question and one response at a time. CE uses binary cross-entropy and rank uses pairwise training. The short policy picks the shorter proposed answer.")
+    parts.append("The following panels test different question subsets. Some share histories or examples. Dashes indicate a benchmark outside that test. A failed slot contributes zero and disqualifies a comparison from selection. Each selection panel uses the same chronological baseline and test questions as the preceding session-order panel. In natural use, recall and apply see the same evidence. Empty arms see only the question and date. The wording rule uses apply on cue questions and recall on controls. Post-answer heads see only the question and one response at a time. The layer and geometry forecasts see the original prompts. CE uses binary cross-entropy and rank uses pairwise training. The short policy picks the shorter proposed answer.")
     for name,title in [("sets_first","LoCoMo enumeration"),("sets_repeat","LoCoMo enumeration repeat")]:
         if Path(name+".json").exists():
             parts.append(table(title,get(name+".json"))+"\n\n[Paired aggregates]("+name+".json)")
@@ -133,4 +133,22 @@ if __name__=="__main__":
                         entries.setdefault(k,{})[b]=v["vs_original"]
             parts.append(table("Choosing full or single-session records · "+title,entries)+
                          "\n\n[Paired aggregates]("+control+")")
+    if Path("external_scores.json").exists():
+        external=get("external_scores.json")
+        parts.append("## BEAM 100K · eight new histories · separate criterion-based outcome\n\n"
+          "All criteria must receive full credit. The mean first averages criteria within a question. "
+          "Invalid items contribute zero to both rates. Each table compares against recall. "
+          "The alternative input for the no-record forecast is blank, while its answer choices use records. "
+          "Regrading uses a two-of-three vote per criterion, with split or invalid votes retained in the "
+          "[paired report](external_scores.json).")
+        for key,title in (("primary","Initial grades"),("majority","Majority sensitivity")):
+            z=external[key]["answers"]
+            lines=["### "+title,"","| Policy | Strict | Fix / loss | Pairs | Failed | Mean credit |",
+                   "|---|---:|---:|---:|---:|---:|"]
+            for k in ("recall","apply","rule","confidence","margin","entropy","geometry","no_records","layer30"):
+                row=z[k]["vs_recall"]
+                mean=z[k]["partial_vs_recall"]["mean"]
+                lines.append(f"| {k} | {row['correct']}/{row['n']} | +{row['fixes']} / −{row['regressions']} | "
+                             f"{row['paired_n']} | {row['failed']} | {mean:.3f} |")
+            parts.append("\n".join(lines))
     print("\n\n".join(parts))
