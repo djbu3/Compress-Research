@@ -95,3 +95,9 @@ After observing the transfer failures, run an explicitly exploratory follow-up o
 ## Confirmation sensitivity
 
 [Shared verdicts](shared_reserved.json) were valid in all three independently ordered passes over 400 distinct judgement prompts. Fifteen split votes occurred. The LoCoMo margin was +11 answers instead of +10. The LongMemEval margin was unchanged at +6. Plain linked retrieval tied raw on LongMemEval under this grading rule. Keep the original scores as primary.
+
+## Speaker-history diagnostic
+
+On 25 further development questions selected by a plural/count wording heuristic, raw scored 7/25 twice. The wider timeline reached 13/25 and 14/25. The named speaker's whole diary reached 16/25 and 15/25. Both diary runs preserved every correct raw answer. This exploratory sample reuses five development histories. It cannot replace the registered transfer result or isolate why removing the other speaker helped.
+
+The new scientific question and controlled tests are recorded in [the mechanism study](MECHANISM.md). The earlier experiments and their decisions are retained.
