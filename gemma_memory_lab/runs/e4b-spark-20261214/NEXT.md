@@ -395,3 +395,55 @@ python "$SRC/describe.py" > LEADERBOARD.md
 ```
 
 The last two score files reuse every trained head and every answer. Only the test verdicts are replaced by the majority of three shuffled or original judgements of the same text. A majority requires at least two identical, valid votes. The training labels are unchanged.
+
+## Restricted response control and offline calendar evaluation
+
+Use a clean names directory and the same pair/pair_base.py as above. All prompts for the first control are synthetic. For the calendar audit only the evaluator receives the constructed grade requests. Do not send these constructed strings to any reader.
+
+```bash
+python "$SRC/prepare_names.py"
+cp "$SRC"/{fixed_names.py,jobs.py} names/
+cp "$SRC"/launch_names.sh .
+# Stage launch_names.sh and names/{vocab.json,names.inputs,name_base.py,jobs.py,fixed_names.py}
+# Run on the DGX
+bash launch_names.sh
+# Return names/names.decision to the lab host
+python "$SRC/pivotal_score.py" finite > pivotal_finite.json
+python "$SRC/date_validity.py" --enqueue
+# Return j/date_validity.result
+python "$SRC/date_validity.py" > date_validity.json
+```
+
+## New natural questions and transfer of the selectors
+
+Use the same original role queues. The 160 question hashes in intent_ids.json record the selection. The choice of cue and comparison was committed at b90f7d2. Keep all experiment inputs, proposed answers, raw data and grading requests private. Run the following in the replay directory.
+
+```bash
+python "$SRC/intent.py"
+# Stage g/intent.job and return g/intent.result before continuing
+python "$SRC/intent_score.py" --enqueue
+python "$SRC/intent_score.py" --repeat --enqueue
+python "$SRC/intent_score.py" --inputs
+cp "$SRC/intent_transfer.py" readout/
+cp "$SRC/launch_intent_heads.sh" .
+# Stage j/{intent,intent_vote}.job and separately readout/{intent.inputs,intent_transfer.py} plus launch_intent_heads.sh
+# Use the same frozen readout directory on Spark
+bash launch_intent_heads.sh
+# Return j/{intent,intent_vote}.result and readout/intent.decision to the lab host
+python "$SRC/intent_score.py" --heads > intent_scores.json
+python "$SRC/intent_score.py" --heads --repeat > intent_repeat.json
+python "$SRC/describe.py" > LEADERBOARD.md
+```
+
+The following evaluations are separate diagnostics. Do not use the question types, source annotations or assessment criteria as reader inputs. Only the independent evaluator receives the criterion questions. Each frozen grader condition applies to every arm of its own panel. Keep original grades and the two repeat votes.
+
+```bash
+for panel in transport intent; do
+  python "$SRC/opportunities.py" "$panel" "$RAW" > "${panel}_opportunities.json"
+  python "$SRC/preference_audit.py" "$panel" --enqueue
+done
+# Return j/{preference_transport,preference_intent}.result before scoring
+for panel in transport intent; do
+  python "$SRC/preference_audit.py" "$panel" > "preference_${panel}.json"
+done
+```

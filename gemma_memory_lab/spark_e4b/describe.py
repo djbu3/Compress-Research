@@ -49,7 +49,7 @@ if __name__=="__main__":
         file=Path(name+".json")
         if file.exists():
             parts.append(table(title,get(file))+"\n\n[Paired aggregates]("+file.name+")")
-    parts.append("The following panels test different question subsets. Some share histories or examples. Dashes indicate a benchmark outside that test. A failed slot contributes zero and disqualifies a comparison from selection. The last readout panel uses the same chronological baseline and test questions as the preceding transport test.")
+    parts.append("The following panels test different question subsets. Some share histories or examples. Dashes indicate a benchmark outside that test. A failed slot contributes zero and disqualifies a comparison from selection. Each selection panel uses the same chronological baseline and test questions as the preceding session-order panel. In natural use, recall and apply see the same evidence. Empty arms see only the question and date. The wording rule uses apply on cue questions and recall on controls. Selection heads see only the question and one response at a time. CE uses binary cross-entropy and rank uses pairwise training. The short policy picks the shorter proposed answer.")
     for name,title in [("sets_first","LoCoMo enumeration"),("sets_repeat","LoCoMo enumeration repeat")]:
         if Path(name+".json").exists():
             parts.append(table(title,get(name+".json"))+"\n\n[Paired aggregates]("+name+".json)")
@@ -97,4 +97,16 @@ if __name__=="__main__":
                     entries.setdefault(k,{})[b]=v
             parts.append(table("Selecting among the same four answers · test · "+title,entries)+
                   "\n\n[Paired aggregates]("+readout+")")
+    for suffix,title in (("scores","primary"),("repeat","majority sensitivity")):
+        source="intent_"+suffix+".json"
+        if not Path(source).exists():
+            continue
+        data=get(source)
+        for split in ("all","cue","control"):
+            entries={}
+            for b in ("locomo","longmemeval"):
+                for k,v in data[b][split]["answers"].items():
+                    entries.setdefault(k,{})[b]=v
+            parts.append(table("Natural use of memory · "+split+" · "+title,entries)+
+                   "\n\n[Paired aggregates]("+source+")")
     print("\n\n".join(parts))

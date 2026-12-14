@@ -69,7 +69,7 @@ Every comparison uses the first row of its table as the control. Failures score 
 
 [Paired aggregates](fixed_reserved.json)
 
-The following panels test different question subsets. Some share histories or examples. Dashes indicate a benchmark outside that test. A failed slot contributes zero and disqualifies a comparison from selection. The last readout panel uses the same chronological baseline and test questions as the preceding transport test.
+The following panels test different question subsets. Some share histories or examples. Dashes indicate a benchmark outside that test. A failed slot contributes zero and disqualifies a comparison from selection. Each selection panel uses the same chronological baseline and test questions as the preceding session-order panel. In natural use, recall and apply see the same evidence. Empty arms see only the question and date. The wording rule uses apply on cue questions and recall on controls. Selection heads see only the question and one response at a time. CE uses binary cross-entropy and rank uses pairwise training. The short policy picks the shorter proposed answer.
 
 ## LoCoMo enumeration
 
@@ -216,3 +216,138 @@ The following panels test different question subsets. Some share histories or ex
 | restrict | 37/80 | +0 / −0 | 0 | 35/80 | +1 / −2 | 0 |
 
 [Paired aggregates](transport_scores.json)
+
+## Selecting among the same four answers · test · primary
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| chrono | 37/80 | +0 / −0 | 0 | 36/80 | +0 / −0 | 0 |
+| base | 25/80 | +4 / −16 | 0 | 33/80 | +2 / −5 | 0 |
+| question | 37/80 | +0 / −0 | 0 | 36/80 | +0 / −0 | 0 |
+| ce | 36/80 | +1 / −2 | 0 | 41/80 | +6 / −1 | 0 |
+| rank | 38/80 | +3 / −2 | 1 | 36/80 | +2 / −2 | 0 |
+| short | 32/80 | +1 / −6 | 0 | 37/80 | +6 / −5 | 0 |
+
+[Paired aggregates](readout_scores.json)
+
+## Non-counting session order · test · majority sensitivity
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| chrono | 40/80 | +0 / −0 | 0 | 38/80 | +0 / −0 | 0 |
+| first | 37/80 | +2 / −5 | 0 | 36/80 | +1 / −3 | 0 |
+| last | 37/80 | +2 / −4 | 1 | 38/80 | +2 / −2 | 0 |
+| only | 25/80 | +3 / −18 | 0 | 34/80 | +4 / −8 | 0 |
+| consensus | 38/80 | +2 / −4 | 0 | 36/80 | +0 / −2 | 0 |
+| restrict | 40/80 | +0 / −0 | 0 | 37/80 | +1 / −2 | 0 |
+
+[Paired aggregates](transport_repeat.json)
+
+## Selecting among the same four answers · test · majority sensitivity
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| chrono | 40/80 | +0 / −0 | 0 | 38/80 | +0 / −0 | 0 |
+| base | 27/80 | +4 / −17 | 0 | 33/80 | +1 / −6 | 0 |
+| question | 40/80 | +0 / −0 | 0 | 38/80 | +0 / −0 | 0 |
+| ce | 41/80 | +2 / −1 | 0 | 42/80 | +5 / −1 | 0 |
+| rank | 41/80 | +3 / −1 | 1 | 37/80 | +1 / −2 | 0 |
+| short | 35/80 | +1 / −6 | 0 | 39/80 | +5 / −4 | 0 |
+
+[Paired aggregates](readout_repeat.json)
+
+## Natural use of memory · all · primary
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| recall | 35/80 | +0 / −0 | 0 | 37/80 | +0 / −0 | 0 |
+| apply | 37/80 | +3 / −1 | 0 | 43/80 | +9 / −3 | 0 |
+| empty_recall | 0/80 | +0 / −35 | 0 | 0/80 | +0 / −37 | 0 |
+| empty_apply | 0/80 | +0 / −35 | 0 | 1/80 | +0 / −36 | 0 |
+| rule | 37/80 | +2 / −0 | 0 | 41/80 | +4 / −0 | 0 |
+| short | 34/80 | +0 / −1 | 0 | 37/80 | +1 / −1 | 0 |
+| base | 36/80 | +1 / −0 | 0 | 40/80 | +4 / −1 | 0 |
+| ce | 36/80 | +2 / −1 | 0 | 37/80 | +1 / −1 | 0 |
+| rank | 36/80 | +2 / −1 | 0 | 41/80 | +5 / −1 | 0 |
+
+[Paired aggregates](intent_scores.json)
+
+## Natural use of memory · cue · primary
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| recall | 15/40 | +0 / −0 | 0 | 24/40 | +0 / −0 | 0 |
+| apply | 17/40 | +2 / −0 | 0 | 28/40 | +4 / −0 | 0 |
+| empty_recall | 0/40 | +0 / −15 | 0 | 0/40 | +0 / −24 | 0 |
+| empty_apply | 0/40 | +0 / −15 | 0 | 0/40 | +0 / −24 | 0 |
+| rule | 17/40 | +2 / −0 | 0 | 28/40 | +4 / −0 | 0 |
+| short | 15/40 | +0 / −0 | 0 | 24/40 | +0 / −0 | 0 |
+| base | 16/40 | +1 / −0 | 0 | 27/40 | +3 / −0 | 0 |
+| ce | 17/40 | +2 / −0 | 0 | 24/40 | +0 / −0 | 0 |
+| rank | 16/40 | +1 / −0 | 0 | 27/40 | +3 / −0 | 0 |
+
+[Paired aggregates](intent_scores.json)
+
+## Natural use of memory · control · primary
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| recall | 20/40 | +0 / −0 | 0 | 13/40 | +0 / −0 | 0 |
+| apply | 20/40 | +1 / −1 | 0 | 15/40 | +5 / −3 | 0 |
+| empty_recall | 0/40 | +0 / −20 | 0 | 0/40 | +0 / −13 | 0 |
+| empty_apply | 0/40 | +0 / −20 | 0 | 1/40 | +0 / −12 | 0 |
+| rule | 20/40 | +0 / −0 | 0 | 13/40 | +0 / −0 | 0 |
+| short | 19/40 | +0 / −1 | 0 | 13/40 | +1 / −1 | 0 |
+| base | 20/40 | +0 / −0 | 0 | 13/40 | +1 / −1 | 0 |
+| ce | 19/40 | +0 / −1 | 0 | 13/40 | +1 / −1 | 0 |
+| rank | 20/40 | +1 / −1 | 0 | 14/40 | +2 / −1 | 0 |
+
+[Paired aggregates](intent_scores.json)
+
+## Natural use of memory · all · majority sensitivity
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| recall | 36/80 | +0 / −0 | 0 | 37/80 | +0 / −0 | 0 |
+| apply | 36/80 | +3 / −3 | 0 | 43/80 | +8 / −2 | 0 |
+| empty_recall | 0/80 | +0 / −36 | 0 | 0/80 | +0 / −37 | 0 |
+| empty_apply | 0/80 | +0 / −36 | 0 | 1/80 | +0 / −36 | 0 |
+| rule | 39/80 | +3 / −0 | 0 | 41/80 | +4 / −0 | 0 |
+| short | 34/80 | +0 / −2 | 0 | 37/80 | +1 / −1 | 0 |
+| base | 35/80 | +1 / −2 | 0 | 40/80 | +4 / −1 | 0 |
+| ce | 35/80 | +2 / −3 | 0 | 37/80 | +1 / −1 | 0 |
+| rank | 35/80 | +2 / −3 | 0 | 41/80 | +5 / −1 | 0 |
+
+[Paired aggregates](intent_repeat.json)
+
+## Natural use of memory · cue · majority sensitivity
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| recall | 14/40 | +0 / −0 | 0 | 24/40 | +0 / −0 | 0 |
+| apply | 17/40 | +3 / −0 | 0 | 28/40 | +4 / −0 | 0 |
+| empty_recall | 0/40 | +0 / −14 | 0 | 0/40 | +0 / −24 | 0 |
+| empty_apply | 0/40 | +0 / −14 | 0 | 0/40 | +0 / −24 | 0 |
+| rule | 17/40 | +3 / −0 | 0 | 28/40 | +4 / −0 | 0 |
+| short | 14/40 | +0 / −0 | 0 | 24/40 | +0 / −0 | 0 |
+| base | 15/40 | +1 / −0 | 0 | 27/40 | +3 / −0 | 0 |
+| ce | 16/40 | +2 / −0 | 0 | 24/40 | +0 / −0 | 0 |
+| rank | 16/40 | +2 / −0 | 0 | 27/40 | +3 / −0 | 0 |
+
+[Paired aggregates](intent_repeat.json)
+
+## Natural use of memory · control · majority sensitivity
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| recall | 22/40 | +0 / −0 | 0 | 13/40 | +0 / −0 | 0 |
+| apply | 19/40 | +0 / −3 | 0 | 15/40 | +4 / −2 | 0 |
+| empty_recall | 0/40 | +0 / −22 | 0 | 0/40 | +0 / −13 | 0 |
+| empty_apply | 0/40 | +0 / −22 | 0 | 1/40 | +0 / −12 | 0 |
+| rule | 22/40 | +0 / −0 | 0 | 13/40 | +0 / −0 | 0 |
+| short | 20/40 | +0 / −2 | 0 | 13/40 | +1 / −1 | 0 |
+| base | 20/40 | +0 / −2 | 0 | 13/40 | +1 / −1 | 0 |
+| ce | 19/40 | +0 / −3 | 0 | 13/40 | +1 / −1 | 0 |
+| rank | 19/40 | +0 / −3 | 0 | 14/40 | +2 / −1 | 0 |
+
+[Paired aggregates](intent_repeat.json)

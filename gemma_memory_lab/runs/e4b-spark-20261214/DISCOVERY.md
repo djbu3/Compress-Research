@@ -187,3 +187,78 @@ These [240 new question IDs](../../spark_e4b/transport_ids.json) were selected b
 **Offline attribution.** Among questions with every mark shown in C, group by whether S retained all of those marks. On LoCoMo where it did, S and C both scored 21/35 with two changes each way. Where it did not, C scored 12/21 and S scored 0/21. On LongMemEval the analogous scores were 24/28 C and 25/28 S, then 9/22 C and 6/22 S. This latter group includes three S repairs and six regressions. Some questions need another session simply because the highest-ranked one missed the correct source. Calling all of them multi-hop would be unjustified. A/B disagreement fell to AUC 0.481 and 0.470 in these two groups. Stable errors survive permuting evidence. Marks were used only after generating all answers.
 
 **Source position check.** After seeing the aggregate scores, we [fixed](MECHANISM.md) a test of source words. Rank a session from −1 at the front to +1 at the end. Score each answer by the mean rank of its non-question words unique to a single displayed session, or zero without matches. Average A and B after reversing positions. A fixed set of copied words contributes exactly zero. This is a lexical measure, not a proof of attribution. [LoCoMo](source_position.json) averaged +0.0233 [0.0015, 0.0458] on this scale. Restrict to the 61/80 pairs with matches on both sides and the effect falls to +0.0092 [−0.0085, 0.0336]. LongMemEval gave −0.0057 on 80 questions and +0.0354 on the 52 matched pairs. No stable cross-benchmark shift toward the end emerges. The controlled trade effect does not warrant a general claim of a position-based memory policy.
+
+## 15. Which uncertain event changes the answer?
+
+The [new paired histories](../../spark_e4b/pivotal.py) contain one uncertain exchange in the penultimate round. The subject then trades with a known partner in the final round. If the earlier uncertain exchange involved the **subject**, it can change their previous partner but the pin now held came from someone else. If the uncertain exchange involved the **final partner**, the reverse holds. This gives a prediction for each gap while holding the other trades and question fixed.
+
+For these histories the answer is identified by the partial record if and only if the question has the same answer in both possible completions. The resulting uncertainty contrast is the difference in UNKNOWN frequency between direct and remote gaps on previous-partner questions minus that difference on pin questions. It ranges from −2 to +2. The ideal response is +2. This is a test of task semantics. Correctly predicting when to abstain does not guarantee that the remaining answers are correct.
+
+| Reader | Uncertain cases correct | Definite cases correct | Combined | Answer each completion then compare | Uncertainty contrast |
+|---|---:|---:|---:|---:|---:|
+| [Luna, 12 archives](pivotal_luna.json) | 24/24 | 40/48 | 64/72 | 64/72 (+7, −7) | +2.00 |
+| [Gemma, 48 archives](pivotal_g.json) | 11/96 | 23/192 | 34/288 | 29/288 (+5, −10) | +0.021 |
+| [Gemma restricted choices](pivotal_finite.json) | 17/96 | 29/192 | 46/288 | 49/288 (+17, −14) | 0.00 |
+
+Luna missed seven direct answers despite answering both completions correctly. It answered UNKNOWN on one of 48 definite cases. This is a small screen. Gemma's open responses failed syntax on 314/864 prompts, 105 in the 288 gap cases. The two-completion strategy failed on 111/288 for open Gemma, 2/288 for restricted Gemma and 0/72 for Luna. UNKNOWN on a complete input cannot determine an equality. The ledger charges it as an incomplete pair.
+
+**Control for the response language.** In 246 of 314 open failures Gemma began with the beginning of a deliberation, the letters Let followed by an apostrophe. The restricted role uses a fixed global vocabulary of 16 names and UNKNOWN, independent of the actual six guests. The 17 initial tokens are all distinct under the pinned tokenizer. Maximal legal first-token logit therefore determines the greedy path through the response tree. This test uses Transformers and the original output rows. No generation failures or ties, and zero absent-name choices. Against open responses it repaired 41 and lost two over all 864 inputs, including 36 repairs among 314 invalid replies. Only 147/864 were correct even with this restriction. For the pin question the restricted reader chose UNKNOWN for **17/48 in each condition**. For the previous-partner question it did so zero times in each condition. Its contrast interval was [−0.125, +0.125]. Format failure explains only part of this result.
+
+The separate presentation effect also failed to replicate strongly under the new wording and smaller position swap. On complete records the last-two-round swap changed ordinary Gemma from 11/48 to 10/48 on latest partner, and 6/48 to 6/48 on previous partner. The interaction was +2.08 points [−12.50, 16.67]. Only three latest and one previous query made the literal predicted name switch. Even restricted to the name vocabulary the interaction remained +2.08 points [−12.50, 18.75]. These two studies changed instructions, samples and permutation. They cannot isolate which difference caused the failure to generalize.
+
+## 16. Can a model trained to recognize correctness choose a better response?
+
+We froze an output-only role trained on 80 calibration questions, using the original answer grades as supervision. It sees each question plus one proposed answer without the underlying archive. Compare the original YES/NO rows, a question-only update, a binary cross-entropy update (CE), a within-question pairwise ranking update and choosing the shorter answer. All updates leave the backbone unchanged. [File hashes and scores](readout_scores.json) · [Loss](../../spark_e4b/readout_train.py).
+
+Two kinds of discrimination are easy to confuse. The pooled AUC compares every correct answer with every error. On LoCoMo only 85/24,975 such pairs refer to the same question, and on LongMemEval only 53/25,239. All other pairs can reflect question difficulty. A score constant inside a question gives exactly half-credit on every within-question pair. We report the average pair win rate across questions admitting both a correct and a wrong response. Every question remains in top-choice accuracy. We count failed answers or verdicts as zero and flag affected selections.
+
+| Test and selector | Pooled AUC | Within-question win rate | Top choice | Fix / loss vs C |
+|---|---:|---:|---:|---:|
+| LoCoMo base | .288 | .269 | 25/80 | 4 / 16 |
+| LoCoMo question only | .539 | .500 | 37/80 | 0 / 0 |
+| LoCoMo CE | .753 | .679 | 36/80 | 1 / 2 |
+| LoCoMo ranking | .728 | .765 | 38/80 | 3 / 2, one ungraded |
+| LoCoMo shorter | .529 | .515 | 32/80 | 1 / 6 |
+| LongMemEval base | .369 | .417 | 33/80 | 2 / 5 |
+| LongMemEval question only | .660 | .500 | 36/80 | 0 / 0 |
+| LongMemEval CE | .882 | .813 | 41/80 | 6 / 1 |
+| LongMemEval ranking | .772 | .568 | 36/80 | 2 / 2 |
+| LongMemEval shorter | .587 | .646 | 37/80 | 6 / 5 |
+
+Only 27 LoCoMo and 16 LongMemEval questions offered any discrimination. The best an oracle choosing among these four readings could do is 44/80 and 43/80 respectively. No selection rule can fix a question where all four fail. For LoCoMo, ranking improved within-question win rate over CE by .086 [.012, .222]. For LongMemEval it was .245 worse. The source groups and grades do not support deploying this ranking loss.
+
+**Verdict sensitivity.** Across 448 distinct test inputs, 32 had both verdicts and one had a missing vote plus a split. Retain that failure. [Repeating the test grades](transport_repeat.json) moved chronological accuracy to 40/80 and 38/80 and agreement routing to 38/80 and 36/80. The apparent LoCoMo routing gain reversed. With [unchanged readouts](readout_repeat.json) CE scored 41/80 (+2, −1) and 42/80 (+5, −1). Ranking gave 41/80 with one failed judgement and 37/80. The interval for the within-question ranking advantage on LoCoMo now includes zero. The LongMemEval CE result justified a more difficult transfer to different candidate-generation methods. It does not demonstrate that the head can verify personal facts without evidence.
+
+## 17. What could another selector actually fix?
+
+The [offline source and outcome audit](transport_opportunities.json) compares outcomes on exactly the same question across presentations. Write Cᵢ for whether the chronological answer got credit, and Uᵢ for whether any option got credit. If a selector only chooses among those responses, its score on question i cannot exceed Uᵢ. The largest available gain is the average of Uᵢ − Cᵢ. This is an upper bound under the recorded grades, never an attainable answer method. Every missing verdict still contributes zero.
+
+In the primary test, only **7/43 LoCoMo and 7/44 LongMemEval** chronological errors had a credited alternative. All four readings missed 36 and 37 questions respectively. Of those, 17 and 13 had all marked evidence in the full view. A lexical refusal screen flagged 12 and 28 chronological answers, with **12 and 26** of those failing under every view. Choosing the first response without such a phrase gave 37/80 and 37/80. That rule fixed only one LongMemEval answer, whereas the CE head fixed six. Surface refusal alone is an inadequate explanation. These counts use a simple string detector, not human refusal labels.
+
+An offline join of the task labels found 11 LongMemEval preference questions, including seven with full marks. No answer from any of the four readings earned credit on these 11 questions. In contrast, the same chronological reader scored 13/15 for user facts and 10/11 for assistant facts in single-session tasks. A general policy of extracting an existing answer can be mismatched to a request for new advice. We tested this diagnosis on new questions and tried to falsify the role of genuine source information.
+
+### Two failures of interpretation to rule out
+
+In a [calendar audit](date_validity.json), four previously evaluated questions had a weekday-before-date reference. Two generated dates matched the unique preceding weekday and two were wrong. All four were rejected. Holding the question and reference fixed in separate evaluator-only controls, the judge accepted the verbatim reference 4/4, an equivalent ISO date 0/4, a written date 0/4 and that written date with weekday 2/4. It rejected all 12 anchor and adjacent-day distractors. The four questions were identified after two apparent false negatives. This establishes a failure mode, not its population prevalence. None of the original grades were changed.
+
+In a [separate assessment](preference_transport.json) the original independent model saw the preference as one criterion to satisfy, instead of a reference answer to match. Only 1/11 chronological answers received full credit. Among other views one reverse-order reply received partial credit. Thus the poor result is not explained by a literal-match judge alone. A criterion-based language model is still not an independent human rater.
+
+## 18. A controlled intervention derived from those natural failures
+
+Before generating the next 160 answers per instruction, [freeze 40 wording cues and 40 source-matched controls per benchmark](../../spark_e4b/intent.py). Match word count as closely as possible without replacement. No earlier question ID repeats. Both instructions see the same records. The new one explicitly permits a reasoned suggestion or inference using remembered circumstances while requiring factual claims to be supported. Cross both instructions with complete removal of the records. Use the public wording cue as a third, deterministic policy that switches instructions only on cue questions. Cue words include first-person openings, so this does not perfectly identify the desired operation.
+
+| Primary independent grades | LoCoMo cues | LoCoMo controls | LongMemEval cues | LongMemEval controls |
+|---|---:|---:|---:|---:|
+| Recall | 15/40 | 20/40 | 24/40 | 13/40 |
+| Apply | 17/40 | 20/40 | 28/40 | 15/40 |
+| Apply repairs / losses | 2 / 0 | 1 / 1 | 4 / 0 | 5 / 3 |
+| Recall without records | 0/40 | 0/40 | 0/40 | 0/40 |
+| Apply without records | 0/40 | 0/40 | 0/40 | 1/40 |
+
+[All 640 responses](intent_scores.json) were valid. All 616 distinct grades were valid. The gain on cues minus the gain on controls was +5 points on both panels. The LoCoMo source interval was [0, 10]. LongMemEval provided only one source group. Subtracting that same contrast without records gave +5 and +7.5 points. The source-free controls make a generic response without memory a poor explanation for overall success. They do not isolate the causal effect of a particular remembered preference.
+
+The [three-vote check](intent_repeat.json) had splits on 16/616 distinct inputs. The wording rule retained the best observed tradeoff on LoCoMo, 37/80 (+2, −0) under initial grading and 39/80 (+3, −0) under majority. Always applying the instruction yielded 37/80 (+3, −1) and 36/80 (+3, −3). On LongMemEval always applying scored **43/80** against **37/80** in both passes, with nine repairs and three losses initially and eight repairs and two losses under majority. The wording rule reached 41/80 (+4, −0) both times. These selected subsets and repeated judgements cannot upgrade the original reserved scores.
+
+**The proposed mechanism failed its strongest check.** [Offline attribution](intent_opportunities.json) showed just one of nine LongMemEval repairs on a preference question. Among ten preference questions the primary result moved from zero to one. An [independent criterion check](preference_intent.json) gave zero full or partial credit to both methods on all ten. The mismatched-criterion control had one invalid grade for the application arm. Just one of nine gains followed a detected refusal. The measured gain therefore does not establish preference application. Some changes instead concerned recalled facts, temporal inference, summarization and how much of the answer was explicitly stated. A direct source intervention on those individual facts would be needed to distinguish them.
+
+**The proposed selector also failed to transfer.** Without updating either head, score the two responses with records per question. The candidate sets permit at most 38/80 and 46/80 under initial grades. CE scored 36/80 (+2, −1) and 37/80 (+1, −1). Ranking scored 36/80 (+2, −1) and 41/80 (+5, −1). Under majority those scores became 35 and 37 for CE and 35 and 41 for ranking. A promising verifier trained on changes of order could not consistently choose between different uses of memory. This shift is a harder and more informative test than rerunning the original panel.
