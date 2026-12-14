@@ -1,0 +1,92 @@
+{
+  "objective": "verified_answer_correctness",
+  "evaluation_provenance": "retrospective: existing LoCoMo/LME campaign was already inspected",
+  "judge": "judge",
+  "embedder": "embedder",
+  "judge_protocol": "user-handoff-mem0-and-beam-extracted-20261214",
+  "judge_prompt_file": "prompts/mem0_from_handoff.txt",
+  "beam_judge_prompt_file": "prompts/beam_from_handoff.txt",
+  "cache_dir": "cache",
+  "workers": 4,
+  "models": {
+    "gemma4b_round1": {
+      "kind": "gemma4b",
+      "description": "User-reported Round 1 E4B DPO; verify actual config and weights locally",
+      "checkpoint": "2026-11-13_luna_harness_test/runs/2026-11-17_dpo_run/epoch1/checkpoint/model",
+      "base_url_env": "GEMMA_ROUND1_BASE_URL",
+      "api_key_env": "GEMMA_API_KEY",
+      "model_env": "GEMMA_ROUND1_MODEL",
+      "revision": "unverified",
+      "timeout": 600,
+      "temperature": 0.0,
+      "max_retries": 0,
+      "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+    },
+    "gemma4b_base": {
+      "kind": "gemma4b",
+      "description": "Verified Gemma 4B family base/SFT comparator; do not substitute the 31B endpoint",
+      "checkpoint": "LOCATE_AND_PIN_THE_ACTUAL_4B_BASE_OR_SFT_CHECKPOINT",
+      "base_url_env": "GEMMA_BASE_BASE_URL",
+      "api_key_env": "GEMMA_API_KEY",
+      "model_env": "GEMMA_BASE_MODEL",
+      "revision": "unverified",
+      "timeout": 600,
+      "temperature": 0.0,
+      "max_retries": 0,
+      "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+    },
+    "reader": {
+      "kind": "fixed_reader_comparator",
+      "base_url_env": "READER_BASE_URL",
+      "api_key_env": "READER_API_KEY",
+      "model_env": "READER_MODEL",
+      "revision": "unverified",
+      "timeout": 600,
+      "temperature": 0.0,
+      "max_retries": 0
+    },
+    "judge": {
+      "kind": "independent_judge",
+      "base_url_env": "JUDGE_BASE_URL",
+      "api_key_env": "JUDGE_API_KEY",
+      "model_env": "JUDGE_MODEL",
+      "revision": "unverified",
+      "timeout": 600,
+      "temperature": null,
+      "max_retries": 0
+    },
+    "embedder": {
+      "kind": "embedding",
+      "base_url_env": "BGE_BASE_URL",
+      "api_key_env": "BGE_API_KEY",
+      "model_env": "BGE_MODEL",
+      "revision": "unverified",
+      "timeout": 600,
+      "max_retries": 0
+    }
+  },
+  "harness": {
+    "retrieval": "dense",
+    "ground_k": 10,
+    "probe_k": 20,
+    "direct_k": 40,
+    "brief_k": 160,
+    "remove_profile_updates": false,
+    "annotate_time": false,
+    "expand_sources": false,
+    "repair_rounds": 2
+  },
+  "experiments": [
+    {"id": "round1_brief_fixed_reader", "core": "gemma4b_round1", "reader": "reader", "variant": "brief"},
+    {"id": "round1_direct_fixed_reader", "core": "gemma4b_round1", "reader": "reader", "variant": "direct"},
+    {"id": "round1_q0_fixed_reader", "core": "gemma4b_round1", "reader": "reader", "variant": "q0"},
+    {"id": "round1_combined_fixed_reader", "core": "gemma4b_round1", "reader": "reader", "variant": "combined"},
+    {"id": "round1_brief_no_updates", "core": "gemma4b_round1", "reader": "reader", "variant": "brief", "settings": {"remove_profile_updates": true}},
+    {"id": "round1_brief_time", "core": "gemma4b_round1", "reader": "reader", "variant": "brief", "settings": {"annotate_time": true}},
+    {"id": "round1_ledger_fixed_reader", "core": "gemma4b_round1", "reader": "reader", "variant": "ledger", "settings": {"remove_profile_updates": true, "annotate_time": true, "expand_sources": true}},
+    {"id": "round1_brief_all_gemma4b", "core": "gemma4b_round1", "reader": "gemma4b_round1", "variant": "brief"},
+    {"id": "round1_ledger_all_gemma4b", "core": "gemma4b_round1", "reader": "gemma4b_round1", "variant": "ledger", "settings": {"remove_profile_updates": true, "annotate_time": true, "expand_sources": true}},
+    {"id": "base_brief_fixed_reader", "core": "gemma4b_base", "reader": "reader", "variant": "brief"},
+    {"id": "base_brief_all_gemma4b", "core": "gemma4b_base", "reader": "gemma4b_round1", "variant": "brief"}
+  ]
+}

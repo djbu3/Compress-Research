@@ -1,0 +1,106 @@
+{
+  "platform": "DGX Spark GB10",
+  "container": "sha256:2a6de0b03f973f931bcc072e517d94ae6048545a317d8b93ddd75ccaa9144a07",
+  "vllm": "0.1.dev19754+g3a0914114",
+  "transformers": "5.15.0",
+  "torch": "2.13.0+cu130",
+  "model_receipt": "../../spark_e4b/receipt.json",
+  "gemma_config": {
+    "architecture": "Gemma4ForConditionalGeneration",
+    "model_type": "gemma4",
+    "text_model_type": "gemma4_text",
+    "layers": 42,
+    "hidden_size": 2560,
+    "hidden_size_per_layer_input": 256,
+    "vocab_size": 262144,
+    "max_position_embeddings": 131072,
+    "stored_BF16_elements": 7996157418,
+    "language_model_BF16_elements": 7518069034
+  },
+  "service": {
+    "role_isolated_network": "none",
+    "generation_config": "vllm",
+    "enable_thinking": false,
+    "temperature": 0,
+    "max_tokens": null,
+    "contexts": {
+      "g": 32768,
+      "j": 8192,
+      "r": 32768
+    },
+    "gemma_probe": {
+      "response": "READY",
+      "finish": "stop",
+      "stop_token": 106
+    },
+    "base_worker": "fd3f6e66d24d18d4dc77de40f367020025469750196e4f86912f085b3a93dd1b",
+    "guard_worker": "62eaa2308c31da5fbaeeaa2d9723981399ccee446bf11891708912f3a200da9c",
+    "pivotal_worker": "49c7de804652a14ac24ef3467f8c936161ebf2d567c55d235f4fda832b42f2c8"
+  },
+  "judge": {
+    "id": "nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80",
+    "weight_shards": "../../spark_e4b/judge.sha256",
+    "chat_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "config_sha256": "71fa01bb64de20971045cd82a82c0ebb25a54e1b0a3f09ef23cf5479e9c54df8",
+    "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+    "protocol": "62b4a49a26dae5ae26a4230c513b82fb7f33a1c9d07627a18a621aae008bc7de",
+    "worker": "af1deae61a78f630ee4f54434783086d5660a349d849658abf79e1f09cd330f4"
+  },
+  "reader": {
+    "id": "Qwen/Qwen3-4B-Instruct-2507-FP8@8591804019c8b22094c3b5b4454e0edc05dffc98",
+    "files": "../../spark_e4b/reader_receipt.json",
+    "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "development_worker": "d4d9aec9b10efb2cedc899200c1ee867c8bf8ddaa804ed0772889c189ce95b01",
+    "subsequent_worker": "1cc3f25d603ceb9c606e394270b886d1f78da42c8d7b9c45fbe5875d00d9f993"
+  },
+  "screen": {
+    "model": "openai/gpt-6-luna",
+    "provider": "OpenAI",
+    "preflight": "READY",
+    "api": "OpenRouter chat completions",
+    "provider_fallbacks": false,
+    "sampling": "provider defaults",
+    "snapshot": "served alias only",
+    "n_by_experiment": {
+      "twin": 128,
+      "revisions": 120,
+      "partition_screen": 176,
+      "states": 224,
+      "parcel": 168,
+      "operation": 800,
+      "discovery": 448,
+      "factors": 336,
+      "exchange": 192,
+      "pivotal": 216
+    }
+  },
+  "activation_study": {
+    "parent": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "device": "DGX Spark",
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "sampling": "prompt re-forward",
+    "template_sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+    "position": "last non-padding token",
+    "residual_layers": [
+      1,
+      6,
+      12,
+      18,
+      24,
+      30,
+      36,
+      40,
+      42
+    ],
+    "files": {
+      "latent_base.py": "8e49c4ca45bafa147535060d850991202e1f959f6f8fbb5a7d7c5025ca347b8b",
+      "latent_forward.py": "872882708654f6bdd08ad0839af0b63e73bac85b166dad1b53dba94820b60f76",
+      "divergence_forward.py": "cdacccbcedeb33b5a1a8f24830b1ea5eeb3364cf51b414762c883a80852f4884",
+      "context_forward.py": "f185c8625c8bf1c0a9af32316130e6bb49825e521151d29287fac95d8ea05784",
+      "external_forward.py": "3d4e92562b7ed9f97f57856b95c50ddec04415109c07e6be7b92604d8fa848aa",
+      "jobs.py": "3717426ffd4868bb2a1f276e897f4c4509c65270857f6028daed33181bc834af",
+      "fork_tokens.py": "e72b83400a106f3574602cbf8bb0f07e2430b153a021a52400f1f04d5b84af08"
+    }
+  }
+}
