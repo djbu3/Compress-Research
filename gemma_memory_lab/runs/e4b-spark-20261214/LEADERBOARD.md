@@ -24,3 +24,14 @@ Every comparison uses the first row of its table as the control. Failures score 
 | Gemma brief with records | 16/30 | +9 / −0 | 0 | 18/30 | +5 / −3 | 0 |
 
 [Paired aggregates](screen.json)
+
+## All E4B · matched repeat
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw | 7/30 | +0 / −0 | 0 | 16/30 | +0 / −0 | 0 |
+| Linked | 13/30 | +7 / −1 | 0 | 15/30 | +1 / −2 | 0 |
+| Perspective filter | 17/30 | +11 / −1 | 0 | 22/30 | +6 / −0 | 0 |
+| Wider linked timeline | 20/30 | +14 / −1 | 0 | 20/30 | +5 / −1 | 0 |
+
+[Paired aggregates](repeat_panel.json)
