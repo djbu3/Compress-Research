@@ -4,6 +4,12 @@
 
 [Full answer leaderboard](LEADERBOARD.md) · [Experiments and failures](RESEARCH_LOG.md) · [Commands](NEXT.md) · [Frozen selection](selection.json) · [Runtime and checkpoint identities](runtime.json)
 
+## What the hidden states add
+
+[The layer study](DISCOVERY.md#19-which-information-is-present-at-gemmas-answer-position) uses the same frozen Gemma. A decoder at layer 30 recovered both inputs on 512/512 binary state questions, including all 34 questions missed by Gemma in that forward pass. Decoding the final state directly recovered 23 of those misses and lost one other answer. This distinguishes accessible inputs from correct use on this controlled task. The operation and the identity of the target event were specified by construction.
+
+[In real benchmark conversations](DISCOVERY.md#20-does-the-same-approach-predict-failures-in-conversations), layer 30 predicted credit better than output confidence on both benchmarks. The effect survived a new set of questions. On the new LongMemEval panel the probe selected a correct instruction on just 3/12 disagreements and scored 37/80, compared with 43/80 from the fixed application instruction. On LoCoMo it got 4/4 disagreements and 38/80, compared with 37/80 for fixed application. Only these disagreements can distinguish selectors. The probe cannot recover any answer absent from the alternatives. No latent selector has replaced the frozen recommendations.
+
 ## Frozen all-Gemma results
 
 | Benchmark | Raw BM25 | One-hop links | Selected method | Selected correct | Fixes / losses vs raw | Difference |

@@ -1,6 +1,6 @@
 # When does visible evidence lead to the wrong answer?
 
-**Working conclusion.** Gemma can often identify individual actions yet give the wrong final state. The size and even direction of the error depend on the operation, the answer format and which version of an event is active. The most promising intervention across these controlled tasks is to resolve revisions, ask about each action, then execute the requested transformation. A fixed risk score learned from the kind of distractor failed to transfer. A common internal mechanism has not been established.
+**Current assessment.** On a controlled update, Gemma retained linearly readable inputs even when its final answer was wrong. The effect of editing an input depended on the action. In conversation, a pre-answer probe predicted which questions would receive credit, but much of its advantage disappeared when asked which of two answers to the same question would be better. The natural results are in sections 17–20. These observations motivate testing intervention effects directly. They do not establish a common neural mechanism.
 
 [Predictions and sequence of decisions](MECHANISM.md) · [Closest prior work](RELATED_WORK.md) · [Natural results](RESULTS.md) · [Exact commands](NEXT.md) · [Runtime](runtime.json)
 

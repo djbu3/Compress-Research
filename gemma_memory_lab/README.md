@@ -1,8 +1,12 @@
 # Gemma 4B Memory Lab
 
-The [14 December investigation](runs/access-20261214/RESULTS.md) reports
-retrospective retrieval coverage. [Replay and live recovery](runs/access-20261214/NEXT.md)
-describe the unresolved model access and the commands for both reader tracks.
+The [Spark study](runs/e4b-spark-20261214/RESULTS.md) reports live Gemma 4 E4B
+answer correctness, replicated tests and the current recommendations. See the
+[paired leaderboard](runs/e4b-spark-20261214/LEADERBOARD.md), the
+[mechanism experiments](runs/e4b-spark-20261214/DISCOVERY.md) and
+[reproduction commands](runs/e4b-spark-20261214/NEXT.md). The earlier
+[source audit](runs/access-20261214/RESULTS.md) documents the data preparation
+that preceded access to the public checkpoint on the DGX.
 
 **Runnable research code for Astra to improve memory QA with Gemma 4B/E4B.**
 The objective is verified answer correctness. No cost, latency, context-budget or
