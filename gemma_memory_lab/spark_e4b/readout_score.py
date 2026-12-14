@@ -2,6 +2,7 @@
 from collections import Counter
 from pathlib import Path
 import json
+import argparse
 from statistics import mean
 from jobs import get,sha
 from board import MODELS
@@ -44,12 +45,12 @@ def load_scores(rows,answers,grades):
     return meta,policy,ix
 
 
-def main():
+def main(repeat=False):
     rows,answers=collect()
     targets=get("transport_targets.json")
-    grades,_=evaluate(rows,answers,targets,False)
+    grades,meta_grades=evaluate(rows,answers,targets,False,repeat)
     meta,policy,test=load_scores(rows,answers,grades)
-    result={"receipt":meta}
+    result={"receipt":meta,**meta_grades}
     for b in ("locomo","longmemeval"):
         ids=[i for i in test if targets[i]["benchmark"]==b]
         truth={i:[int(grades[k][i] or 0) for k in ARMS] for i in ids}
@@ -75,4 +76,6 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--repeat",action="store_true")
+    main(parser.parse_args().repeat)

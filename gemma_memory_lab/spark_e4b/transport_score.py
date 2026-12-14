@@ -5,6 +5,7 @@ from statistics import mean
 import argparse
 import json
 import re
+import random
 import numpy as np
 from board import identity,coverage
 from jobs import get,result,submit,sha
@@ -61,7 +62,7 @@ def sources(values,groups):
     return ans
 
 
-def evaluate(data,answers,targets,enqueue):
+def evaluate(data,answers,targets,enqueue,repeat=False):
     assert PROTOCOL=="62b4a49a26dae5ae26a4230c513b82fb7f33a1c9d07627a18a621aae008bc7de"
     assert [digest(t["qid"]) for t in targets]==get(HERE/"transport_ids.json")
     assert all(t["gold"] is not None and not t["rubric"] for t in targets)
@@ -74,13 +75,43 @@ def evaluate(data,answers,targets,enqueue):
         keys[k]=[hashes[x[0]] if x else None for x in ix]
     ids=sorted(unique)
     messages=[unique[k] for k in ids]
-    if enqueue:
+    if enqueue and not repeat:
         return submit("j","transport",messages)
     identity("j","transport")
     assert get("j/transport.job")==dict(seed=17,inputs=messages)
     verdict=result("j","transport")
     lookup={h:decode(verdict,[i],False) for i,h in enumerate(ids)}
-    return {k:[lookup.get(h) for h in lst] for k,lst in keys.items()},len(ids)
+    summary={"unique_judgements":len(ids)}
+    if repeat:
+        test={h for a in keys.values() for h,x in zip(a,data,strict=True)
+              if h and x["split"]=="test"}
+        fit={h for a in keys.values() for h,x in zip(a,data,strict=True)
+             if h and x["split"]=="fit"}
+        assert test.isdisjoint(fit)
+        order=[]
+        for seed in (61532,185311):
+            seq=sorted(test)
+            random.Random(seed).shuffle(seq)
+            order.extend(seq)
+        inputs=[unique[h] for h in order]
+        if enqueue:
+            return submit("j","transport_check",inputs)
+        assert identity("j","transport")==identity("j","transport_check")
+        assert get("j/transport_check.job")==dict(seed=17,inputs=inputs)
+        votes=result("j","transport_check")
+        by={h:[lookup[h]] for h in test}
+        for i,h in enumerate(order):
+            by[h].append(decode(votes,[i],False))
+        stats=Counter(n=len(test))
+        for h,items in by.items():
+            assert len(items)==3
+            majority=next((v for v in (0,1) if items.count(v)>=2),None)
+            stats.update(missing_votes=items.count(None),failed_majority=int(majority is None),
+                contains_both=int(0 in items and 1 in items),changed=int(majority!=items[0]),
+                original_invalid=int(items[0] is None))
+            lookup[h]=majority
+        summary["test_votes"]=stats
+    return {k:[lookup.get(h) for h in lst] for k,lst in keys.items()},summary
 
 
 def forecast(risks,groups,failed,train,test):
@@ -106,7 +137,7 @@ def forecast(risks,groups,failed,train,test):
     return out
 
 
-def run(raw,enqueue=False):
+def run(raw,enqueue=False,repeat=False):
     data,answers=collect()
     n=len(data)
     risks=[probe(row,answers["first"][i],answers["last"][i],answers["only"][i]) for i,row in enumerate(data)]
@@ -114,8 +145,8 @@ def run(raw,enqueue=False):
            "restrict":["only" if x["order"]>.5 else "chrono" for x in risks]}
     targets=get("transport_targets.json")
     if enqueue:
-        return evaluate(data,answers,targets,True)
-    scores,unique=evaluate(data,answers,targets,False)
+        return evaluate(data,answers,targets,True,repeat)
+    scores,summary=evaluate(data,answers,targets,False,repeat)
     for k,route in plans.items():
         scores[k]=[scores[v][i] for i,v in enumerate(route)]
     marks=coverage(targets,data,Path(raw))
@@ -124,7 +155,7 @@ def run(raw,enqueue=False):
         return a["status"]=="eligible" and a["hits"][k]==a["required"]
     failed=[1-int(y or 0) for y in scores["chrono"]]
     groups=[t["group_id"] for t in targets]
-    out={"planned":n,"unique_judgements":unique,"answer_status":Counter(
+    out={"planned":n,**summary,"answer_status":Counter(
            r["status"] for ar in answers.values() for r in ar)}
     for b in ("locomo","longmemeval"):
         fit=[i for i,t in enumerate(targets) if t["benchmark"]==b and data[i]["split"]=="fit"]
@@ -154,5 +185,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--raw")
     p.add_argument("--enqueue",action="store_true")
+    p.add_argument("--repeat",action="store_true")
     args=p.parse_args()
-    run(args.raw,args.enqueue)
+    run(args.raw,args.enqueue,args.repeat)
