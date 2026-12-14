@@ -3,9 +3,25 @@ import unittest
 import numpy as np
 from external_score import summarize,KEYS
 from independent import sessions,fingerprints
+from contrast_head import train,infer,fit,apply
+from latent_score import ridge
 
 
 class Independent(unittest.TestCase):
+    def test_heads(self):
+        rng=np.random.default_rng(46)
+        x={k:rng.normal(size=(22,19)) for k in ("recall","apply","empty_recall","empty_apply")}
+        z={k:rng.normal(size=(6,19)) for k in x}
+        y={k:rng.integers(0,2,size=22) for k in ("recall","apply")}
+        p=fit(x["recall"],y["recall"])
+        np.testing.assert_allclose(np.clip(apply(p,z["recall"]),0,1),ridge(x["recall"],y["recall"],z["recall"]))
+        left=infer(train(x,y),z)
+        right=infer(train(x,{k:1-v for k,v in y.items()}),z)
+        for k,v in left.items():
+            np.testing.assert_allclose(v,-right[k],atol=1e-9)
+        tied=infer(train(x,dict(recall=y["recall"],apply=y["recall"])),z)
+        np.testing.assert_allclose(tied["difference"],0)
+
     def test_annotation_stripping(self):
         pair=[dict(content="A",role="user",time_anchor="2024-01-01",id=7,question_type="never"),
               dict(content="B",role="assistant",time_anchor="2024-01-01",id=8,answer="never")]

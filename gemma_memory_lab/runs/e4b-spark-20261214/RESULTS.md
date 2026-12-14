@@ -10,6 +10,18 @@
 
 [In real benchmark conversations](DISCOVERY.md#20-does-the-same-approach-predict-failures-in-conversations), layer 30 predicted credit better than output confidence on both benchmarks. The effect survived a new set of questions. On the new LongMemEval panel the probe selected a correct instruction on just 3/12 disagreements and scored 37/80, compared with 43/80 from the fixed application instruction. On LoCoMo it got 4/4 disagreements and 38/80, compared with 37/80 for fixed application. Only these disagreements can distinguish selectors. The probe cannot recover any answer absent from the alternatives. No latent selector has replaced the frozen recommendations.
 
+### External test on new histories
+
+The [frozen BEAM study](DISCOVERY.md#22-what-survived-on-different-conversations) evaluated 160 questions from eight previously uninspected histories using a separate criterion-based protocol. Strict credit required every criterion to be met. The reader and judge were unchanged. One incomplete application response and three invalid primary criterion verdicts prevent a qualified ranking.
+
+| BEAM 100K subset | Strict | Failed items | Repairs / losses vs recall | Valid pairs vs recall | Majority strict |
+|---|---:|---:|---:|---:|---:|
+| Recall | 40/160 | 1 | 0 / 0 | 159 | 39/160 |
+| Apply | 44/160 | 4 | 11 / 6 | 156 | 45/160 |
+| Layer 30 choice | 43/160 | 3 | 8 / 4 | 157 | 43/160 |
+
+[Against first-token confidence](calibration_audit.json), layer 30 reduced mean squared probability error by .03577. A better estimate of the **overall success rate** contributed .04635. Its predictions of how questions differed actually worsened the score by .01119. Predicting which instruction would help contributed only .00061. A follow-up [paired training objective](contrast_heads.json) scored 42/160 on the same external questions. It also failed to beat the constant instruction on either original benchmark. See [the complete assessment](DISCOVERY.md#campaign-decision). The evidence supports keeping explicit source records and the original model. It does not support a universal neural explanation for memory failures.
+
 ## Frozen all-Gemma results
 
 | Benchmark | Raw BM25 | One-hop links | Selected method | Selected correct | Fixes / losses vs raw | Difference |

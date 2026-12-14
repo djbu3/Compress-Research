@@ -443,3 +443,53 @@ All criteria must receive full credit. The mean first averages criteria within a
 | geometry | 44/160 | +9 / −4 | 152 | 5 | 0.367 |
 | no_records | 43/160 | +6 / −3 | 153 | 4 | 0.371 |
 | layer30 | 43/160 | +7 / −3 | 152 | 6 | 0.354 |
+
+## Retrospective training on instruction differences
+
+The first row is the recall baseline. Each training set excludes the evaluation benchmark. The constant choice is fixed application on these fits. BEAM uses full criterion credit and the other benchmarks use binary matching. These are existing answers, with no second holdout claim. See the [fits, errors and compared pairs](contrast_heads.json).
+
+### Initial grades
+
+| Test | Policy | Strict | Fix / loss | Pairs | Failed |
+|---|---|---:|---:|---:|---:|
+| LoCoMo | recall | 35/80 | +0 / −0 | 80 | 0 |
+| LoCoMo | constant | 37/80 | +3 / −1 | 80 | 0 |
+| LoCoMo | pointwise | 37/80 | +3 / −1 | 80 | 0 |
+| LoCoMo | difference | 36/80 | +2 / −1 | 80 | 0 |
+| LoCoMo | mean | 37/80 | +3 / −1 | 80 | 0 |
+| LoCoMo | blank_difference | 36/80 | +1 / −0 | 80 | 0 |
+| LongMemEval-S | recall | 37/80 | +0 / −0 | 80 | 0 |
+| LongMemEval-S | constant | 43/80 | +9 / −3 | 80 | 0 |
+| LongMemEval-S | pointwise | 39/80 | +3 / −1 | 80 | 0 |
+| LongMemEval-S | difference | 40/80 | +4 / −1 | 80 | 0 |
+| LongMemEval-S | mean | 40/80 | +3 / −0 | 80 | 0 |
+| LongMemEval-S | blank_difference | 40/80 | +3 / −0 | 80 | 0 |
+| BEAM 100K | recall | 40/160 | +0 / −0 | 159 | 1 |
+| BEAM 100K | constant | 44/160 | +11 / −6 | 156 | 4 |
+| BEAM 100K | pointwise | 41/160 | +5 / −3 | 157 | 3 |
+| BEAM 100K | difference | 42/160 | +8 / −5 | 156 | 4 |
+| BEAM 100K | mean | 41/160 | +7 / −5 | 156 | 4 |
+| BEAM 100K | blank_difference | 39/160 | +5 / −5 | 157 | 3 |
+
+### Majority sensitivity
+
+| Test | Policy | Strict | Fix / loss | Pairs | Failed |
+|---|---|---:|---:|---:|---:|
+| LoCoMo | recall | 36/80 | +0 / −0 | 80 | 0 |
+| LoCoMo | constant | 36/80 | +3 / −3 | 80 | 0 |
+| LoCoMo | pointwise | 35/80 | +2 / −3 | 80 | 0 |
+| LoCoMo | difference | 36/80 | +2 / −2 | 80 | 0 |
+| LoCoMo | mean | 36/80 | +3 / −3 | 80 | 0 |
+| LoCoMo | blank_difference | 35/80 | +1 / −2 | 80 | 0 |
+| LongMemEval-S | recall | 37/80 | +0 / −0 | 80 | 0 |
+| LongMemEval-S | constant | 43/80 | +8 / −2 | 80 | 0 |
+| LongMemEval-S | pointwise | 39/80 | +3 / −1 | 80 | 0 |
+| LongMemEval-S | difference | 39/80 | +3 / −1 | 80 | 0 |
+| LongMemEval-S | mean | 40/80 | +3 / −0 | 80 | 0 |
+| LongMemEval-S | blank_difference | 40/80 | +3 / −0 | 80 | 0 |
+| BEAM 100K | recall | 39/160 | +0 / −0 | 156 | 4 |
+| BEAM 100K | constant | 45/160 | +10 / −4 | 152 | 5 |
+| BEAM 100K | pointwise | 41/160 | +4 / −1 | 152 | 6 |
+| BEAM 100K | difference | 42/160 | +7 / −3 | 152 | 6 |
+| BEAM 100K | mean | 41/160 | +6 / −3 | 152 | 6 |
+| BEAM 100K | blank_difference | 40/160 | +5 / −4 | 153 | 5 |

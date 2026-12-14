@@ -151,4 +151,22 @@ if __name__=="__main__":
                 lines.append(f"| {k} | {row['correct']}/{row['n']} | +{row['fixes']} / −{row['regressions']} | "
                              f"{row['paired_n']} | {row['failed']} | {mean:.3f} |")
             parts.append("\n".join(lines))
+    if all(Path(f).exists() for f in ("contrast_heads.json","external_scores.json","intent_scores.json","intent_repeat.json")):
+        d=get("contrast_heads.json")
+        parts.append("## Retrospective training on instruction differences\n\n"
+              "The first row is the recall baseline. Each training set excludes the evaluation benchmark. "
+              "The constant choice is fixed application on these fits. BEAM uses full criterion credit and the other "
+              "benchmarks use binary matching. These are existing answers, with no second holdout claim. "
+              "See the [fits, errors and compared pairs](contrast_heads.json).")
+        for name,label in (("primary","Initial grades"),("majority","Majority sensitivity")):
+            lines=["### "+label,"","| Test | Policy | Strict | Fix / loss | Pairs | Failed |",
+                   "|---|---|---:|---:|---:|---:|"]
+            for b,title in (("locomo","LoCoMo"),("longmemeval","LongMemEval-S"),("beam","BEAM 100K")):
+                rows=d[b][name]["methods"]
+                baseline=(external[name]["answers"]["recall"]["vs_recall"] if b=="beam" else
+                          get("intent_"+("scores" if name=="primary" else "repeat")+".json")[b]["all"]["answers"]["recall"])
+                for key,r in {"recall":baseline,**{k:v["vs_recall"] for k,v in rows.items()}}.items():
+                    lines.append(f"| {title} | {key} | {r['correct']}/{r['n']} | +{r['fixes']} / −{r['regressions']} | "
+                                 f"{r['paired_n']} | {r['failed']} |")
+            parts.append("\n".join(lines))
     print("\n\n".join(parts))

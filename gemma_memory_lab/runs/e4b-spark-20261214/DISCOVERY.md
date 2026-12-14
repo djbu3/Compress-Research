@@ -1,6 +1,6 @@
 # When does visible evidence lead to the wrong answer?
 
-**Current assessment.** On a controlled update, Gemma retained linearly readable inputs even when its final answer was wrong. The effect of editing an input depended on the action. In conversation, a pre-answer probe predicted which questions would receive credit, but much of its advantage disappeared when asked which of two answers to the same question would be better. The natural results are in sections 17–21. These observations motivate testing intervention effects directly. They do not establish a common neural mechanism.
+**Current assessment.** On a controlled state update, both input facts remained readable inside Gemma even when its answer was wrong. A change measured under one action could drive the answer the wrong way under another. In dialogue, swapping a late activation could transfer the next token from a better or a worse response just as readily in the clean replay subset. A promising error predictor failed a stronger check on new BEAM histories. Its apparent advantage came from predicting a lower success rate overall. [The final assessment](#campaign-decision) distinguishes the controlled result, the failed generalization and the remaining research question.
 
 [Predictions and sequence of decisions](MECHANISM.md) · [Closest prior work](RELATED_WORK.md) · [Natural results](RESULTS.md) · [Exact commands](NEXT.md) · [Runtime](runtime.json)
 
@@ -378,3 +378,73 @@ The primary layer-36 LoCoMo difference had a source interval of +41.7 to +65.9 p
 **What about correct answers?** At layer 36 the unrestricted top token was the other continuation on 115/122 and 125/150 directions for the matched swap. Scaled empty edits reached 44/122 and 47/150. Only four and twelve questions had different primary grades. Within those, the matched swap followed the better donor on 4/4 and 9/12 directions and the worse donor on 4/4 and 10/12. Majority verdicts gave 6/6 and 8/10 in each direction. Restricting post hoc to pairs where both recorded tokens replayed correctly left 4 and 9 primary grade disagreements. In this subset transfer was symmetric at 4/4 and 8/9 each way.
 
 This is direct evidence of a controllable choice of continuation. The paired information available to the experimenter does not tell a running model which continuation deserves credit. The fork may involve punctuation, style or stopping. We did not roll out edited sequences or score them as new answers. The evidence does not attribute specific natural errors to forgotten facts, incorrect composition or decoding alone.
+
+## 22. What survived on different conversations?
+
+[External test and forecasts](external_scores.json) · [Registered criteria](MECHANISM.md) · [Commands and data attribution](NEXT.md)
+
+The original LoCoMo and LongMemEval material had already informed the design. To test a specific prediction on other sources, freeze the procedures at af8a825, then select eight histories of the [BEAM 100K split](https://huggingface.co/datasets/Mohammadta/BEAM/tree/3205395e897e7318c7b094ef4e6047b9b82dbb03) with 20 questions apiece. One history matched previously accessed data and was excluded. The selected histories had eight distinct seed IDs, zero full-session or exchange matches with the prior normalized corpus and no shared question text. No new individual text, answer or grade was inspected before selection. This is evidence of separation under the implemented checks. Shared generation templates, broader historical exposure and model pretraining remain possible. BEAM uses constructed conversations.
+
+Use the same ten matched turns and their associated reply pairs for both policies. No task name or event inventory is supplied. The frozen pre-answer probes use only the same 80 chronological labels as before. Independent grading uses the previously fixed criterion prompt. Each response needs full credit on **every** rubric item to count as correct. Mean credit gives each question equal weight. This differs from both the binary reference grader and the official BEAM task-specific scoring.
+
+| Policy | Strict /160 | Failures | Complete pairs vs recall | Fixes / losses | Mean credit | Strict under majority /160 | Majority failures |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Recall | 40 | 1 | 159 | 0 / 0 | .323 | 39 | 4 |
+| Apply | 44 | 4 | 156 | 11 / 6 | .384 | 45 | 5 |
+| Wording rule | 39 | 3 | 157 | 2 / 2 | .331 | 39 | 7 |
+| Confidence | 41 | 3 | 157 | 6 / 4 | .329 | 41 | 6 |
+| Geometry | 43 | 4 | 156 | 10 / 6 | .368 | 44 | 5 |
+| Layer 30 without records | 42 | 4 | 156 | 7 / 4 | .374 | 43 | 4 |
+| Layer 30 | 43 | 3 | 157 | 8 / 4 | .365 | 43 | 6 |
+
+All 160 recall generations and 159/160 application generations stopped successfully. One application response failed repetition detection. The 420 criteria produced 785 distinct grading requests across the valid answers. Three first verdicts were invalid. In three shuffled passes, 11/2,355 individual grades were invalid, 62 requests had conflicting valid grades, and seven lacked two identical valid votes. Failures count zero. Paired changes exclude missing pairs, so their net can differ from the difference in full-denominator counts.
+
+**No qualified winner.** Apply versus recall gave a complete-pair strict difference of +3.21 points [−1.28, 7.79]. Under majority the change was +10/−4 over 152 pairs. Mean credit rose 6.97 points [3.26, 10.65] on complete first-pass pairs. On the 17 valid strict disagreements, the layer-30 rule chose correctly 10 times. Always applying chose correctly 11 times. Against application the probe made two repairs and three regressions on 156 pairs, and one repair and three losses on 154 majority pairs. Insufficient valid pairs and only eight histories preclude a deployment recommendation. See the [full leaderboard](LEADERBOARD.md) for controls. The fixed order of histories gives the following strict counts, with failures included.
+
+| History | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Recall /20 | 4 | 7 | 6 | 5 | 6 | 6 | 6 | 0 |
+| Apply /20 | 7 | 5 | 6 | 5 | 5 | 7 | 7 | 2 |
+| Layer 30 /20 | 6 | 4 | 7 | 5 | 6 | 7 | 7 | 1 |
+
+### A stricter falsification of the predictive claim
+
+Layer-30 AUC fell to .596 for recall and .584 for application. Confidence gave .543 and .631. Entropy reached .651 on application. The expected ranking advantage on **both** instructions failed. Brier improved over confidence on recall by .0351 [−.0008, .0666] and on application by .0364 [.0063, .0587]. The probe with records did slightly worse than the one without them on recall, .2260 versus .2215. Neither instruction gave a clear source interval favoring the use of records in the forecast.
+
+The narrower prediction at 119b993 held. The gain over confidence was .03577 [.00477, .05887] overall, comprising .03516 in the mean term and .00061 [−.00417, .00493] in the difference term. The latter also failed to improve over simply setting d = 0, with a gain of −.00199 [−.00631, .00129]. Majority gave the same pattern. Yet interpreting that shared term as successful question ranking would be wrong.
+
+An [additional audit](calibration_audit.json) separates the average rate from differences among questions. In the notation of section 20, the average squared shared error is the squared mean of (m−M) plus its variance. The first term measures a global offset. The second describes the remaining variation in errors after subtracting that offset. Positive values below favor layer 30 over calibrated top probability. These are differences in loss on observed outcomes, with no refitting.
+
+| Test on recall and application | Overall Brier gain | Global offset | Variation among questions | Difference between instructions |
+|---|---:|---:|---:|---:|
+| LoCoMo | .07333 | .01911 | .05418 | .00004 |
+| LongMemEval | .07252 | .00117 | .07274 | −.00140 |
+| BEAM | .03577 | .04635 | **−.01119** | .00061 |
+| BEAM, only 156 valid pairs | .03608 | .04552 | **−.01070** | .00126 |
+| BEAM, majority | .03277 | .04635 | **−.01482** | .00124 |
+
+The training rate was .550. The new strict success rate was .2625. Confidence averaged .525, layer 30 averaged .412 and geometry averaged .832. The lower mean prediction alone accounts for more than the entire apparent Brier advantage on BEAM. Even the benefit for variation among questions did not survive the change of source, presentation length and grading rule. Those three changes happened together. The test cannot establish which caused the reversal. The true test rate is available only for this audit. We never used it to recalibrate a prediction.
+
+## 23. Does direct supervision of the change solve the problem?
+
+[Fit receipts and paired results](contrast_heads.json) · [Training code](../../spark_e4b/contrast_head.py)
+
+This retrospective test was specified at 68e27e2 **after** seeing the BEAM results. Train a ridge head to predict D from the residual difference between application and recall, using the two states just before any output is visible. Fit an intercept at the training mean, normalize centered examples, use unit ridge and clip to [−1, 1]. Choose application only for a positive effect. A pointwise comparator uses the same labels to learn the individual outcomes. Two controls instead predict D using the mean residual and the change without records. A constant using the training effect always chooses application on these splits. The generative weights remain frozen.
+
+| Train → evaluate | Changed training grades | Constant | Pointwise | Difference | Fixes / losses vs constant | Majority difference |
+|---|---:|---:|---:|---:|---:|---:|
+| LongMemEval → LoCoMo | 12/80 | 37/80 | 37/80 | 36/80 | 0 / 1 | 36/80 |
+| LoCoMo → LongMemEval | 4/80 | 43/80 | 39/80 | 40/80 | 2 / 5 | 39/80 |
+| Both → BEAM | 16/160 | 44/160 | 41/160 | 42/160 | 1 / 3 | 42/160 |
+
+The BEAM comparison against the constant used 156 complete primary pairs. The difference policy had four failed items, six under majority. Its squared prediction error on D was .1453 versus .1125 for the constant. On LoCoMo and LongMemEval the corresponding comparisons were .0677 versus .0519 and .1558 versus .1469. The blank control tied the difference head on the two original benchmarks. The head failed to beat the stronger fixed instruction on any primary transfer. Only 16 of 160 training questions distinguish the two actions. The result rejects this small-data recipe. It gives little information about substantially larger or differently supervised training sets.
+
+## Campaign decision
+
+**Keep the original reader and the benchmark-specific explicit memories.** A wider linked timeline for LoCoMo and the perspective filter for LongMemEval remain the best supported all-Gemma choices within the original matched panel. The new instruction deserves further scrutiny on natural use requests because it can change what is answered. The original preference-following explanation failed. The BEAM comparison failed its completeness criterion. No method from the hidden-state study clears the deployment rule.
+
+The strongest controlled result is the coexistence of readable inputs and a context-dependent effect of changing them. The closest real-data result is the distinction between controlling a continuation and knowing whether it will earn credit. A synthetic experiment usually fixes the event, its state space, the valid operation and a decisive scoring rule. In conversation each is uncertain. A better final operation can have little effect if the relevant events were missing or if every proposal makes the same semantic mistake. A good predictor can likewise get the common part of two outcomes right while missing the small difference that matters for selection.
+
+The experiments support this **diagnostic distinction**. They do not show that one neural mechanism explains the failures across tasks or models. Probe success, context-dependent steering, entity tracking and the gap between pooled and within-question discrimination have close precedents in [related work](RELATED_WORK.md). The controlled sign reversal follows from the truth table for a pure output code. The squared-error decomposition is an identity. Neither warrants a standalone novelty claim.
+
+A decisive further test would change a single event in an otherwise identical conversational history, retaining naturally phrased questions. Cross events that should change the answer with plausible but irrelevant changes, vary whether the referent is explicit, and have independent humans verify both worlds and acceptable answers. Predict the signed effect of the edit before generation with the question, answer format and scoring rule fixed. Check a second model family with accessible activations. A theory would need to predict the failures and repairs for unseen authors better than an output-only control. That evidence is still missing.

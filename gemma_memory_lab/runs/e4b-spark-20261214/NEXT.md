@@ -515,3 +515,16 @@ python "$SRC/external_score.py" > external_scores.json
 python "$SRC/describe.py" > LEADERBOARD.md
 (cd "$LAB" && python -m unittest -q test_study test_mechanism test_interventions test_transfer test_reliability test_natural test_latent test_response test_external)
 ```
+
+## Post-test training and calibration checks
+
+These analyses were designed after the external assessment. Run them in the same private replay directory with the feature and result files from the preceding commands. The training script uses only Gemma layer-30 states and the original primary intent labels for fitting. It never fits on external labels. Model revision and implementation hashes are in [runtime.json](runtime.json). The local private checkpoint directory is contrast/ under the replay directory. The [receipts](contrast_heads.json) identify each file by training source and head, including the constant effect. These are auxiliary readouts for selection only. The array for each nonconstant head contains one intercept, the 2,560 training feature means and the 2,560 fitted coefficients. Apply using the exact centering and normalization in contrast_head.py. The application policy uses the sign of the fitted difference with recall for ties.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python "$SRC/contrast_head.py" > contrast_heads.json
+python "$SRC/calibration_audit.py" > calibration_audit.json
+python "$SRC/describe.py" > LEADERBOARD.md
+```
+
+All study workers have finished. The judgments, prompts, temporary bundles, tensors, generated text, cached credentials and fitted parameters are excluded from Git. Preserve the existing experimental receipts and the failure counts. A new natural test must have a separate exposure audit. The eight BEAM histories in this report have now been evaluated.
