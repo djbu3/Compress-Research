@@ -62,6 +62,9 @@ def cases(seed, n, transfer=False):
 
 def render(history,question,mode):
     lines=[f"[{dt}] {who}: {text}" for dt,who,text in history]
+    if mode=="joined":
+        from ledger import joined
+        return [TASK,joined(history,question)+"\n\n"+question]
     if mode in ("actor","atom","ledger"):
         from ledger import owner, ledger
         rows=owner(history,question)
@@ -123,7 +126,7 @@ def score(tag,seed,n,transfer=False):
 if __name__=="__main__":
     import argparse
     p=argparse.ArgumentParser()
-    p.add_argument("mode",choices=["plain","card","event","calendar","actor","atom","ledger"])
+    p.add_argument("mode",choices=["plain","card","event","calendar","actor","atom","ledger","joined"])
     p.add_argument("--transfer",action="store_true")
     p.add_argument("--score",action="store_true")
     args=p.parse_args()

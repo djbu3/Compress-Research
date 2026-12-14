@@ -70,3 +70,44 @@ def natural(bank,indices,q):
         additional=[r for r in rows if r[1]!=selected[0][1]]
         return ledger(selected)+"\nOther speakers and captions:\n"+ledger(additional)
     return ledger(rows)
+
+
+def committed(rows):
+    """Extract an affirmative completion set. Abstain on ambiguous anaphora.
+
+    Resolve an elliptical completion only when one matching plan was the
+    speaker's immediately preceding report. Keys never cross people.
+    """
+    plans=defaultdict(set)
+    done=defaultdict(dict)
+    for dt,p,text in rows:
+        previous=plans.pop(p,set())
+        for unit in atomize(text):
+            work=re.fullmatch(r"I (planned to (?:complete|finish)|completed|finished) the ([\w-]+) ([\w-]+)[.!]?",unit,re.I)
+            if work:
+                verb,name,kind=work.groups()
+                item=(name.casefold(),kind.casefold())
+                if verb.lower().startswith("planned"):
+                    plans[p].add(item)
+                else:
+                    done[p][item]=dt
+                continue
+            ref=re.fullmatch(r"I (?:finished|completed) that ([\w-]+)[.!]?",unit,re.I)
+            if ref:
+                matching=[pair for pair in previous if pair[1]==ref[1].casefold()]
+                if len(matching)==1:
+                    done[p][matching[0]]=dt
+    return [f"{who} reported finishing {name} {kind} ({when})"
+            for who,items in done.items() for (name,kind),when in items.items()]
+
+
+def joined(rows,q):
+    from event_math import table
+    scoped=owner(rows,q)
+    core=committed(scoped)
+    if core:
+        return (table(scoped)+"\nDerived completed activities, grouped by identity:\n"+
+                "\n".join("- "+s for s in core))
+    if any(clock(date.fromisoformat(dt),text) for dt,_,text in scoped):
+        return table(scoped)
+    return "\n".join(f"[{dt}] {p}: {text}" for dt,p,text in scoped)

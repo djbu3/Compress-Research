@@ -1,0 +1,40 @@
+{
+  "platform": "DGX Spark GB10",
+  "container": "sha256:2a6de0b03f973f931bcc072e517d94ae6048545a317d8b93ddd75ccaa9144a07",
+  "vllm": "0.1.dev19754+g3a0914114",
+  "transformers": "5.15.0",
+  "torch": "2.13.0+cu130",
+  "model_receipt": "../../spark_e4b/receipt.json",
+  "gemma_config": {
+    "architecture": "Gemma4ForConditionalGeneration",
+    "model_type": "gemma4",
+    "text_model_type": "gemma4_text",
+    "layers": 42,
+    "hidden_size": 2560,
+    "hidden_size_per_layer_input": 256,
+    "vocab_size": 262144,
+    "max_position_embeddings": 131072,
+    "stored_BF16_elements": 7996157418,
+    "language_model_BF16_elements": 7518069034
+  },
+  "service": {
+    "role_isolated_network": "none",
+    "generation_config": "vllm",
+    "enable_thinking": false,
+    "temperature": 0,
+    "max_tokens": null,
+    "contexts": {"g":32768,"j":8192,"r":32768},
+    "gemma_probe": {"response":"READY","finish":"stop","stop_token":106},
+    "base_worker": "fd3f6e66d24d18d4dc77de40f367020025469750196e4f86912f085b3a93dd1b",
+    "guard_worker": "62eaa2308c31da5fbaeeaa2d9723981399ccee446bf11891708912f3a200da9c"
+  },
+  "judge": {
+    "id": "nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80",
+    "weight_shards": "../../spark_e4b/judge.sha256",
+    "chat_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "config_sha256": "71fa01bb64de20971045cd82a82c0ebb25a54e1b0a3f09ef23cf5479e9c54df8",
+    "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+    "protocol": "62b4a49a26dae5ae26a4230c513b82fb7f33a1c9d07627a18a621aae008bc7de",
+    "worker": "af1deae61a78f630ee4f54434783086d5660a349d849658abf79e1f09cd330f4"
+  }
+}
