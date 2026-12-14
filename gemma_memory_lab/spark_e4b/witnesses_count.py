@@ -62,7 +62,7 @@ def parse(r):
     return {int(x) for x in re.split(r"[ ,\n]+",s)} if re.fullmatch(r"\d+(?:[ ,\n]+\d+)*",s) else None
 
 
-def compute():
+def compute(accept_zero=False):
     for tag in ("witness_pick","witness_direct","witness_units"):
         identity("g",tag)
     decisions=iter(result("g","witness_units"))
@@ -74,6 +74,8 @@ def compute():
     for (text,rec,q),p in zip(material(),picks,strict=True):
         votes=[next(decisions) for _ in rec]
         vals=[r.get("text","").strip(" .\n*") for r in votes]
+        if accept_zero:
+            vals=["0" if s=="zero" else s for s in vals]
         values={k:int(s) if r["status"]=="ok" and re.fullmatch(r"\d{1,9}",s) else None
                 for k,(r,s) in enumerate(zip(votes,vals,strict=True),1)}
         all_keys=set(values)

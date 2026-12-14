@@ -60,7 +60,12 @@ def score(task,enqueue=False):
     targets=get(panel+"_targets.json")
     assert [digest(t["qid"]) for t in targets]==get(HERE/(("count" if panel=="counts" else panel)+"_ids.json"))
     assert all(t.get("gold") is not None and not t.get("rubric") for t in targets)
-    if task in ("units","extra"):
+    if task in ("witness","spelled"):
+        from witnesses_count import compute
+        terms,status,_=compute(task=="spelled")
+        base=result("g","counts_original")
+        answers={"direct":base,**{k:base[:19]+x for k,x in terms.items()}}
+    elif task in ("units","extra"):
         from quantities import build
         answers,status=build(panel)
     else:
@@ -102,11 +107,15 @@ def score(task,enqueue=False):
         if temporal:
             cells.setdefault(b+("/day" if DAY.search(data[i]["question"]) else "/state"),[]).append(i)
     for s,idx in cells.items():
+        if task in ("witness","spelled") and s!="longmemeval":
+            continue
         out[s]={}
         for k,x in scores.items():
             if s.endswith("/state") and k not in ("base","automatic"):
                 continue
             controls=["base"] if temporal else (["direct","base"] if task=="heads" else ["direct","lines"])
+            if task in ("witness","spelled"):
+                controls=["direct","numbered","model"]
             for other in controls:
                 out[s][k+" vs "+other]=comparison(targets,idx,x,scores[other])
     print(json.dumps(out,indent=2))
@@ -114,7 +123,7 @@ def score(task,enqueue=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("task",choices=["heads","ops","units","extra"])
+    p.add_argument("task",choices=["heads","ops","units","extra","witness","spelled"])
     p.add_argument("--enqueue",action="store_true")
     args=p.parse_args()
     score(args.task,args.enqueue)
