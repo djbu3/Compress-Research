@@ -1,16 +1,46 @@
-# Gemma 4 E4B answer leaderboard
+# Gemma 4 E4B memory study
 
-First development pass, December 14, 2026. This study uses the public instruction checkpoint verified in [receipt.json](../../spark_e4b/receipt.json). Gemma answered every question. NVIDIA Qwen3.8 27B NVFP4 judged answers independently under the same strict binary prompt. This is a local panel study. The results are neither official full-dataset scores nor comparisons to historical systems.
+**Both frozen harnesses beat raw retrieval on the additional 60 questions per benchmark.** Expanding the search further helped LoCoMo and fell one answer below raw on LongMemEval. The supervised chooser improved constrained synthetic choices without improving benchmark answers. Keep the original Gemma weights for these configurations.
 
-| Development arm | LoCoMo | Fixes / losses vs raw | LongMemEval-S | Fixes / losses vs raw |
-|---|---:|---:|---:|---:|
-| Raw top ten | 7/30 | — | 16/30 | — |
-| One-hop dialogue links | 14/30 | 8 / 1 | 15/30 | 1 / 2 |
-| Same cardinality by rank | 13/30 | 6 / 0 | 16/30 | 2 / 2 |
+[Full answer leaderboard](LEADERBOARD.md) · [Experiments and failures](RESEARCH_LOG.md) · [Commands](NEXT.md) · [Frozen selection](selection.json) · [Runtime and checkpoint identities](runtime.json)
 
-All 180 generations and grades valid. The linked LoCoMo difference was +23.3 percentage points, with a descriptive 95% conversation bootstrap interval of +10 to +36.7 points across only five histories. LongMemEval has one connected source group, so there is no independent cluster interval. See [aggregate paired scores](dev_first.json) and [research log](RESEARCH_LOG.md).
+## Frozen all-Gemma results
 
-The [matched repeat](repeated.json) under the repetition guard scored 7/30 raw and 13/30 linked on LoCoMo (+7, −1) and 16/30 raw and 15/30 linked on LongMemEval (+1, −2), with all 120 answers and grades valid.
+| Benchmark | Raw BM25 | One-hop links | Selected method | Selected correct | Fixes / losses vs raw | Difference |
+|---|---:|---:|---|---:|---:|---:|
+| LoCoMo | 20/60 | 28/60 | Wider linked timeline | **30/60 (50.0%)** | 12 / 2 | +16.7 pp |
+| LongMemEval-S | 22/60 | 20/60 | Perspective-filtered timeline | **28/60 (46.7%)** | 7 / 1 | +10.0 pp |
+
+[All 480 answers](confirmation.json) across the four arms had valid generations and independent grades. Applying the LoCoMo choice to LongMemEval yielded 21/60. Applying the LongMemEval choice to LoCoMo yielded 28/60. The LoCoMo difference has a descriptive 95% bootstrap interval of +3.3 to +26.7 percentage points over only five source histories. LongMemEval has one connected source group, so no source-cluster interval is available. The comparison is against a new raw top-ten incumbent under identical questions, reader and independent judge.
+
+The [three-pass shared-verdict check](shared_reserved.json) gave wide 31/60 against 20/60 on LoCoMo (+13, −2) and focus 28/60 against 22/60 on LongMemEval (+7, −1). Fifteen of 400 distinct prompts had split votes. Linked retrieval alone tied raw at 22/60 on LongMemEval in this check. The apparent two-answer loss under single grading was unstable.
+
+### Recommended configurations within the tested arms
+
+* **LoCoMo** uses the [wide arm](../../spark_e4b/panels.py). Rank source turns and caption occurrences by BM25. Start from 16 matches. Follow two hops through same-turn captions and adjacent replies within the session. Preserve speaker, group by time, mark intervening omissions, and annotate unambiguous relative dates. Use the event-aware reader instruction.
+* **LongMemEval-S** uses the [focus arm](../../spark_e4b/panels.py). Start from ten matches and expand one hop. When the question asks about personal experience, retain the user's own statements when available. Keep the full linked set for explicit references to prior assistant statements. Use the same dated timeline and event-aware instruction.
+* Both use the public [Google Gemma 4 E4B IT revision](https://huggingface.co/google/gemma-4-E4B-it/tree/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c) with the [verified file hashes](../../spark_e4b/receipt.json). The E4B checkpoint stores 7,996,157,418 BF16 tensor elements across all components. Serving used its text path. The independent [NVIDIA Qwen3.8 27B NVFP4 judge](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4/tree/482ca0f3832238542f8f5295dde86b5f22711d80) saw only question, candidate and reference under one [binary prompt](../../spark_e4b/evaluate.py).
+
+### Why the outcomes differ
+
+In the [reserved source audit](trace_reserved.json), wider retrieval raised LoCoMo complete marked coverage from 26 to 42. Nine of the 16 newly complete cases were fixes. Gemma still missed 14 of 42 fully marked cases. On LongMemEval the filter and links both covered 35 questions fully. Among those, the filter with the timeline answered 25 correctly versus 19 with the original linked presentation. Correctness depends on which statements the reader treats as evidence, how it binds them to events, and which operation it performs. Marks can also be incomplete or mistaken.
+
+The [category breakdown](slices.json) shows the largest residual errors. LoCoMo category 1 stayed at 0/13. LongMemEval temporal reasoning rose from 3/23 to 6/23 and multi-session questions from 1/12 to 4/12. Updates stayed at 10/13. The single LongMemEval regression attached an unconfirmed business name to a service visit. One LoCoMo regression involved an unsupported date range. The other follows the source's Friday event date while the reference uses the Monday report date. Both remain losses.
+
+## Study design and interpretation
+
+The 60-question development panel is retrospective. The 120-question transfer panel was selected by source metadata and hashes before viewing its model results. No development question repeated. The other five LoCoMo histories and all chosen LongMemEval sessions passed a normalized full-session text overlap check against development. Prior audits, shared source families and possible pretraining exposure limit novelty claims. The scores apply to these panels. No official benchmark score or historical reproduction is claimed. The separately generated stories below supply a prospective source-disjoint check.
+
+The [16-arm screen](screen.json) had 959 valid outputs and grades in 960 planned slots. One order-only answer repeated and disqualified that configuration. Greedy judge verdicts varied across batches. We preserved the original grades and [rechecked development](shared_dev.json) using three shuffled passes per unique judgement input. Twenty of 543 inputs had split votes. The selected improvements survived shared majority grading. The vote measures stability of one model, not independent human agreement.
+
+| Development on the same 30 questions per benchmark | LoCoMo raw → wide | LongMemEval raw → focus |
+|---|---:|---:|
+| Initial | 7 → 21 | 16 → 23 |
+| [Repeat](repeat_panel.json) | 7 → 20 | 16 → 22 |
+| Shared majority, initial | 8 → 21 | 16 → 23 |
+| Shared majority, repeat | 8 → 21 | 16 → 22 |
+
+A Gemma-generated brief alone scored 16/30 and 17/30 on development. Giving the reader the brief plus its records scored 16/30 and 18/30. [519/520 distinct item and citation pairs](brief_audit.json) referred to available records, yet briefs omitted a denominator and a later update. Source linkage cannot establish semantic completeness.
 
 ## Supervised two-choice diagnostic
 
