@@ -16,7 +16,7 @@ def main():
     x=hidden(tok,model,inputs)
     heads={"base":torch.zeros_like(w[0])}
     for mode,obj in receipt["files"].items():
-        assert checksum(obj["file"])==obj["sha256"]
+        assert checksum(Path(obj["file"]))==obj["sha256"]
         heads[mode]=load_file(obj["file"])["delta"].to(w.device)
     values={}
     for mode,d in heads.items():

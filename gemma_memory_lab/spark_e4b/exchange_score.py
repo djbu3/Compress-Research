@@ -27,7 +27,7 @@ def table(cases,by,indices):
             c,a,b,s=(v[k] for k in ORDER)
             mis=1-right["chrono"]
             cell.update(n=1,invalid=sum(x is None for x in v.values()),
-                        unknown_only=int(s=="UNKNOWN"),correct_only_as_seen=int(s==(truth[task] if task=="recent" else "UNKNOWN")),
+                        unknown_only=int(s=="UNKNOWN"),correct_only_as_seen=int(s==("UNKNOWN" if task=="previous" else truth["recent"])),
                         stable_wrong=int(a==b and a is not None and a!=truth[task]),
                         all_same_wrong=int(a==b==c and a is not None and mis),
                         stable_recent_error=int(a==b==c==truth["recent"] and mis),

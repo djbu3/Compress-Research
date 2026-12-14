@@ -49,6 +49,11 @@ def decide(c,rows):
                  invalid_any=sum(v is None for v in table.values()),
                  absent_false_positive=sum(table[k] not in (0,None) for k in universe-reg))
     if pred is not None:
+        # Join role labels only after all five predictions have been computed.
+        from resolve_events import labels
+        for key,(kind,_) in labels(c).items():
+            info["opportunities_"+kind]+=1
+            info["omitted_"+kind]+=int(key not in pred)
         missing=reg-pred
         lost=sum(c.weight[k] for k in missing)
         info.update(valid_inventory=1,missing=len(missing),extra=len(pred-reg),

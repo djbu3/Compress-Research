@@ -1,7 +1,6 @@
 """Blind natural comparisons with a single verdict per exact judge prompt."""
 import argparse
 from pathlib import Path
-from collections import Counter
 import json
 from board import identity
 from natural_counts import graded
@@ -60,7 +59,31 @@ def score(task,enqueue=False):
     targets=get(panel+"_targets.json")
     assert [digest(t["qid"]) for t in targets]==get(HERE/(("count" if panel=="counts" else panel)+"_ids.json"))
     assert all(t.get("gold") is not None and not t.get("rubric") for t in targets)
-    if task in ("witness","spelled"):
+    if task in ("local","session"):
+        from witnesses_count import compute,material
+        from localize import natural
+        import re
+        terms,status,_=compute(True)
+        identity("g","local_turn")
+        assert get("g/local_turn.job")=={"seed":17,"inputs":natural()}
+        votes=iter(result("g","local_turn"))
+        observed=[]
+        for text,records,q in material():
+            raw=[next(votes) for _ in records]
+            vals=[x.get("text","").strip(" .*\n").lower() for x in raw]
+            good=all(r["status"]=="ok" for r in raw) and all(re.fullmatch(r"zero|\d{1,9}",v) for v in vals)
+            observed.append(dict(status="ok",text=str(sum(0 if v=="zero" else int(v) for v in vals)))
+                            if good else {"status":"incomplete"})
+        assert next(votes,None) is None
+        terms["isolated"]=observed
+        if task=="session":
+            from context_scope import evaluate
+            extra,stats=evaluate()
+            terms.update(extra)
+            status.update(stats)
+        base=result("g","counts_original")
+        answers={"direct":base,**{k:base[:19]+x for k,x in terms.items()}}
+    elif task in ("witness","spelled"):
         from witnesses_count import compute
         terms,status,_=compute(task=="spelled")
         base=result("g","counts_original")
@@ -77,6 +100,13 @@ def score(task,enqueue=False):
         extra=get("j/review.job")["inputs"]
         evaluated=result("j","review")
         known.update({sha(json.dumps(q)):decode(evaluated,[i],False) for i,q in enumerate(extra)})
+    reuse={"local":["spelled"], "session":["spelled","local"]}
+    for prior in reuse.get(task,[]):
+        tag="natural_"+prior
+        prompts=get("j/"+tag+".job")["inputs"]
+        verdict=result("j",tag)
+        identity("j",tag)
+        known.update({sha(json.dumps(req)):decode(verdict,[i],False) for i,req in enumerate(prompts)})
     keys={}
     unique={}
     for k,d in answers.items():
@@ -107,7 +137,7 @@ def score(task,enqueue=False):
         if temporal:
             cells.setdefault(b+("/day" if DAY.search(data[i]["question"]) else "/state"),[]).append(i)
     for s,idx in cells.items():
-        if task in ("witness","spelled") and s!="longmemeval":
+        if task in ("witness","spelled","local","session") and s!="longmemeval":
             continue
         out[s]={}
         for k,x in scores.items():
@@ -116,6 +146,10 @@ def score(task,enqueue=False):
             controls=["base"] if temporal else (["direct","base"] if task=="heads" else ["direct","lines"])
             if task in ("witness","spelled"):
                 controls=["direct","numbered","model"]
+            if task=="local":
+                controls=["direct","numbered","all"]
+            if task=="session":
+                controls=["direct","numbered","all","isolated","random"]
             for other in controls:
                 out[s][k+" vs "+other]=comparison(targets,idx,x,scores[other])
     print(json.dumps(out,indent=2))
@@ -123,7 +157,7 @@ def score(task,enqueue=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("task",choices=["heads","ops","units","extra","witness","spelled"])
+    p.add_argument("task",choices=["heads","ops","units","extra","witness","spelled","local","session"])
     p.add_argument("--enqueue",action="store_true")
     args=p.parse_args()
     score(args.task,args.enqueue)

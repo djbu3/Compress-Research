@@ -66,3 +66,86 @@ On [48 new Gemma histories](fold_g.json) of 12 bookings each, direct sums scored
 | Latest fields per booking | 26/48 | 47/48 | +43.8 pp |
 
 The [unreconciled binary comparison](fold_factor.json) was added after reviewing the other cells. Its only correct sum came from an incorrect set. The exact-set counts were therefore 7, 0, 26 and 47. Resolving the history changed the benefit of separate decisions by **56.25 points** on final totals [39.58, 72.92]. This is an exploratory difference of paired differences on the accuracy scale. Floor effects and familiarity with this grammar are plausible. The independent parcel challenge below tests the sign on another grammar and a different endpoint.
+
+## 6. Can a model profile predict a failure on an unseen task?
+
+In an independent experiment we switched from subtraction to a binary state transition. I means that the device initially has the queried property. T means that a toggle took place. For the specified two-state world, the final truth value is I XOR T. Both bits are varied independently in every block. Each question type has equally many YES and NO targets. The reader receives only the records and an ordinary question.
+
+We calibrated on 64 locker worlds and evaluated 96 new lamp worlds per reader. For each predicted pair of bits, estimate the chance of direct error and of execution error on calibration examples only. The rule uses (errors + 1)/(trials + 2). Choose the route with lower predicted error, keeping direct on ties. Each reader has its own table. The direct answer is unavailable to the risk predictor. Both alternatives were run for every world to preserve paired comparisons.
+
+| Reader | Initial | Toggle | Direct final | Alternate wording | Execute XOR | Learned choice | Routed to XOR |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [Gemma 4 E4B](operation_g.json) | 96 | 96 | 87 | 74 | 96 | 96 | 48 |
+| [Qwen3.8 27B](operation_j.json) | 96 | 96 | 85 | 77 | 96 | 96 | 48 |
+| [GPT-6 Luna](operation_luna.json) | 96 | 96 | 96 | 96 | 96 | 96 | 0 |
+
+All columns are out of 96 on the same test prompts. All 800 generated answers per reader across calibration and transfer were valid. Qwen3.8 acts as an experimental reader only on these exact synthetic tasks. All conversational judgements use a separate model from the answering role. The Qwen3 4B reader is a different model. Its [failed strict-format transfer](mechanism_r.json) precludes drawing a similar conclusion about its computation.
+
+**What the algebra predicts.** Let e₁ and e₂ indicate errors on the separately elicited input bits. When both parse, the executed state is wrong precisely if one bit is wrong. Its error frequency is p₁ + p₂ − 2 Pr(e₁=e₂=1), which is at most p₁ + p₂. Independence would replace the joint probability by p₁p₂. With perfect component answers on this transfer both forecasts are zero. That agrees with execution. Direct generation exceeded the sum of the separate component errors by 9.38 points [5.21, 14.58] for Gemma and 11.46 points [6.25, 17.71] for Qwen. This rules out a behavioral explanation in which the direct answer always executes the same two independently observed answers. It cannot distinguish an internal lookup changing with the question from a faulty state update. The zero-error inputs also make this a weak test of independence.
+
+**Prediction versus choice.** The rule fixed 9/96 Gemma and 11/96 Qwen answers, losing none, and changed nothing for Luna. Executing unconditionally matched the rule for all readers. Gemma's risk ranking reached AUC 0.883 but Brier improvement was 0.013 [−0.002, 0.030]. Qwen reached AUC 0.872 with improvement 0.021 [−0.004, 0.047]. Neither cleared the calibration gate. AUC is undefined on perfect Luna answers. Its separate cell forecasts were worse than pooled calibration by 0.00286 due to smoothing.
+
+**Rival explanations.** Gemma answered YES on 55/96 direct questions and Qwen on 37/96, against 48 true answers. Rewording flipped 13 Gemma and 14 Qwen answers. Both gave the same answer to opposite questions on some worlds (6 and 19 respectively). Adding a second owner changed direct error by −2.08 points [−12.5, 8.33] for Gemma and +18.75 [10.42, 27.08] for Qwen. The two-owner manipulation adds a conflicting record as well as a second entity. It is not a pure binding intervention. The toggle penalty was +14.58 points for each model. But Gemma missed eight of 24 initially-on toggles and none of the initially-off toggles, while Qwen missed zero and nine respectively. This motivated a separate reversal of the predicate.
+
+## 7. Does supervising the operation beat changing the harness?
+
+[Training parameters, hashes and exact comparisons](pair_training.json) · [Source generator](../../spark_e4b/pair_sources.py) · [Objective](../../spark_e4b/pair_train.py)
+
+Train on 512 generated binary examples. Change the output weights for YES and NO by equal and opposite vectors, leaving the transformer frozen. Compare standard binary cross-entropy (CE) against CE plus the mean squared deviation of complementary YES probabilities from a sum of one. Identical prompts and hidden features for every head. Ties fail. This experiment compares restricted binary roles using Transformers. It does not score open generation.
+
+| Exact match on both items | Base state | CE state | Paired state | Untrained action plus complement |
+|---|---:|---:|---:|---:|
+| Fresh loans and lessons | 115/192 | 180/192 | 179/192 | **187/192** |
+| New forms and lamps | 96/192 | 115/192 | 115/192 | **174/192** |
+
+CE repaired 68 and regressed three fresh scenes. On the new domains it repaired 42 and regressed 23, +9.90 points [2.60, 17.19]. Both trained heads had zero ties on both panels. They made identical exact state decisions in the changed domains as measured by correctness. The additional consistency term failed its test. The CE action score also dropped from 174 to 169 there, with five losses and zero fixes. Neither update qualifies for deployment. Both trained files remain private under pair/ in the study directory. The file hashes in the report were verified on the Spark.
+
+## 8. The natural inventory is a separate inference problem
+
+On [81 conversational count questions](counts_g.json) the original reader scored 4/19 on LoCoMo and 28/62 on LongMemEval. Direct number elicitation gave 3/19 and 31/62. Counting a JSON list gave 0/19 and 2/62, including ten and four failed slots respectively. [A second inventory method](review.json) proposed 202 candidate entries from the same records. Counting lines gave 4/19 and 9/62. Verifying each candidate reduced those scores to 2/19 and 7/62. The latter comparison fixed three and lost seven overall. The [auxiliary disagreement warning](counts_warning_g.json) also failed to rank the direct errors, with AUC 0.333 and 0.389 respectively.
+
+There is a deterministic limitation. If a system proposes K distinct lines and can only select or reject each, any count it computes is at most K. A known numeric reference larger than K rules out success, regardless of verifier training. [The offline bound](count_bounds.json) applies to 33/45 LongMemEval nonempty inventories with bare integer references, including 20 of the 26 with complete marked evidence. It also applies to 2/3 LoCoMo cases with this reference format. A small inventory can reflect missing events, a line describing several units, a summary quantity or a different unit of analysis. The inequality cannot distinguish these possibilities. It does explain why nearly perfect binary performance with a supplied inventory need not transfer.
+
+## 9. An inventory counterexample with the decisions held fixed
+
+Every chat contains six delivery opportunities, including some non-qualifying ones. Form the registry before assigning completion, speaker and quantity. Cross explicit and elliptical second messages with a repeated description of one delivery. Every reader sees every line. It estimates the contribution at all nine possible date–depot pairs, including three absent combinations. The experimental selectors take different subsets of **one common table**. The verified registry is used only after inference. The source-based parser tracks the latest explicit date. The alternative day subtotal uses a different question and skips enumeration entirely.
+
+| Reader and histories | Direct | Verified keys | Generated keys | Source-derived keys | Daily totals |
+|---|---:|---:|---:|---:|---:|
+| [Gemma, all 128](discovery_g.json) | 45 | 28 | 28 | 28 | 45 |
+| Gemma, first 32 | 14 | 11 | 11 | 11 | 16 |
+| [Luna, same 32](discovery_luna.json) | 29 | 27 | 29 | 27 | 28 |
+
+Gemma emitted the **entire correct registry 128/128**. All selectors were identical. Compared with direct answers, they fixed 15 and broke 32. Daily subtotals fixed 26 and broke 26. Gemma estimated the correct weight for 578/768 opportunities, with a perfect vector on 21/128 histories. Seven more totals came out right despite component errors. Among misses 87 overshot and 13 undershot. Neither ellipsis nor repetition forced a key omission here. They could still disturb the meaning assigned to an already discovered key.
+
+Luna emitted the exact registry on 10/32. All 22 missing keys came from 32 plans. It retained all 112 positive and 48 other-person entries. Omitting plans actually protected it from two erroneous positive contributions. Luna got 187/192 weights right. This is a direct falsification of a mechanism in which greater unfiltered recall must improve the answer.
+
+For a true finite set E with weights w, take w = 0 outside E. If D is the detected set with estimated weights v, the exact signed error is
+
+**Σ over D of (v − w) minus Σ over E ∖ D of w**.
+
+On adding an entry with predicted weight a to an estimate with signed error e, squared error changes by 2ea + a². Even a valid missing item can hurt a total already too large. For exact-match scoring a change helps precisely when e ≠ 0 and a = −e. This is accounting. The empirical question is which component dominates when queries or representations change.
+
+## 10. Which information does a single decision need?
+
+In [128 new Gemma chats](factors_g.json), asking separately about action and quantity gave 42 correct sums versus 30 from joint decisions (+25, −13), and 41 direct (+29, −28). Both intervals include zero. Asking for all mentions incurred 18 invalid inventories versus one with the original wording. In [16 new single-unit Luna chats](factors_luna.json), the explicit mention instruction raised complete inventories from 5 to 16 by recovering 11 omitted plans. Both yielded 14 correct sums with the same separated decisions. Direct scored 15 and joint decisions 9. Wording changed the apparent discovery deficit without changing success.
+
+The [independent scope intervention](localize_g.json) kept each contribution question fixed across 96 new chats in 24 blocks. Direct and full-view sums each scored 28/96 (+20, −20). Showing just one delivery gave 38 (+31, −21). Showing all messages for its date gave **58 (+42, −12)**, +31.25 points [14.58, 46.88] against direct. Versus full context the date view fixed 40 and lost ten. Full, one-delivery and date views spuriously included 94, 98 and 61 disqualified entries and missed 30, zero and zero positive entries. The date method scored 44/48 on explicit stories but 14/48 when the second event depended on prior dialogue. These views also add a date heading and may reorder repeated statements.
+
+A [prospective prediction](residuals.json) fitted full-view signed error distributions on the first experiment, conditioned on ellipsis, repetition and quantity format. Treating six errors as independent and requiring each to vanish predicted 17.3 successes on the new 96 versus 28 observed. Allowing cancellations by convolution predicted 21.0. Brier improvements over constant calibration were −0.00758 and +0.00400 [−0.00002, +0.00817] respectively. Neither passed the gate. This is evidence against using the fitted profiles as a reliable predictor.
+
+## 11. What survived outside the generator?
+
+* On 62 LongMemEval questions, [allowing multiple units per proposed item](natural_units.json) lifted 9/62 to 28/62 (+20, −1). It tied direct (+11, −11). Both scored 4/19 on LoCoMo. On [new unit wording](natural_extra.json) direct and weighted both scored 3/8 on LoCoMo and scored 10/14 versus 4/14 on LongMemEval (one invalid weighted case). The successful repair of line counting did not transfer.
+* [The original turn-level parser](natural_witness.json) rejected 113 of 654 decisions. The [sensitivity analysis](natural_spelled.json) also accepted the word zero, recovering all of them. Gemma picked 171 slots, the lexical method picked 392, and all 654 were available for exhaustive execution. Each method scored **18/62**. Numbering the records and answering directly gave 31/62 (+5, −2 against 28). Exhaustive visible records are not a verified semantic inventory.
+* [One turn per decision](natural_local.json) yielded 17/62. [Real session boundaries](natural_session.json) yielded 18/62, with two failures, versus 16/62 for equally many random neighbors with one failure. The session arm fixed four and regressed two on complete pairs against random, but fixed five and regressed five against all-context. Against numbered direct it fixed nine and lost 21 on complete pairs. The dramatic date result did not repeat.
+* The [offline annotation join](witness_audit.json) found 26 fully covered cases with integer references. Among the 23 where Gemma selected every marked turn it still missed 16. Across all 26 there were 8 exact sums, 2 low and 16 high. Restricting the same votes to annotations offline would repair seven and lose none. Among 19 partially covered integer cases it would instead lose five with no repairs. Marks are neither exhaustive truth nor an available selector.
+* The [trained binary heads](natural_heads.json) each changed 10/202 decisions. On LoCoMo the original two-logit head scored 2/19 and both trained heads 1/19. On LongMemEval they scored 7/62, 7/62 and 6/62 for original, CE and paired respectively. Zero repairs against the untrained head. All outputs were valid. The two-logit experiment cannot infer improvements to an unrestricted generative model.
+
+## 12. Two further opportunities to disprove a universal mechanism
+
+[Parcel transfer](parcel_g.json) changed the domain, surface form and output to an exact set. For 48 histories, list versus separate decisions scored 3 vs 7 on raw updates, 7 vs 16 when current and obsolete notices were marked and 14 vs 42 on current records alone. The interaction was +50 points [31.25, 68.75]. The predicted literal sign reversal failed. The list parser failed once on full and twice on current histories. [Luna](parcel_luna.json) scored 8/8 throughout the smaller screen. These experiments assume a reliable revision key and version ordering. Incorrect folding would destroy valid coexisting events.
+
+The [Gemma predicate reversal](polarity_g.json) also broke the learned risk profile. When asked about the opposite property, the reader's own predicate-aligned forecast gave AUC 0.222 and a Brier loss of 0.02679 relative to pooled calibration. Direct and routed answers both scored 230/256 compared with 256/256 by unconditional execution. The same test on [Qwen3.8](polarity_j.json) yielded AUC 0.860, a Brier gain of 0.02087 [0.00655, 0.03648] and improvements over physical direction and the other reader's rates. Direct scored 225/256, routed and unconditional both 255/256. Qwen replied NO to both opposites in 60/256 worlds, Gemma in 20/256. Physical direction alone and a common response bias both fail as general accounts.
+
+[Conversational transfer](natural_ops.json) required Gemma to identify the operands. On elapsed-day questions in LongMemEval, direct scored 20/33, joint date extraction and subtraction 18, separate extraction 14 and executing only on agreement 19. Both unconstrained date pipelines had two invalid cases. The one LoCoMo day question failed everywhere. On current-state wording, replacing sources with Gemma's action history moved 10/14 to 8/14 on LoCoMo and 6/21 to 7/21 on LongMemEval. Across both task families the automatic arm scored 8/15 and 21/54 compared with 10/15 and 26/54 direct. These are text-selected subsets with reused sources.
