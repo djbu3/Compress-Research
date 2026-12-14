@@ -50,15 +50,23 @@ def doctor(args):
 
 def prepare(args):
     from . import adapters
-    data = json.loads(Path(args.data).read_text())
-    sessions, questions, report = getattr(adapters, args.format)(data)
+    source = Path(args.data)
+    if args.format == "beam":
+        # One pair of files, one source group. The probes never enter the writer.
+        data = [json.loads((source / name).read_text()) for name in ("chat.json", "probes.json")]
+        sessions, questions, report = adapters.beam(*data)
+        source_hash = digest(data)
+    else:
+        raw = source.read_bytes()
+        sessions, questions, report = getattr(adapters, args.format)(json.loads(raw))
+        source_hash = __import__("hashlib").sha256(raw).hexdigest()
     out = Path(args.out)
     if out.exists() and any(out.iterdir()):
         raise ValueError("Prepare output exists; choose a fresh directory")
     atomic_json(out / "sessions.json", sessions)
     atomic_json(out / "questions.json", questions)
     atomic_json(out / "prepare_manifest.json", {"format": args.format,
-                "source_sha256": __import__("hashlib").sha256(Path(args.data).read_bytes()).hexdigest(),
+                "source_sha256": source_hash,
                 "questions_n": len(questions), "histories_n": len(sessions["histories"]), **report})
     print(json.dumps({"questions": len(questions), "histories": len(sessions["histories"]), "report": report}))
     return 0
@@ -196,8 +204,8 @@ def main(argv=None):
     d = sub.add_parser("doctor", help="Check configuration; --live probes selected endpoints")
     d.add_argument("--config", required=True); d.add_argument("--models", nargs="*")
     d.add_argument("--live", action="store_true"); d.set_defaults(func=doctor)
-    a = sub.add_parser("prepare", help="Convert local LoCoMo or LongMemEval source files")
-    a.add_argument("--format", choices=("locomo", "longmemeval"), required=True)
+    a = sub.add_parser("prepare", help="Convert LoCoMo, LongMemEval or a BEAM chat/probes directory")
+    a.add_argument("--format", choices=("locomo", "longmemeval", "beam"), required=True)
     a.add_argument("--data", required=True); a.add_argument("--out", required=True); a.set_defaults(func=prepare)
     b = sub.add_parser("build-bank", help="Build raw or Gemma-extracted memory from sessions")
     b.add_argument("--config", required=True); b.add_argument("--sessions", required=True)

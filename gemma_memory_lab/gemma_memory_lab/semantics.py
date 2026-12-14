@@ -19,6 +19,8 @@ import math
 import re
 from typing import Any
 
+from .dates import wall_time
+
 
 STATUSES = {"reported", "planned", "completed", "cancelled", "uncertain"}
 OPERATIONS = {"count", "sum", "lookup", "timeline"}
@@ -180,7 +182,7 @@ def annotate_item(item: dict) -> dict:
     if not isinstance(raw_anchor, str):
         return result
     try:
-        anchor = date.fromisoformat(raw_anchor[:10])
+        anchor = wall_time(raw_anchor).date()
     except (ValueError, TypeError):
         return result
     source = metadata.get("memory_original", result.get("memory", ""))
