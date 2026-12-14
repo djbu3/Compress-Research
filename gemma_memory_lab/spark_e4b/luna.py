@@ -69,6 +69,9 @@ def suite(name):
     if name=="partition_screen":
         from equal_total import make
         return [c.prompt for c in make(name)]
+    if name=="states":
+        from state_test import make
+        return [p for i,k,p in make()[1] if i//8 in (0,2,5,7)]
     raise ValueError(name)
 
 
@@ -115,7 +118,7 @@ async def batch(name,parallel):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("suite",nargs="?",choices=["twin","revisions","partition_screen"])
+    p.add_argument("suite",nargs="?",choices=["twin","revisions","partition_screen","states"])
     p.add_argument("--parallel",type=int,default=8)
     args=p.parse_args()
     if args.suite:
