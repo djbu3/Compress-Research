@@ -84,6 +84,9 @@ def suite(name):
     if name=="factors":
         from resolve_events import plan
         return [v for i,k,v in plan(4)[1]]
+    if name=="exchange":
+        from exchange import plan
+        return [v for i,t,k,v in plan(16)[1]]
     raise ValueError(name)
 
 
@@ -130,7 +133,7 @@ async def batch(name,parallel):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("suite",nargs="?",choices=["twin","revisions","partition_screen","states","parcel","operation","discovery","factors"])
+    p.add_argument("suite",nargs="?",choices=["twin","revisions","partition_screen","states","parcel","operation","discovery","factors","exchange"])
     p.add_argument("--parallel",type=int,default=8)
     args=p.parse_args()
     if args.suite:
