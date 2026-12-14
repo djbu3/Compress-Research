@@ -2,7 +2,11 @@
 from collections import Counter,defaultdict
 import json
 import argparse
-from jobs import get,result
+from jobs import get,result,sha
+from pathlib import Path
+from board import MODELS
+from panels import HERE
+from exchange import PEOPLE
 from board import identity
 from exchange_score import name
 from mechanism_score import interval
@@ -16,10 +20,40 @@ def robust(a,b):
     return a if a==b else "UNKNOWN"
 
 
+def finite(inputs):
+    root=Path("names")
+    d=get(root/"names.decision")
+    meta=d["receipt"]
+    assert meta["parent"]==MODELS["g"]
+    assert meta["template_sha"]==get(HERE/"receipt.json")["hashes"]["chat_template.jinja"]
+    assert meta["input_sha"]==sha((root/"names.inputs").read_text()) and get(root/"names.inputs")==inputs
+    vocab=PEOPLE+["UNKNOWN"]
+    assert meta["vocab_sha"]==sha((root/"vocab.json").read_text()) and get(root/"vocab.json")==vocab
+    assert len(vocab)==len(set(meta["rows"]))==17
+    assert all(-1<=i<len(vocab) for i in d["winners"])
+    return [dict(status="ok",text=vocab[i]) if i>=0 else dict(status="tie") for i in d["winners"]],meta
+
+
 def score(role):
     worlds,seq=plan(12 if role=="luna" else 48)
     inputs=[p for i,t,k,p in seq]
-    if role=="luna":
+    extra={}
+    if role=="finite":
+        rows,extra["receipt"]=finite(inputs)
+        identity("g","pivotal")
+        assert get("g/pivotal.job")==dict(seed=17,inputs=inputs)
+        original=result("g","pivotal")
+        pairs=defaultdict(Counter)
+        for (i,t,k,p),row,base in zip(seq,rows,original,strict=True):
+            y=outcomes(worlds[i])[k][t]
+            b=name(worlds[i],base)
+            a=row.get("text")
+            for group in ("all","valid" if b else "invalid","gap" if k.endswith("gap") else "specified"):
+                pairs[group].update(n=1,base=int(b==y),constrained=int(a==y),
+                    repairs=int(b!=y and a==y),losses=int(b==y and a!=y),
+                    absent=int(a not in (*worlds[i].names,"UNKNOWN",None)))
+        extra["vs_open"]=pairs
+    elif role=="luna":
         from luna import suite
         from luna_score import answers
         assert inputs==suite("pivotal")
@@ -30,7 +64,7 @@ def score(role):
         rows=result(role,"pivotal")
     observed=defaultdict(dict)
     for (i,t,k,p),row in zip(seq,rows,strict=True):
-        observed[i,t][k]=name(worlds[i],row)
+        observed[i,t][k]=row.get("text") if role=="finite" else name(worlds[i],row)
     out={}
     for section,indices in [("all",range(len(worlds))),("matched",range(12))]:
         cells=defaultdict(Counter)
@@ -72,10 +106,10 @@ def score(role):
             effects["unknown_interaction"].append(reports["previous","direct"]-reports["previous","remote"]
                         -reports["state","direct"]+reports["state","remote"])
         out[section]=dict(cells=cells,effects={k:interval(v) for k,v in effects.items()})
-    return dict(status=Counter(r["status"] for r in rows),**out)
+    return dict(status=Counter(r["status"] for r in rows),**extra,**out)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("role",choices=["g","luna"])
+    p.add_argument("role",choices=["g","luna","finite"])
     print(json.dumps(score(p.parse_args().role),indent=2))
