@@ -35,3 +35,14 @@ Every comparison uses the first row of its table as the control. Failures score 
 | Wider linked timeline | 20/30 | +14 / −1 | 0 | 20/30 | +5 / −1 | 0 |
 
 [Paired aggregates](repeat_panel.json)
+
+## All E4B · reserved
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw | 20/60 | +0 / −0 | 0 | 22/60 | +0 / −0 | 0 |
+| Linked | 28/60 | +9 / −1 | 0 | 20/60 | +2 / −4 | 0 |
+| Perspective filter | 28/60 | +11 / −3 | 0 | 28/60 | +7 / −1 | 0 |
+| Wider linked timeline | 30/60 | +12 / −2 | 0 | 21/60 | +3 / −4 | 0 |
+
+[Paired aggregates](confirmation.json)

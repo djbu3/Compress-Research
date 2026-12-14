@@ -73,3 +73,17 @@ The [source-stage audit](trace_dev.json) joins reference marks only after genera
 ## Shared-verdict audit on development
 
 Among 1,199 judged answers spanning screening and repeats, 543 unique inputs went to the grader. Of 249 inputs seen more than once, nine had inconsistent original verdicts. Three new shuffled passes produced 20 split votes, with all 1,629 verdicts valid. The [shared majority audit](shared_dev.json) preserved the development gains. The wider reader scored 21/30 versus 8/30 in both runs. The perspective-filtered reader scored 23/30 and 22/30 versus 16/30. The five day questions stayed correct in both conditions and the calendar arm tied the filter after enforcing identical verdicts on identical inputs. The same model's vote does not resolve reference errors or systematic judge bias.
+
+## Frozen natural transfer
+
+The [primary confirmation](confirmation.json) completed all 480 planned reader outputs and grades across four arms. No panel or method was changed after the freeze. On LoCoMo the wide timeline scored 30/60, raw 20/60 and plain links 28/60. Relative to raw this is +12 fixes, −2 losses and 46 ties. The descriptive five-history bootstrap interval was +3.3 to +26.7 percentage points. LongMemEval focus scored 28/60, raw 22/60 and plain links 20/60. That is +7 fixes, −1 loss and 52 ties versus raw. No independent group interval is available. Cross-application is informative. Wide scored 21/60 on LongMemEval, one below raw, and focus scored 28/60 on LoCoMo.
+
+The [offline stage audit](trace_reserved.json) found 42 fully marked LoCoMo inputs in wide, up from 26 in raw. Of 16 newly complete cases, nine changed from wrong to correct. Among 26 already complete cases three improved and two regressed. The reader still failed 14/42 with all marked turns. On LongMemEval, complete marks rose from 33 to 35. Of those 35, the focused reader failed ten. Twelve other LongMemEval questions lacked one or more marked occurrences in the as-of source and one had no marks. All 60 count.
+
+### Regression review
+
+* One LoCoMo response gave a preceding Friday event date based on a Monday report. The marked turn was an unrelated preceding message. The next source turn explicitly said the event happened the previous Friday. The reference used Monday. Keep this as a scored loss with a likely reference issue.
+* A second converted an ambiguous weekend phrase to an unjustified range despite the annotation leaving it unresolved. The additional precision caused an error.
+* The LongMemEval loss merged a suggested provider with a subsequent service visit. The two records shared a street. They did not establish that the same business performed the service. The response added an unsupported name.
+
+The [post-evaluation slices](slices.json) show a serious gap. LoCoMo category 1 was 0/13 for both raw and wide. Of those 13, ten retained only part of a marked evidence set, two retained all marked turns, and one had a source gap. LongMemEval improved by three each on temporal and multi-session questions. Updates stayed at 10/13 with one fix and one loss. Preferences stayed at 0/3. These are small exploratory slices. No labels were used for routing.

@@ -129,3 +129,5 @@ for panel in dev reserved; do
   python "$SRC/trace.py" "$panel" "$RAW" --reader > "trace_fixed_$panel.json"
 done
 ```
+
+After scoring both natural panels, run `python "$SRC/slices.py" > slices.json` for the post-evaluation breakdown by original question type.
