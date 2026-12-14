@@ -1,5 +1,9 @@
 # Gemma 4B Memory Lab
 
+The [14 December investigation](runs/access-20261214/RESULTS.md) reports
+retrospective retrieval coverage. [Replay and live recovery](runs/access-20261214/NEXT.md)
+describe the unresolved model access and the commands for both reader tracks.
+
 **Runnable research code for Astra to improve memory QA with Gemma 4B/E4B.**
 The objective is verified answer correctness. No cost, latency, context-budget or
 efficiency penalty is part of the search objective.
@@ -66,6 +70,10 @@ default. Any unavoidable serving limit must be disclosed and fixed across a comp
 
 Set shell variables to local data paths, without committing those files:
 
+For a paired comparison with stored answers, first document the original reader
+and source manifest in the private config as described in [NEXT.md](runs/access-20261214/NEXT.md).
+Rejudging alone is allowed without that declaration. All scored roles need pinned revisions.
+
 ```bash
 python -m gemma_memory_lab split --questions "$QUESTIONS" \
   --out runs/split.json --provenance retrospective
@@ -103,9 +111,10 @@ identities, judge, prompts or settings require a new output directory. Recorded 
 rows remain errors; resume does not silently reroll failures until they succeed.
 Repair a systemic fault, document the invalid run, and run a fresh matched comparison.
 
-`leaderboard.json` ranks only completed valid cells on the selected panel. It reports
-the best observed configuration, not a global optimum. Keep role tracks separate
-when interpreting improvements. A confirmation campaign requires `--finalist ID`.
+`leaderboard.json` ranks completed valid cells separately for each reader.
+The default menu uses historical banks. Use `build-bank --link` and
+`campaign --menu configs/source_arms.json` for the dialogue-link and answer
+review comparisons on new source banks. Holdout campaigns require `--finalist ID`.
 
 ## Build a new memory bank from source conversations
 

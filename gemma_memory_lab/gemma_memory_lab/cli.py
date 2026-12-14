@@ -147,7 +147,7 @@ def campaign(args):
         raise ValueError("repeats must be positive")
     if args.partition == "holdout" and not args.finalist:
         raise ValueError("Holdout is for one explicitly selected --finalist, not an adaptive sweep")
-    cells = config.get("experiments", [])
+    cells = json.loads(Path(args.menu).read_text()) if args.menu else config.get("experiments", [])
     if args.finalist:
         cells = [cell for cell in cells if cell["id"] == args.finalist]
     if not cells:
@@ -201,6 +201,9 @@ def compare(args):
     bm = json.loads((baseline / "manifest.json").read_text())
     check_stored_reader(cm)
     check_stored_reader(bm)
+    for manifest in (cm, bm):
+        if manifest.get("writer_failures") and manifest.get("variant") != "stored_campaign":
+            raise ValueError("A partial memory build cannot establish a qualified comparison")
     for field in ("reader", "judge", "judge_protocol_hash", "questions_hash", "partition", "split_hash",
                   "planned_qids", "evaluation_targets"):
         if field not in cm or field not in bm or cm[field] != bm[field]:
@@ -259,6 +262,7 @@ def main(argv=None):
             r.add_argument("--baseline", help="Existing matched-judge rows.jsonl")
         else:
             r.add_argument("--repeats", type=int, default=3)
+            r.add_argument("--menu", help="Experiment array for an alternative bank protocol")
             r.add_argument("--finalist", help="Experiment ID frozen before holdout")
         r.set_defaults(func=fn)
     c = sub.add_parser("compare")

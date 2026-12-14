@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import time
 
 from .config import (atomic_json, code_identity, digest, endpoint_config,
@@ -87,7 +88,7 @@ def check_stored_reader(manifest):
         reader = manifest["reader"]["endpoint"]
         if (history.get("reader_model") != reader["model"]
                 or history.get("reader_revision") != reader["revision"]
-                or not history.get("source_manifest_sha256")):
+                or not re.fullmatch("[a-f0-9]{64}", str(history.get("source_manifest_sha256")))):
             raise ValueError("Pairing stored answers requires the historical reader and source manifest receipt")
 
 
@@ -110,11 +111,18 @@ def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
     if mode not in LEXICAL_MODES and not embedding_name:
         raise ValueError("Dense/RRF retrieval requires an embedding model")
     for name in {core_name, reader_name, judge_name, embedding_name} - {None}:
-        if endpoint_config(config, name).revision.strip().casefold() == "unverified":
+        endpoint = endpoint_config(config, name)
+        if endpoint.revision.strip().casefold() == "unverified":
             raise ValueError(f"Pin {name} before scoring")
+        if config["models"][name].get("kind") == "gemma4b" and "31b" in endpoint.model_name.lower():
+            raise ValueError("A 31B endpoint cannot serve as the Gemma 4B candidate")
     bank_hashes = {}
     for key in sorted({q["bank_key"] for q in questions}):
-        bank_hashes[key] = digest(load_bank(banks_dir, key))
+        bank = load_bank(banks_dir, key)
+        if settings.get("expand_dialogue") and bank and not any(
+                "dialogue_links" in it["metadata"] for it in bank):
+            raise ValueError("Dialogue expansion requires a --link bank")
+        bank_hashes[key] = digest(bank)
     evaluation_targets = {q["qid"]: evaluation_target(q) for q in questions}
     baseline = {}
     baseline_manifest = None
@@ -123,6 +131,8 @@ def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
         baseline_path = Path(baseline_path)
         baseline_manifest = json.loads((baseline_path.parent / "manifest.json").read_text())
         check_stored_reader(baseline_manifest)
+        if baseline_manifest.get("writer_failures") and baseline_manifest.get("variant") != "stored_campaign":
+            raise ValueError("Baseline uses a partial memory build")
         if baseline_manifest.get("judge_protocol_hash") != protocol["hash"] or baseline_manifest.get("judge") != model_identity(config, judge_name):
             raise ValueError("Baseline uses a different judge model or protocol")
         if baseline_manifest.get("reader") != reader_identity:
@@ -144,11 +154,17 @@ def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
                     or not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 1):
                 raise ValueError("Baseline contains an invalid or incomplete judgment")
     producer = Path(banks_dir) / "build_manifest.json"
+    failed_banks = []
+    if producer.exists():
+        writer_report = json.loads(producer.read_bytes())
+        failed_banks = sorted(key for key in bank_hashes if
+                              writer_report.get("histories", {}).get(key, {}).get("extraction_failures"))
     manifest = {
         "schema_version": 1, "code_hash": code_identity(), "objective": "verified_answer_correctness",
         "core": model_identity(config, core_name), "reader": reader_identity,
         "stored_generation": config.get("stored_generation") if variant == "stored_campaign" else None,
         "bank_build_manifest_sha256": hashlib.sha256(producer.read_bytes()).hexdigest() if producer.exists() else None,
+        "writer_failures": failed_banks,
         "judge": model_identity(config, judge_name), "judge_protocol_hash": protocol["hash"],
         "judge_protocol": protocol["name"], "variant": variant, "settings": settings,
         "embedder": model_identity(config, embedding_name) if embedding_name else None,
@@ -239,6 +255,8 @@ def run_experiment(config, questions_path, banks_dir, out_dir, core_name,
                               "completed": len(done), "planned": len(questions)}), flush=True)
     done.sort(key=lambda r: manifest["planned_qids"].index(r["qid"]))
     summary = summarize(done, planned_n=len(questions))
+    if failed_banks and variant != "stored_campaign":
+        summary.update(evaluation_valid=False, writer_failed_banks=len(failed_banks))
     summary.update({"variant": variant, "core": core_name, "reader": reader_name,
                     "manifest_hash": digest(manifest), "partition": partition,
                     "evaluation_provenance": manifest["evaluation_provenance"],

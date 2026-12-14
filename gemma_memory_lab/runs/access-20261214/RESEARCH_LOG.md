@@ -119,3 +119,17 @@ The preflight now distinguishes attempted requests and checks the reported model
 final content and JSON response. Pairing refuses mismatched readers and question
 sets, and stored answers require historical reader provenance for pairing.
 The five missing endpoint variables still block all live probes.
+
+## 6. Final offline checks
+
+Rebuilt the LME prepared document from the original hash and verified that the
+questions and frozen grouping match. All 500 linked banks were read back. All
+231,575 eligible original turns matched in order, source position and content.
+No later report was retained. The one empty bank is intentional. Normalizing
+full session text across the two LoCoMo partitions found zero collisions.
+This check cannot exclude excerpts, paraphrases or training overlap.
+Final dev reruns on LoCoMo and BEAM matched the diagnostic counts for every
+question and arm. The two single-group split files reproduced byte for byte.
+The final 141 offline tests passed, including transport fixtures, the independent
+reader grouping, incomplete builds and mismatched pairs. No test result was used
+as model performance. Exact commands and environment assumptions are in NEXT.md.

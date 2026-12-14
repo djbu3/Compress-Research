@@ -63,3 +63,19 @@ class SourceBoundaryTests(unittest.TestCase):
         self.assertEqual(report["planned"], 3)
         self.assertEqual(report["status"], {"unmarked": 1, "malformed": 1, "source_gap": 1})
         self.assertEqual(report["arms"], {})
+
+
+class ExposureTests(unittest.TestCase):
+    def test_changed_ids_and_whitespace_still_overlap(self):
+        from tools.audit_sources import audit, inventory
+
+        def sample(group, text):
+            return {"histories": [{"group_id": group, "sessions": [
+                {"turns": [{"text": text, "speaker": group}]}]}]}
+
+        ref = inventory(sample("old", "Went to the park."))
+        candidate = inventory(sample("new", "went to  THE PARK."))
+        self.assertEqual(audit(candidate, [ref])["shared_session_texts"], 1)
+        self.assertEqual(audit(candidate, [ref])["shared_group_ids"], 0)
+        with self.assertRaises(ValueError):
+            inventory(sample("old", "missing"), {"unavailable"})

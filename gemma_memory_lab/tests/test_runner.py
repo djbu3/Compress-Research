@@ -156,6 +156,51 @@ class RunnerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "before scoring"):
             self.run_case()
 
+    def test_declared_large_model_cannot_be_the_small_candidate(self):
+        self.config["models"]["gemma"]["model"] = "fixture-gemma-31b-it"
+        with self.assertRaisesRegex(ValueError, "31B"):
+            self.run_case()
+
+    def test_incomplete_writes_cannot_qualify_even_when_reader_succeeds(self):
+        (self.banks / "build_manifest.json").write_text(json.dumps({
+            "histories": {"history": {"extraction_failures": 1}}}))
+        summary, _ = self.run_case()
+        self.assertEqual(summary["planned_n"], 2)
+        self.assertEqual(summary["writer_failed_banks"], 1)
+        self.assertFalse(summary["evaluation_valid"])
+
+    def test_rejected_split_cannot_silently_omit_questions(self):
+        split = self.root / "split.json"
+        split.write_text(json.dumps({"dev": ["q1"], "holdout": []}))
+        with self.assertRaisesRegex(ValueError, "omits"):
+            runner.select_questions(self.questions, split, "dev")
+
+    def test_dialogue_menu_cannot_relabel_plain_banks(self):
+        with self.assertRaisesRegex(ValueError, "link bank"):
+            self.run_case(settings_override={"expand_dialogue": True})
+
+    def test_menu_keeps_leaders_separate_and_refuses_cross_reader_pairs(self):
+        from gemma_memory_lab.cli import main, compare
+        from types import SimpleNamespace
+        self.config["models"]["fixed"] = dict(self.config["models"]["gemma"],
+                                               kind="reader", model="fixture-fixed")
+        cfg, menu, split = (self.root / name for name in ("local.json", "menu.json", "split.json"))
+        cfg.write_text(json.dumps(self.config))
+        menu.write_text(json.dumps([{"id": name, "variant": "direct", "core": "gemma", "reader": name}
+                                    for name in ("fixed", "gemma")]))
+        split.write_text(json.dumps({"dev": ["q1", "q2"], "holdout": []}))
+        out = self.root / "matrix"
+        with patch.object(runner, "ChatClient", side_effect=FakeModels().factory), redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as exit_status:
+                main(["campaign", "--config", str(cfg), "--questions", str(self.questions_path),
+                      "--banks", str(self.banks), "--split", str(split), "--menu", str(menu),
+                      "--out", str(out), "--repeats", "1"])
+            self.assertEqual(exit_status.exception.code, 0)
+        board = json.loads((out / "leaderboard.json").read_text())
+        self.assertEqual(board["best_by_reader"], {"fixed": "fixed", "gemma": "gemma"})
+        with self.assertRaisesRegex(ValueError, "reader"):
+            compare(SimpleNamespace(candidate=out / "fixed/repeat-1", baseline=out / "gemma/repeat-1"))
+
     def test_baseline_protocol_drift_is_rejected_before_model_calls(self):
         self.run_case("baseline", variant="stored_campaign")
         prompt = self.root / "different_judge.txt"
