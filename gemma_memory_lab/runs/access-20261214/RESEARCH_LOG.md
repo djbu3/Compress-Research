@@ -77,3 +77,13 @@ plus one hop for a structural replication. The reranker has mixed gains on
 multi-turn cases. It stays a development ablation. The freeze compares only this
 one method to raw and matched-size controls on the 876 reserved cases. No method
 is selected for live QA. See freeze.json for the exact source file identities.
+
+## 4. Reserved structural check
+
+Frozen commit 262e6f2, exact code hash match. On the 876 reserved questions across
+five other LoCoMo groups, 871 had resolvable nonempty marked sets. Complete sets
+were 472 raw, 565 at matched size and 646 linked. Linked vs size control gained
+121, lost 40 and tied 710, +9.30 percentage points (question-weighted 95% group
+bootstrap 7.91 to 11.81, just five groups). Raw / control / linked on multi-item
+sets were 32 / 65 / 86 of 240. There were still 122 partial sets and 103 misses.
+No new tuning on these rows. Existing historical exposure rules out fresh validation.
