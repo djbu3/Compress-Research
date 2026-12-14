@@ -1,4 +1,4 @@
-# Which event counts? Testing Gemma when every fact is visible
+# When does visible evidence lead to the wrong answer?
 
 **Working conclusion.** Gemma can often identify individual actions yet give the wrong final state. The size and even direction of the error depend on the operation, the answer format and which version of an event is active. The most promising intervention across these controlled tasks is to resolve revisions, ask about each action, then execute the requested transformation. A fixed risk score learned from the kind of distractor failed to transfer. A common internal mechanism has not been established.
 
@@ -166,3 +166,24 @@ Six people exchange pins over four or nine dated meetings. Each person trades on
 On the same first 16 histories Gemma's chronological scores were 7, 6 and 5. All 768 Gemma and 192 Luna outputs parsed. Gemma's B-minus-A gain was +71.88 points [60.94, 82.81] for the latest partner, **−31.25** [−46.88, −15.63] for the previous one and +3.13 [−9.38, 15.63] for the pin. On the previous-partner question it supplied the most recent partner in 27/45 chronological errors. Despite high recall, A/B disagreement yielded AUCs of only 0.577, 0.525 and 0.583. It also flags many correct responses.
 
 **Correction to the registered control.** The system instruction says that only reported trades occurred. The restricted archive S shows just one meeting. Under that premise the last partner's name is now the correct pin, and the earlier partner is undefined. The original proposal to require abstention on both would be wrong. The JSON retains matches against the full history under `only`, and separately scores the restricted premise under `correct_only_as_seen`. Under that premise Gemma scored 63, 27 and 8 out of 64. Luna scored 16, 13 and 16 out of 16. We do not interpret A/S as a clean reduction in available evidence on an unchanged world. This motivated a new uncertainty experiment.
+
+## 14. Can two readings predict a third one on real conversations?
+
+These [240 new question IDs](../../spark_e4b/transport_ids.json) were selected before model evaluation. We removed explicit quantity cues, not every possible numerical answer. Across benchmarks 96 questions matched time cues, 83 other detail, 33 identity or place and 28 reason or advice. These are imperfect descriptions of the wording. All 960 answers were generated successfully. One of 672 unique judgement requests produced an invalid verdict. All panels retain that failure.
+
+[Source audit](transport_overlap.json) independently reconstructed all inputs. Fit on 40 questions per benchmark, evaluate on 80 others. LoCoMo used four conversations for fitting and the other six for testing, with no shared normalized full-session text. LongMemEval had one connected history group, 163 session texts common to the two full banks and five shared in the actual views. Five test questions touched those shared views. Both benchmarks have prior exposure from earlier work. This split tests these predictors only.
+
+| View or policy | LoCoMo | Fix / loss vs C | LongMemEval | Fix / loss vs C |
+|---|---:|---:|---:|---:|
+| C, chronological | 37/80 | 0 / 0 | 36/80 | 0 / 0 |
+| A, best scoring session first | 38/80 | 3 / 2 | 35/80 | 1 / 2 |
+| B, reverse of A | 38/80 | 4 / 3, one invalid verdict | 37/80 | 3 / 2 |
+| S, best session alone | 22/80 | 2 / 17 | 33/80 | 5 / 8 |
+| Take A when A and B agree, else C | 39/80 | 3 / 1 | 35/80 | 0 / 1 |
+| Take S on A/B disagreement, else C | 37/80 | 0 / 0 | 35/80 | 1 / 2 |
+
+[Pre-answer predictions](transport_scores.json) use the auxiliary responses without looking at C. Their continuous word disagreement gave AUC 0.621 and 0.591 on LoCoMo and LongMemEval. The fixed warning flagged 7 and 17 questions, catching only 6/43 and 12/44 errors. Calibrating on that warning improved Brier score over a constant by 0.00074 [−0.01493, 0.01387] and 0.00642 respectively. Against the restriction warning it changed Brier performance by −0.00232 and +0.00070. Comparing A to S yielded higher continuous AUC, 0.640 and 0.702. The primary superiority claim failed. The two-answer gain from using A on agreement has a LoCoMo interval touching zero and reversed direction on LongMemEval.
+
+**Offline attribution.** Among questions with every mark shown in C, group by whether S retained all of those marks. On LoCoMo where it did, S and C both scored 21/35 with two changes each way. Where it did not, C scored 12/21 and S scored 0/21. On LongMemEval the analogous scores were 24/28 C and 25/28 S, then 9/22 C and 6/22 S. This latter group includes three S repairs and six regressions. Some questions need another session simply because the highest-ranked one missed the correct source. Calling all of them multi-hop would be unjustified. A/B disagreement fell to AUC 0.481 and 0.470 in these two groups. Stable errors survive permuting evidence. Marks were used only after generating all answers.
+
+**Source position check.** After seeing the aggregate scores, we [fixed](MECHANISM.md) a test of source words. Rank a session from −1 at the front to +1 at the end. Score each answer by the mean rank of its non-question words unique to a single displayed session, or zero without matches. Average A and B after reversing positions. A fixed set of copied words contributes exactly zero. This is a lexical measure, not a proof of attribution. [LoCoMo](source_position.json) averaged +0.0233 [0.0015, 0.0458] on this scale. Restrict to the 61/80 pairs with matches on both sides and the effect falls to +0.0092 [−0.0085, 0.0336]. LongMemEval gave −0.0057 on 80 questions and +0.0354 on the 52 matched pairs. No stable cross-benchmark shift toward the end emerges. The controlled trade effect does not warrant a general claim of a position-based memory policy.

@@ -16,6 +16,7 @@ MODELS = {
 }
 WORKERS = {"fd3f6e66d24d18d4dc77de40f367020025469750196e4f86912f085b3a93dd1b",
            "62eaa2308c31da5fbaeeaa2d9723981399ccee446bf11891708912f3a200da9c"}
+PIVOTAL = "49c7de804652a14ac24ef3467f8c936161ebf2d567c55d235f4fda832b42f2c8"
 READER = "d4d9aec9b10efb2cedc899200c1ee867c8bf8ddaa804ed0772889c189ce95b01"
 PROTOCOL_READER = "1cc3f25d603ceb9c606e394270b886d1f78da42c8d7b9c45fbe5875d00d9f993"
 JUDGE = "af1deae61a78f630ee4f54434783086d5660a349d849658abf79e1f09cd330f4"
@@ -24,7 +25,8 @@ JUDGE = "af1deae61a78f630ee4f54434783086d5660a349d849658abf79e1f09cd330f4"
 def identity(role, tag):
     meta = get(f"{role}/{tag}.result")["identity"]
     assert meta["model"] == MODELS[role] and meta["version"] == "0.1.dev19754+g3a0914114"
-    assert meta["worker"] in {"j":{JUDGE}, "r":{READER, PROTOCOL_READER}, "g":WORKERS}[role]
+    allowed=WORKERS|{PIVOTAL} if tag=="pivotal" else WORKERS
+    assert meta["worker"] in {"j":{JUDGE}, "r":{READER, PROTOCOL_READER}, "g":allowed}[role]
     if role == "g":
         assert meta["template"] == get(HERE/"receipt.json")["hashes"]["chat_template.jinja"]
     return meta

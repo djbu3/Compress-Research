@@ -19,6 +19,12 @@ def reply(s):
 
 
 class Reliability(unittest.TestCase):
+    def test_invalid_prefix(self):
+        from prepare_pivotal import forbidden,PEOPLE
+        for name in (*PEOPLE,"UNKNOWN"):
+            for s in (name,name.lower(),name.upper()):
+                self.assertFalse(set(forbidden())&set(s+" .**\n"))
+
     def test_gap(self):
         for w in plan()[0]:
             truth=outcomes(w)
@@ -68,6 +74,13 @@ class Reliability(unittest.TestCase):
         self.assertEqual(a["order"]["auc"],1.)
         self.assertEqual(b["order"]["auc"],0.)
         self.assertIsNone(a["order"]["vs_pooled"]["ci95"])
+
+    def test_source_position(self):
+        from source_position import effect
+        inputs=["Mira bought berries.","The sports team moved.","Evan likes apples."]
+        self.assertEqual(effect(inputs,"Which fruit?", "Apples","Berries")["pull"],1)
+        self.assertEqual(effect(inputs,"Which fruit?", "Apples","Apples")["pull"],0)
+        self.assertFalse(effect(inputs,"Mira or Evan?", "Mira","Evan")["any"])
 
     def test_readout(self):
         data=[dict(question="q",split=g) for g in ("fit","test")]

@@ -58,6 +58,10 @@ def main(repeat=False):
         groups=[targets[i]["group_id"] for i in mixed]
         summary=dict(n=len(ids),mixed=len(mixed),all_correct=sum(min(x) for x in truth.values()),
                      oracle=sum(max(x) for x in truth.values()),methods={})
+        npos=sum(sum(x) for x in truth.values())
+        summary.update(pairs_all=npos*(4*len(ids)-npos),
+                       pairs_same_question=sum(sum(v)*(4-sum(v)) for v in truth.values()),
+                       failed_slots=sum(grades[k][i] is None for k in ARMS for i in ids))
         paired={k:[win(s[i],truth[i]) for i in mixed] for k,s in policy.items()}
         for name,s in policy.items():
             chosen={i:ARMS[choose(s[i])] for i in ids}

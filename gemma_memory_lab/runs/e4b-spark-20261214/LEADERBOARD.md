@@ -190,3 +190,29 @@ The following panels test different question subsets. Some share histories or ex
 | paired | 1/19 | +0 / −1 | 0 | 6/62 | +0 / −1 | 0 |
 
 [Paired aggregates](natural_heads.json)
+
+## Non-counting session order · fit · primary
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| chrono | 22/40 | +0 / −0 | 0 | 22/40 | +0 / −0 | 0 |
+| first | 21/40 | +2 / −3 | 0 | 22/40 | +0 / −0 | 0 |
+| last | 22/40 | +3 / −3 | 0 | 21/40 | +1 / −2 | 0 |
+| only | 11/40 | +0 / −11 | 0 | 16/40 | +0 / −6 | 0 |
+| consensus | 20/40 | +1 / −3 | 0 | 22/40 | +0 / −0 | 0 |
+| restrict | 21/40 | +0 / −1 | 0 | 21/40 | +0 / −1 | 0 |
+
+[Paired aggregates](transport_scores.json)
+
+## Non-counting session order · test · primary
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| chrono | 37/80 | +0 / −0 | 0 | 36/80 | +0 / −0 | 0 |
+| first | 38/80 | +3 / −2 | 0 | 35/80 | +1 / −2 | 0 |
+| last | 38/80 | +4 / −3 | 1 | 37/80 | +3 / −2 | 0 |
+| only | 22/80 | +2 / −17 | 0 | 33/80 | +5 / −8 | 0 |
+| consensus | 39/80 | +3 / −1 | 0 | 35/80 | +0 / −1 | 0 |
+| restrict | 37/80 | +0 / −0 | 0 | 35/80 | +1 / −2 | 0 |
+
+[Paired aggregates](transport_scores.json)

@@ -370,3 +370,28 @@ sha256sum readout/readout-*.safetensors
 python "$SRC/readout_score.py" > readout_scores.json
 python "$SRC/describe.py" > LEADERBOARD.md
 ```
+
+## Inference guard, source checks and repeated judgements
+
+Two attempts at the original synthetic pivotal queue failed to reach a first batch checkpoint. Neither produced a result. The final attempt uses an early failure check only for that one synthetic name language. Build from the pinned guard_worker.py and guard_start.sh, then stage pivotal_worker.py and pivotal_start.sh in the private study directory. The guard registers an invalid reply as soon as the generated text contains a character outside the union of all allowed names and UNKNOWN, preserving letters, whitespace and permitted formatting. It never restricts next-token choices or converts a stopped invalid prefix to an accepted answer. The judge is unchanged. Use the original worker for every other g job.
+
+```bash
+python "$SRC/prepare_pivotal.py"
+sha256sum pivotal_worker.py
+# On Spark, with only the pivotal job pending under g
+bash pivotal_start.sh g
+```
+
+The expected worker digest is `49c7de804652a14ac24ef3467f8c936161ebf2d567c55d235f4fda832b42f2c8`. Independent primary verdicts remain on file. To check presentation and scoring, run on the lab host in the private replay directory.
+
+```bash
+python "$SRC/transport_audit.py" > transport_overlap.json
+python "$SRC/source_position.py" > source_position.json
+python "$SRC/transport_score.py" --repeat --enqueue
+# Return j/transport_check.result after the same pinned judge completes it.
+python "$SRC/transport_score.py" --raw "$RAW" --repeat > transport_repeat.json
+python "$SRC/readout_score.py" --repeat > readout_repeat.json
+python "$SRC/describe.py" > LEADERBOARD.md
+```
+
+The last two score files reuse every trained head and every answer. Only the test verdicts are replaced by the majority of three shuffled or original judgements of the same text. A majority requires at least two identical, valid votes. The training labels are unchanged.

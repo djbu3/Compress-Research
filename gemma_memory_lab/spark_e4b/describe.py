@@ -17,7 +17,7 @@ DISPLAY={
 
 def pretty(tag):
     name=tag.removeprefix("dev_").removeprefix("reserved_").rsplit("_",1)[0]
-    return DISPLAY.get(name,name)
+    return DISPLAY.get(name,name) if tag.endswith(("_0","_1")) else DISPLAY.get(tag,tag)
 
 
 def cell(row):
@@ -76,21 +76,25 @@ if __name__=="__main__":
         if control:
             entries={control:entries[control],**entries}
         parts.append(table(title,entries)+"\n\n[Paired aggregates]("+name+".json)")
-    if Path("transport_scores.json").exists():
-        d=get("transport_scores.json")
-        for split in ("fit","test"):
+    for suffix,title in (("scores","primary"),("repeat","majority sensitivity")):
+        scores="transport_"+suffix+".json"
+        readout="readout_"+suffix+".json"
+        if not Path(scores).exists():
+            continue
+        d=get(scores)
+        for split in (("fit","test") if suffix=="scores" else ("test",)):
             entries={}
             for b in ("locomo","longmemeval"):
                 for k,v in d[b][split]["answers"].items():
                     entries.setdefault(k,{})[b]=v
-            parts.append(table("Non-counting session order · "+split,entries)+
-                "\n\n[Paired aggregates](transport_scores.json)")
-        if Path("readout_scores.json").exists():
+            parts.append(table("Non-counting session order · "+split+" · "+title,entries)+
+                "\n\n[Paired aggregates]("+scores+")")
+        if Path(readout).exists():
             entries={"chrono":entries["chrono"]}
-            learned=get("readout_scores.json")
+            learned=get(readout)
             for b in ("locomo","longmemeval"):
                 for k,v in learned[b]["methods"].items():
                     entries.setdefault(k,{})[b]=v
-            parts.append(table("Selecting among the same four answers · test",entries)+
-                  "\n\n[Paired aggregates](readout_scores.json)")
+            parts.append(table("Selecting among the same four answers · test · "+title,entries)+
+                  "\n\n[Paired aggregates]("+readout+")")
     print("\n\n".join(parts))
