@@ -55,14 +55,18 @@ def comparison(ts,ix,x,y):
 
 def score(task,enqueue=False):
     temporal=task=="ops"
-    panel="ops" if temporal else "counts"
+    panel=task if task in ("ops","extra") else "counts"
     data=get(panel+".json")
     targets=get(panel+"_targets.json")
-    assert [digest(t["qid"]) for t in targets]==get(HERE/("ops_ids.json" if temporal else "count_ids.json"))
+    assert [digest(t["qid"]) for t in targets]==get(HERE/(("count" if panel=="counts" else panel)+"_ids.json"))
     assert all(t.get("gold") is not None and not t.get("rubric") for t in targets)
-    answers,status=predict() if temporal else heads()
+    if task in ("units","extra"):
+        from quantities import build
+        answers,status=build(panel)
+    else:
+        answers,status=predict() if temporal else heads()
     known={}
-    if not temporal:
+    if panel=="counts":
         known=graded("g")[3]
         identity("j","review")
         extra=get("j/review.job")["inputs"]
@@ -102,14 +106,15 @@ def score(task,enqueue=False):
         for k,x in scores.items():
             if s.endswith("/state") and k not in ("base","automatic"):
                 continue
-            for other in (["base"] if temporal else ["direct","base"]):
+            controls=["base"] if temporal else (["direct","base"] if task=="heads" else ["direct","lines"])
+            for other in controls:
                 out[s][k+" vs "+other]=comparison(targets,idx,x,scores[other])
     print(json.dumps(out,indent=2))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("task",choices=["heads","ops"])
+    p.add_argument("task",choices=["heads","ops","units","extra"])
     p.add_argument("--enqueue",action="store_true")
     args=p.parse_args()
     score(args.task,args.enqueue)

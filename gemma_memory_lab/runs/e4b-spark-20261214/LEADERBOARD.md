@@ -57,3 +57,14 @@ Every comparison uses the first row of its table as the control. Failures score 
 | Gemma brief with records | 16/30 | +9 / −2 | 0 | 17/30 | +4 / −3 | 0 |
 
 [Paired aggregates](fixed_dev.json)
+
+## Fixed Qwen reader · reserved
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw | 21/60 | +0 / −0 | 0 | 28/60 | +0 / −0 | 0 |
+| Linked | 30/60 | +9 / −0 | 0 | 24/60 | +1 / −5 | 0 |
+| Gemma brief | 28/60 | +10 / −3 | 0 | 23/60 | +4 / −9 | 0 |
+| Gemma brief with records | 29/60 | +10 / −2 | 0 | 29/60 | +5 / −4 | 0 |
+
+[Paired aggregates](fixed_reserved.json)
