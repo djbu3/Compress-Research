@@ -72,6 +72,9 @@ def suite(name):
     if name=="states":
         from state_test import make
         return [p for i,k,p in make()[1] if i//8 in (0,2,5,7)]
+    if name=="parcel":
+        from parcel import plan
+        return [v for i,k,v in plan(8)[1]]
     raise ValueError(name)
 
 
@@ -118,7 +121,7 @@ async def batch(name,parallel):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("suite",nargs="?",choices=["twin","revisions","partition_screen","states"])
+    p.add_argument("suite",nargs="?",choices=["twin","revisions","partition_screen","states","parcel"])
     p.add_argument("--parallel",type=int,default=8)
     args=p.parse_args()
     if args.suite:
