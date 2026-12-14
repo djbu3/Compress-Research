@@ -46,3 +46,14 @@ Every comparison uses the first row of its table as the control. Failures score 
 | Wider linked timeline | 30/60 | +12 / −2 | 0 | 21/60 | +3 / −4 | 0 |
 
 [Paired aggregates](confirmation.json)
+
+## Fixed Qwen reader · development
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw | 9/30 | +0 / −0 | 0 | 16/30 | +0 / −0 | 0 |
+| Linked | 13/30 | +6 / −2 | 0 | 18/30 | +4 / −2 | 0 |
+| Gemma brief | 16/30 | +9 / −2 | 0 | 16/30 | +5 / −5 | 0 |
+| Gemma brief with records | 16/30 | +9 / −2 | 0 | 17/30 | +4 / −3 | 0 |
+
+[Paired aggregates](fixed_dev.json)

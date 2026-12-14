@@ -101,3 +101,9 @@ After observing the transfer failures, run an explicitly exploratory follow-up o
 On 25 further development questions selected by a plural/count wording heuristic, raw scored 7/25 twice. The wider timeline reached 13/25 and 14/25. The named speaker's whole diary reached 16/25 and 15/25. Both diary runs preserved every correct raw answer. This exploratory sample reuses five development histories. It cannot replace the registered transfer result or isolate why removing the other speaker helped.
 
 The new scientific question and controlled tests are recorded in [the mechanism study](MECHANISM.md). The earlier experiments and their decisions are retained.
+
+## Fixed reader development and literature check
+
+The pinned Qwen3 4B reader and Qwen3.8 27B judge completed 240/240 development slots. [Single verdicts](fixed_dev.json) for raw, linked, Gemma brief and Gemma brief plus sources gave 9, 13, 16, 16 out of 30 on LoCoMo and 16, 18, 16, 17 out of 30 on LongMemEval. [Three shuffled passes](shared_fixed_dev.json) split on 3/199 distinct grade inputs. See [leaderboard](LEADERBOARD.md) for every repair and loss, [offline trace](trace_fixed_dev.json) and [commands](NEXT.md). Keep all four arms on the reserved panel. The [prior art review](RELATED_WORK.md) shifts the novelty bar from generic distractibility to a prospective test of specific erroneous operations and their transfer.
+
+The Qwen numerical probe stalled after 64 of 3,264 requests with no completed result. Restarted the same immutable job with protocol_worker.py. Only syntactically impossible characters in the artificial response languages trigger early failure. The worker never feeds back a correction. Count each such output as wrong. The conversational sampler is unchanged. This operational difference limits cross-reader comparisons.
