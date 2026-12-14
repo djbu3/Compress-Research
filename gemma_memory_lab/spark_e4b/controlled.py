@@ -62,6 +62,9 @@ def cases(seed, n, transfer=False):
 
 def render(history,question,mode):
     lines=[f"[{dt}] {who}: {text}" for dt,who,text in history]
+    if mode=="calendar":
+        from event_math import table
+        return [TASK,table(history)+"\n\n"+question]
     if mode=="card":
         # Simulates a global, unverified last-value relationship between the
         # first and last observations of a speaker. Do not use in real banks.
@@ -114,7 +117,7 @@ def score(tag,seed,n,transfer=False):
 if __name__=="__main__":
     import argparse
     p=argparse.ArgumentParser()
-    p.add_argument("mode",choices=["plain","card","event"])
+    p.add_argument("mode",choices=["plain","card","event","calendar"])
     p.add_argument("--transfer",action="store_true")
     p.add_argument("--score",action="store_true")
     args=p.parse_args()

@@ -110,6 +110,12 @@ def advanced(view, order, episodes, bank):
     probs["format"]=prompt(READER, timeline(linked,bank))
     probs["focus"]=prompt(READ, timeline(wi.focus(linked,bank,q),bank))
     probs["witness"]=prompt(wi.INSTRUCTION, wi.render(wi.witnesses(bank,q,order),bank,event))
+    # Report/calendar ablation on natural questions about day differences.
+    from event_math import personal_dates
+    if re.search(r"\b(how many days|days (?:between|elapsed))\b",q,re.I) and "week" not in q.lower():
+        probs["calendar"]=prompt(READ,personal_dates(bank,wi.focus(linked,bank,q)))
+    else:
+        probs["calendar"]=probs["focus"]
     return probs
 
 
