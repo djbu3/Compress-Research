@@ -63,6 +63,9 @@ def suite(name):
         from mechanism import generate
         return [list(c.messages) for c in generate() if c.block<8 and c.overlap!="clean"
                 and c.position==(c.block//4)]
+    if name=="revisions":
+        from revisions import make
+        return [c.prompt for c in make()]
     raise ValueError(name)
 
 
@@ -109,7 +112,7 @@ async def batch(name,parallel):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("suite",nargs="?",choices=["twin"])
+    p.add_argument("suite",nargs="?",choices=["twin","revisions"])
     p.add_argument("--parallel",type=int,default=8)
     args=p.parse_args()
     if args.suite:
