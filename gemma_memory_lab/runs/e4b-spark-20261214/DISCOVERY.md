@@ -1,6 +1,6 @@
 # When does visible evidence lead to the wrong answer?
 
-**Current assessment.** On a controlled update, Gemma retained linearly readable inputs even when its final answer was wrong. The effect of editing an input depended on the action. In conversation, a pre-answer probe predicted which questions would receive credit, but much of its advantage disappeared when asked which of two answers to the same question would be better. The natural results are in sections 17–20. These observations motivate testing intervention effects directly. They do not establish a common neural mechanism.
+**Current assessment.** On a controlled update, Gemma retained linearly readable inputs even when its final answer was wrong. The effect of editing an input depended on the action. In conversation, a pre-answer probe predicted which questions would receive credit, but much of its advantage disappeared when asked which of two answers to the same question would be better. The natural results are in sections 17–21. These observations motivate testing intervention effects directly. They do not establish a common neural mechanism.
 
 [Predictions and sequence of decisions](MECHANISM.md) · [Closest prior work](RELATED_WORK.md) · [Natural results](RESULTS.md) · [Exact commands](NEXT.md) · [Runtime](runtime.json)
 
@@ -357,3 +357,24 @@ Only the second term tests the forecast of the change. Giving both predictions t
 | LongMemEval instruction | .07252 | .07392 | −.00140 | −.00515 |
 
 The difference term for LoCoMo restriction beat zero [ .009, .030 ] and replicated in sign under majority [ .018, .035 ]. The instruction difference did not. This is a counterexample to treating all interventions as equally hard to predict. It also means a useful change forecast can still lose to a strong fixed choice. All quantities here were derived after viewing these natural policy scores. The next dataset tests the pattern prospectively.
+
+## 21. What can a residual edit actually control in dialogue?
+
+Use [all 160 question pairs](divergence_scores.json) from section 18. The two archived answers were identical for 19 LoCoMo and five LongMemEval questions. This leaves 61 and 75 pairs with a token at which the continuations diverge. Reconstruct each answer from the stripped generated text, append its recorded stop token, and force only its common prefix. Ten of 136 forks involve stopping. Use each member as both donor and recipient. The unedited Transformers top token matched the corresponding observed vLLM continuation on 120/122 and 139/150 directions. All 13 mismatches remain in the comparison.
+
+A matched swap takes the donor state from the same conversation, with the other instruction. An empty edit takes the instruction difference for that very question and common prefix with **all records removed**, and adds it to the original full-context residual. Equalizing its norm with the true in-context difference tests amplitude. Rotating the unscaled empty edit tests generic disruption. All edits act on the last position before divergence. The original conversation stays available to the subsequent layers.
+
+| Direction count favoring the donor token over the recipient | Matched | Empty | Empty at matched norm | Rotated | Matched minus scaled |
+|---|---:|---:|---:|---:|---:|
+| LoCoMo, layer 24, 122 | 79 | 41 | 54 | 24 | +20.5 pp |
+| LongMemEval, layer 24, 150 | 82 | 51 | 58 | 29 | +16.0 pp |
+| LoCoMo, layer 36, 122 | 115 | 40 | 49 | 8 | **+54.1 pp** |
+| LongMemEval, layer 36, 150 | 127 | 51 | 55 | 21 | **+48.0 pp** |
+
+The primary layer-36 LoCoMo difference had a source interval of +41.7 to +65.9 points across nine conversations. Each question contributes both directions together. LongMemEval has one source group. The mean cosine between instruction differences with and without records decreased with depth, from .538 to .368 on LoCoMo and .577 to .377 on LongMemEval. These results reject the strong explanation in which a single portable change of instruction fully accounts for the response at this site. Removal also changes position and length. A matched swap carries all donor information at that position and is a positive control for answer influence.
+
+**The generated prefix matters for interpreting the control.** When the first token differed, the empty edit and its rotation favored the other token on 4 versus 6 of 28 directions on LoCoMo and 13 versus 12 of 56 on LongMemEval. The complementary later-token subsets gave 36 versus 2 of 94 and 38 versus 9 of 94. The prefix itself can contain memory information. A common continuation may also constrain formatting. Which token differs first is an observed property of a pair of answers, so these slices do not isolate the causal effect of a prefix.
+
+**What about correct answers?** At layer 36 the unrestricted top token was the other continuation on 115/122 and 125/150 directions for the matched swap. Scaled empty edits reached 44/122 and 47/150. Only four and twelve questions had different primary grades. Within those, the matched swap followed the better donor on 4/4 and 9/12 directions and the worse donor on 4/4 and 10/12. Majority verdicts gave 6/6 and 8/10 in each direction. Restricting post hoc to pairs where both recorded tokens replayed correctly left 4 and 9 primary grade disagreements. In this subset transfer was symmetric at 4/4 and 8/9 each way.
+
+This is direct evidence of a controllable choice of continuation. The paired information available to the experimenter does not tell a running model which continuation deserves credit. The fork may involve punctuation, style or stopping. We did not roll out edited sequences or score them as new answers. The evidence does not attribute specific natural errors to forgotten facts, incorrect composition or decoding alone.

@@ -110,6 +110,9 @@ def summary():
         assert all(primary["recall"][i]==primary["apply"][i] for i in idx if i not in rows)
         out[b]=dict(n=len(idx),identical=len(idx)-len(ix),all=details(rows,ix,t,primary),
                     first=details(rows,[i for i in ix if rows[i]["prefix"]==0],t,primary),
+                    later=details(rows,[i for i in ix if rows[i]["prefix"]>0],t,primary),
+                    replayed_mixed=details(rows,[i for i in mixed(primary)
+                                            if all(rows[i]["base"]["original"])],t,primary),
                     replayed=details(rows,[i for i in ix if all(rows[i]["base"]["original"])],t,primary),
                     mixed=details(rows,mixed(primary),t,primary),
                     majority_mixed=details(rows,mixed(repeat),t,repeat))
