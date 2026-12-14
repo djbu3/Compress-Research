@@ -149,3 +149,20 @@ A [prospective prediction](residuals.json) fitted full-view signed error distrib
 The [Gemma predicate reversal](polarity_g.json) also broke the learned risk profile. When asked about the opposite property, the reader's own predicate-aligned forecast gave AUC 0.222 and a Brier loss of 0.02679 relative to pooled calibration. Direct and routed answers both scored 230/256 compared with 256/256 by unconditional execution. The same test on [Qwen3.8](polarity_j.json) yielded AUC 0.860, a Brier gain of 0.02087 [0.00655, 0.03648] and improvements over physical direction and the other reader's rates. Direct scored 225/256, routed and unconditional both 255/256. Qwen replied NO to both opposites in 60/256 worlds, Gemma in 20/256. Physical direction alone and a common response bias both fail as general accounts.
 
 [Conversational transfer](natural_ops.json) required Gemma to identify the operands. On elapsed-day questions in LongMemEval, direct scored 20/33, joint date extraction and subtraction 18, separate extraction 14 and executing only on agreement 19. Both unconstrained date pipelines had two invalid cases. The one LoCoMo day question failed everywhere. On current-state wording, replacing sources with Gemma's action history moved 10/14 to 8/14 on LoCoMo and 6/21 to 7/21 on LongMemEval. Across both task families the automatic arm scored 8/15 and 21/54 compared with 10/15 and 26/54 direct. These are text-selected subsets with reused sources.
+
+## 13. Three relations on exactly the same source
+
+Six people exchange pins over four or nine dated meetings. Each person trades once per meeting, so name frequency is balanced. The latest partner, previous partner and name now on the pin are always distinct. Each question requests one name. The archives are displayed chronologically C, with the latest session moved to the front A, or in the reverse order of A, called B. B ends with the latest meeting and begins with the previous one.
+
+| Reader | Asked for | C | A | B | Errors in C caught by A/B disagreement |
+|---|---|---:|---:|---:|---:|
+| [Gemma](exchange_g.json) | Latest partner | 35/64 | 8/64 | 54/64 | 26/29 |
+| Gemma | Previous partner | 19/64 | 33/64 | 13/64 | 33/45 |
+| Gemma | Current pin | 12/64 | 11/64 | 13/64 | 39/52 |
+| [Luna](exchange_luna.json) | Latest partner | 14/16 | 15/16 | 15/16 | 0/2 |
+| Luna | Previous partner | 16/16 | 16/16 | 16/16 | 0/0 |
+| Luna | Current pin | 11/16 | 14/16 | 14/16 | 1/5 |
+
+On the same first 16 histories Gemma's chronological scores were 7, 6 and 5. All 768 Gemma and 192 Luna outputs parsed. Gemma's B-minus-A gain was +71.88 points [60.94, 82.81] for the latest partner, **−31.25** [−46.88, −15.63] for the previous one and +3.13 [−9.38, 15.63] for the pin. On the previous-partner question it supplied the most recent partner in 27/45 chronological errors. Despite high recall, A/B disagreement yielded AUCs of only 0.577, 0.525 and 0.583. It also flags many correct responses.
+
+**Correction to the registered control.** The system instruction says that only reported trades occurred. The restricted archive S shows just one meeting. Under that premise the last partner's name is now the correct pin, and the earlier partner is undefined. The original proposal to require abstention on both would be wrong. The JSON retains matches against the full history under `only`, and separately scores the restricted premise under `correct_only_as_seen`. Under that premise Gemma scored 63, 27 and 8 out of 64. Luna scored 16, 13 and 16 out of 16. We do not interpret A/S as a clean reduction in available evidence on an unchanged world. This motivated a new uncertainty experiment.

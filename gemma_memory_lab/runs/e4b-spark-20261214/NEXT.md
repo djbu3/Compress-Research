@@ -301,3 +301,72 @@ for name in ops heads units extra; do python "$SRC/followup_score.py" "$name" --
 for name in ops heads units extra; do python "$SRC/followup_score.py" "$name" > "natural_$name.json"; done
 python "$SRC/describe.py" > LEADERBOARD.md
 ```
+
+## Candidate identity and decision scope
+
+Keep the generated screens separate from the private natural data. All commands below run on the lab host inside the private replay directory. Stage only new .job files to the corresponding queue and retrieve .result files. The Luna client uses the local credential and only accepts named synthetic suites. Its calls are external and restricted to the OpenAI provider. Use one job per fresh name to avoid mixing previous receipts with replications.
+
+```bash
+python -m unittest -q test_study test_mechanism test_interventions test_transfer test_reliability
+python "$SRC/discovery.py"
+python "$SRC/luna.py" discovery --parallel 8
+python "$SRC/resolve_events.py"
+python "$SRC/luna.py" factors --parallel 8
+python "$SRC/witnesses_count.py"
+python "$SRC/localize.py"
+python "$SRC/context_scope.py"
+# Retrieve g/{discovery,factors,witness_direct,witness_units,witness_pick,localize,local_turn,session_scope}.result
+for who in g luna; do
+  python "$SRC/discovery_score.py" "$who" > "discovery_$who.json"
+  python "$SRC/resolve_events.py" --score "$who" > "factors_$who.json"
+done
+python "$SRC/localize.py" --score > localize_g.json
+python "$SRC/residuals.py" > residuals.json
+```
+
+On the natural panels run the following steps **in order** for witness, spelled, local, session. The latter steps reuse earlier grades, including those for repeated answers. The first parser is strict, the next accepts zero in words. The offline audit uses occurrence labels only after generation.
+
+```bash
+name=witness
+python "$SRC/followup_score.py" "$name" --enqueue
+# Return j/natural_<name>.result before the next line. Repeat for the other three names.
+python "$SRC/followup_score.py" "$name" > "natural_$name.json"
+python "$SRC/witness_audit.py" "$RAW" > witness_audit.json
+```
+
+## Beyond quantity questions
+
+The forecast was committed at 95a395f. For the main order study, archive transport.json, transport_targets.json, transport_indices.json and the per-role jobs and results privately. The only published item identities are hashes of question IDs. Rebuild the reports on the lab host. Do not stage transport_targets.json. Only j receives binary grading prompts including reference answers.
+
+```bash
+python "$SRC/transport.py"
+python "$SRC/exchange.py"
+python "$SRC/luna.py" exchange --parallel 8
+python "$SRC/pivotal.py"
+python "$SRC/luna.py" pivotal --parallel 8
+# After return of all three g results
+for who in g luna; do
+  python "$SRC/exchange_score.py" "$who" > "exchange_$who.json"
+  python "$SRC/pivotal_score.py" "$who" > "pivotal_$who.json"
+done
+python "$SRC/transport_score.py" --enqueue
+# After return of j/transport.result
+python "$SRC/transport_score.py" --raw "$RAW" > transport_scores.json
+```
+
+## Selecting among responses from the same model
+
+The intervention was fixed at 206562d. Work from a fresh readout directory. Use the pinned pair_base.py produced by prepare_pair.sh. The supervised role sees only training correctness for the four outputs per calibration question. The fitting program has no test labels and sees no gold answers. For transfer it receives only questions and proposed answers, with a separate question-only control. Never upload features, labels or traces to GitHub.
+
+```bash
+python "$SRC/readout.py" --training
+cp "$SRC"/{readout_train.py,jobs.py} pair/pair_base.py readout/
+cp "$SRC"/launch_readout.sh .
+# Stage launch_readout.sh and readout/{readout_train.py,jobs.py,pair_base.py,fit.inputs,fit.labels,test.inputs}.
+# On the Spark from the private study directory
+bash launch_readout.sh
+sha256sum readout/readout-*.safetensors
+# Return readout/{readout_receipt.json,test.decision} to the lab host
+python "$SRC/readout_score.py" > readout_scores.json
+python "$SRC/describe.py" > LEADERBOARD.md
+```

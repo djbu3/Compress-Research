@@ -68,3 +68,125 @@ Every comparison uses the first row of its table as the control. Failures score 
 | Gemma brief with records | 29/60 | +10 / −2 | 0 | 29/60 | +5 / −4 | 0 |
 
 [Paired aggregates](fixed_reserved.json)
+
+The following panels test different question subsets. Some share histories or examples. Dashes indicate a benchmark outside that test. A failed slot contributes zero and disqualifies a comparison from selection. The last readout panel uses the same chronological baseline and test questions as the preceding transport test.
+
+## LoCoMo enumeration
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| sets_raw | 7/25 | +0 / −0 | 0 | — | — | — |
+| sets_wide | 13/25 | +6 / −0 | 0 | — | — | — |
+| sets_diary | 16/25 | +9 / −0 | 0 | — | — | — |
+
+[Paired aggregates](sets_first.json)
+
+## LoCoMo enumeration repeat
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| sets_raw | 7/25 | +0 / −0 | 0 | — | — | — |
+| sets_wide | 14/25 | +7 / −0 | 0 | — | — | — |
+| sets_diary | 15/25 | +8 / −0 | 0 | — | — | — |
+
+[Paired aggregates](sets_repeat.json)
+
+## State and elapsed time · Gemma
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 10/15 | +0 / −0 | 0 | 26/54 | +0 / −0 | 0 |
+| joint | 10/15 | +0 / −0 | 0 | 24/54 | +2 / −4 | 2 |
+| separate | 10/15 | +0 / −0 | 0 | 20/54 | +2 / −7 | 2 |
+| agreement | 10/15 | +0 / −0 | 0 | 25/54 | +2 / −3 | 0 |
+| automatic | 8/15 | +0 / −2 | 0 | 21/54 | +3 / −7 | 2 |
+
+[Paired aggregates](natural_ops.json)
+
+## Quantities · Gemma
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 4/19 | +0 / −0 | 0 | 28/62 | +0 / −0 | 0 |
+| number | 3/19 | +0 / −1 | 0 | 31/62 | +7 / −4 | 0 |
+| list | 0/19 | +0 / −0 | 10 | 2/62 | +1 / −24 | 4 |
+
+[Paired aggregates](counts_g.json)
+
+## Quantities · fixed Qwen
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 3/19 | +0 / −0 | 0 | 30/62 | +0 / −0 | 0 |
+| number | 0/19 | +0 / −0 | 16 | 13/62 | +2 / −1 | 36 |
+| list | 1/19 | +1 / −2 | 2 | 10/62 | +3 / −21 | 5 |
+
+[Paired aggregates](counts_r.json)
+
+## Generated inventories · Gemma
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 4/19 | +0 / −0 | 0 | 28/62 | +0 / −0 | 0 |
+| total | 4/19 | +1 / −1 | 0 | 9/62 | +5 / −24 | 0 |
+| reviewed | 2/19 | +1 / −3 | 0 | 7/62 | +4 / −25 | 0 |
+
+[Paired aggregates](review.json)
+
+## Contributions per proposal · Gemma
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| direct | 4/19 | +0 / −0 | 0 | 28/62 | +0 / −0 | 0 |
+| lines | 4/19 | +1 / −1 | 0 | 9/62 | +5 / −24 | 0 |
+| units | 4/19 | +1 / −1 | 0 | 28/62 | +11 / −11 | 0 |
+
+[Paired aggregates](natural_units.json)
+
+## New units · Gemma
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| direct | 3/8 | +0 / −0 | 0 | 10/14 | +0 / −0 | 0 |
+| lines | 2/8 | +1 / −2 | 0 | 1/14 | +0 / −9 | 0 |
+| units | 3/8 | +1 / −1 | 0 | 4/14 | +0 / −5 | 1 |
+
+[Paired aggregates](natural_extra.json)
+
+## Numbered turns · strict parser
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| direct | — | — | — | 28/62 | +0 / −0 | 0 |
+| numbered | — | — | — | 31/62 | +5 / −2 | 0 |
+| model | — | — | — | 17/62 | +9 / −18 | 5 |
+| all | — | — | — | 6/62 | +4 / −10 | 36 |
+| lexical | — | — | — | 8/62 | +5 / −14 | 27 |
+
+[Paired aggregates](natural_witness.json)
+
+## Numbered turns · zero accepted
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| direct | — | — | — | 28/62 | +0 / −0 | 0 |
+| numbered | — | — | — | 31/62 | +5 / −2 | 0 |
+| model | — | — | — | 18/62 | +9 / −19 | 0 |
+| all | — | — | — | 18/62 | +9 / −19 | 0 |
+| lexical | — | — | — | 18/62 | +9 / −19 | 0 |
+| isolated | — | — | — | 17/62 | +8 / −19 | 0 |
+| session | — | — | — | 18/62 | +9 / −18 | 2 |
+| random | — | — | — | 16/62 | +8 / −19 | 1 |
+
+[Paired aggregates](natural_session.json)
+
+## Binary verification · controls are the original YES and NO logits
+
+| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 2/19 | +0 / −0 | 0 | 7/62 | +0 / −0 | 0 |
+| direct | 4/19 | +3 / −1 | 0 | 28/62 | +25 / −4 | 0 |
+| ce | 1/19 | +0 / −1 | 0 | 7/62 | +0 / −0 | 0 |
+| paired | 1/19 | +0 / −1 | 0 | 6/62 | +0 / −1 | 0 |
+
+[Paired aggregates](natural_heads.json)

@@ -60,3 +60,22 @@ On the [same 60 benchmark questions](choice_natural.json), both base and supervi
 ## New prospective free-response stories
 
 The [precommitted challenge](challenge.json) used 128 new questions in 64 pairs. All generations were valid. Plain Gemma scored 96/128. Calendar-assisted Gemma scored 128/128 (+32, −0). Every change occurred on the interval family, from 0/32 to 32/32. Both arms were already perfect on the 96 inventory, revision and insufficient-evidence items. Four authored templates cannot establish unrestricted generalization.
+
+## Fixed reader comparison
+
+The fixed [Qwen3 4B Instruct 2507 FP8](../../spark_e4b/reader_receipt.json) role reads each arm. Gemma writes the brief in the last two alternatives. The independent Qwen3.8 27B grader is unchanged.
+
+| Reserved panel | Raw | Linked | Brief only | Brief with sources | Best single pass vs raw |
+|---|---:|---:|---:|---:|---:|
+| LoCoMo | 21/60 | **30/60** | 28/60 | 29/60 | +9 / −0 |
+| LongMemEval-S | 28/60 | 24/60 | 23/60 | **29/60** | +5 / −4 |
+
+The [single-grade comparison](fixed_reserved.json) has all 480 judgements. Under [shared majority grading](shared_fixed_reserved.json), linked LoCoMo scored 31/60 versus 20/60 raw, but LongMemEval brief plus sources tied raw at 29/60. Linked source records are the best-supported fixed-reader choice on LoCoMo. There is no robust new winner on LongMemEval. These are comparisons within track, with the same questions and judge. The fixed-reader alternatives were evaluated together, so their best row is descriptive.
+
+## Which discoveries changed the recommendation?
+
+The [mechanism study](DISCOVERY.md) tests what happens between retrieval and the answer. [Predictions](MECHANISM.md) and [closest literature](RELATED_WORK.md) describe the intended falsifiers and prior art.
+
+* Exposure to all labelled turns, discovery of all event keys, deciding what each key contributes and computing the answer are separately testable. In a shared decision table Gemma recovered every event key on 128/128 chats but got 28 totals right, versus 45 direct. Luna missed 22 plans without missing a single positive contribution.
+* Granularity mattered on controlled histories. One date at a time gave 58/96 against 28/96 direct. This failed on natural sessions, with 18/62 and two failures versus 31/62 for direct answers from the numbered evidence. Supplying multiple units per proposal repaired line counting without improving direct accuracy. Separate operands also failed on conversational elapsed-day questions.
+* In [binary role training](pair_training.json), paired consistency failed to beat ordinary supervision and neither improved the [natural transfer](natural_heads.json). The frozen generative recommendations above do not contain any trained binary update. The original answer chooser and all experimental adapters are separate files. See [checkpoint references](checkpoint.json) and [commands](NEXT.md).

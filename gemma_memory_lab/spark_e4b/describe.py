@@ -1,6 +1,5 @@
 """Render complete, failure-aware comparisons from aggregate files."""
 from pathlib import Path
-import json
 from jobs import get
 
 DISPLAY={
@@ -24,7 +23,7 @@ def pretty(tag):
 def cell(row):
     n=row["n"]
     delta=f"+{row['fixes']} / −{row['regressions']}"
-    failed=n-row["status"].get("ok",0)
+    failed=row["failed"] if "failed" in row else n-row["status"].get("ok",0)
     return f"{row['correct']}/{n} | {delta} | {failed}"
 
 
@@ -33,7 +32,9 @@ def table(title,results):
         "| Arm | LoCoMo | Fix / loss | Failed | LongMemEval-S | Fix / loss | Failed |",
         "|---|---:|---:|---:|---:|---:|---:|"]
     for tag,r in results.items():
-        lines.append("| "+pretty(tag)+" | "+cell(r["locomo"])+" | "+cell(r["longmemeval"])+" |")
+        def show(b):
+            return cell(r[b]) if b in r else "— | — | —"
+        lines.append("| "+pretty(tag)+" | "+show("locomo")+" | "+show("longmemeval")+" |")
     return "\n".join(lines)
 
 
@@ -48,4 +49,48 @@ if __name__=="__main__":
         file=Path(name+".json")
         if file.exists():
             parts.append(table(title,get(file))+"\n\n[Paired aggregates]("+file.name+")")
+    parts.append("The following panels test different question subsets. Some share histories or examples. Dashes indicate a benchmark outside that test. A failed slot contributes zero and disqualifies a comparison from selection. The last readout panel uses the same chronological baseline and test questions as the preceding transport test.")
+    for name,title in [("sets_first","LoCoMo enumeration"),("sets_repeat","LoCoMo enumeration repeat")]:
+        if Path(name+".json").exists():
+            parts.append(table(title,get(name+".json"))+"\n\n[Paired aggregates]("+name+".json)")
+    for name,title,control in [
+          ("natural_ops","State and elapsed time · Gemma","base"),
+          ("counts_g","Quantities · Gemma",None),
+          ("counts_r","Quantities · fixed Qwen",None),
+          ("review","Generated inventories · Gemma","original"),
+          ("natural_units","Contributions per proposal · Gemma","direct"),
+          ("natural_extra","New units · Gemma","direct"),
+          ("natural_witness","Numbered turns · strict parser","direct"),
+          ("natural_session","Numbered turns · zero accepted","direct"),
+          ("natural_heads","Binary verification · controls are the original YES and NO logits","base")]:
+        if not Path(name+".json").exists():
+            continue
+        data=get(name+".json")
+        entries={}
+        for b in ["locomo","longmemeval"]:
+            for tag,v in data.get(b,{}).items():
+                if control and not tag.endswith(" vs "+control):
+                    continue
+                label=tag.split(" vs ")[0]
+                entries.setdefault(label,{})[b]=v
+        if control:
+            entries={control:entries[control],**entries}
+        parts.append(table(title,entries)+"\n\n[Paired aggregates]("+name+".json)")
+    if Path("transport_scores.json").exists():
+        d=get("transport_scores.json")
+        for split in ("fit","test"):
+            entries={}
+            for b in ("locomo","longmemeval"):
+                for k,v in d[b][split]["answers"].items():
+                    entries.setdefault(k,{})[b]=v
+            parts.append(table("Non-counting session order · "+split,entries)+
+                "\n\n[Paired aggregates](transport_scores.json)")
+        if Path("readout_scores.json").exists():
+            entries={"chrono":entries["chrono"]}
+            learned=get("readout_scores.json")
+            for b in ("locomo","longmemeval"):
+                for k,v in learned[b]["methods"].items():
+                    entries.setdefault(k,{})[b]=v
+            parts.append(table("Selecting among the same four answers · test",entries)+
+                  "\n\n[Paired aggregates](readout_scores.json)")
     print("\n\n".join(parts))
