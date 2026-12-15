@@ -1,5 +1,10 @@
 # Gemma 4B Memory Lab
 
+**New experiment** — [Layer-30 memory tracking with GRU and LSTM](belief/README.md).
+Run `bash belief/run.sh smoke` on CPU or `bash belief/spark.sh` on the original DGX.
+See [Mnemo v0.3.0 integration](belief/NATURAL.md) and [verification status](runs/belief-20261215/RESULTS.md).
+The trained E4B evaluation is pending.
+
 The [Spark study](runs/e4b-spark-20261214/RESULTS.md) reports live Gemma 4 E4B
 answer correctness, replicated tests and the current recommendations. See the
 [paired leaderboard](runs/e4b-spark-20261214/LEADERBOARD.md), the
