@@ -1,11 +1,85 @@
-# Astra: validate and evaluate Mnemo Luna
+# Astra guide to the LoCoMo test for version 0.3.0
+
+Use a separate checkout of `feature/mnemo-luna-compiler-20261215`. Run from the
+`mnemo_luna` directory. Preserve the previous version, running BEAM process and
+databases. The commands assume the usual dataset location and the existing local
+OpenRouter credentials. Set `LOCOMO` to a different path if necessary.
+
+## Run the local checks
+
+```bash
+python -m pip install -e .
+python -m unittest discover -s tests -q
+export LOCOMO="$HOME/code/data/locomo/locomo10.json"
+python -m mnemo_luna --config configs/compiler.json demo --offline
+python -m mnemo_luna.locomo_live --data "$LOCOMO" --split dev \
+  --arms strict lexical no_history complete --workers 8 --repeats 3
+```
+
+Without `--live` the last command prints the plan without credentials, network
+access or an output database. The development split has 117 sessions and 636
+questions in conversations 41, 43, 47 and 49. The four settings share identical
+writer requests. Expect at most 351 extractions and 7,632 answer attempts including
+repeats. The source diagnostic is in [LOCOMO_RESULTS.md](docs/LOCOMO_RESULTS.md).
+
+## Launch the model comparison
+
+These commands use OpenRouter and incur usage. The doctor sends synthetic probes.
+The live comparison sends the dataset to the configured endpoints. Keep all private
+outputs local. If the original Mem0 file is available, pass `--judge-template` with
+its path to every run. The provided text has a different hash from the historic
+internal judge. Compare scores only within one matched protocol.
+
+```bash
+python -m mnemo_luna --config configs/compiler.json doctor --roles extractor distiller reader --live
+python -m mnemo_luna.locomo_live --data "$LOCOMO" --split dev \
+  --arms strict lexical no_history complete --workers 8 --repeats 3 \
+  --out data/locomo-v03-dev --live
+```
+
+For a smaller first comparison, choose `--split conv-49` and a fresh path such as
+`data/locomo-v03-conv49`. Different runs do not share private response journals.
+
+| Setting | Question it answers |
+|---|---|
+| `strict` | How does the original strict writer and reader policy perform inside v0.3? Shared calendar fixes apply. |
+| `lexical` | What does the revised keyword ranking add to the strict baseline? |
+| `no_history` | How does the full new configuration work with independent current sessions only? |
+| `complete` | Does giving the writer up to five retrieved earlier turns help, with everything else held fixed? |
+
+The default roles are GPT-6 Luna for writing and distillation, text-embedding-3-small
+for retrieval, GPT-4o mini for answering, and a separate GPT-4o mini call for grading.
+The grader sees the reference and the answer. Neither enters memory or generation
+as an evaluation field. Identical answers share a grade within the same question and repeat.
+Writers run once per distinct input and are held fixed for all three repeats.
+
+Read `summary.json`. Report median accuracy, each repeat, gains and losses, by
+category and history, raw session counts, partial recovery, invalid grades and
+direct answers after invalid briefs. Use `overall.matched.complete_vs_no_history`
+for the prior context effect and `overall.matched.lexical_vs_strict` for ranking.
+Every eligible question counts. Generation and grading failures score zero.
+If an entire writer group fails at the API, the run stops for inspection.
+
+Repeat the same command after an interruption. Completed response records,
+including recorded failures, replay from `private.sqlite3`. The journal also
+contains prompts, source bundles, memory banks and model receipts. A crash between
+remote delivery and a local commit can require another call. Changes to code,
+inputs, prompts, models or protocol require a new run directory.
+
+Once the implementation and comparisons are frozen, use `--split reserved` and
+`--out data/locomo-v03-reserved` for the remaining 904 questions. Previously
+inspected histories are marked reserved for this comparison only. Use `--split all`
+with a fresh directory if running all 1,540 together. Leave BEAM and LongMemEval alone
+until the LoCoMo scores and regressions have been reviewed.
+
+## Historical instructions for the 0.2 statement study
 
 This folder implements the user's requested memory upgrade. Preserve the earlier
 research baseline and evaluate the actual delivered path before changing its design.
 It is a standalone package, not a claim of bit-exact reproduction of the unavailable
 internal `pdca-1 @ 0b8a885` checkout.
 
-## Current experiment: source-backed statement annotations
+### Earlier experiment with source-backed statement annotations
 
 The version 0.2.0 update is ready for a narrow paired test. Do this comparison before
 adding another memory mechanism. It preserves speech acts, conditions, scope,

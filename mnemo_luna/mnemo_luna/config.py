@@ -88,6 +88,33 @@ class RetrievalConfig:
 
 
 @dataclass
+class PipelineConfig:
+    partial_validation: bool = False
+    span_sources: bool = False
+    history: str = "off"
+    history_k: int = 5
+    compiler: bool = False
+    lexical: bool = False
+    structured_brief: bool = False
+    refocus: bool = False
+    direct_on_invalid_brief: bool = False
+    normalize_citations: bool = False
+
+    def __post_init__(self):
+        if self.history not in ("off", "previous", "retrieve"):
+            raise ValueError("pipeline.history must be off, previous, or retrieve")
+        if type(self.history_k) is not int or self.history_k < 1:
+            raise ValueError("history_k must be a positive integer")
+        for option in fields(self):
+            if option.name not in {"history", "history_k"} and type(getattr(self, option.name)) is not bool:
+                raise ValueError(f"{option.name} must be boolean")
+        if self.history != "off" and not self.span_sources:
+            raise ValueError("Historical context requires scoped span sources")
+        if self.span_sources and not self.partial_validation:
+            raise ValueError("Span sources require component validation")
+
+
+@dataclass
 class StorageConfig:
     path: str = "./data/mnemo_luna.sqlite3"
 
@@ -116,6 +143,7 @@ class Config:
     embeddings: EmbeddingConfig = field(default_factory=EmbeddingConfig)
     retrieval: RetrievalConfig = field(default_factory=RetrievalConfig)
     storage: StorageConfig = field(default_factory=StorageConfig)
+    pipeline: PipelineConfig = field(default_factory=PipelineConfig)
     use_distill: bool = False
     statement_annotations: bool = True
 
@@ -137,6 +165,7 @@ class Config:
             embeddings=_section(EmbeddingConfig, d.get("embeddings")),
             retrieval=_section(RetrievalConfig, d.get("retrieval")),
             storage=_section(StorageConfig, d.get("storage")),
+            pipeline=_section(PipelineConfig, d.get("pipeline")),
             use_distill=d.get("use_distill", False),
             statement_annotations=d.get("statement_annotations", True))
 

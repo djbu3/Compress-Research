@@ -59,4 +59,16 @@ class FixtureClient:
         receipt = {"stage": stage, "status": "offline_fixture", "http_requests": 0,
                    "requested_model": "fixture-not-a-model", "request_sha256": digest(messages)}
         self.receipts.append(receipt)
-        return Completion(json.dumps(extraction_fixture()), receipt)
+        payload = extraction_fixture()
+        if '"earlier_context":' in messages[-1]["content"]:
+            # Use the same source format as the configured writer. The final
+            # dialogue turn contains two distinct statements in this fixture.
+            def ref(turn, number):
+                return {"span_id": f"demo::turn:{turn}#{number}"}
+            original, correction, plan = payload["facts"]
+            original["evidence"] = [ref("d1", 1)]
+            correction["evidence"] = [ref("d3", 1)]
+            correction["links"][0]["evidence"] = [ref("d3", 1)]
+            plan["evidence"] = [ref("d3", 2)]
+            payload["summary"]["evidence"] = [ref("d3", 1), ref("d3", 2)]
+        return Completion(json.dumps(payload), receipt)

@@ -15,6 +15,7 @@ from typing import Any, Protocol
 
 import numpy as np
 
+from .compiler import check_history, property_histories, qualifier_text, user_instruction
 from .statements import context_source_ids, validate_statement_sources
 
 
@@ -86,28 +87,29 @@ def _fact_search_text(fact: dict[str, Any]) -> str:
     return " ".join(str(value) for value in fields if value)
 
 
-def build_items(sessions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def build_items(sessions: list[dict[str, Any]], *, compiler: bool = False) -> list[dict[str, Any]]:
     """Build search views; canonical IDs distinguish facts from their QA views.
 
     Raw occurrences are never collapsed by text. Two sessions saying the same
     sentence can describe two events. The caller supplies normalized sessions.
     """
     items: list[dict[str, Any]] = []
-    seen_sessions: set[str] = set()
-    seen_sources: set[str] = set()
     seen_facts: set[str] = set()
+    history = {}
+    session_order = {}
     for session in sessions:
         sid = session["session_id"]
-        if sid in seen_sessions:
+        if sid in session_order:
             raise ValueError(f"Duplicate session ID: {sid}")
-        seen_sessions.add(sid)
+        session_order[sid] = len(session_order)
         entities = {entity["id"]: entity for entity in session.get("entities", [])}
         turns = sorted(session.get("turns", []), key=lambda row: row["position"])
         local_sources = {turn["id"] for turn in turns}
         local_source_map = {turn["id"]: turn for turn in turns}
-        if len(local_sources) != len(turns) or seen_sources.intersection(local_sources):
+        declared = session.get("provenance", {}).get("history_source_ids")
+        allowed_history = None if declared is None else set(declared)
+        if len(local_sources) != len(turns) or not local_sources.isdisjoint(history):
             raise ValueError("Source IDs must be unique across stored sessions")
-        seen_sources.update(local_sources)
         for turn in turns:
             items.append({
                 "id": f"raw:{turn['id']}", "canonical_id": f"raw:{turn['id']}",
@@ -133,6 +135,12 @@ def build_items(sessions: list[dict[str, Any]]) -> list[dict[str, Any]]:
             # Required context is local, exact source material. It is not added
             # to ranking text or treated as another event/independent claim.
             validate_statement_sources(fact, local_source_map)
+            if fact.get("historical_evidence"):
+                if allowed_history is not None and any(e["source_id"] not in allowed_history
+                                                       for e in fact["historical_evidence"]):
+                    raise ValueError("Historical evidence is outside the writer's original selection")
+                check_history({**fact, "session_id": sid, "reported_at": session.get("reported_at")},
+                              history, session_order)
             base = {
                 "canonical_id": f"fact:{fid}", "session_id": sid,
                 "source_ids": sources, "fact_id": fid,
@@ -152,6 +160,14 @@ def build_items(sessions: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "?", fact["text"],
             ) if value)
             items.append({**base, "id": f"query:{fid}", "kind": "fact_query", "text": hint})
+            if compiler and (extra := qualifier_text(fact)):
+                # Keep the same canonical ID as the fact. Search the trigger
+                # independently of the required action.
+                items.append({**base, "id": f"scope:{fid}", "kind": "qualifier",
+                              "text": extra})
+        for turn in turns:
+            history[turn["id"]] = {"content": turn["content"], "session_id": sid,
+                                   "dia_id": turn.get("dia_id"), "reported_at": session.get("reported_at")}
         summary = session.get("summary") or {}
         if summary.get("text"):
             sources = _source_ids(summary)
@@ -192,9 +208,73 @@ def _dense_scores(embedder: Embedder, texts: list[str], query: str) -> np.ndarra
     return (document_vectors / document_norms[:, None]) @ (query_vectors[0] / query_norm)
 
 
+_FUNCTION_WORDS = frozenset("""
+    a about all an and are as at be been before after by can could did do does for from
+    had has have he her here his how i if in is it just me my of on one or our please
+    she should tell that the their them then there these they this to use used was we were
+    what when where which who why will with would you your
+""".split())
+
+
+def _keywords(text: str) -> set[str]:
+    return set(tokenize(text)) - _FUNCTION_WORDS
+
+
+def _session_backfill(order, canonical, k, keywords):
+    """Recover overlooked sessions using slots vacated by duplicate source views.
+
+    Removing a raw turn or exchange is permissible only if every single one
+    of its original source IDs will still be represented. Facts and summaries
+    remain in place, regardless of shared sources. No low-ranked matches
+    without a topical anchor are admitted just for session diversity.
+    """
+    initial = order[:k]
+    counts = Counter(sid for key in initial for sid in canonical[key]["source_ids"])
+    present = {canonical[key]["session_id"] for key in initial}
+    removable = []
+    if keywords and len(order) > k:
+        for key in reversed(initial):
+            item = canonical[key]
+            if item["kind"] in {"raw_turn", "exchange"} and all(counts[s] > 1 for s in item["source_ids"]):
+                removable.append(key)
+                counts.subtract(item["source_ids"])
+    added, new_sessions = [], []
+    if removable:
+        best = {}
+        others = []
+        for key in order[k:]:
+            item = canonical[key]
+            if all(counts[s] for s in item["source_ids"]) or not keywords.intersection(tokenize(item["text"])):
+                continue
+            sid = item["session_id"]
+            if sid not in present and sid not in best:
+                best[sid] = key
+                if len(best) == len(removable):
+                    break
+            else:
+                others.append(key)
+        for key in [*best.values(), *others]:
+            item = canonical[key]
+            if all(counts[s] for s in item["source_ids"]):
+                continue
+            if item["session_id"] not in present:
+                new_sessions.append(item["session_id"])
+                present.add(item["session_id"])
+            added.append(key)
+            counts.update(item["source_ids"])
+            if len(added) == len(removable):
+                break
+    removed = removable[:len(added)]
+    omit = set(removed)
+    return [key for key in initial if key not in omit] + added, {
+        "compiler_redundant_ids": removed, "compiler_added_ids": added,
+        "compiler_new_sessions": new_sessions,
+    }
+
+
 def retrieve(
     sessions: list[dict[str, Any]], query: str, *, embedder: Embedder | None = None,
-    k: int = 40, neighbor_turns: int = 1, as_of: str | None = None,
+    k: int = 40, neighbor_turns: int = 1, as_of: str | None = None, compiler: bool = False, lexical: bool = False,
 ) -> dict[str, Any]:
     """Retrieve, then recover source dialogue and explicitly related local facts.
 
@@ -204,6 +284,8 @@ def retrieve(
     """
     if not isinstance(query, str) or not query.strip():
         raise ValueError("query must be a nonempty string")
+    if type(compiler) is not bool:
+        raise ValueError("compiler must be a boolean")
     if type(k) is not int or k < 1:
         raise ValueError("k must be a positive integer")
     if type(neighbor_turns) is not int or neighbor_turns < 0:
@@ -226,12 +308,21 @@ def retrieve(
     if excluded_unknown:
         warnings.append("Sessions with unknown report dates were excluded by the knowledge cutoff.")
 
-    items = build_items(eligible)
+    if compiler or any(f.get("historical_evidence") for s in eligible for f in s.get("facts", [])):
+        for identity in ("user_id", "history_id"):
+            if len({s.get(identity) for s in eligible}) > 1:
+                raise ValueError("Compilation requires a single user history")
+    items = build_items(eligible, compiler=compiler)
     canonical: dict[str, dict[str, Any]] = {}
     for item in items:
         # A fact's canonical display is its factual view, never the search hint.
         canonical.setdefault(item["canonical_id"], item)
-    sparse_order = _canonical_order(items, BM25([item["text"] for item in items]).score(query))
+    if type(lexical) is not bool:
+        raise ValueError("lexical must be a boolean")
+    from .lexical import lexical_scores
+    texts = [item["text"] for item in items]
+    scores = lexical_scores(texts, query) if lexical else BM25(texts).score(query)
+    sparse_order = _canonical_order(items, scores)
     dense_order: list[str] = []
     if embedder is not None and items:
         dense_order = _canonical_order(items, _dense_scores(embedder, [item["text"] for item in items], query))
@@ -239,7 +330,16 @@ def retrieve(
     for order in (sparse_order, dense_order):
         for rank, key in enumerate(order, 1):
             fused[key] += 1.0 / (60 + rank)
-    ranked = sorted(fused, key=lambda key: (-fused[key], key))[:k]
+    order = sorted(fused, key=lambda key: (-fused[key], key))
+    extra_trace = {}
+    if compiler:
+        keywords = _keywords(query)
+        ranked, extra_trace = _session_backfill(order, canonical, k, keywords)
+        extra_trace["compiler"] = True
+    else:
+        ranked = order[:k]
+    if lexical:
+        extra_trace["lexical"] = True
     selected = [{**canonical[key], "score": fused[key]} for key in ranked]
 
     all_sources: dict[str, dict[str, Any]] = {}
@@ -274,6 +374,23 @@ def retrieve(
     promoted = {fid for fid, fact in all_facts.items()
                 if direct_sources.intersection(_source_ids(fact))} - directly_selected
     needed_facts = directly_selected | promoted
+    if compiler:
+        # Trigger matches are support for a request even if the user did not
+        # restate the desired action. Exact topical anchors avoid adding every
+        # weak positive cosine as a user instruction. The normal dense search
+        # can still recover paraphrases through each separate qualifier view.
+        trigger_ids = {fid for fid, fact in all_facts.items()
+                       if user_instruction(fact, all_sources)
+                       and keywords.intersection(_keywords(qualifier_text(fact)))}
+        needed_facts.update(trigger_ids)
+        peers = set()
+        for group in property_histories(list(all_facts.values())):
+            ids = {f["id"] for f in group}
+            if ids & needed_facts:
+                peers.update(ids - needed_facts)
+        needed_facts.update(peers)
+        extra_trace["compiler_instruction_ids"] = sorted(trigger_ids)
+        extra_trace["compiler_property_peers"] = sorted(peers)
     queue = deque(sorted(needed_facts, key=lambda fid: fact_order[fid]))
     event_added: set[str] = set()
     link_added: set[str] = set()
@@ -329,6 +446,12 @@ def retrieve(
         for index, source in enumerate(ids):
             if source in exact_sources:
                 needed_sources.update(ids[max(0, index - neighbor_turns):index + neighbor_turns + 1])
+    # These are interpretation dependencies only. They must never promote
+    # other facts, change reporters, or trigger further neighbor expansion.
+    historical = {e["source_id"] for fact in facts for e in fact.get("historical_evidence", [])}
+    if historical or compiler:
+        extra_trace["historical_context_source_ids"] = sorted(historical)
+        needed_sources.update(historical)
     # No neighbor expansion repeats, and no source lookup can leave the eligible map.
     sources = [all_sources[source] for ids in session_sources.values() for source in ids if source in needed_sources]
     summary_sessions = {item["session_id"] for item in selected if item["kind"] == "summary"}
@@ -350,7 +473,8 @@ def retrieve(
             "event_peer_fact_ids": sorted(event_added), "linked_fact_ids": sorted(link_added),
             "support_source_ids": sorted(exact_sources),
             "statement_context_source_ids": sorted(statement_sources),
-            "neighbor_source_ids": sorted(needed_sources - exact_sources),
+            "neighbor_source_ids": sorted(needed_sources - exact_sources - historical),
+            **extra_trace,
             "source_count": len(sources), "fact_count": len(facts), "evidence_exhaustive": False,
         },
     }

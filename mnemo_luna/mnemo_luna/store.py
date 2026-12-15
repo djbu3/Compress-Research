@@ -84,10 +84,11 @@ class Store:
                             "WHERE user_id=? AND session_id=?",
                             (_dump(session), user_id, session["session_id"]))
 
-    def fail(self, user_id: str, session_id: str, error_type: str):
+    def fail(self, user_id: str, session_id: str, error_type: str, *, session=None):
         with self.lock, self.db:
-            self.db.execute("UPDATE sessions SET status='failed',error=? WHERE user_id=? AND session_id=?",
-                            (error_type, user_id, session_id))
+            self.db.execute("UPDATE sessions SET status='failed',error=?,payload=COALESCE(?,payload) "
+                            "WHERE user_id=? AND session_id=?",
+                            (error_type, _dump(session) if session is not None else None, user_id, session_id))
 
     def recover_pending(self, user_id: str, session_id: str) -> None:
         """Explicit crash recovery, after the caller has stopped the old worker. No API call."""
