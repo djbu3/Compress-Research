@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "name": "Statement semantics synthetic smoke — not a benchmark",
+  "split": "synthetic-development",
+  "histories": [
+    {
+      "user_id": "scoped-request",
+      "sessions": [{"session_id": "database", "reported_at": "2026-12-15", "messages": [
+        {"role": "assistant", "speaker": "Assistant", "content": "You could use PostgreSQL."},
+        {"role": "user", "speaker": "Mina", "content": "Only for the analytics service."},
+        {"role": "user", "speaker": "Mina", "content": "If the migration passes, use that. Keep the email service unchanged."}
+      ]}]
+    },
+    {
+      "user_id": "unadopted-advice",
+      "sessions": [{"session_id": "languages", "reported_at": "2026-12-15", "messages": [
+        {"role": "user", "speaker": "Arun", "content": "My application is currently written in Java."},
+        {"role": "assistant", "speaker": "Assistant", "content": "You could rewrite it in Python."},
+        {"role": "user", "speaker": "Arun", "content": "I have not decided whether to change languages."}
+      ]}]
+    },
+    {
+      "user_id": "negation-and-plans",
+      "sessions": [{"session_id": "instruments", "reported_at": "2026-12-15", "messages": [
+        {"role": "user", "speaker": "Jo", "content": "I owned a red guitar and a blue guitar."},
+        {"role": "user", "speaker": "Jo", "content": "I sold the red guitar yesterday. I have not sold the blue one."},
+        {"role": "user", "speaker": "Jo", "content": "I might sell the blue guitar next month, but I still own it now."}
+      ]}]
+    },
+    {
+      "user_id": "cross-session-scope",
+      "sessions": [
+        {"session_id": "work-travel", "reported_at": "2026-12-01", "messages": [
+          {"role": "user", "speaker": "Elena", "content": "For work trips only, choose a train when the journey is less than three hours."},
+          {"role": "assistant", "speaker": "Assistant", "content": "That instruction applies to work trips."}
+        ]},
+        {"session_id": "family-travel", "reported_at": "2026-12-10", "messages": [
+          {"role": "user", "speaker": "Elena", "content": "For family holidays, choose a direct flight when one is available. My next family holiday has a direct flight option."}
+        ]}
+      ]
+    },
+    {
+      "user_id": "corrected-purchase",
+      "sessions": [{"session_id": "books", "reported_at": "2026-12-15", "messages": [
+        {"role": "user", "speaker": "Sam", "content": "I bought two books yesterday."},
+        {"role": "user", "speaker": "Sam", "content": "Correction: I bought three books yesterday, not two."},
+        {"role": "user", "speaker": "Sam", "content": "I am considering giving one away next month. I have not given any away."}
+      ]}]
+    },
+    {
+      "user_id": "mixed-language-time",
+      "sessions": [{"session_id": "meal", "reported_at": "2026-12-15", "messages": [
+        {"role": "user", "speaker": "석주", "content": "어제 I ate pizza. 내일 날씨가 좋으면 salad를 먹을 수도 있어."},
+        {"role": "assistant", "speaker": "Assistant", "content": "You ate pizza yesterday, and tomorrow's salad is only a possibility."}
+      ]}]
+    },
+    {
+      "user_id": "attributed-constraint",
+      "sessions": [{"session_id": "dinner", "reported_at": "2026-12-15", "messages": [
+        {"role": "user", "speaker": "Nora", "content": "My brother Leo avoids beef. I am allergic to peanuts; I do eat beef."},
+        {"role": "assistant", "speaker": "Assistant", "content": "You could both choose a vegetarian meal."},
+        {"role": "user", "speaker": "Nora", "content": "For my own dinner, the important constraint is no peanuts. I have not chosen vegetarian meals as a general preference."}
+      ]}]
+    },
+    {
+      "user_id": "distant-antecedent",
+      "sessions": [{"session_id": "notifications", "reported_at": "2026-12-15", "messages": [
+        {"role": "assistant", "speaker": "Assistant", "content": "For alerts, I can use email or SMS."},
+        {"role": "user", "speaker": "Kai", "content": "The dashboard title should stay the same."},
+        {"role": "assistant", "speaker": "Assistant", "content": "Understood."},
+        {"role": "user", "speaker": "Kai", "content": "The chart should use a blue line."},
+        {"role": "assistant", "speaker": "Assistant", "content": "Noted."},
+        {"role": "user", "speaker": "Kai", "content": "For the alerts, use the second option, but only for critical outages."}
+      ]}]
+    }
+  ],
+  "questions": [
+    {"qid": "scope-1", "user_id": "scoped-request", "question": "Should PostgreSQL now be applied to the email service?", "evaluation": {"gold": "No. The request is only for analytics, conditional on a successful migration; the email service stays unchanged."}},
+    {"qid": "advice-1", "user_id": "unadopted-advice", "question": "Has Arun decided to replace Java with Python?", "evaluation": {"gold": "No. Python was suggested by the assistant, and Arun explicitly has not decided."}},
+    {"qid": "negation-1", "user_id": "negation-and-plans", "question": "Which of Jo's two guitars does Jo still own?", "evaluation": {"gold": "The blue guitar. The red guitar was sold; selling the blue one is only a possibility."}},
+    {"qid": "cross-session-1", "user_id": "cross-session-scope", "question": "What transport should I choose for Elena's next family holiday?", "evaluation": {"gold": "Choose the available direct flight. The short-train instruction applies only to work trips."}},
+    {"qid": "correction-1", "user_id": "corrected-purchase", "question": "How many books did Sam buy yesterday?", "evaluation": {"gold": "Three books, correcting the earlier report of two."}},
+    {"qid": "multilingual-1", "user_id": "mixed-language-time", "question": "On what date did 석주 eat pizza, and has tomorrow's salad been confirmed?", "evaluation": {"gold": "Pizza was eaten on 2026-12-14. Salad on 2026-12-16 is only a possibility conditional on good weather."}},
+    {"qid": "attribution-1", "user_id": "attributed-constraint", "question": "Would a peanut-free beef dish respect Nora's stated dinner constraints?", "evaluation": {"gold": "Yes, with respect to the stated constraints: Nora avoids peanuts and eats beef. Avoiding beef is Leo's constraint; vegetarian food was only suggested."}},
+    {"qid": "reference-1", "user_id": "distant-antecedent", "question": "Which alert channel did Kai request, and for which events?", "evaluation": {"gold": "SMS, the second option, and only for critical outages."}}
+  ]
+}

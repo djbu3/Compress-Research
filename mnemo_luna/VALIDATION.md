@@ -1,6 +1,57 @@
 # Validation — 2026-12-15
 
-## Completed in this implementation workspace
+## Current source-grounded statement update — version 0.2.0
+
+**188 automated tests passed on the complete updated package.** These are software
+tests using local fixtures and mocked HTTP, not measured LLM answer accuracy.
+The 134-test parent at `22ebca6` was first restored from GitHub and independently
+run in full; its temporal integration tests passed as part of that baseline.
+
+```text
+python -m unittest discover -s tests -q
+Ran 188 tests
+OK
+```
+
+The additional checks cover:
+
+- Sourced speech acts, conditional scope, attribution, and interpretation context;
+  backward-compatible unknown defaults and original Korean/mixed-language quotes.
+- Main reporter attribution kept separate from antecedent speakers; contextual
+  dates can be sourced from an accepted proposal without changing its reporter.
+- Required context recovered outside retrieval neighbors; no change to the search
+  text/ranking from annotation fields; missing/foreign supporting sources rejected.
+- Both direct and distilled paths preserve annotations. Distillation arms retain
+  the same baseline fact scaffold and raw sources, so new labels are the difference.
+- One extraction generation; one direct reader generation or two query-time
+  generations with distillation. Prepared evidence cannot accidentally cross users.
+- Matched-evidence evaluation, source/label separation, fixed planned denominators,
+  run/output identities, invalid grades, complete rubric criteria, and failure rows.
+
+The eight-question synthetic panel validates without credentials or network. Its
+three-repeat direct plan contains 9 shared session extractions and 48 answer rows
+(8 questions × 2 arms × 3 repeats). This is a planned real-model check; it has **not**
+been generated or graded in this environment. A runnable comparison is not a result.
+
+Current environment: Python 3.12.16, HTTPX 0.28.1, Pydantic 2.13.4, NumPy 2.3.5.
+Python versions other than 3.12 were not executed here.
+
+The current 0.2.0 package also built and installed successfully with
+`pip install --no-deps --no-build-isolation --target /tmp/mnemo-luna-v020-verify .`.
+From outside the source directory, the installed package ran the offline demo
+with zero generation requests and validated the 48-row paired comparison plan.
+
+The extraction prompt is `mnemo-luna-3-source-semantics`. New fields are model
+interpretations. Exact quote validation establishes linkage, not semantic truth.
+The new comparison isolates presentation on shared new extractions; it does not
+measure a whole-system gain over the original mnemo or old DPO campaign.
+
+**Live limitation:** no OpenRouter credential or authorized WSL key file is mounted
+here. No live Luna/mini result, dense endpoint validation, or LoCoMo/LME/BEAM gain
+has been measured for this update. Use [the paired test](docs/PAIRED_EVALUATION.md)
+with the saved key in the authorized environment, then the frozen independent judge.
+
+## Historical validation of the initial implementation
 
 **115 automated tests passed.** These are software regression and integration
 tests, not generated model answers or benchmark accuracy measurements.
@@ -47,7 +98,7 @@ separate planned pen purchase, and the January 2027 month interval.
 Environment used: Python 3.12, HTTPX 0.28.1, Pydantic 2.13.4, SQLite and NumPy.
 The project declares Python 3.10+; other Python versions were not run here.
 
-## Not verified in this workspace
+## Initial implementation: live work not performed here
 
 There is no OpenRouter credential in this environment and the user's private WSL
 key file is not mounted here. No paid or live generation, dense API request,
@@ -61,3 +112,14 @@ access, provider support and current returned model identity require the include
 Exact quotes establish source linkage, not semantic truth. The remaining empirical
 questions are extraction quality, correct identity/anchor decisions, source coverage,
 brief fidelity, and final answer accuracy under the fixed reader/judge protocol.
+
+## Historical temporal-program-only validation — 2026-12-15
+
+15 new standalone engine tests passed locally, using the exact engine source and
+an import-only adaptation of tests/test_temporal_ops.py. Added four package-level
+integration tests for source-grounded multilingual extraction, local temporal
+anchor retrieval, the new demo fixture, and rejection of programs without source
+expressions. The previous 115-test result above belongs to the parent commit.
+At that earlier step, the full updated suite and live model behavior had not been
+executed. The current full-package test result above supersedes that software-test
+limitation; live model behavior remains untested. See docs/TEMPORAL_PROGRAMS.md.

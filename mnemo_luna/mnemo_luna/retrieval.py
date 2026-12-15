@@ -15,6 +15,8 @@ from typing import Any, Protocol
 
 import numpy as np
 
+from .statements import context_source_ids, validate_statement_sources
+
 
 class Embedder(Protocol):
     def embed(self, texts: list[str]) -> list[list[float]]: ...
@@ -77,7 +79,7 @@ def _fact_search_text(fact: dict[str, Any]) -> str:
     fields = [fact["text"], fact.get("subject_name"), fact.get("predicate"),
               fact.get("object_name"), fact.get("object_text")]
     event = fact.get("event_time") or {}
-    fields.extend([event.get("expression"), event.get("start"), event.get("end")])
+    fields.extend([event.get("expression"), event.get("canonical_expression"), event.get("start"), event.get("end")])
     quantity = fact.get("quantity")
     if quantity:
         fields.extend([str(quantity.get("value", "")), quantity.get("unit")])
@@ -102,6 +104,7 @@ def build_items(sessions: list[dict[str, Any]]) -> list[dict[str, Any]]:
         entities = {entity["id"]: entity for entity in session.get("entities", [])}
         turns = sorted(session.get("turns", []), key=lambda row: row["position"])
         local_sources = {turn["id"] for turn in turns}
+        local_source_map = {turn["id"]: turn for turn in turns}
         if len(local_sources) != len(turns) or seen_sources.intersection(local_sources):
             raise ValueError("Source IDs must be unique across stored sessions")
         seen_sources.update(local_sources)
@@ -127,6 +130,9 @@ def build_items(sessions: list[dict[str, Any]]) -> list[dict[str, Any]]:
             sources = _source_ids(fact)
             if not sources or not set(sources).issubset(local_sources):
                 raise ValueError(f"Fact {fid} lacks valid source turns in its session")
+            # Required context is local, exact source material. It is not added
+            # to ranking text or treated as another event/independent claim.
+            validate_statement_sources(fact, local_source_map)
             base = {
                 "canonical_id": f"fact:{fid}", "session_id": sid,
                 "source_ids": sources, "fact_id": fid,
@@ -259,6 +265,9 @@ def retrieve(
             for link in fact.get("links", []):
                 if link.get("relation") in {"corrects", "contradicts", "same_event"}:
                     reverse_links[link["target_fact_id"]].append(fid)
+            temporal_target = (fact.get("event_time") or {}).get("anchor_fact_id")
+            if temporal_target:
+                reverse_links[temporal_target].append(fid)
 
     direct_sources = {source for item in selected for source in item["source_ids"]}
     directly_selected = {item["fact_id"] for item in selected if item.get("fact_id")}
@@ -278,6 +287,9 @@ def retrieve(
                 event_added.add(peer)
                 queue.append(peer)
         targets = [link["target_fact_id"] for link in fact.get("links", [])]
+        temporal_target = (fact.get("event_time") or {}).get("anchor_fact_id")
+        if temporal_target:
+            targets.append(temporal_target)
         targets.extend(reverse_links.get(fid, []))
         for target in targets:
             if target not in all_facts:
@@ -289,10 +301,13 @@ def retrieve(
                 queue.append(target)
 
     needed_sources = set(direct_sources)
+    statement_sources: set[str] = set()
     facts = []
     for fid in sorted(needed_facts, key=lambda key: fact_order[key]):
         fact = all_facts[fid]
         needed_sources.update(_source_ids(fact))
+        statement_sources.update(context_source_ids(fact))
+        needed_sources.update(context_source_ids(fact))
         visible_links = []
         for link in fact.get("links", []):
             link_sources = _source_ids(link)
@@ -301,7 +316,14 @@ def retrieve(
                 continue
             needed_sources.update(link_sources)
             visible_links.append(link)
-        facts.append({**fact, "links": visible_links})
+        temporal = dict(fact.get("event_time") or {})
+        anchor_id = temporal.get("anchor_fact_id")
+        if anchor_id and anchor_id not in needed_facts:
+            temporal.update(start=None, end=None, precision="unknown", ambiguous=True,
+                            anchor_fact_id=None, resolution_method="typed_unresolved",
+                            note="Temporal anchor is absent from eligible evidence.")
+            warnings.append(f"A temporal anchor on {fid} is unavailable.")
+        facts.append({**fact, "links": visible_links, "event_time": temporal})
     exact_sources = set(needed_sources)
     for sid, ids in session_sources.items():
         for index, source in enumerate(ids):
@@ -327,6 +349,7 @@ def retrieve(
             "direct_fact_ids": sorted(directly_selected), "source_promoted_fact_ids": sorted(promoted),
             "event_peer_fact_ids": sorted(event_added), "linked_fact_ids": sorted(link_added),
             "support_source_ids": sorted(exact_sources),
+            "statement_context_source_ids": sorted(statement_sources),
             "neighbor_source_ids": sorted(needed_sources - exact_sources),
             "source_count": len(sources), "fact_count": len(facts), "evidence_exhaustive": False,
         },

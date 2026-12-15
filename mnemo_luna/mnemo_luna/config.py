@@ -117,6 +117,7 @@ class Config:
     retrieval: RetrievalConfig = field(default_factory=RetrievalConfig)
     storage: StorageConfig = field(default_factory=StorageConfig)
     use_distill: bool = False
+    statement_annotations: bool = True
 
     @classmethod
     def from_dict(cls, value: dict[str, Any] | None = None) -> "Config":
@@ -126,6 +127,8 @@ class Config:
             raise ValueError(f"Unknown configuration sections: {sorted(unknown)}")
         if "use_distill" in d and not isinstance(d["use_distill"], bool):
             raise ValueError("use_distill must be a boolean")
+        if "statement_annotations" in d and not isinstance(d["statement_annotations"], bool):
+            raise ValueError("statement_annotations must be a boolean")
         return cls(
             extractor=_section(ModelConfig, d.get("extractor")),
             distiller=_section(ModelConfig, d.get("distiller")),
@@ -134,7 +137,8 @@ class Config:
             embeddings=_section(EmbeddingConfig, d.get("embeddings")),
             retrieval=_section(RetrievalConfig, d.get("retrieval")),
             storage=_section(StorageConfig, d.get("storage")),
-            use_distill=d.get("use_distill", False))
+            use_distill=d.get("use_distill", False),
+            statement_annotations=d.get("statement_annotations", True))
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

@@ -71,6 +71,17 @@ class CLITests(unittest.TestCase):
             with self.subTest(cfg=cfg), self.assertRaises(ValueError):
                 Config.from_dict(cfg)
 
+    def test_comparison_plan_needs_no_credential_or_network(self):
+        root = Path(__file__).resolve().parents[1]
+        with patch.dict(os.environ, {}, clear=True), patch("mnemo_luna.transport.ChatClient.complete", side_effect=AssertionError("Unexpected network")):
+            result = json.loads(self.capture([
+                "compare", "--panel", str(root / "examples/semantic_panel.json"),
+                "--prepare-only", "--repeats", "3", "--no-distill"]))
+        self.assertEqual(result["questions"], 8)
+        self.assertEqual(result["planned_answer_rows"], 48)
+        self.assertEqual(result["generation_calls_per_answer_attempt"], 1)
+        self.assertFalse(result["accuracy_verified"])
+
 
 if __name__ == "__main__":
     unittest.main()

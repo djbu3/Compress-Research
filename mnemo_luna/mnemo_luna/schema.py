@@ -12,9 +12,10 @@ from decimal import Decimal, InvalidOperation
 from typing import Any, Literal
 from urllib.parse import quote
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 from .temporal import normalize_event_time, validate_report_date
+from .temporal_ops import TemporalProgram, resolve_session_times
 
 
 class ExtractionError(ValueError):
@@ -39,7 +40,22 @@ class Entity(_StrictModel):
 
 class EventTime(_StrictModel):
     expression: str | None
-    anchor: Literal["report_date", "unknown"]
+    anchor: Literal["report_date", "unknown", "fact"]
+    anchor_fact_id: str | None = None
+    program: TemporalProgram | None = None
+
+    @model_validator(mode="after")
+    def check_anchor_and_expression(self):
+        if self.expression is None and self.program is not None:
+            raise ValueError("A temporal program requires an original source expression")
+        if self.anchor == "fact":
+            if not self.anchor_fact_id or self.program is None:
+                raise ValueError("A fact anchor requires a local fact ID and a program")
+            if self.program.kind not in {"shift", "period", "weekday", "offset_range", "order", "unknown"}:
+                raise ValueError("This operation cannot use a fact anchor")
+        elif self.anchor_fact_id is not None:
+            raise ValueError("anchor_fact_id is only valid for a fact anchor")
+        return self
 
 
 class Quantity(_StrictModel):
@@ -64,6 +80,21 @@ class Link(_StrictModel):
     evidence: list[Evidence] = Field(min_length=1)
 
 
+class StatementQualifier(_StrictModel):
+    """A sourced interpretation boundary, not an executable state transition."""
+
+    kind: Literal["condition", "scope", "attribution"]
+    text: str = Field(min_length=1)
+    evidence: list[Evidence] = Field(min_length=1)
+
+    @field_validator("text")
+    @classmethod
+    def nonblank_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("qualifier text must not be blank")
+        return value
+
+
 class Fact(_StrictModel):
     id: str = Field(min_length=1)
     text: str = Field(min_length=1)
@@ -79,6 +110,13 @@ class Fact(_StrictModel):
     quantity: Quantity | None
     evidence: list[Evidence] = Field(min_length=1)
     links: list[Link]
+    # Missing annotations in older extraction payloads remain unknown. Existing
+    # kind/status fields do not establish which speech act the source performed.
+    speech_act: Literal[
+        "assertion", "question", "request", "instruction", "recommendation", "preference", "unknown"
+    ] = "unknown"
+    qualifiers: list[StatementQualifier] = Field(default_factory=list)
+    context_evidence: list[Evidence] = Field(default_factory=list)
 
 
 class Summary(_StrictModel):
@@ -93,7 +131,7 @@ class SessionExtraction(_StrictModel):
 
 
 def extraction_schema() -> dict[str, Any]:
-    """JSON Schema for one response; all fields required, nullable where appropriate."""
+    """Strict extraction schema; added annotations have backward-compatible defaults."""
     return SessionExtraction.model_json_schema()
 
 
@@ -264,18 +302,29 @@ def validate_extraction(
         if fact["quantity"] is not None:
             _nonblank(fact["quantity"]["unit"], "quantity unit")
         fact["source_ids"] = _source_evidence(fact["evidence"], source_by_id)
+        # Main assertion evidence and interpretive context have different roles.
+        # Keep them separate so retrieving an antecedent does not make its speaker
+        # the reporter of this claim. Retrieval must recover both sets of turns.
+        context_source_ids: list[str] = []
+        for qualifier in fact["qualifiers"]:
+            qualifier["source_ids"] = _source_evidence(qualifier["evidence"], source_by_id)
+            context_source_ids.extend(qualifier["source_ids"])
+        context_source_ids.extend(_source_evidence(fact["context_evidence"], source_by_id))
+        fact["context_source_ids"] = list(dict.fromkeys(context_source_ids))
+        fact["reporters"] = [
+            {"source_id": source_id, "speaker": source_by_id[source_id]["speaker"],
+             "role": source_by_id[source_id]["role"]}
+            for source_id in fact["source_ids"]
+        ]
         expression = fact["event_time"]["expression"]
-        anchor_scope = fact["event_time"]["anchor"]
         if expression is not None:
             _nonblank(expression, "event time expression")
-            if not any(expression in evidence["quote"] for evidence in fact["evidence"]):
-                raise ExtractionError("event time expression is not a literal span of fact evidence")
-        fact["event_time"] = {
-            **normalize_event_time(expression, report_date if anchor_scope == "report_date" else None),
-            "anchor_scope": anchor_scope,
-        }
-        if fact["event_time"]["ambiguous"]:
-            warnings.append(f"Unresolved or ambiguous event time for {scoped_id(session_id, 'fact', fact['id'])}.")
+            # An accepted proposal can obtain its date from an antecedent.
+            # Keep that source as context instead of making its speaker the
+            # reporter of the later acceptance. Both lists were quote-checked.
+            time_evidence = fact["evidence"] + fact["context_evidence"]
+            if not any(expression in evidence["quote"] for evidence in time_evidence):
+                raise ExtractionError("event time expression is not a literal span of fact or context evidence")
         fact["reported_at"] = report_date
         fact["subject_name"] = entities[fact["subject"]]["name"] if fact["subject"] is not None else None
         fact["object_name"] = entities[fact["object_entity"]]["name"] if fact["object_entity"] is not None else None
@@ -289,6 +338,18 @@ def validate_extraction(
                 raise ExtractionError("self-referential fact links are not supported")
             link["source_ids"] = _source_evidence(link["evidence"], source_by_id)
     _check_correction_cycles(extraction["facts"])
+
+    # Resolve only after all local facts and their source evidence have been checked.
+    resolved_times = resolve_session_times(extraction["facts"], report_date, normalize_event_time)
+    for fact in extraction["facts"]:
+        time = resolved_times[fact["id"]]
+        fact["event_time"] = time
+        if time.get("anchor_fact_id"):
+            time["anchor_fact_id"] = scoped_id(session_id, "fact", time["anchor_fact_id"])
+        if time["ambiguous"]:
+            warnings.append(f"Unresolved or ambiguous event time for {scoped_id(session_id, 'fact', fact['id'])}.")
+        if time.get("expression") and time.get("resolution_method") == "legacy_parser":
+            warnings.append("A temporal expression had no typed program; legacy parsing used.")
 
     summary = extraction["summary"]
     if summary["text"].strip() and not summary["evidence"]:

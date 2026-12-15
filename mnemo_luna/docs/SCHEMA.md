@@ -1,10 +1,18 @@
 # Source-linked extraction schema
 
 One extraction response contains `entities`, `facts` and `summary`. The complete
-JSON Schema is returned by `mnemo_luna.schema.extraction_schema()`. All fields are
+JSON Schema is returned by `mnemo_luna.schema.extraction_schema()`. Core fields are
 required; use `null` for an unknown optional value and `[]` for no links/aliases.
+Backward-compatible temporal-program and statement-annotation additions have
+explicit defaults in that schema. The new extraction prompt asks for them; older
+payloads remain readable without guessing their missing semantics.
 Unexpected fields, coercions and malformed references fail the entire extraction.
 The caller keeps raw turns even when extraction fails.
+
+Version 0.2.0 adds `speech_act`, `qualifiers` and `context_evidence`. Their exact
+shape, derived source attribution, examples and limitations are documented in
+[STATEMENT_SCHEMA.md](STATEMENT_SCHEMA.md). Missing speech acts remain `unknown`;
+they are not inferred from an event's status or a source's speaker.
 
 ## Input boundary
 
@@ -111,6 +119,14 @@ a paraphrase is entailed, that an entity relation is correct, or that all releva
 events were extracted. Those remain empirical model-quality questions.
 
 ## Report date and event time
+
+**Current v2 schema:** [Typed multilingual temporal programs](TEMPORAL_PROGRAMS.md).
+The legacy expression/anchor-only examples and parser behavior below remain valid
+for earlier payloads. New Luna extraction emits a program plus its literal source
+expression and explicitly chosen report-date, local-fact, or unknown anchor.
+The program is executed by Python; the text parser now provides a compatibility
+path and a limited independent check, rather than the primary semantic interface.
+
 
 `reported_at` comes from the caller's session date, not from the extraction model.
 It is an ISO date (`YYYY-MM-DD`) or `null`. It records when information became

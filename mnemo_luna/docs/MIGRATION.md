@@ -23,6 +23,19 @@ is [../gemma_memory_lab/reference/received_handoff.md](../../gemma_memory_lab/re
 The client does not fetch anything from APEX or require a local Gemma server.
 It uses the requested Luna extractor/distiller and GPT-4o-mini reader over OpenRouter.
 
+## Updating from Mnemo Luna 0.1 to 0.2
+
+Existing normalized sessions remain readable. New annotation fields default to
+unknown/empty when absent; no extra LLM request runs during loading. Extraction
+under prompt `mnemo-luna-3-source-semantics` has a different identity, so use a new
+database for re-extraction. Re-ingesting the same ready session into its old store
+with changed extraction settings is deliberately rejected instead of silently
+overwriting the baseline. The paired evaluation command creates its own store.
+
+The `statement_annotations` configuration flag defaults to `true`. Setting it to
+`false` changes evidence rendering only: the same source dependencies are available
+in both rendering arms. It is not a rollback of the writer or retrieval implementation.
+
 ## API changes to make at the call site
 
 ```python
