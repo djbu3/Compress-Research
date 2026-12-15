@@ -15,6 +15,42 @@ was unavailable here, so this is **not a bit-exact fork or a drop-in replacement
 its configuration and return schemas**. Existing research folders are preserved.
 No live API validation or benchmark improvement is claimed by the code tests.
 
+## Source-grounded statement update
+
+Version 0.2.0 adds **speech acts, sourced conditions/scope/attribution, and required
+interpretation context** to the existing extraction response. For example:
+
+> Assistant: You could use PostgreSQL.  
+> User: Only for the analytics service.  
+> User: If the migration passes, use that.
+
+The memory retains a conditional request about one service, the original suggestion
+that explains “that,” and the user as the source of the request. Python checks exact
+quotations, recovers these source turns, and renders the annotations. It does not
+decide that the migration passed or make PostgreSQL a global preference.
+
+No generation stage is added. Existing temporal normalization, event status,
+quantities, local identities and explicit correction links remain available.
+The new fields do not change retrieval search text or ranking. Their cited sources
+are recovered when a selected fact needs them, even outside adjacent turns.
+Both the direct reader and the optional distillation path retain the qualifications.
+Old records with no new fields remain usable and show `speech_act=unknown`.
+
+Set `"statement_annotations": false` to hide the new labels while retaining source
+recovery. `ask` and `context` also accept `--no-statement-annotations`. This switch
+supports a matched-evidence comparison; it does not restore an old extraction model.
+For schema details and the limits of semantic validation, see
+[STATEMENT_SCHEMA.md](docs/STATEMENT_SCHEMA.md).
+
+The new paired test is described in [PAIRED_EVALUATION.md](docs/PAIRED_EVALUATION.md).
+It holds extracted memories, retrieved sources, reader settings and questions fixed,
+then compares evidence with and without the annotation labels. It measures a
+presentation intervention on the same memories, not a whole-system win over canonical
+mnemo. Software checks and a synthetic live panel do not establish LME/BEAM gains.
+
+The extraction prompt/schema identity changed. Read existing stores normally, but
+use a separate database when re-extracting an old session under the new version.
+
 ## Start here
 
 From this folder, with Python 3.10 or newer:
@@ -142,7 +178,8 @@ explicit links, and includes original quoted dialogue. It does not claim that th
 retrieved set is an exhaustive inventory.
 
 With distillation enabled, Luna writes a source-cited evidence brief. GPT-4o mini
-receives **the brief plus all original retrieved sources**. Citation checks reject
+receives **the brief, the same basic extracted fact records, and all original
+retrieved sources**, with statement annotations when enabled. Citation checks reject
 unknown source IDs; they cannot prove the brief is true or complete. The source
 appendix is intentional: the brief is an additional organization step, not the only
 surviving evidence.

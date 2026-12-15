@@ -15,6 +15,8 @@ from typing import Any, Protocol
 
 import numpy as np
 
+from .statements import context_source_ids, validate_statement_sources
+
 
 class Embedder(Protocol):
     def embed(self, texts: list[str]) -> list[list[float]]: ...
@@ -102,6 +104,7 @@ def build_items(sessions: list[dict[str, Any]]) -> list[dict[str, Any]]:
         entities = {entity["id"]: entity for entity in session.get("entities", [])}
         turns = sorted(session.get("turns", []), key=lambda row: row["position"])
         local_sources = {turn["id"] for turn in turns}
+        local_source_map = {turn["id"]: turn for turn in turns}
         if len(local_sources) != len(turns) or seen_sources.intersection(local_sources):
             raise ValueError("Source IDs must be unique across stored sessions")
         seen_sources.update(local_sources)
@@ -127,6 +130,9 @@ def build_items(sessions: list[dict[str, Any]]) -> list[dict[str, Any]]:
             sources = _source_ids(fact)
             if not sources or not set(sources).issubset(local_sources):
                 raise ValueError(f"Fact {fid} lacks valid source turns in its session")
+            # Required context is local, exact source material. It is not added
+            # to ranking text or treated as another event/independent claim.
+            validate_statement_sources(fact, local_source_map)
             base = {
                 "canonical_id": f"fact:{fid}", "session_id": sid,
                 "source_ids": sources, "fact_id": fid,
@@ -295,10 +301,13 @@ def retrieve(
                 queue.append(target)
 
     needed_sources = set(direct_sources)
+    statement_sources: set[str] = set()
     facts = []
     for fid in sorted(needed_facts, key=lambda key: fact_order[key]):
         fact = all_facts[fid]
         needed_sources.update(_source_ids(fact))
+        statement_sources.update(context_source_ids(fact))
+        needed_sources.update(context_source_ids(fact))
         visible_links = []
         for link in fact.get("links", []):
             link_sources = _source_ids(link)
@@ -340,6 +349,7 @@ def retrieve(
             "direct_fact_ids": sorted(directly_selected), "source_promoted_fact_ids": sorted(promoted),
             "event_peer_fact_ids": sorted(event_added), "linked_fact_ids": sorted(link_added),
             "support_source_ids": sorted(exact_sources),
+            "statement_context_source_ids": sorted(statement_sources),
             "neighbor_source_ids": sorted(needed_sources - exact_sources),
             "source_count": len(sources), "fact_count": len(facts), "evidence_exhaustive": False,
         },

@@ -5,6 +5,43 @@ research baseline and evaluate the actual delivered path before changing its des
 It is a standalone package, not a claim of bit-exact reproduction of the unavailable
 internal `pdca-1 @ 0b8a885` checkout.
 
+## Current experiment: source-backed statement annotations
+
+The version 0.2.0 update is ready for a narrow paired test. Do this comparison before
+adding another memory mechanism. It preserves speech acts, conditions, scope,
+attribution and needed antecedents from the existing Luna extraction. There is no
+new state engine, learned selector, decomposition stage or additional generation.
+
+Run in this folder with the existing saved OpenRouter key:
+
+```bash
+python -m pip install -e .
+python -m unittest discover -s tests -q
+python -m mnemo_luna --config configs/openrouter.json compare \
+  --panel examples/semantic_panel.json --out data/statement-smoke \
+  --repeats 3 --no-distill
+```
+
+The runner uses a new isolated database, one shared extraction per session, one
+retrieved bundle per question, and counterbalanced control/treatment readers.
+Inspect the extracted semantics, `annotation_presence` counts, original quotes,
+returned model IDs and failures. The synthetic panel is an operational check, not
+an accuracy benchmark. `--prepare-only` validates the plan without network calls.
+
+Then prepare the same strict panel format from the already authorized, frozen
+LongMemEval and BEAM source-conversation splits; preserve their original questions
+and evaluation protocols. Grade both arms with the same independent judge and
+populate `grades.template.json` separately. Do not put gold answers, evidence labels
+or benchmark ability labels into runtime inputs. Use `score --run RUN_DIR --grades
+GRADES_FILE` to enforce the full planned row set and rubric criteria.
+
+First compare the direct reader path. Test `--distill` separately: both arms retain
+the same basic fact scaffold and original sources, while the new labels can affect
+both Luna's brief and the mini reader. Keep paired gains/losses and repeat medians,
+and verify on untouched histories before making a generalization claim. This is a
+rendering ablation on shared new memories, not the old-vs-new writer comparison.
+Read [PAIRED_EVALUATION.md](docs/PAIRED_EVALUATION.md) for the format and scoring.
+
 ## Intended system
 
 - Write each session with **one `openai/gpt-6-luna` extraction request** through OpenRouter.

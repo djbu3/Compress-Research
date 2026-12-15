@@ -26,6 +26,7 @@ def extraction_fixture(source_prefix="demo::turn:"):
                 "status": "completed", "negated": False, "event_id": "purchase1",
                 "event_time": {"expression": "yesterday", "anchor": "report_date",
                                "program": {"kind": "shift", "canonical": "yesterday", "offset": -1, "unit": "day"}}, "quantity": {"value": amount, "unit": "notebooks"},
+                "speech_act": "assertion", "qualifiers": [], "context_evidence": [],
                 "evidence": [{"source_id": source_prefix + dia,
                               "quote": MESSAGES[0 if dia == "d1" else 2]["content"]}], "links": []}
         if fid == "f2":
@@ -36,6 +37,7 @@ def extraction_fixture(source_prefix="demo::turn:"):
     facts.append({"id": "f3", "text": "Joo is considering buying a pen next month.", "subject": "e1",
                   "predicate": "considering_buying", "object_text": "a pen", "object_entity": None,
                   "kind": "event", "status": "planned", "negated": False, "event_id": "plan1",
+                  "speech_act": "assertion", "qualifiers": [], "context_evidence": [],
                   "event_time": {"expression": "next month", "anchor": "report_date",
                                  "program": {"kind": "period", "canonical": "next month", "offset": 1, "unit": "month"}}, "quantity": None,
                   "evidence": [{"source_id": source_prefix + "d3",

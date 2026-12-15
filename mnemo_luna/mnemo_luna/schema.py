@@ -80,6 +80,21 @@ class Link(_StrictModel):
     evidence: list[Evidence] = Field(min_length=1)
 
 
+class StatementQualifier(_StrictModel):
+    """A sourced interpretation boundary, not an executable state transition."""
+
+    kind: Literal["condition", "scope", "attribution"]
+    text: str = Field(min_length=1)
+    evidence: list[Evidence] = Field(min_length=1)
+
+    @field_validator("text")
+    @classmethod
+    def nonblank_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("qualifier text must not be blank")
+        return value
+
+
 class Fact(_StrictModel):
     id: str = Field(min_length=1)
     text: str = Field(min_length=1)
@@ -95,6 +110,13 @@ class Fact(_StrictModel):
     quantity: Quantity | None
     evidence: list[Evidence] = Field(min_length=1)
     links: list[Link]
+    # Missing annotations in older extraction payloads remain unknown. Existing
+    # kind/status fields do not establish which speech act the source performed.
+    speech_act: Literal[
+        "assertion", "question", "request", "instruction", "recommendation", "preference", "unknown"
+    ] = "unknown"
+    qualifiers: list[StatementQualifier] = Field(default_factory=list)
+    context_evidence: list[Evidence] = Field(default_factory=list)
 
 
 class Summary(_StrictModel):
@@ -109,7 +131,7 @@ class SessionExtraction(_StrictModel):
 
 
 def extraction_schema() -> dict[str, Any]:
-    """JSON Schema for one response; all fields required, nullable where appropriate."""
+    """Strict extraction schema; added annotations have backward-compatible defaults."""
     return SessionExtraction.model_json_schema()
 
 
@@ -280,11 +302,29 @@ def validate_extraction(
         if fact["quantity"] is not None:
             _nonblank(fact["quantity"]["unit"], "quantity unit")
         fact["source_ids"] = _source_evidence(fact["evidence"], source_by_id)
+        # Main assertion evidence and interpretive context have different roles.
+        # Keep them separate so retrieving an antecedent does not make its speaker
+        # the reporter of this claim. Retrieval must recover both sets of turns.
+        context_source_ids: list[str] = []
+        for qualifier in fact["qualifiers"]:
+            qualifier["source_ids"] = _source_evidence(qualifier["evidence"], source_by_id)
+            context_source_ids.extend(qualifier["source_ids"])
+        context_source_ids.extend(_source_evidence(fact["context_evidence"], source_by_id))
+        fact["context_source_ids"] = list(dict.fromkeys(context_source_ids))
+        fact["reporters"] = [
+            {"source_id": source_id, "speaker": source_by_id[source_id]["speaker"],
+             "role": source_by_id[source_id]["role"]}
+            for source_id in fact["source_ids"]
+        ]
         expression = fact["event_time"]["expression"]
         if expression is not None:
             _nonblank(expression, "event time expression")
-            if not any(expression in evidence["quote"] for evidence in fact["evidence"]):
-                raise ExtractionError("event time expression is not a literal span of fact evidence")
+            # An accepted proposal can obtain its date from an antecedent.
+            # Keep that source as context instead of making its speaker the
+            # reporter of the later acceptance. Both lists were quote-checked.
+            time_evidence = fact["evidence"] + fact["context_evidence"]
+            if not any(expression in evidence["quote"] for evidence in time_evidence):
+                raise ExtractionError("event time expression is not a literal span of fact or context evidence")
         fact["reported_at"] = report_date
         fact["subject_name"] = entities[fact["subject"]]["name"] if fact["subject"] is not None else None
         fact["object_name"] = entities[fact["object_entity"]]["name"] if fact["object_entity"] is not None else None

@@ -8,7 +8,7 @@ from datetime import date
 from typing import Any
 
 from .config import Config
-from .context import render_context, render_temporal_annotations
+from .context import render_context, render_temporal_annotations, render_statement_annotations
 from .embeddings import CachedEmbedder
 from .prompts import PROMPT_VERSION, answer_messages, distill_messages, extraction_messages
 from .retrieval import retrieve
@@ -191,9 +191,13 @@ class Memory:
         _date(as_of)
         if limit is not None and (type(limit) is not int or limit < 1):
             raise ValueError("limit must be a positive integer")
-        return retrieve(self.store.sessions(user_id), query, embedder=self.embedder,
-                        k=limit or self.config.retrieval.k,
-                        neighbor_turns=self.config.retrieval.neighbor_turns, as_of=as_of)
+        bundle = retrieve(self.store.sessions(user_id), query, embedder=self.embedder,
+                          k=limit or self.config.retrieval.k,
+                          neighbor_turns=self.config.retrieval.neighbor_turns, as_of=as_of)
+        # The prepared-bundle API must not accidentally answer with another
+        # user's retrieval while attributing its request receipts to this one.
+        bundle["user_id"] = user_id
+        return bundle
 
     def search(self, query: str, user_id: str, limit: int | None = None, as_of: str | None = None) -> dict:
         with self._lock:
@@ -204,57 +208,106 @@ class Memory:
                 self._record(user_id, pos)
 
     def build_context(self, query: str, user_id: str, limit: int | None = None,
-                      as_of: str | None = None) -> str:
-        return render_context(self.search(query, user_id, limit, as_of), query)
+                      as_of: str | None = None, *, statement_annotations: bool | None = None) -> str:
+        annotations = self._annotation_mode(statement_annotations)
+        return render_context(self.search(query, user_id, limit, as_of), query,
+                              include_statement_annotations=annotations)
+
+    def _annotation_mode(self, value):
+        value = self.config.statement_annotations if value is None else value
+        if not isinstance(value, bool):
+            raise ValueError("statement_annotations must be true, false, or null")
+        return value
+
+    def _distill_mode(self, value):
+        value = self.config.use_distill if value is None else value
+        if not isinstance(value, bool):
+            raise ValueError("distill must be true, false, or null")
+        return value
+
+    def _answer_prepared(self, query, bundle, use_distill, annotations, pos):
+        context = render_context(bundle, query, include_statement_annotations=annotations)
+        common = {"context": context, "trace": bundle["trace"],
+                  "statement_annotations": annotations, "evidence_hash": digest(bundle)}
+        if not bundle["sources"]:
+            receipts = self._new_receipts(pos)
+            return {**common, "answer": ABSTAIN, "brief": None,
+                    "generation_requests": 0,
+                    "embedding_requests": sum(r["http_requests"] for r in receipts if r["stage"] == "embed"),
+                    "receipts": receipts,
+                    "warnings": bundle["warnings"], "citation_status": "no_evidence"}
+        reader_evidence = context
+        brief = None
+        known_sources = {s["id"] for s in bundle["sources"]}
+        if use_distill:
+            completion = self.client.complete(self.config.distiller,
+                distill_messages(query, context), stage="distill", json_mode=True)
+            try:
+                brief = _brief(json.loads(completion.text), known_sources)
+            except Exception:
+                completion.receipt.update(status="invalid_output", validation="failed")
+                raise DistillationError("Distillation failed local JSON/citation validation; "
+                                        "no automatic retry or reader call") from None
+            completion.receipt["validation"] = "source_ids_passed_not_semantic_truth"
+            reader_evidence = ("## Model-derived evidence brief\n" + brief["brief"] +
+                               "\nUnresolved: " + json.dumps(brief["uncertainties"], ensure_ascii=False) +
+                               "\n\n" + render_temporal_annotations(bundle))
+            # Both arms retain the same basic fact scaffold, not only raw
+            # sources. Otherwise any gain could come from extra fact retention
+            # rather than the new statement annotations under investigation.
+            reader_evidence += "\n\n" + render_statement_annotations(
+                bundle, include_statement_annotations=annotations)
+            reader_evidence += "\n\n" + _source_appendix(bundle)
+        result = self.client.complete(self.config.reader, answer_messages(query, reader_evidence),
+                                      stage="answer")
+        cited = _citation_ids(result.text)
+        invalid = sorted(cited - known_sources)
+        warnings = list(bundle["warnings"])
+        citation_status = "invalid_ids" if invalid else "references_present" if cited else "missing"
+        if invalid:
+            warnings.append("Reader cited unknown source IDs; answer was retained for audit")
+        if not cited:
+            warnings.append("Reader supplied no source citations; answer was retained for audit")
+        receipts = self._new_receipts(pos)
+        return {**common, "answer": result.text, "reader_context": reader_evidence,
+                "brief": brief, "warnings": warnings,
+                "citation_status": citation_status, "invalid_citations": invalid,
+                "generation_requests": sum(r["http_requests"] for r in receipts if r["stage"] != "embed"),
+                "embedding_requests": sum(r["http_requests"] for r in receipts if r["stage"] == "embed"),
+                "receipts": receipts}
+
+    def answer_bundle(self, query: str, bundle: dict, user_id: str, *,
+                      distill: bool | None = None,
+                      statement_annotations: bool | None = None) -> dict[str, Any]:
+        """Answer an already retrieved bundle; used for matched-evidence experiments.
+
+        The caller must supply the output of search(), including its user scope
+        and cutoff. No new retrieval or extraction is performed. This API does
+        not infer that the source collection is complete or semantically true.
+        """
+        self._user(user_id)
+        if not isinstance(bundle, dict) or bundle.get("user_id") != user_id:
+            raise ValueError("Prepared evidence belongs to a different or unknown user scope")
+        if not isinstance(query, str) or not query.strip():
+            raise ValueError("query must be nonempty")
+        use_distill = self._distill_mode(distill)
+        annotations = self._annotation_mode(statement_annotations)
+        with self._lock:
+            pos = self._positions()
+            try:
+                return self._answer_prepared(query, bundle, use_distill, annotations, pos)
+            finally:
+                self._record(user_id, pos)
 
     def answer(self, query: str, user_id: str, distill: bool | None = None,
-               as_of: str | None = None) -> dict[str, Any]:
-        use_distill = self.config.use_distill if distill is None else distill
-        if not isinstance(use_distill, bool):
-            raise ValueError("distill must be true, false, or null")
+               as_of: str | None = None, *,
+               statement_annotations: bool | None = None) -> dict[str, Any]:
+        use_distill = self._distill_mode(distill)
+        annotations = self._annotation_mode(statement_annotations)
         with self._lock:
             pos = self._positions()
             try:
                 bundle = self._retrieve(query, user_id, as_of=as_of)
-                context = render_context(bundle, query)
-                if not bundle["sources"]:
-                    return {"answer": ABSTAIN, "context": context, "brief": None,
-                            "generation_requests": 0, "receipts": self._new_receipts(pos),
-                            "warnings": bundle["warnings"], "citation_status": "no_evidence",
-                            "trace": bundle["trace"]}
-                reader_evidence = context
-                brief = None
-                known_sources = {s["id"] for s in bundle["sources"]}
-                if use_distill:
-                    completion = self.client.complete(self.config.distiller,
-                        distill_messages(query, context), stage="distill", json_mode=True)
-                    try:
-                        brief = _brief(json.loads(completion.text), known_sources)
-                    except Exception:
-                        completion.receipt.update(status="invalid_output", validation="failed")
-                        raise DistillationError("Distillation failed local JSON/citation validation; "
-                                                "no automatic retry or reader call") from None
-                    completion.receipt["validation"] = "source_ids_passed_not_semantic_truth"
-                    reader_evidence = ("## Model-derived evidence brief\n" + brief["brief"] +
-                                       "\nUnresolved: " + json.dumps(brief["uncertainties"], ensure_ascii=False) +
-                                       "\n\n" + render_temporal_annotations(bundle) +
-                                       "\n\n" + _source_appendix(bundle))
-                result = self.client.complete(self.config.reader, answer_messages(query, reader_evidence),
-                                              stage="answer")
-                cited = _citation_ids(result.text)
-                invalid = sorted(cited - known_sources)
-                warnings = list(bundle["warnings"])
-                citation_status = "invalid_ids" if invalid else "references_present" if cited else "missing"
-                if invalid:
-                    warnings.append("Reader cited unknown source IDs; answer was retained for audit")
-                if not cited:
-                    warnings.append("Reader supplied no source citations; answer was retained for audit")
-                receipts = self._new_receipts(pos)
-                return {"answer": result.text, "context": context, "reader_context": reader_evidence,
-                        "brief": brief, "trace": bundle["trace"], "warnings": warnings,
-                        "citation_status": citation_status, "invalid_citations": invalid,
-                        "generation_requests": sum(r["http_requests"] for r in receipts if r["stage"] != "embed"),
-                        "embedding_requests": sum(r["http_requests"] for r in receipts if r["stage"] == "embed"),
-                        "receipts": receipts}
+                return self._answer_prepared(query, bundle, use_distill, annotations, pos)
             finally:
                 self._record(user_id, pos)
