@@ -1,6 +1,15 @@
 # Validation — 2026-12-15
 
-## Current source-grounded statement update — version 0.2.0
+## Version 0.3.0
+
+263 local tests passed under Python 3.12. The v0.3.0 wheel installed in a clean
+target directory and ran the offline demo with three validated facts. Its packaged
+judge template loaded in the dry run for four settings over 636 development questions.
+The paired run with mocked completions exercised dense retrieval, source isolation,
+grading, recovery and resumption. The [real LoCoMo diagnostic](docs/LOCOMO_RESULTS.md)
+measures source recovery only. No live model grades are claimed.
+
+## Prior source-grounded statement update — version 0.2.0
 
 **188 automated tests passed on the complete updated package.** These are software
 tests using local fixtures and mocked HTTP, not measured LLM answer accuracy.

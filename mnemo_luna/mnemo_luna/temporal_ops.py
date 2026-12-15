@@ -9,6 +9,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .temporal import _offset_range, _past_offset
+
 Unit = Literal["day", "week", "month", "year"]
 Weekday = Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
@@ -133,7 +135,7 @@ def _key(expression):
 
 
 def _guard(expression, program):
-    key = _key(expression)
+    key = re.sub(r"^(?:on|in|during)\s+", "", _key(expression))
     if program["kind"] == "unknown":
         return None
     if key in _DAY:
@@ -142,11 +144,32 @@ def _guard(expression, program):
     if key in _PERIOD:
         if (program["kind"], program.get("offset"), program.get("unit")) != ("period", *_PERIOD[key]):
             return "Common-expression check disagrees with the proposed calendar period."
-    if re.search(r"\b(?:few|several|approximately|about|around|recently)\b", key) or key in {
-        "며칠 전", "몇 년 전", "얼마 전", "最近", "数日前", "几天前", "a couple of days ago"
-    }:
-        if program["kind"] in {"shift", "period", "weekday", "absolute", "range"}:
-            return "Vague/approximate expression must not become an exact calendar value."
+    if program["kind"] in {"duration", "recurrence", "order"}:
+        return None
+    if program["kind"] in {"absolute", "range"}:
+        years = ({f"{program['year']:04d}"} if program["kind"] == "absolute" else
+                 {program["start"][:4], program["end"][:4]})
+        if not years.issubset(re.findall(r"(?<!\d)\d{4}(?!\d)", key)):
+            return "An explicit calendar date requires the year in the original expression."
+    # Check the source before choosing a date operation. An absolute date or
+    # an invented interval must not bypass an ambiguous weekday/vagueness check.
+    if (re.search(r"\b(?:few|several|couple|approximately|about|around|recently|sometime)\b", key)
+            or re.search(r"며칠|몇\s*(?:일|주|달|개월|년)|얼마\s*전|최근", key)
+            or key in {"最近", "数日前", "几天前", "the other day", "a while ago", "two weekends ago"}):
+        return "Vague/approximate expression cannot establish calendar bounds."
+    if (re.fullmatch(r"(?:(?:last|this|next)\s+)?(?:" + "|".join(WEEKDAYS) + r"|weekend)", key)
+            or re.fullmatch(r"(?:(?:지난|저번|이번|다음)\s*)?(?:[월화수목금토일]요일|주말)", key)):
+        return "Relative weekday or weekend wording is ambiguous."
+    interval = _offset_range(key)
+    if interval and (program["kind"], program.get("lower"), program.get("upper"), program.get("unit")) != (
+            "offset_range", *interval):
+        return "The stated range disagrees with the proposed relative interval."
+    past = _past_offset(key)
+    if past:
+        exact, count, unit = past
+        kind = "shift" if exact or unit == "day" else "period"
+        if (program["kind"], program.get("offset"), program.get("unit")) != (kind, -count, unit):
+            return "The proposed offset or precision disagrees with the literal expression."
     return None
 
 
@@ -228,9 +251,6 @@ def execute_program(expression, program, anchor_scope, report_date, anchor_time=
         if kind == "weekday":
             if a != b:
                 return unresolved("Weekday selection requires a point anchor.")
-            key = _key(expression)
-            if re.fullmatch(r"(?:last|this|next)\s+(?:" + "|".join(WEEKDAYS) + r")", key):
-                return unresolved("Relative weekday wording is ambiguous; no convention silently selected.")
             point = a - timedelta(days=a.weekday()) + timedelta(weeks=program["week_offset"], days=WEEKDAYS.index(program["weekday"]))
             return resolved(point, point, "day", "Weekday in an explicitly selected ISO calendar week.")
         if kind == "offset_range":
@@ -268,7 +288,9 @@ def resolve_session_times(facts, report_date, legacy_resolver):
                 # than silently trusting the model's proposed numbers or precision.
                 if result["start"] and scope != "fact" and legacy_resolver is not None:
                     check = legacy_resolver(expression, report_date if scope == "report_date" else None)
-                    if check.get("start") and (check["start"], check["end"]) != (result["start"], result["end"]):
+                    if (check.get("note", "").startswith("Invalid calendar date")
+                            or check.get("start") and
+                            (check["start"], check["end"]) != (result["start"], result["end"])):
                         result.update(start=None, end=None, precision="unknown", ambiguous=True,
                                       resolution_method="lexical_conflict", note="Independent source parser disagrees with the typed bounds; both interpretations require review.")
             if scope == "fact":

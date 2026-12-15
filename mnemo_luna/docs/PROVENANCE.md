@@ -1,5 +1,13 @@
 # Implementation provenance
 
+Version 0.3.0 builds on `cba58ac27eeca57629dd40b4e4f1335342d53552`.
+The citation normalization described in the user's local analysis was implemented here
+from the supplied examples. The separate workstation commit was unavailable.
+The repository handoff supplied the bundled judge text. Its SHA-256 begins with
+`639f340c`. The historical internal judge fingerprint begins with `44fb3d8f`.
+The LoCoMo [retrieval evaluation](LOCOMO_RESULTS.md) used the supplied dataset.
+Only aggregate statistics and a reproducible evaluator are included.
+
 Created 2026-12-15 (Korea time) as the user's requested new `mnemo_luna/` folder,
 based on research repository commit `a497edfae0b046f0049e95d12322dd88f70b691a`.
 All sibling code and published results are preserved in the parent history.

@@ -18,6 +18,41 @@ _MONTHS.update({name.lower(): i for i, name in enumerate(calendar.month_abbr) if
 _WEEKDAYS = {name.lower(): i for i, name in enumerate(calendar.day_name)}
 _NUMBERS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4,
             "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+_KO_NUMBERS = {"한": 1, "두": 2, "세": 3, "네": 4, "다섯": 5, "여섯": 6,
+               "일": 1, "이": 2, "삼": 3, "사": 4, "오": 5, "육": 6}
+_KO_UNITS = {"일": "day", "주": "week", "달": "month", "개월": "month", "년": "year"}
+_EN_COUNT = r"(?:\d{1,9}|" + "|".join(_NUMBERS) + ")"
+_KO_COUNT = r"(?:\d{1,9}|" + "|".join(_KO_NUMBERS) + ")"
+
+
+def _count(word: str) -> int:
+    if word.isdigit():
+        return int(word)
+    return _NUMBERS[word] if word in _NUMBERS else _KO_NUMBERS[word]
+
+
+def _past_offset(text: str) -> tuple[bool, int, str] | None:
+    """Read only explicit offset expressions. Preserve the source's precision."""
+    m = re.fullmatch(rf"(exactly\s+)?({_EN_COUNT})\s+(days?|weeks?|months?|years?)\s+ago", text)
+    if m:
+        return bool(m[1]), _count(m[2]), m[3].rstrip("s")
+    m = re.fullmatch(rf"(정확히\s*)?({_KO_COUNT})\s*(일|주|달|개월|년)\s*전", text)
+    if m:
+        return bool(m[1]), _count(m[2]), _KO_UNITS[m[3]]
+    return None
+
+
+def _offset_range(text: str) -> tuple[int, int, str] | None:
+    """Return signed bounds for a literal range such as '2–3일 전'."""
+    m = re.fullmatch(rf"({_EN_COUNT})\s*(?:[-~–—]|\bto\b)\s*({_EN_COUNT})\s+(days?|weeks?)\s+ago", text)
+    if m:
+        return -_count(m[2]), -_count(m[1]), m[3].rstrip("s")
+    m = re.fullmatch(rf"({_KO_COUNT})\s*[-~–—]\s*({_KO_COUNT})\s*(일|주)\s*(전|후|뒤)", text)
+    if m:
+        a, b = _count(m[1]), _count(m[2])
+        lo, hi = (-b, -a) if m[4] == "전" else (a, b)
+        return lo, hi, _KO_UNITS[m[3]]
+    return None
 
 
 def validate_report_date(value: str | None) -> str | None:
@@ -180,17 +215,29 @@ def normalize_event_time(expression: str | None, reported_at: str | None) -> dic
             year = sd.year + offset
             return resolved(date(year, 1, 1), date(year, 12, 31), "year", "Calendar year; month and day were not specified.")
 
-        m = re.fullmatch(r"(exactly\s+)?(\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten)\s+(days?|weeks?|months?|years?)\s+ago", e)
-        if m:
-            exact = bool(m[1])
-            n = int(m[2]) if m[2].isdigit() else _NUMBERS[m[2]]
-            unit = m[3].rstrip("s")
+        interval = _offset_range(e)
+        if interval:
+            lower, upper, unit = interval
+            if upper < lower:
+                return unknown("Reversed relative interval in source.")
+            days = 7 if unit == "week" else 1
+            return resolved(sd + timedelta(days=lower * days), sd + timedelta(days=upper * days),
+                            "range", "Explicit relative offset interval.")
+
+        offset = _past_offset(e)
+        if offset:
+            exact, n, unit = offset
             if unit == "day" or (unit == "week" and exact):
                 d = sd - timedelta(days=n * (7 if unit == "week" else 1))
                 return resolved(d, d, "day", "Explicit day offset anchored to report date.")
             if unit == "week":
                 start = sd - timedelta(days=sd.weekday(), weeks=n)
                 return resolved(start, start + timedelta(days=6), "week", "Approximate relative week; no exact weekday asserted.")
+            if exact:
+                # Month-end and leap-day policy matches the typed point shift.
+                y, month = _shift_month(sd.year, sd.month, -n * (12 if unit == "year" else 1))
+                d = date(y, month, min(sd.day, calendar.monthrange(y, month)[1]))
+                return resolved(d, d, "day", "Explicit calendar shift, clamped to the last valid day.")
             if unit == "month":
                 y, month = _shift_month(sd.year, sd.month, -n)
                 start, end = _month_bounds(y, month)

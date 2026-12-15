@@ -61,6 +61,7 @@ def parser():
         command = sub.add_parser(name, help="Extract sessions" if name == "ingest" else "Import original legacy mnemo sessions")
         command.add_argument("--sessions", required=True)
         command.add_argument("--user", required=True)
+        command.add_argument("--workers", type=int, default=1, help="Parallel writers for an ordered batch with explicit session IDs")
         if name == "ingest":
             command.add_argument("--retry-failed", action="store_true")
         else:
@@ -161,6 +162,18 @@ def main(argv=None):
             if args.command in ("ingest", "migrate"):
                 results = []
                 failures = 0
+                if args.workers != 1:
+                    if args.command == "migrate" and not args.extract:
+                        raise ValueError("Parallelism requires extraction")
+                    ordered = [{"session_id": sid, "reported_at": when, "messages": turns}
+                               for turns, sid, when in _sessions(args.sessions)]
+                    results = memory.add_many(ordered, args.user, workers=args.workers,
+                                              retry_failed=getattr(args, "retry_failed", False))
+                    failures = sum(r["status"] in ("failed", "raw") for r in results)
+                    _json({"sessions": results, "failed": failures})
+                    if failures:
+                        raise SystemExit(1)
+                    return
                 for turns, sid, when in _sessions(args.sessions):
                     try:
                         if args.command == "migrate" and not args.extract:
@@ -169,6 +182,7 @@ def main(argv=None):
                             result = memory.add(turns, args.user, when, sid,
                                                 retry_failed=getattr(args, "retry_failed", False))
                         results.append(result)
+                        failures += int(result.get("status") == "raw")
                     except Exception as exc:
                         failures += 1
                         # Avoid private source text in exception bodies.

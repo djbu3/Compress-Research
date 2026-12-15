@@ -144,7 +144,7 @@ def _public_config(config):
             "distiller": _model_identity(config.distiller), "reader": _model_identity(config.reader),
             "embeddings": {**_model_identity(config.embeddings),
                            "enabled": config.embeddings.enabled, "batch_size": config.embeddings.batch_size},
-            "retrieval": asdict(config.retrieval)}
+            "retrieval": asdict(config.retrieval), "pipeline": asdict(config.pipeline)}
 
 
 def comparison_plan(config: Config | dict, panel: dict, *, repeats: int = 3,
@@ -160,12 +160,15 @@ def comparison_plan(config: Config | dict, panel: dict, *, repeats: int = 3,
     for question in inference_panel["questions"]:
         del question["evaluation"]
     config_identity = _public_config(config)
+    if config.pipeline.compiler:
+        raise ValueError("Compiler reuses annotations. Disable it for the statement rendering ablation.")
+    from .recovery import span_schema
     plan = {"schema_version": 1, "run_id": uuid4().hex,
             "name": panel["name"], "split": panel["split"],
             "panel_sha256": digest(panel), "inference_panel_sha256": digest(inference_panel),
             "config": config_identity, "config_sha256": digest(config_identity),
-            "extraction_schema_sha256": digest(extraction_schema()),
-            "prompt_version": prompts.PROMPT_VERSION,
+            "extraction_schema_sha256": digest(span_schema() if config.pipeline.span_sources else extraction_schema()),
+            "prompt_version": prompts.SPAN_VERSION if config.pipeline.span_sources else prompts.PROMPT_VERSION,
             "prompt_module_sha256": digest(inspect.getsource(prompts)),
             "histories": len(panel["histories"]),
             "sessions": sum(len(history["sessions"]) for history in panel["histories"]),
@@ -272,6 +275,11 @@ def run_comparison(config: Config | dict, panel: dict, out_dir: str | Path, *,
                     stored = next(s for s in memory.store.sessions(history["user_id"])
                                   if s["session_id"] == session["session_id"])
                     extraction["annotation_presence"] = _annotation_counts(stored.get("facts", []))
+                    if result.get("status") in {"partial", "raw"}:
+                        extraction["status"] = result["status"]
+                        extraction_failures.append({"user_id": history["user_id"],
+                            "session_id": session["session_id"], "reported_at": session["reported_at"],
+                            "error_type": result["status"]})
                 except Exception as exc:
                     extraction.update(status="failed", error_type=type(exc).__name__)
                     extraction_failures.append({key: extraction[key] for key in (
@@ -294,7 +302,8 @@ def run_comparison(config: Config | dict, panel: dict, out_dir: str | Path, *,
             cutoff = question["as_of"]
             eligible_failures = [f for f in extraction_failures if f["user_id"] == question["user_id"]
                                  and (cutoff is None or (f["reported_at"] is not None and f["reported_at"] <= cutoff))]
-            failed_sids = {failure["session_id"] for failure in eligible_failures}
+            failed_sids = {failure["session_id"] for failure in eligible_failures
+                           if failure["error_type"] != "partial"}
             raw_fallback = bool(bundle and any(source["session_id"] in failed_sids for source in bundle["sources"]))
             _append(destination / "evidence.jsonl", {
                 "qid": question["qid"], "evidence_sha256": evidence_hash, "bundle": bundle,

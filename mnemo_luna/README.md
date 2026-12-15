@@ -1,4 +1,26 @@
-# Mnemo Luna
+# Mnemo Luna 0.3.0
+
+## Start with LoCoMo
+
+[Use the new configuration](configs/compiler.json) · [See the results](docs/LOCOMO_RESULTS.md) · [Run the paired evaluation](ASTRA_START_HERE.md) · [How the switches work](docs/COMPILER.md)
+
+This version adds parallel extraction with optional earlier dialogue, exact source spans,
+partial validation, revised keyword ranking and source-linked evidence compilation.
+The source comparison includes all ten LoCoMo conversations. At equal source counts
+across four settings, complete annotated evidence rose from 1,027 to 1,130 of
+1,533 scorable questions. Revised keyword ranking accounts for the measured gain.
+Live answer accuracy remains unmeasured.
+
+```bash
+python -m pip install -e .
+python -m unittest discover -s tests -q
+python -m mnemo_luna --config configs/compiler.json demo --offline
+```
+
+The new pipeline is opt-in. Use a fresh database for the new writer. The examples
+below that use `configs/openrouter.json` describe the older strict controls.
+
+## Package overview
 
 A runnable, single-process conversation-memory package with **GPT-6 Luna extraction
 and optional GPT-6 Luna distillation through OpenRouter**, followed by a

@@ -1,5 +1,9 @@
 # Source-linked extraction schema
 
+This page documents the strict payload and stored representation. In version 0.3,
+the [compiler configuration](COMPILER.md) requests span IDs and validates components
+before applying the strict validator to the retained records.
+
 One extraction response contains `entities`, `facts` and `summary`. The complete
 JSON Schema is returned by `mnemo_luna.schema.extraction_schema()`. Core fields are
 required; use `null` for an unknown optional value and `[]` for no links/aliases.

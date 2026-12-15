@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from .calendar_tools import CALCULATION_RULES
 
 PROMPT_VERSION = "mnemo-luna-3-source-semantics"
 
@@ -124,3 +125,72 @@ what is unknown. Missing evidence does not establish a count of zero. Do not exp
 def answer_messages(question, evidence):
     return [{"role": "system", "content": ANSWER_SYSTEM},
             {"role": "user", "content": "Question:\n" + question + "\n\nMemory evidence:\n" + evidence}]
+
+SPAN_VERSION = "mnemo-luna-4-historical-spans"
+
+SPAN_RULES = """
+Return one JSON object following the schema. The current transcript has exact, Python-defined
+spans. Use {"span_id":"<id from current>"} in EVERY evidence field (including context, link,
+qualifier and summary evidence). Select all necessary contiguous or disjoint spans. Never
+generate quote text or invent an ID. The current session must support each new assertion.
+Use literal local entity names from current spans or speaker labels. Omit unattested aliases.
+An entity mentioned only in earlier_context is not a new local entity. Use a null ID for
+an unresolved subject or object. Use numeric strings for exact scalar quantities only.
+A correction points from the newer fact to its target, never in both directions.
+
+earlier_context is optional, fallible background, not additional observations. Use it only
+when a current mention needs an antecedent. In historical_span_ids list earlier span IDs
+used for interpretation, never for primary evidence. Never copy an earlier assertion,
+qualifier, speaker or event date as a new observation. Keep unresolved phrases from the
+current text in unresolved_references when their referent is uncertain. A matching name
+or topic alone does not prove an identity, update, event or user preference. Use [] for
+unused lists. Preserve the specific property and applicable scope when explicitly stated.
+Use the current date only for relative phrases anchored to this report.
+"""
+
+
+def span_messages(turns, reported_at, history):
+    from .recovery import span_catalog, span_schema
+
+    def catalog(rows):
+        sources = {row["id"]: row for row in rows}
+        result = []
+        for span in span_catalog(rows):
+            turn = sources[span["source_id"]]
+            result.append({**span, "speaker": turn["speaker"], "role": turn["role"],
+                           "reported_at": turn.get("reported_at", reported_at)})
+        return result
+
+    rules = EXTRACT_RULES.replace("existing source IDs and exact nonempty source quotes",
+                                 "existing current span references")
+    rules = rules.replace("exact source quotes", "current span references")
+    # The ID in each catalog row is a span ID. source_id is parent-turn metadata.
+    body = {"reported_at": reported_at, "current": catalog(turns), "earlier_context": catalog(history)}
+    return [{"role": "system", "content": EXTRACT_SYSTEM},
+            {"role": "user", "content": rules + SPAN_RULES + "\nJSON schema:\n" +
+             json.dumps(span_schema(), ensure_ascii=False) + "\nConversation:\n" +
+             json.dumps(body, ensure_ascii=False)}]
+
+
+def structured_distill_messages(question, evidence):
+    return [{"role": "system", "content": DISTILL_SYSTEM},
+            {"role": "user", "content": "Evidence:\n" + evidence +
+             '\n\nEnd of evidence. Prepare evidence for the current question only.\n' + question +
+             '\nReturn one object {"task":"recall|advice|calculation|history|other",'
+             '"direct":[{"claim":"...","source_ids":["..."]}],"related":[],"conflicts":[],'
+             '"missing":["..."]}. Use a single task value. direct, related and conflicts use the '
+             'same record format. Every record needs original turn IDs. Put IDs in source_ids only. '
+             'Direct means supported at the specificity requested. A general interest cannot '
+             'establish a specific choice. For advice, keep applicable user constraints and triggers. '
+             'Preserve relevant qualifications, attributed reports, and superseded values, with '
+             'separate records for competing reports and corrections. Preserve distinct events, '
+             'explicit order and both dates. A later report is not automatically a replacement. '
+             'Use missing for unsupported details, never invented facts. Use [] for empty groups.'
+             + CALCULATION_RULES}]
+
+
+def reader_messages(question, evidence, *, refocus=False):
+    messages = answer_messages(question, evidence)
+    if refocus:
+        messages[-1]["content"] += "\n\nEnd of memory evidence. Answer only this question:\n" + question
+    return messages
