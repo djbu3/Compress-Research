@@ -70,6 +70,7 @@ def remote(path):
 def create(root):
     listing=list(inventory())
     links={r[3]:r[5] for r in reversed(listing)}
+    named={(r[3],Path(r[1]).name):r[5] for r in listing if r[0]=="member"}
     originals={(k,n):(s,h) for k,n,s,h in restricted(root/"snapshot")}
     assert Counter(k for k,n in originals)==dict(lab=4791,raw=4,spark=743,precursor=24)
     for key,path,size,h in remote(root/"work/remote.jsonl"):
@@ -91,6 +92,8 @@ def create(root):
             mode,locator="git",path
         elif key=="lab" and path in git_names:
             mode,locator="git-history",BASE+":gemma_memory_lab/"+path
+        elif (h,Path(path).name) in named:
+            mode,locator="git-member",named[h,Path(path).name]
         elif h in links and size>0 and (Path(path).name==Path(links[h].split("!")[-1]).name or
                                         Path(path).suffix in {".py",".sh",".json",".npz",".decision"}):
             locator=links[h]

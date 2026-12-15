@@ -1,5 +1,11 @@
 # Gemma 4B Memory Lab
 
+> **Campaign handoff, 15 December 2026.** Start with the [archive](campaign_archive/README.md),
+> [successor instructions](campaign_archive/ASTRA_CONTINUE.md) and
+> [replay checks](campaign_archive/REPRODUCE.md). The completed Spark work used public
+> Gemma 4 E4B IT. The original mnemo/DPO assignment below is historical. Its access
+> requirements were withdrawn and its scores are outside the Spark comparisons.
+
 The [Spark study](runs/e4b-spark-20261214/RESULTS.md) reports live Gemma 4 E4B
 answer correctness, replicated tests and the current recommendations. See the
 [paired leaderboard](runs/e4b-spark-20261214/LEADERBOARD.md), the
@@ -17,7 +23,7 @@ This is a new implementation informed by the user's handoff, not a verbatim or
 bit-exact recreation of the internal mnemo repository. The sanitized received code
 and narrative are retained in [reference/received_handoff.md](reference/received_handoff.md).
 Actual 4B checkpoint weights, benchmark banks and private endpoints stay on the user's
-machines. No live benchmark score is claimed for this package.
+machines. The original starter kit had no live benchmark scores. The linked Spark study records the subsequent runs.
 
 ## What runs
 

@@ -1,0 +1,22 @@
+# Failed predictions, costs in correctness and abandoned branches
+
+Keep the unsuccessful arms in every reconstruction. The [original log](../runs/e4b-spark-20261214/RESEARCH_LOG.md), [prospective designs](../runs/e4b-spark-20261214/MECHANISM.md) and [ledger](EXPERIMENT_LEDGER.csv) distinguish a failed prediction from an execution failure.
+
+| Claim under test | Disconfirming evidence | Remaining explanation or limit |
+|---|---|---|
+| Recovering all marked turns guarantees correctness | 14/42 and 10/35 failures even with full marks on the selected panels | Marking gaps, event identity, update scope, reasoning, abstention and grading are unresolved. |
+| More linked context always helps | On reserved LongMemEval, raw 22/60, linked 20/60, wide 21/60 | Perspective filtering reached 28/60. Linked fixed-reader answers fell from 28 to 24. |
+| A distilled brief safely replaces evidence | On fixed LongMemEval brief alone reached 23/60 against raw 28/60. Adding sources reached 29/60 with four regressions | Inspect [brief audit](../runs/e4b-spark-20261214/brief_audit.json) for loss between evidence and reader. |
+| Ownership explains most update failures | Person filtering left planned versus completed events unresolved. The near-competitor interaction shrank from 34.0 to 5.47 points under changed controls | Wording, response format and event scope changed together. [Scope transfer](../runs/e4b-spark-20261214/scope_g.json) |
+| Swapping dates or decomposing operations is universally safe | Correct fee lookups coexisted with wrong-fee balances. Set membership, revisions, equal totals and wording yielded distinct effects | Separate report date from event date, obsolete states from independent events, and the selected operand from downstream arithmetic. |
+| Listing or supplying candidates solves natural enumeration | JSON listing scored 0/19 and 2/62 against direct 4/19 and 28/62. Supplying a controlled inventory still left classification and multiplicity errors | Failures include formatting and omissions. The controlled discovery experiment also rejected a single missing-key mechanism. [Controlled](../runs/e4b-spark-20261214/discovery_g.json) · [Natural](../runs/e4b-spark-20261214/counts_g.json) |
+| A better binary chooser guarantees higher free-form credit | SFT improved the controlled choice tests from 143 to 185 and 146 to 183 out of 192. The natural scores stayed 13/30 and 14/30 | Limited candidate diversity and answer equivalence constrained the effect. |
+| A supervised reliability policy transfers | The CE selector reached 41/80 versus 36/80 on chronological LongMemEval, but 36/80 versus 37/80 on LoCoMo. Ranking uncertainty persisted on repeated verdicts | No new checkpoint was promoted. [Repeat](../runs/e4b-spark-20261214/readout_repeat.json) |
+| Decodable information is a portable edit | The alternate-action treatment produced zero correct flips on the layer-36 test. Matched natural donors can copy the next token without selecting the truthful answer | A donor is privileged. No production intervention was established. |
+| Directly training for instruction differences solves routing | The retrospective difference heads reached 36/80, 40/80 and 42/160 versus constant choices of 37, 43 and 44 | Little within-question disagreement and dataset shift limit the training signal. [Fits](../runs/e4b-spark-20261214/contrast_heads.json) |
+
+## Execution failures
+
+The first historical doctor never contacted an endpoint. A partial LongMemEval conversion, interrupted ranker evaluation and premature cross-check survive separately. Two reader starts failed allocation, the Qwen numerical run stalled after 64 items, and two unrestricted pivotal attempts saved no finished batch. The guarded pivotal run retained 314 invalid outputs among 864. The initial order job and one external answer ended in repetition. The first fixed-reader precursor has outputs and no independent grades. Its 240 rows cannot be entered as wins or losses. Old provisional sets and initial screen-only vote jobs are separately inventoried.
+
+There are 13 noncanonical judgment strings across the full independent-judge queue. Evaluators distinguish a blank or invalid grade from an incorrect answer. The BEAM study alone had 11 invalid criterion replies across three passes. Never replace a failed primary grade with a later success. Repeated grading and repeated generations are separate sensitivity analyses.

@@ -1,0 +1,26 @@
+# Model and parameter register
+
+The [serving record](../runs/e4b-spark-20261214/runtime.json) and [environment](index/environment.json) specify configuration, role templates, vLLM revision, container digest, driver and library versions. Every physical file and every learned parameter file has a size and SHA-256 in [the manifest](ARTIFACT_MANIFEST.csv). Shard checksums alone do not establish the tokenizer or template.
+
+| Role | Model and revision | Identity checks |
+|---|---|---|
+| Primary reader, briefs, generated probes and offline interventions | [google/gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it/tree/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c) | [Seven file hashes](../spark_e4b/receipt.json), including model.safetensors `cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503`. Both Spark roots held this model. |
+| Fixed reader | [Qwen/Qwen3-4B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507-FP8/tree/8591804019c8b22094c3b5b4454e0edc05dffc98) | [Seven file hashes](../spark_e4b/reader_receipt.json). Template inside tokenizer configuration. |
+| Independent judge | [nvidia/Qwen3.8-27B-NVFP4](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4/tree/482ca0f3832238542f8f5295dde86b5f22711d80) | [Three sharded tensor hashes](../spark_e4b/judge.sha256) in numerical order and all 17 snapshot files in the manifest. Also used as a synthetic reader on operation and polarity. |
+| Exploratory synthetic screen | `openai/gpt-6-luna` via OpenRouter, provider OpenAI | [Transport and generator](../spark_e4b/luna.py) and [response validation](../spark_e4b/luna_score.py). No downloadable weights or immutable provider revision were exposed. |
+
+The Gemma identifier is the E4B family designation. The receipt describes a 42-layer, 2560-dimensional text backbone in Gemma4ForConditionalGeneration. Its complete file contains 7,996,157,418 BF16 elements. Do not relabel it as the historical Round 1 DPO successor or infer the file size from the family name. Inference used the native non-thinking chat templates with greedy decoding. The protocol hash in [evaluate.py](../spark_e4b/evaluate.py) covers the original binary and rubric prompts. Role, worker, model, seed and job hashes are available per execution. Different readers have different output guards.
+
+## Preserved weights and fitting data
+
+Extract [heads.tar.gz](payload/heads.tar.gz) in a private scratch directory. It contains all 21 originally saved trained parameter files and 38 recomputed ridge bundles. No base tensors or merged checkpoint are distributed. The original deltas are standalone FP32 vectors, each 10,464 bytes including metadata. Google Gemma 4 is the parent. See [the model distribution](https://huggingface.co/google/gemma-4-E4B-it) and [Apache 2.0 text](Apache-2.0.txt). This notice applies to the parent and its use. It grants no additional rights to other datasets or providers.
+
+| Member | Fitting procedure | Reproduction |
+|---|---|---|
+| tune/e4b-choice.safetensors | 384 synthetic prompts, both answer orders. Add delta to A and subtract from B on inference output rows only. Apply the native soft cap. | [Receipt](../runs/e4b-spark-20261214/checkpoint.json), [train.py](../spark_e4b/train.py), rendered/choice in synthetic bundle |
+| pair/event-{ce,paired}.safetensors | 512 complementary prompts with labels. YES and NO rows 26915 and 7018. | [Paired receipt](../runs/e4b-spark-20261214/pair_training.json), [trainer](../spark_e4b/pair_train.py), pair/train.inputs and train.labels |
+| readout/readout-{question,ce,rank}.safetensors | 80 transport fit questions. Question-only, pointwise answer reliability and pair ranking. | [Receipt](../runs/e4b-spark-20261214/readout_scores.json), [trainer](../spark_e4b/readout_train.py). Numeric labels in numeric bundle, 400 inputs under restricted readout/fit.inputs. |
+| contrast/*.npy | Five policies on each of three training selections, including constants. | [Receipts](../runs/e4b-spark-20261214/contrast_heads.json), [fit and application](../spark_e4b/contrast_head.py). Natural features are restricted. |
+| reconstructed/ridge/*.npz | Recomputed from recorded inputs. Nine joint semantic probes, 14 primary and 14 repeat natural predictors, one no-record control. Repeated versions share the same training grades. | [Export code](tools/probes_export.py). Load with allow_pickle=False. Center by mean, divide by scale when nonempty, otherwise row-normalize, multiply by w, add bias, then clip to [0,1]. Predictions checked against the original dual solution at absolute tolerance 1e−8. |
+
+Operation error rates appear as frozen_rates in the operation reports. Empirical error histograms and per-question forecast arrays are in [numeric.tar.gz](payload/numeric.tar.gz). A and B interventions on continuation tokens are computed from the paired examples on each forward pass. The experiments did not save a single reusable steering vector. The [synthetic worker](../spark_e4b/latent_forward.py) uses sites 12, 24 and 36 and roll 713. The [natural worker](../spark_e4b/divergence_forward.py) uses sites 24 and 36 with matched, empty, rotated and scaled conditions. Raw feature files are required for refitting. No full-model SFT, DPO, RL, optimizer resume state or production policy was created in this independent campaign.

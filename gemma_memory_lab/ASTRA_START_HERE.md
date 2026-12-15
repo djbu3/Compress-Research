@@ -1,5 +1,11 @@
 # Astra: optimize Gemma 4B memory QA
 
+> **Campaign handoff, 15 December 2026.** Start with the [archive](campaign_archive/README.md),
+> [successor instructions](campaign_archive/ASTRA_CONTINUE.md) and
+> [replay checks](campaign_archive/REPRODUCE.md). The completed Spark work used public
+> Gemma 4 E4B IT. The original mnemo/DPO assignment below is historical. Its access
+> requirements were withdrawn and its scores are outside the Spark comparisons.
+
 ## The assignment
 
 The user wants you to use **Gemma 4B**, including the reported Round 1 DPO checkpoint,
