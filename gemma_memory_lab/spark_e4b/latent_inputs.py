@@ -20,7 +20,7 @@ def panel(name,method):
     return [pairs[i,method] for i in range(len(pairs)//4)]
 
 
-def generate():
+def generate(include_natural=True):
     a,b,c=training()
     d,e=transfer()
     assert len(a)==160 and len(d)==256
@@ -33,6 +33,8 @@ def generate():
                     p=case.prompts[v]
                     inputs.append([p,token_hashes[tuple(p)]])
         yield tag,inputs
+    if not include_natural:
+        return
     for tag,method in [("transport","chrono"),("intent","recall"),("intent","apply")]:
         token_hashes=old("g",tag)
         yield method,[[p,token_hashes[tuple(p)]] for p in panel(tag,method)]

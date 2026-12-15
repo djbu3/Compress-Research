@@ -32,7 +32,9 @@ def read(names):
     assert m["base"]==checksum(root/"latent_base.py")
     for k,p in (("tokenizer","tokenizer.json"),("template","chat_template.jinja")):
         assert m[k]==get(HERE/"receipt.json")["hashes"][p]
-    for key,items in generate():
+    # An isolated synthetic replay has no access to natural prompts.
+    natural = not set(names).issubset({"operation", "polarity", "patch"})
+    for key,items in generate(include_natural=natural):
         path=root/(key+".inputs")
         assert m["inputs"][key]==checksum(path) and get(path)==items
     out={}

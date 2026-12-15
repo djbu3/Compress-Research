@@ -52,7 +52,7 @@ def comparison(ts,ix,x,y):
     return out
 
 
-def score(task,enqueue=False):
+def score(task,enqueue=False,*,archive_rows=False):
     temporal=task=="ops"
     panel=task if task in ("ops","extra") else "counts"
     data=get(panel+".json")
@@ -129,6 +129,8 @@ def score(task,enqueue=False):
         grades=result("j",tag)
         known.update({k:decode(grades,[i],False) for i,k in enumerate(ordered)})
     scores={k:[known.get(h) for h in lst] for k,lst in keys.items()}
+    if archive_rows:
+        return panel,answers,keys,scores
     out=dict(status=status,novel_grades=len(ordered))
     cells={"locomo":[],"longmemeval":[]}
     for i,t in enumerate(targets):
