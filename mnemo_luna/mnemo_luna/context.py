@@ -25,6 +25,14 @@ def _time_label(event: dict[str, Any] | None) -> str:
     value += f" (precision: {precision})"
     if event.get("expression"):
         value += "; stated: " + json.dumps(event["expression"], ensure_ascii=False)
+    if event.get("canonical_expression"):
+        value += "; canonical: " + json.dumps(event["canonical_expression"], ensure_ascii=False)
+    if event.get("program"):
+        value += "; typed operation: " + json.dumps(event["program"], ensure_ascii=False, sort_keys=True)
+    if event.get("anchor_fact_id"):
+        value += "; anchor fact: " + _text(event["anchor_fact_id"])
+    if event.get("resolution_method"):
+        value += "; method: " + _text(event["resolution_method"])
     if event.get("ambiguous"):
         value += "; ambiguous"
         if event.get("candidates"):
@@ -38,6 +46,21 @@ def _time_label(event: dict[str, Any] | None) -> str:
 
 def _ids(ids: list[str]) -> str:
     return " ".join(f"[{_text(value)}]" for value in dict.fromkeys(ids)) or "none"
+
+
+def render_temporal_annotations(bundle: dict[str, Any]) -> str:
+    """Retain computed annotations even when a distiller omits them."""
+    lines = ["## Source-linked temporal annotations (model interpretation, deterministic arithmetic)"]
+    for fact in bundle.get("facts", []):
+        event = fact.get("event_time") or {}
+        if not event.get("expression"):
+            continue
+        lines.append(f"- Fact {_text(fact['id'])}: {_text(fact['text'])}; status: "
+                     f"{_text(fact.get('status', 'reported'))}; negated: "
+                     f"{'yes' if fact.get('negated') else 'no'}; reported: "
+                     f"{_text(fact.get('reported_at') or 'unknown')}; event time: "
+                     f"{_time_label(event)}; sources: {_ids(fact.get('source_ids', []))}.")
+    return "\n".join(lines) if len(lines) > 1 else ""
 
 
 def render_context(bundle: dict[str, Any], question: str) -> str:
@@ -57,6 +80,9 @@ def render_context(bundle: dict[str, Any], question: str) -> str:
         required = fact.get("source_ids", [])
         if not required or not set(required).issubset(source_map):
             raise ValueError(f"Fact {fact['id']} has missing supporting source dialogue")
+        temporal_anchor = (fact.get("event_time") or {}).get("anchor_fact_id")
+        if temporal_anchor and temporal_anchor not in known_fact_ids:
+            raise ValueError(f"Fact {fact['id']} has a missing temporal anchor")
         for link in fact.get("links", []):
             if (link["target_fact_id"] not in known_fact_ids
                     or not set(link.get("source_ids", [])).issubset(source_map)):

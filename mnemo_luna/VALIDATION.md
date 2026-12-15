@@ -61,3 +61,13 @@ access, provider support and current returned model identity require the include
 Exact quotes establish source linkage, not semantic truth. The remaining empirical
 questions are extraction quality, correct identity/anchor decisions, source coverage,
 brief fidelity, and final answer accuracy under the fixed reader/judge protocol.
+
+## Temporal-program update — 2026-12-15
+
+15 new standalone engine tests passed locally, using the exact engine source and
+an import-only adaptation of tests/test_temporal_ops.py. Added four package-level
+integration tests for source-grounded multilingual extraction, local temporal
+anchor retrieval, the new demo fixture, and rejection of programs without source
+expressions. The previous 115-test result above belongs to the parent commit.
+The full updated suite and live model behavior have not been executed in this
+workspace. See docs/TEMPORAL_PROGRAMS.md for details and limitations.

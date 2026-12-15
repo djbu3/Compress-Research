@@ -8,7 +8,7 @@ from datetime import date
 from typing import Any
 
 from .config import Config
-from .context import render_context
+from .context import render_context, render_temporal_annotations
 from .embeddings import CachedEmbedder
 from .prompts import PROMPT_VERSION, answer_messages, distill_messages, extraction_messages
 from .retrieval import retrieve
@@ -237,6 +237,7 @@ class Memory:
                     completion.receipt["validation"] = "source_ids_passed_not_semantic_truth"
                     reader_evidence = ("## Model-derived evidence brief\n" + brief["brief"] +
                                        "\nUnresolved: " + json.dumps(brief["uncertainties"], ensure_ascii=False) +
+                                       "\n\n" + render_temporal_annotations(bundle) +
                                        "\n\n" + _source_appendix(bundle))
                 result = self.client.complete(self.config.reader, answer_messages(query, reader_evidence),
                                               stage="answer")

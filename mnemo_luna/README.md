@@ -88,6 +88,16 @@ application-initiated HTTP request: there are no SDK retries, JSON-repair calls,
 automatic fallback models, or retry loops. A failed stage stops visibly. Provider
 internal execution is outside this application's call counter.
 
+## Multilingual temporal programs (v2)
+
+Luna now emits a canonical temporal gloss and typed operation alongside the literal
+source expression in the existing extraction call. Python computes dates and
+intervals; vague times, duration, ordering and recurrence remain symbolic when
+appropriate. Within-session event anchors are recovered with their source evidence.
+The final reader receives the computed annotations even after distillation.
+See [TEMPORAL_PROGRAMS.md](docs/TEMPORAL_PROGRAMS.md) for operation examples,
+limitations, compatibility and validation status.
+
 ## What changed in memory construction
 
 | Previous failure risk | Behavior in this package |

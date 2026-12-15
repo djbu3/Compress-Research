@@ -77,7 +77,7 @@ def _fact_search_text(fact: dict[str, Any]) -> str:
     fields = [fact["text"], fact.get("subject_name"), fact.get("predicate"),
               fact.get("object_name"), fact.get("object_text")]
     event = fact.get("event_time") or {}
-    fields.extend([event.get("expression"), event.get("start"), event.get("end")])
+    fields.extend([event.get("expression"), event.get("canonical_expression"), event.get("start"), event.get("end")])
     quantity = fact.get("quantity")
     if quantity:
         fields.extend([str(quantity.get("value", "")), quantity.get("unit")])
@@ -259,6 +259,9 @@ def retrieve(
             for link in fact.get("links", []):
                 if link.get("relation") in {"corrects", "contradicts", "same_event"}:
                     reverse_links[link["target_fact_id"]].append(fid)
+            temporal_target = (fact.get("event_time") or {}).get("anchor_fact_id")
+            if temporal_target:
+                reverse_links[temporal_target].append(fid)
 
     direct_sources = {source for item in selected for source in item["source_ids"]}
     directly_selected = {item["fact_id"] for item in selected if item.get("fact_id")}
@@ -278,6 +281,9 @@ def retrieve(
                 event_added.add(peer)
                 queue.append(peer)
         targets = [link["target_fact_id"] for link in fact.get("links", [])]
+        temporal_target = (fact.get("event_time") or {}).get("anchor_fact_id")
+        if temporal_target:
+            targets.append(temporal_target)
         targets.extend(reverse_links.get(fid, []))
         for target in targets:
             if target not in all_facts:
@@ -301,7 +307,14 @@ def retrieve(
                 continue
             needed_sources.update(link_sources)
             visible_links.append(link)
-        facts.append({**fact, "links": visible_links})
+        temporal = dict(fact.get("event_time") or {})
+        anchor_id = temporal.get("anchor_fact_id")
+        if anchor_id and anchor_id not in needed_facts:
+            temporal.update(start=None, end=None, precision="unknown", ambiguous=True,
+                            anchor_fact_id=None, resolution_method="typed_unresolved",
+                            note="Temporal anchor is absent from eligible evidence.")
+            warnings.append(f"A temporal anchor on {fid} is unavailable.")
+        facts.append({**fact, "links": visible_links, "event_time": temporal})
     exact_sources = set(needed_sources)
     for sid, ids in session_sources.items():
         for index, source in enumerate(ids):

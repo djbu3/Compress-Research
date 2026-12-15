@@ -112,6 +112,14 @@ events were extracted. Those remain empirical model-quality questions.
 
 ## Report date and event time
 
+**Current v2 schema:** [Typed multilingual temporal programs](TEMPORAL_PROGRAMS.md).
+The legacy expression/anchor-only examples and parser behavior below remain valid
+for earlier payloads. New Luna extraction emits a program plus its literal source
+expression and explicitly chosen report-date, local-fact, or unknown anchor.
+The program is executed by Python; the text parser now provides a compatibility
+path and a limited independent check, rather than the primary semantic interface.
+
+
 `reported_at` comes from the caller's session date, not from the extraction model.
 It is an ISO date (`YYYY-MM-DD`) or `null`. It records when information became
 available. It does not become an event date when no event time is stated.
